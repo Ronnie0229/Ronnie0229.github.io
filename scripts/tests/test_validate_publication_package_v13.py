@@ -6,7 +6,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.validate_publication_package_v13 import canonical_digest, schema_definition_errors, validate_v13
+from scripts.validate_publication_package_v13 import (
+    canonical_digest,
+    schema_definition_errors,
+    validate_schema_node,
+    validate_v13,
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -59,6 +64,7 @@ class PublicationPackageV13ConsumerValidationTests(unittest.TestCase):
             "audit_id": "audit-2026-11-17",
             "pair_set_sha256": "a" * 64,
             "record_count": 2,
+            "source": {"path": str(english), "sha256": digest(english)},
             "candidate": {"path": str(candidate), "sha256": digest(candidate)},
             "records": [{"record_id": 1}, {"record_id": 2}],
         }
@@ -154,6 +160,170 @@ class PublicationPackageV13ConsumerValidationTests(unittest.TestCase):
 
     def validate(self, package_path: Path, root: Path) -> dict:
         return validate_v13(package_path, PACKAGE_SCHEMA, root)
+
+    def bind_owner_gates(
+        self,
+        package_path: Path,
+        *,
+        source_language: str = "en",
+        translation_status: str = "translated",
+        include_source_coverage: bool = False,
+    ) -> None:
+        package = json.loads(package_path.read_text(encoding="utf-8"))
+        content_type = package["content_type"]
+        metadata = package["metadata"]
+        metadata["source_language"] = source_language
+        metadata["owner_gate_binding_version"] = "1.0"
+        package["translation_status"] = translation_status
+        package["fidelity_status"] = "independently_verified" if translation_status == "translated" else "not_required"
+        candidate_sha = package["official_chinese"]["sha256"]
+        gates = {
+            "intake_move": {
+                "status": "PASS",
+                "evidence_sha256": "a" * 64,
+                "manifest_sha256": "b" * 64,
+            }
+        }
+        if content_type == "sermon":
+            gates["project_bible"] = {
+                "status": "PASS",
+                "evidence_sha256": "c" * 64,
+                "candidate_sha256": candidate_sha,
+                "project_bible_sha256": "f" * 64,
+            }
+        if content_type == "sermon" and source_language == "zh" and include_source_coverage:
+            gates["source_coverage"] = {
+                "status": "PASS",
+                "evidence_sha256": "d" * 64,
+                "candidate_sha256": candidate_sha,
+                "source_inventory_sha256": "e" * 64,
+                "source_record_count": 2,
+            }
+        if translation_status == "translated":
+            manifest = json.loads(Path(package["presentation"]["manifest"]).read_text(encoding="utf-8"))
+            report_path = Path(manifest["validator"]["report_path"])
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            paired_path = Path(report["paired_package"]["path"])
+            paired = json.loads(paired_path.read_text(encoding="utf-8"))
+            gates["translation_fidelity"] = {
+                "status": "PASS",
+                "evidence_sha256": digest(report_path),
+                "candidate_sha256": candidate_sha,
+                "source_sha256": paired["source"]["sha256"],
+                "paired_package_sha256": digest(paired_path),
+                "fidelity_status": package["fidelity_status"],
+            }
+        package["owner_gate_attestations"] = {
+            "interface": "ronniecross-owner-gate-attestations",
+            "version": "1.0",
+            "subject": {
+                "content_type": content_type,
+                "source_language": source_language,
+                "translation_status": translation_status,
+                "candidate_sha256": candidate_sha,
+                "prepublish_sha256": package["prepublish"]["sha256"],
+                "package_payload_sha256": "",
+            },
+            "gates": gates,
+        }
+        package["owner_gate_attestations"]["subject"]["package_payload_sha256"] = canonical_digest({
+            key: value for key, value in package.items() if key != "owner_gate_attestations"
+        })
+        package_path.write_text(json.dumps(package, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def test_owner_gate_binding_valid_share_passes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            package_path, _ = self.build_fixture(root, "share")
+            self.bind_owner_gates(package_path, source_language="zh", translation_status="not_translated")
+            report = self.validate(package_path, root)
+            self.assertTrue(report["pass"], report["errors"])
+            self.assertTrue(report["checks"]["owner_gate_binding_present"])
+            self.assertTrue(report["checks"]["owner_gate_binding_valid"])
+
+    def test_owner_gate_binding_valid_translated_sermon_passes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            package_path, _ = self.build_fixture(root, "sermon")
+            self.bind_owner_gates(package_path, source_language="en", translation_status="translated")
+            report = self.validate(package_path, root)
+            self.assertTrue(report["pass"], report["errors"])
+            self.assertTrue(report["checks"]["owner_gate_binding_valid"])
+
+    def test_schema_rejects_authorized_exception_for_owner_gate_bound_v13(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            package_path, _ = self.build_fixture(root, "sermon")
+            self.bind_owner_gates(package_path, source_language="en", translation_status="translated")
+            package = json.loads(package_path.read_text(encoding="utf-8"))
+            package["fidelity_status"] = "authorized_exception"
+            schema = json.loads(PACKAGE_SCHEMA.read_text(encoding="utf-8"))
+            errors: list[str] = []
+            validate_schema_node(package, schema, schema, "", errors)
+            self.assertTrue(
+                any("fidelity_status" in error and "not in enum" in error for error in errors),
+                errors,
+            )
+
+    def test_schema_preserves_authorized_exception_for_unbound_historical_v13(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            package_path, package = self.build_fixture(root, "share")
+            package["fidelity_status"] = "authorized_exception"
+            package_path.write_text(json.dumps(package, ensure_ascii=False, indent=2), encoding="utf-8")
+            schema = json.loads(PACKAGE_SCHEMA.read_text(encoding="utf-8"))
+            errors: list[str] = []
+            validate_schema_node(package, schema, schema, "", errors)
+            self.assertEqual(errors, [])
+
+    def test_owner_gate_binding_valid_chinese_sermon_includes_source_coverage(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            package_path, _ = self.build_fixture(root, "sermon")
+            self.bind_owner_gates(
+                package_path,
+                source_language="zh",
+                translation_status="not_translated",
+                include_source_coverage=True,
+            )
+            report = self.validate(package_path, root)
+            self.assertTrue(report["pass"], report["errors"])
+
+    def test_owner_gate_binding_requires_project_bible_for_sermon(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            package_path, _ = self.build_fixture(root, "sermon")
+            self.bind_owner_gates(package_path, source_language="en", translation_status="not_translated")
+            package = json.loads(package_path.read_text(encoding="utf-8"))
+            package["owner_gate_attestations"]["gates"].pop("project_bible")
+            package["owner_gate_attestations"]["subject"]["package_payload_sha256"] = canonical_digest({
+                key: value for key, value in package.items() if key != "owner_gate_attestations"
+            })
+            package_path.write_text(json.dumps(package, ensure_ascii=False, indent=2), encoding="utf-8")
+            report = self.validate(package_path, root)
+            self.assertFalse(report["pass"])
+            self.assertTrue(any("project_bible" in error for error in report["errors"]))
+
+    def test_owner_gate_binding_requires_source_coverage_for_chinese_sermon(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            package_path, _ = self.build_fixture(root, "sermon")
+            self.bind_owner_gates(package_path, source_language="zh", translation_status="not_translated")
+            report = self.validate(package_path, root)
+            self.assertFalse(report["pass"])
+            self.assertTrue(any("source_coverage" in error for error in report["errors"]))
+
+    def test_owner_gate_binding_rejects_stale_package_payload_digest(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            package_path, _ = self.build_fixture(root, "share")
+            self.bind_owner_gates(package_path)
+            package = json.loads(package_path.read_text(encoding="utf-8"))
+            package["metadata"]["slug"] = "tampered-after-attestation"
+            package_path.write_text(json.dumps(package, ensure_ascii=False, indent=2), encoding="utf-8")
+            report = self.validate(package_path, root)
+            self.assertFalse(report["pass"])
+            self.assertTrue(any("package payload digest" in error for error in report["errors"]))
 
     def test_current_owner_schemas_use_only_supported_consumer_keywords(self):
         package_schema = json.loads(PACKAGE_SCHEMA.read_text(encoding="utf-8"))
@@ -333,6 +503,102 @@ class PublicationPackageV13ConsumerValidationTests(unittest.TestCase):
             report = self.validate(package_path, root)
             self.assertFalse(report["pass"])
             self.assertTrue(any("text-identical" in item for item in report["errors"]))
+
+
+    def test_owner_gate_binding_rejects_inapplicable_extra_receipts(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            package_path, package = self.build_fixture(root, "share")
+            self.bind_owner_gates(package_path, source_language="en", translation_status="not_translated")
+            package = json.loads(package_path.read_text(encoding="utf-8"))
+            package["owner_gate_attestations"]["gates"]["project_bible"] = {
+                "status": "PASS",
+                "evidence_sha256": "c" * 64,
+                "candidate_sha256": package["official_chinese"]["sha256"],
+                "project_bible_sha256": "f" * 64,
+            }
+            package["owner_gate_attestations"]["subject"]["package_payload_sha256"] = canonical_digest({
+                key: value for key, value in package.items() if key != "owner_gate_attestations"
+            })
+            package_path.write_text(json.dumps(package, ensure_ascii=False, indent=2), encoding="utf-8")
+            report = self.validate(package_path, root)
+            self.assertFalse(report["pass"])
+            self.assertTrue(any("exactly match the applicable gate matrix" in error for error in report["errors"]))
+
+    def test_owner_gate_binding_rejects_boolean_source_coverage_denominator(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            package_path, _ = self.build_fixture(root, "sermon")
+            self.bind_owner_gates(
+                package_path,
+                source_language="zh",
+                translation_status="not_translated",
+                include_source_coverage=True,
+            )
+            package = json.loads(package_path.read_text(encoding="utf-8"))
+            package["owner_gate_attestations"]["gates"]["source_coverage"]["source_record_count"] = True
+            package_path.write_text(json.dumps(package, ensure_ascii=False, indent=2), encoding="utf-8")
+            report = self.validate(package_path, root)
+            self.assertFalse(report["pass"])
+            self.assertTrue(any("source_record_count: expected integer" in error for error in report["errors"]), report["errors"])
+
+    def test_owner_gate_binding_requires_source_language_for_share(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            package_path, _ = self.build_fixture(root, "share")
+            self.bind_owner_gates(package_path, source_language="en", translation_status="not_translated")
+            package = json.loads(package_path.read_text(encoding="utf-8"))
+            del package["metadata"]["source_language"]
+            package_path.write_text(json.dumps(package, ensure_ascii=False, indent=2), encoding="utf-8")
+            report = self.validate(package_path, root)
+            self.assertFalse(report["pass"])
+            self.assertFalse(report["checks"]["schema_valid"])
+            self.assertTrue(any("source_language" in error for error in report["errors"]))
+
+    def test_owner_gate_binding_rejects_boolean_paired_record_id(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            package_path, _ = self.build_fixture(root, "share")
+            self.bind_owner_gates(package_path, source_language="en", translation_status="translated")
+            package = json.loads(package_path.read_text(encoding="utf-8"))
+            manifest_path = Path(package["presentation"]["manifest"])
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            report_path = Path(manifest["validator"]["report_path"])
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            paired_path = Path(report["paired_package"]["path"])
+            paired = json.loads(paired_path.read_text(encoding="utf-8"))
+            paired["records"][0]["record_id"] = True
+            paired_path.write_text(json.dumps(paired, ensure_ascii=False), encoding="utf-8")
+            report["paired_package"]["sha256"] = digest(paired_path)
+            report_path.write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
+            manifest["validator"]["report_sha256"] = digest(report_path)
+            manifest_path.write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+            package["presentation"]["manifest_sha256"] = digest(manifest_path)
+            package["owner_gate_attestations"]["subject"]["package_payload_sha256"] = canonical_digest({
+                key: value for key, value in package.items() if key != "owner_gate_attestations"
+            })
+            package_path.write_text(json.dumps(package, ensure_ascii=False, indent=2), encoding="utf-8")
+            report = self.validate(package_path, root)
+            self.assertFalse(report["pass"])
+            self.assertTrue(any("record_ids do not match" in error for error in report["errors"]))
+
+    def test_owner_gate_binding_rejects_translated_chinese_source(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            package_path, _ = self.build_fixture(root, "share")
+            self.bind_owner_gates(package_path, source_language="zh", translation_status="translated")
+            report = self.validate(package_path, root)
+            self.assertFalse(report["pass"])
+            self.assertTrue(any("source_language and translation_status combination" in error for error in report["errors"]))
+
+    def test_owner_gate_binding_rejects_untranslated_non_chinese_source(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            package_path, _ = self.build_fixture(root, "share")
+            self.bind_owner_gates(package_path, source_language="en", translation_status="not_translated")
+            report = self.validate(package_path, root)
+            self.assertFalse(report["pass"])
+            self.assertTrue(any("source_language and translation_status combination" in error for error in report["errors"]))
 
 
 if __name__ == "__main__":

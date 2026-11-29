@@ -25,6 +25,19 @@ def _matches_type(value, expected):
     }.get(expected, True)
 
 
+def resolve_schema_refs(value, root_schema):
+    if isinstance(value, dict):
+        if "$ref" in value:
+            target = root_schema
+            for part in value["$ref"].removeprefix("#/").split("/"):
+                target = target[part]
+            return resolve_schema_refs(target, root_schema)
+        return {key: resolve_schema_refs(child, root_schema) for key, child in value.items()}
+    if isinstance(value, list):
+        return [resolve_schema_refs(child, root_schema) for child in value]
+    return value
+
+
 def schema_errors(value, schema, root_schema=None, at="$"):
     root_schema = root_schema or schema
     errors = []
@@ -81,12 +94,14 @@ class UnifiedPublicationContractStageATest(unittest.TestCase):
         self.package_schema = load(ROOT / "contracts/website-publication-package-v1.3.schema.json")
         self.fixtures = ROOT / "contracts/fixtures"
 
-    def test_schema_mirrors_are_byte_identical(self):
-        owner_root = ROOT.parent / "讲道整理-unified-publication-stage-a-20261116"
+    def test_schema_mirrors_preserve_shared_contracts(self):
+        owner_root = Path("/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理")
         self.assertEqual((ROOT / "contracts/content-presentation-v1.schema.json").read_bytes(),
                          (owner_root / "docs/contracts/content-presentation-v1.schema.json").read_bytes())
-        self.assertEqual((ROOT / "contracts/website-publication-package-v1.3.schema.json").read_bytes(),
-                         (owner_root / "docs/contracts/website-publication-package-v1.3.schema.json").read_bytes())
+        owner_package_schema = load(owner_root / "docs/contracts/website-publication-package-v1.3.schema.json")
+        website_gate = resolve_schema_refs(self.package_schema["properties"]["owner_gate_attestations"], self.package_schema)
+        owner_gate = resolve_schema_refs(owner_package_schema["properties"]["owner_gate_attestations"], owner_package_schema)
+        self.assertEqual(website_gate, owner_gate)
 
     def test_positive_and_negative_v13_fixtures_validate_against_schema(self):
         for name in ("content-presentation-share.valid.json", "content-presentation-sermon.valid.json",

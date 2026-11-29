@@ -10,6 +10,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+SHA256_RE = re.compile(r"^[a-f0-9]{64}$")
+
 try:
     from publication_contract_invariants import validate_package_presentation_bindings
 except ModuleNotFoundError:
@@ -195,6 +197,86 @@ def check_sha(path: Path | None, expected: Any, label: str, errors: list[str]) -
         errors.append(f"{label}: SHA-256 mismatch")
 
 
+def validate_owner_gate_binding(
+    package: dict[str, Any],
+    paired_path: Path | None,
+    errors: list[str],
+) -> bool | None:
+    metadata = _object(package.get("metadata"))
+    if metadata.get("owner_gate_binding_version") is None:
+        return None
+    attestation = _object(package.get("owner_gate_attestations"))
+    subject = _object(attestation.get("subject"))
+    gates = _object(attestation.get("gates"))
+    candidate_sha = _object(package.get("official_chinese")).get("sha256")
+    prepublish_sha = _object(package.get("prepublish")).get("sha256")
+    expected_language = metadata.get("source_language")
+    expected_payload = {
+        key: value for key, value in package.items()
+        if key != "owner_gate_attestations"
+    }
+    valid = True
+
+    def require(condition: bool, message: str) -> None:
+        nonlocal valid
+        if not condition:
+            errors.append(message)
+            valid = False
+
+    require(attestation.get("interface") == "ronniecross-owner-gate-attestations", "owner gate attestation interface mismatch")
+    require(attestation.get("version") == "1.0", "owner gate attestation version mismatch")
+    require(subject.get("content_type") == package.get("content_type"), "owner gate content_type binding mismatch")
+    require(expected_language in {"zh", "en", "ja", "other"}, "Owner-bound package metadata.source_language is missing or invalid")
+    require(subject.get("source_language") == expected_language, "owner gate source_language binding mismatch")
+    require(subject.get("translation_status") == package.get("translation_status"), "owner gate translation_status binding mismatch")
+    require(
+        (package.get("translation_status") == "not_translated" and expected_language == "zh")
+        or (package.get("translation_status") == "translated" and expected_language in {"en", "ja", "other"}),
+        "Owner-bound package source_language and translation_status combination is invalid",
+    )
+    require(subject.get("candidate_sha256") == candidate_sha, "owner gate candidate SHA does not match official Chinese")
+    require(subject.get("prepublish_sha256") == prepublish_sha, "owner gate prepublish SHA does not match package")
+    require(subject.get("package_payload_sha256") == canonical_digest(expected_payload), "owner gate package payload digest mismatch")
+
+    required = {"intake_move"}
+    if package.get("content_type") == "sermon":
+        required.add("project_bible")
+        if expected_language == "zh":
+            required.add("source_coverage")
+    if package.get("translation_status") == "translated":
+        required.add("translation_fidelity")
+    require(set(gates.keys()) == required, "owner gate receipts do not exactly match the applicable gate matrix")
+
+    intake = _object(gates.get("intake_move"))
+    require(intake.get("status") == "PASS", "Intake Move receipt is not PASS")
+    require(bool(SHA256_RE.fullmatch(str(intake.get("evidence_sha256", "")))), "Intake Move evidence SHA is malformed")
+    require(bool(SHA256_RE.fullmatch(str(intake.get("manifest_sha256", "")))), "Intake Move manifest SHA is malformed")
+
+    for gate_name in ("project_bible", "source_coverage", "translation_fidelity"):
+        gate = _object(gates.get(gate_name))
+        if not gate:
+            continue
+        require(gate.get("status") == "PASS", f"{gate_name} receipt is not PASS")
+        require(gate.get("candidate_sha256") == candidate_sha, f"{gate_name} candidate SHA mismatch")
+        require(bool(SHA256_RE.fullmatch(str(gate.get("evidence_sha256", "")))), f"{gate_name} evidence SHA is malformed")
+    bible = _object(gates.get("project_bible"))
+    if bible:
+        require(bool(SHA256_RE.fullmatch(str(bible.get("project_bible_sha256", "")))), "Project Bible dataset SHA is malformed")
+    coverage = _object(gates.get("source_coverage"))
+    if coverage:
+        require(bool(SHA256_RE.fullmatch(str(coverage.get("source_inventory_sha256", "")))), "Source Coverage inventory SHA is malformed")
+        require(type(coverage.get("source_record_count")) is int and coverage.get("source_record_count", 0) > 0, "Source Coverage denominator is invalid")
+    fidelity = _object(gates.get("translation_fidelity"))
+    if fidelity:
+        require(fidelity.get("fidelity_status") == package.get("fidelity_status"), "translation fidelity status does not match package")
+        require(fidelity.get("source_sha256") == _object(package.get("english_source")).get("sha256"), "translation fidelity source SHA does not match package English source")
+        require(
+            paired_path is not None and fidelity.get("paired_package_sha256") == sha256(paired_path),
+            "translation fidelity paired-package SHA does not match presentation evidence",
+        )
+    return valid
+
+
 def validate_v13(package_path: Path, schema_path: Path, content_root: Path) -> dict[str, Any]:
     errors: list[str] = []
     checks: dict[str, bool] = {}
@@ -293,10 +375,10 @@ def validate_v13(package_path: Path, schema_path: Path, content_root: Path) -> d
         if not isinstance(records, list) or not isinstance(ids, list):
             errors.append("paired package records and manifest record_ids are required")
         else:
-            expected_ids = [f"r-{record.get('record_id'):03d}" for record in records if isinstance(record, dict) and isinstance(record.get("record_id"), int)]
+            expected_ids = [f"r-{record.get('record_id'):03d}" for record in records if isinstance(record, dict) and type(record.get("record_id")) is int]
             if len(expected_ids) != len(records) or ids != expected_ids:
                 errors.append("manifest record_ids do not match paired package record order")
-            if identity.get("record_count") != len(records) or paired.get("record_count") != len(records):
+            if type(identity.get("record_count")) is not int or type(paired.get("record_count")) is not int or identity.get("record_count") != len(records) or paired.get("record_count") != len(records):
                 errors.append("record count does not match paired package records")
             if identity.get("record_order_sha256") != canonical_digest(ids):
                 errors.append("record_order_sha256 mismatch")
@@ -386,6 +468,10 @@ def validate_v13(package_path: Path, schema_path: Path, content_root: Path) -> d
     )
     if not checks["archive_semantics_valid"]:
         errors.append("archive_status does not match content_type semantics")
+
+    owner_gate_binding = validate_owner_gate_binding(package, paired_path, errors)
+    checks["owner_gate_binding_present"] = owner_gate_binding is not None
+    checks["owner_gate_binding_valid"] = owner_gate_binding is not False
 
     passed = not errors
     return {

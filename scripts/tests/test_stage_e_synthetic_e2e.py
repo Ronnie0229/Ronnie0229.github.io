@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -13,7 +14,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
-SERMON_ROOT = Path("/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理-unified-publication-stage-a-20261116")
+SERMON_ROOT = Path("/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理")
 SERMON_SCRIPTS = SERMON_ROOT / "scripts"
 sys.path.insert(0, str(SERMON_SCRIPTS))
 from translation_fidelity_orchestration_lib import build_paired_audit_package_from_nonempty_lines
@@ -64,10 +65,21 @@ class StageESyntheticProducerConsumerE2ETests(unittest.TestCase):
         paired_path = root / "paired-package.json"
         paired_path.write_text(json.dumps(paired, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-        manifest = root / "content-presentation-manifest.json"
-        validator_report = root / "content-presentation-report.json"
+        producer_root = root / "sermon-producer-sandbox"
+        producer_scripts = producer_root / "scripts"
+        producer_scripts.mkdir(parents=True)
+        for script_name in (
+            "validate_content_presentation_artifact.py",
+            "build_website_publication_package.py",
+            "translation_fidelity_orchestration_lib.py",
+            "publication_contract_invariants.py",
+            "owner_gate_attestations.py",
+        ):
+            shutil.copy2(SERMON_SCRIPTS / script_name, producer_scripts / script_name)
+        manifest = (producer_root / "content-presentation-manifest.json").resolve()
+        validator_report = (producer_root / "content-presentation-report.json").resolve()
         validator = subprocess.run([
-            sys.executable, str(SERMON_SCRIPTS / "validate_content_presentation_artifact.py"),
+            sys.executable, str(producer_scripts / "validate_content_presentation_artifact.py"),
             "--content-type", content_type,
             "--candidate", str(candidate),
             "--artifact", str(artifact),
@@ -120,12 +132,55 @@ class StageESyntheticProducerConsumerE2ETests(unittest.TestCase):
             "content_type": content_type,
             "category": category,
             person_key: person,
+            "source_language": "zh",
         }
         metadata_path = root / "metadata.json"
         metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        intake_manifest_sha = "a" * 64
+        intake_state = {
+            "schema_version": "2.0",
+            "batch_id": f"stage-e-{content_type}",
+            "manifest_sha256": intake_manifest_sha,
+            "files": [{"relative_path": f"synthetic-{content_type}.txt"}],
+            "intake_closure": {
+                "batch_id": f"stage-e-{content_type}",
+                "manifest_sha256": intake_manifest_sha,
+                "pass": True,
+                "errors": [],
+                "items": [{"pass": True}],
+            },
+        }
+        intake_path = root / "intake-state.json"
+        intake_path.write_text(json.dumps(intake_state, ensure_ascii=False, indent=2), encoding="utf-8")
+        extra_gate_args = []
+        if content_type == "sermon":
+            bible_path = root / "project-bible-gate.json"
+            bible_path.write_text(json.dumps({
+                "schema_version": "scripture-bible-gate/v1",
+                "overall_pass": True,
+                "candidate_sha256": sha(candidate),
+                "direct_quote_count": 1,
+                "pass_count": 1,
+                "fail_count": 0,
+                "occurrences": [{"pass": True}],
+                "bible_sha256": "b" * 64,
+            }, ensure_ascii=False, indent=2), encoding="utf-8")
+            coverage_path = root / "source-coverage.json"
+            coverage_path.write_text(json.dumps({
+                "schema_version": "sermon-source-coverage/v1",
+                "status": "PASS",
+                "candidate": {"sha256": sha(candidate)},
+                "source_inventory": {"inventory_sha256": "c" * 64, "record_count": 4},
+                "source_record_count": 4,
+                "accounted_record_count": 4,
+                "unaccounted_record_count": 0,
+                "unused_transformation_count": 0,
+                "order_deviation_count": 0,
+            }, ensure_ascii=False, indent=2), encoding="utf-8")
+            extra_gate_args.extend(["--project-bible-gate", str(bible_path), "--source-coverage-report", str(coverage_path)])
         package_path = root / "website-publication-package-v1.3.json"
         builder = subprocess.run([
-            sys.executable, str(SERMON_SCRIPTS / "build_website_publication_package.py"),
+            sys.executable, str(producer_scripts / "build_website_publication_package.py"),
             "--contract-version", "1.3",
             "--content-type", content_type,
             "--prepublish", str(prepublish),
@@ -133,9 +188,12 @@ class StageESyntheticProducerConsumerE2ETests(unittest.TestCase):
             "--english-source", str(english),
             "--metadata-json", str(metadata_path),
             "--output", str(package_path),
-            "--fidelity-status", "independently_verified",
+            "--fidelity-status", "not_required",
             "--notification-policy", "suppress",
             "--content-presentation-manifest", str(manifest),
+            "--translation-status", "not_translated",
+            "--intake-state", str(intake_path),
+            *extra_gate_args,
         ], capture_output=True, text=True, check=False)
         self.assertEqual(builder.returncode, 0, builder.stderr or builder.stdout)
         package = json.loads(package_path.read_text(encoding="utf-8"))

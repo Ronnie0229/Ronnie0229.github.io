@@ -22,6 +22,8 @@
 
 新 Share / Sermon 内容统一使用 `content-presentation/v1` + `website-publication-package/v1.3`。Producer 端完成 source/fidelity（发生翻译时）/Project Bible/presentation identity/package 生成后，Website 只通过 `publish-contract` 入口消费 package；不得把 legacy `publish share|sermon` 或 direct importer 当作新内容旁路。
 
+Website 对 Owner Gate receipt 的消费边界、适用 Gate 矩阵、package payload SHA 及 source/paired identity binding 见 `docs/website-owner-gate-consumer-v1.md`。Website 只验证 Producer 已签发 receipt 的结构与身份绑定，不重新评估 Intake Move、Project Bible、Source Coverage 或 Translation Fidelity 业务证据。
+
 先执行只读计划与预览：
 
 ```shell

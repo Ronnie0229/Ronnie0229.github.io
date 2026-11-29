@@ -1,0 +1,69 @@
+{
+  "validator": "content-presentation-validator",
+  "version": "1.0.0",
+  "content_type": "share",
+  "profile": "share_article",
+  "status": "PASS",
+  "presentation_status": "mechanically_verified",
+  "text_identity_status": "exact_record_order_preserved",
+  "candidate": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261129-share-95-good-deeds-canonical-r1/official-chinese.txt",
+    "sha256": "b702e617064490eb506a41eb5e86c9141414aaae167857cc47a862870268708b"
+  },
+  "artifact": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261129-share-95-good-deeds-canonical-r1/presentation/article.presentation.md",
+    "sha256": "07067105a54ef1461c5bba8ce5c015f4cfba4354b20319dd735120afdc6e36e6"
+  },
+  "paired_package": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261129-share-95-good-deeds-canonical-r1/presentation/paired-record-identity.json",
+    "sha256": "f7ef177ceca55d03373e514b0943a8669a4ab9e1bc021e8bded2f4676e1b0491",
+    "audit_id": "share-95-good-deeds-website-canonical-presentation-20261129",
+    "pair_set_sha256": "eba0f6ae700ecfef9b57106fb886db1d3f6b9ae882a1351f016c5e2d46d98781"
+  },
+  "record_identity": {
+    "record_count": 24,
+    "record_ids": [
+      "r-001",
+      "r-002",
+      "r-003",
+      "r-004",
+      "r-005",
+      "r-006",
+      "r-007",
+      "r-008",
+      "r-009",
+      "r-010",
+      "r-011",
+      "r-012",
+      "r-013",
+      "r-014",
+      "r-015",
+      "r-016",
+      "r-017",
+      "r-018",
+      "r-019",
+      "r-020",
+      "r-021",
+      "r-022",
+      "r-023",
+      "r-024"
+    ],
+    "record_order_sha256": "46c1682bea62a083c07f0fe7e435056c735e99715dd1ec57c33f09705a1d3d0b",
+    "pair_set_sha256": "eba0f6ae700ecfef9b57106fb886db1d3f6b9ae882a1351f016c5e2d46d98781"
+  },
+  "restored_record_count": 24,
+  "allowed_transformations_used": [
+    "blank_line_boundaries",
+    "blockquote",
+    "h2_h3_headings"
+  ],
+  "counts": {
+    "heading": 1,
+    "paragraph": 22,
+    "list_item": 0,
+    "blockquote": 1,
+    "emphasis": 0
+  },
+  "forbidden_constructs": [],
+  "first_mismatch": null
+}

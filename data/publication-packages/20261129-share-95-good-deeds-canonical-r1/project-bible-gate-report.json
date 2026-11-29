@@ -1,0 +1,338 @@
+{
+  "schema_version": "project-bible-scripture-gate/v1",
+  "task_id": "20261129-share-95-good-deeds",
+  "candidate_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/中文原稿/20261129_罗马书12章17节到21节_众人以为美的事要留心去做_中文.txt",
+  "candidate_sha256": "b702e617064490eb506a41eb5e86c9141414aaae167857cc47a862870268708b",
+  "project_bible": {
+    "version": "CUVMPS Rv2",
+    "verses_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/本地讲章翻译增强项目/03_bible/project_bible/project_cuvmps_verses.tsv",
+    "verses_sha256": "d710080ba0fa7ef1390d0065455ba0ac62aca8d7f664ad65fca6b550238738d0",
+    "books_sha256": "3708dbb2618f6d33494b66ead83dd97f5c778ce8ccc945827da0c1feeec1f66e",
+    "validation_report_sha256": "6d4192441f61ea8657987bdd46d866398229e4bce23705e48be86e0ed6ff48fe",
+    "validation_status": "pass",
+    "validation_generated_at_utc": "2026-11-15T07:55:58.959505+00:00"
+  },
+  "checks": {
+    "project_bible_status": "pass",
+    "validation_verses_sha256_matches": true,
+    "validation_books_sha256_matches": true,
+    "book_count": 66,
+    "verse_record_count": 31020,
+    "references_expected": 61,
+    "references_found": 61,
+    "missing_osis_ids": [],
+    "quoted_excerpt_count": 51,
+    "quoted_excerpt_failures": [],
+    "contextual_allusion_185000_verified": true,
+    "all_checks_pass": true
+  },
+  "quote_checks": [
+    {
+      "osis_id": "ROM.12.17",
+      "excerpt": "不要以恶报恶，众人以为美的事，要留心去做",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "ROM.12.18",
+      "excerpt": "若是能行，总要尽力与众人和睦。",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "ROM.12.19",
+      "excerpt": "亲爱的弟兄，不要自己申冤，宁可让步，听凭主怒",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "ROM.12.19",
+      "excerpt": "申冤在我，我必报应",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "ROM.12.20",
+      "excerpt": "你的仇敌若饿了，就给他吃",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "ROM.12.20",
+      "excerpt": "若渴了，就给他喝",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "ROM.12.20",
+      "excerpt": "把炭火堆在他的头上",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "ROM.12.21",
+      "excerpt": "你不可为恶所胜，反要以善胜恶。",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "2CO.8.21",
+      "excerpt": "我们留心行光明的事，不但在主面前，就在人面前也是这样。",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "2CO.12.9",
+      "excerpt": "我的恩典够你用的",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "MAT.5.16",
+      "excerpt": "你们的光也当这样照在人前，叫他们看见你们的好行为，便将荣耀归给你们在天上的父。",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "1TH.5.15",
+      "excerpt": "你们要谨慎，无论是谁都不可以恶报恶",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "1TH.5.15",
+      "excerpt": "常要追求良善",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "1PE.3.9",
+      "excerpt": "不以恶报恶、以辱骂还辱骂，倒要祝福",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "1PE.2.12",
+      "excerpt": "你们在外邦人中应当品行端正",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "1PE.2.12",
+      "excerpt": "因看见你们的好行为",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "1PE.2.12",
+      "excerpt": "便在鉴察的日子",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "1PE.2.12",
+      "excerpt": "归荣耀给神",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "MAT.5.39",
+      "excerpt": "不要与恶人作对。有人打你的右脸，连左脸也转过来由他打",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "MAT.5.43",
+      "excerpt": "当爱你的邻舍，恨你的仇敌",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "MAT.5.44",
+      "excerpt": "要爱你们的仇敌，为那逼迫你们的祷告",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "MAT.5.45",
+      "excerpt": "他叫日头照好人也照歹人，降雨给义人也给不义的人",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "MAT.5.46",
+      "excerpt": "你们若单爱那爱你们的人，有什么赏赐呢？就是税吏不也是这样行吗？",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "1PE.2.23",
+      "excerpt": "他被骂不还口，受害不说威吓的话，只将自己交托那按公义审判人的主",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "LUK.23.34",
+      "excerpt": "父啊，赦免他们！因为他们所做的他们不晓得。",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "MAT.26.53",
+      "excerpt": "你想我不能求我父现在为我差遣十二营多天使来吗？",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "ISA.53.7",
+      "excerpt": "他像羊羔被牵到宰杀之地",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "ISA.53.7",
+      "excerpt": "又像羊在剪毛的人手下无声",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "2KI.6.15",
+      "excerpt": "哀哉！我主啊，我们怎样行才好呢？",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "2KI.6.16",
+      "excerpt": "不要惧怕，与我们同在的比与他们同在的更多。",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "2KI.6.19",
+      "excerpt": "这不是那道，也不是那城。你们跟我去，我必领你们到所寻找的人那里",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "2KI.6.21",
+      "excerpt": "我父啊，我可以击杀他们吗？",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "2KI.6.22",
+      "excerpt": "不可击杀他们",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "2KI.6.22",
+      "excerpt": "就是你用刀用弓掳来的，岂可击杀他们呢？",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "2KI.6.22",
+      "excerpt": "当在他们面前设摆饮食，使他们吃喝，回到他们的主人那里",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "2KI.6.23",
+      "excerpt": "从此，亚兰军不再犯以色列境了",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "PSA.140.10",
+      "excerpt": "愿火炭落在他们身上",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "PSA.11.6",
+      "excerpt": "他要向恶人密布网罗",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "PSA.11.6",
+      "excerpt": "有烈火、硫磺、热风做他们杯中的份",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "ROM.12.1",
+      "excerpt": "将身体献上",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "ROM.12.1",
+      "excerpt": "当做活祭",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "ROM.12.2",
+      "excerpt": "不要效法这个世界，只要心意更新而变化",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "ROM.13.4",
+      "excerpt": "是神的用人，是申冤的，刑罚那作恶的",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "PRO.14.12",
+      "excerpt": "有一条路人以为正",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "PRO.14.12",
+      "excerpt": "至终成为死亡之路",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "ISA.55.8",
+      "excerpt": "我的意念非同你们的意念",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "ISA.55.8",
+      "excerpt": "我的道路非同你们的道路",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "JAS.3.17",
+      "excerpt": "从上头来的智慧，先是清洁，后是和平",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "EXO.23.4",
+      "excerpt": "若遇见你仇敌的牛或驴失迷了路，总要牵回来交给他",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "EXO.23.5",
+      "excerpt": "若看见恨你人的驴压卧在重驮之下，不可走开，务要和驴主一同抬开重驮",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    },
+    {
+      "osis_id": "PHP.2.5",
+      "excerpt": "你们当以基督耶稣的心为心。",
+      "present_in_candidate": true,
+      "exact_substring_of_project_bible_verse": true
+    }
+  ],
+  "result": "PASS"
+}

@@ -10,11 +10,56 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts import consume_publication_package as consumer
+from scripts.validate_publication_package_v13 import canonical_digest
 
 _fixture_module = importlib.import_module("scripts.tests.test_validate_publication_package_v13")
 
 
 class V13PackageImportCommandTests(unittest.TestCase):
+    def bind_share_owner_gates(self, package_path: Path) -> None:
+        package = json.loads(package_path.read_text(encoding="utf-8"))
+        metadata = package["metadata"]
+        metadata["source_language"] = "en"
+        metadata["owner_gate_binding_version"] = "1.0"
+        manifest_path = Path(package["presentation"]["manifest"])
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        report_path = Path(manifest["validator"]["report_path"])
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        paired_path = Path(report["paired_package"]["path"])
+        paired = json.loads(paired_path.read_text(encoding="utf-8"))
+        candidate_sha = package["official_chinese"]["sha256"]
+        package["owner_gate_attestations"] = {
+            "interface": "ronniecross-owner-gate-attestations",
+            "version": "1.0",
+            "subject": {
+                "content_type": "share",
+                "source_language": "en",
+                "translation_status": "translated",
+                "candidate_sha256": candidate_sha,
+                "prepublish_sha256": package["prepublish"]["sha256"],
+                "package_payload_sha256": "",
+            },
+            "gates": {
+                "intake_move": {
+                    "status": "PASS",
+                    "evidence_sha256": "a" * 64,
+                    "manifest_sha256": "b" * 64,
+                },
+                "translation_fidelity": {
+                    "status": "PASS",
+                    "evidence_sha256": _fixture_module.digest(report_path),
+                    "candidate_sha256": candidate_sha,
+                    "source_sha256": paired["source"]["sha256"],
+                    "paired_package_sha256": _fixture_module.digest(paired_path),
+                    "fidelity_status": package["fidelity_status"],
+                },
+            },
+        }
+        package["owner_gate_attestations"]["subject"]["package_payload_sha256"] = canonical_digest({
+            key: value for key, value in package.items() if key != "owner_gate_attestations"
+        })
+        package_path.write_text(json.dumps(package, ensure_ascii=False, indent=2), encoding="utf-8")
+
     def build(self, root: Path, content_type: str = "share") -> dict:
         if content_type == "share":
             source_rel = "data/raw/分享/sample.txt"
@@ -152,10 +197,26 @@ class V13PackageImportCommandTests(unittest.TestCase):
                 with self.assertRaisesRegex(SystemExit, "title is required"):
                     self.command(root, package, "dry-run")
 
+    def test_consumer_blocks_legacy_v13_without_owner_gates_even_in_plan_mode(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            package_path, _ = _fixture_module.PublicationPackageV13ConsumerValidationTests().build_fixture(root, "share")
+            argv = [
+                "consume_publication_package.py",
+                "--contract", str(package_path),
+                "--schema", str(consumer.V13_PACKAGE_SCHEMA),
+                "--content-root", str(root),
+                "--mode", "plan",
+            ]
+            with patch.object(consumer, "ROOT", root), patch("sys.argv", argv):
+                with self.assertRaisesRegex(SystemExit, "V13_OWNER_GATE_ATTESTATIONS_REQUIRED"):
+                    consumer.main()
+
     def test_consumer_main_uses_v13_validator_in_plan_mode(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             package_path, _ = _fixture_module.PublicationPackageV13ConsumerValidationTests().build_fixture(root, "share")
+            self.bind_share_owner_gates(package_path)
             argv = [
                 "consume_publication_package.py",
                 "--contract", str(package_path),
@@ -177,6 +238,7 @@ class V13PackageImportCommandTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             package_path, _ = _fixture_module.PublicationPackageV13ConsumerValidationTests().build_fixture(root, "share")
+            self.bind_share_owner_gates(package_path)
             raw_source = root / "data/raw/分享/sample.txt"
             raw_source.parent.mkdir(parents=True)
             raw_source.write_text("source attribution only", encoding="utf-8")
@@ -193,6 +255,7 @@ class V13PackageImportCommandTests(unittest.TestCase):
             output = io.StringIO()
             with (
                 patch.object(consumer, "ROOT", root),
+                patch.object(consumer, "enforce_v13_prepublication_structure", return_value={"pass": True, "checks": {}}),
                 patch("sys.argv", argv),
                 contextlib.redirect_stdout(output),
             ):

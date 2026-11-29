@@ -1,0 +1,46 @@
+# Website Owner Gate Consumer v1.3
+
+Status: implementation candidate; integration requalification and independent audit pending.
+Owner: Website.
+Producer authority: Sermon canonical.
+
+## Responsibility boundary
+
+The Sermon Producer owns and evaluates Intake Move, Project Bible, Source Coverage, Translation Fidelity, and the evidence that justifies those decisions. Website consumes the emitted `owner_gate_attestations` receipt and validates its closed-world shape, applicability, and package/evidence identity bindings. Website does not re-run or re-decide Sermon business gates.
+
+## Applicability matrix
+
+| Package | Required receipts |
+|---|---|
+| Share | Intake Move |
+| Sermon | Intake Move + Project Bible |
+| Chinese-origin Sermon (`source_language=zh`) | Sermon requirements + Source Coverage |
+| Translated Share or Sermon | Above applicable receipts + Translation Fidelity |
+
+Only applicable receipts are accepted. Missing or extra receipts fail closed.
+
+For Owner-Gate-bound packages, normalized source language is one of `zh`, `en`, `ja`, or `other`. `not_translated` requires `zh`; `translated` requires a non-Chinese language (`en`, `ja`, or `other`).
+
+## Identity checks
+
+The consumer verifies:
+
+- marker `metadata.owner_gate_binding_version=1.0` and the `ronniecross-owner-gate-attestations/1.0` interface;
+- subject content type, source language and translation status exactly match package metadata;
+- subject candidate SHA matches `official_chinese.sha256` and subject prepublish SHA matches `prepublish.sha256`;
+- canonical package payload SHA-256 matches the full package with only top-level `owner_gate_attestations` omitted (UTF-8 JSON, sorted keys, compact separators, Unicode preserved);
+- every applicable receipt has `status=PASS`, well-formed SHA-256 values, and candidate/source/paired-package identity bindings as applicable;
+- Source Coverage `source_record_count` is a positive exact integer; booleans are rejected;
+- paired-record IDs and counts use exact integer semantics; booleans are rejected.
+
+The Translation Fidelity receipt is accepted only for `independently_verified` or `pass_by_max_audit_policy`. `authorized_exception` remains a v1.2 compatibility value and is not accepted as a v1.3 Owner Gate PASS.
+
+## Controlled import
+
+The v1.3 consumer requires the Owner Gate marker and a valid receipt in `plan`, `dry-run`, and `publish` modes. The validator may inspect historical v1.3 packages without the marker for read-only compatibility, but the controlled consumer rejects those packages. Historical packages are not migrated or rewritten.
+
+The consumer continues to enforce existing package schema, source paths and hashes, presentation manifest/artifact/paired identity, prepublish-body exactness, profile-aware rendered structure, archive semantics, and import workflow checks.
+
+## Explicit limitation
+
+Website verifies the receipt's declared structure and cryptographic identity bindings. It does not independently re-evaluate the source evidence files or the Sermon Owner's business judgments. A structurally valid receipt is not a substitute for the Sermon Producer's own evidence validation, and a Website build is not a fidelity or Project Bible approval.

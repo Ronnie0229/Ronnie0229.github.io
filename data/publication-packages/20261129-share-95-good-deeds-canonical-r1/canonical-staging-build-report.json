@@ -1,0 +1,19 @@
+{
+  "status": "BUILT",
+  "website_canonical_root": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目",
+  "content_root": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目",
+  "bundle": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261129-share-95-good-deeds-canonical-r1",
+  "source_sha256": "4ba84018b94ae3d171dc0893a8530a1dec01d80fd198ffc5ce3913dddd0538b7",
+  "candidate_sha256": "b702e617064490eb506a41eb5e86c9141414aaae167857cc47a862870268708b",
+  "prepublish_sha256": "c8fff482cd06c676c3094b66fc8ea9ab73f91741e505829a7d73e824046a54db",
+  "record_count": 24,
+  "presentation_status": "PASS",
+  "presentation_manifest_sha256": "8d8e5b9bcdd7785d2f5b95329c9c50911f94b7de3f169658ab641364a05061e6",
+  "presentation_artifact_sha256": "07067105a54ef1461c5bba8ce5c015f4cfba4354b20319dd735120afdc6e36e6",
+  "paired_package_sha256": "f7ef177ceca55d03373e514b0943a8669a4ab9e1bc021e8bded2f4676e1b0491",
+  "publication_package_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261129-share-95-good-deeds-canonical-r1/website-publication-package.v1.3.json",
+  "publication_package_sha256": "53d666ab4cbaeacc92ea03e114006d93c8dbdb9d7075823f2063a0c307323b05",
+  "owner_gate_attestations_present": true,
+  "notification_policy": "manual_authorization_required",
+  "archive_status": "not_applicable"
+}

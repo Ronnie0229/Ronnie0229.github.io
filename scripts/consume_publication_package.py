@@ -372,6 +372,12 @@ def main() -> int:
     else:
         validator_script = args.validator_script
     report = run_validator(validator_script, args.contract, args.schema, args.content_root)
+    if package.get("version") == "1.3":
+        owner_metadata = package.get("metadata", {})
+        if not isinstance(owner_metadata, dict) or owner_metadata.get("owner_gate_binding_version") != "1.0":
+            raise SystemExit("V13_OWNER_GATE_ATTESTATIONS_REQUIRED_FOR_CONTROLLED_IMPORT")
+        if report.get("checks", {}).get("owner_gate_binding_valid") is not True:
+            raise SystemExit("V13_OWNER_GATE_ATTESTATIONS_INVALID")
 
     command: list[str] | None = None
     structure_evidence: dict[str, Any] | None = None
