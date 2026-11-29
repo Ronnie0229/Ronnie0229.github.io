@@ -1,0 +1,66 @@
+{
+  "interface": "website-publication-package",
+  "version": "1.3",
+  "content_type": "share",
+  "prepublish": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目-v13-owner-gate-consumer-integration-20261129/data/publication-packages/20261129-share-95-good-deeds-r2/2026-11-29-罗马书-12-17-21｜众人以为美的事要留心去做.md",
+    "sha256": "c8fff482cd06c676c3094b66fc8ea9ab73f91741e505829a7d73e824046a54db"
+  },
+  "official_chinese": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目-v13-owner-gate-consumer-integration-20261129/data/publication-packages/20261129-share-95-good-deeds-r2/official-chinese.txt",
+    "sha256": "b702e617064490eb506a41eb5e86c9141414aaae167857cc47a862870268708b"
+  },
+  "english_source": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目-v13-owner-gate-consumer-integration-20261129/data/raw/分享/95众人以为美的事要留心去做.docx",
+    "sha256": "4ba84018b94ae3d171dc0893a8530a1dec01d80fd198ffc5ce3913dddd0538b7"
+  },
+  "fidelity_status": "not_required",
+  "metadata": {
+    "slug": "2026-11-29-罗马书-12-17-21｜众人以为美的事要留心去做",
+    "publish_date": "2026-11-29",
+    "batch_id": "20261129-share-95-good-deeds",
+    "content_type": "share",
+    "category": "灵命成长",
+    "author": "Ronnie",
+    "source_language": "zh",
+    "owner_gate_binding_version": "1.0"
+  },
+  "notification_policy": "manual_authorization_required",
+  "archive_status": "not_applicable",
+  "translation_status": "not_translated",
+  "presentation": {
+    "manifest": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目-v13-owner-gate-consumer-integration-20261129/data/publication-packages/20261129-share-95-good-deeds-r2/presentation/manifest.json",
+    "artifact": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目-v13-owner-gate-consumer-integration-20261129/data/publication-packages/20261129-share-95-good-deeds-r2/presentation/article.presentation.md",
+    "manifest_sha256": "8d5aada755d429f76e8bcfbd4a8a0bb09e70bb0c83d2a165513c75bb3ee3e7a7",
+    "content_type": "share",
+    "profile": "share_article",
+    "presentation_status": "mechanically_verified",
+    "text_identity_status": "exact_record_order_preserved",
+    "candidate_sha256": "b702e617064490eb506a41eb5e86c9141414aaae167857cc47a862870268708b",
+    "artifact_sha256": "07067105a54ef1461c5bba8ce5c015f4cfba4354b20319dd735120afdc6e36e6",
+    "record_identity": {
+      "record_count": 24,
+      "record_order_sha256": "46c1682bea62a083c07f0fe7e435056c735e99715dd1ec57c33f09705a1d3d0b",
+      "pair_set_sha256": "da4b824bbf72f0dfc7bb3f30eeb1d2afe6a058714d89c38035fec9f022e19500"
+    }
+  },
+  "owner_gate_attestations": {
+    "interface": "ronniecross-owner-gate-attestations",
+    "version": "1.0",
+    "subject": {
+      "content_type": "share",
+      "source_language": "zh",
+      "translation_status": "not_translated",
+      "candidate_sha256": "b702e617064490eb506a41eb5e86c9141414aaae167857cc47a862870268708b",
+      "prepublish_sha256": "c8fff482cd06c676c3094b66fc8ea9ab73f91741e505829a7d73e824046a54db",
+      "package_payload_sha256": "65c0cd5edeaca7bc77062e49d6a2c1aa2d1abd6e91bc60a7283951d868467da5"
+    },
+    "gates": {
+      "intake_move": {
+        "status": "PASS",
+        "evidence_sha256": "874821d2eb64fc968faa19a05d91a09b576d1dff3dbb1b7240bd190d57e4cd35",
+        "manifest_sha256": "7eda379d3a3317ac6b957e00c42d1e181779d5d220abc76fb4c61d6753d863a4"
+      }
+    }
+  }
+}

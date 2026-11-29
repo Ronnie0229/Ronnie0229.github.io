@@ -1,0 +1,43 @@
+{
+  "schema_version": "2.0",
+  "batch_id": "20261129-share-95-good-deeds",
+  "manifest_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/发布记录/operation-manifests/20261129-share-95-good-deeds.manifest.json",
+  "manifest_sha256": "7eda379d3a3317ac6b957e00c42d1e181779d5d220abc76fb4c61d6753d863a4",
+  "provider": "interactive_chat",
+  "files": [
+    {
+      "manifest_index": 0,
+      "item_id": "0c39e7c4cf786fc9be2333319822a04e22ce8accc1b397f3ef33f0bc394243c0",
+      "source": "/Volumes/DevSSD/RonnieWork/RonnieCross/NAS/分享收件/95众人以为美的事要留心去做.docx",
+      "destination": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/原始资料/share/20261129-share-95-good-deeds/95众人以为美的事要留心去做.docx",
+      "sha256": "4ba84018b94ae3d171dc0893a8530a1dec01d80fd198ffc5ce3913dddd0538b7",
+      "snapshot": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/发布记录/snapshots/20261129-share-95-good-deeds/0c39e7c4cf786fc9be2333319822a04e22ce8accc1b397f3ef33f0bc394243c0.4ba84018b94ae3d171dc0893a8530a1dec01d80fd198ffc5ce3913dddd0538b7.95众人以为美的事要留心去做.docx",
+      "status": "moved"
+    }
+  ],
+  "status": "awaiting_translation",
+  "intake_closure": {
+    "batch_id": "20261129-share-95-good-deeds",
+    "manifest_sha256": "7eda379d3a3317ac6b957e00c42d1e181779d5d220abc76fb4c61d6753d863a4",
+    "pass": true,
+    "errors": [],
+    "items": [
+      {
+        "manifest_index": 0,
+        "item_id": "0c39e7c4cf786fc9be2333319822a04e22ce8accc1b397f3ef33f0bc394243c0",
+        "source": "/Volumes/DevSSD/RonnieWork/RonnieCross/NAS/分享收件/95众人以为美的事要留心去做.docx",
+        "source_exists": false,
+        "destination": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/原始资料/share/20261129-share-95-good-deeds/95众人以为美的事要留心去做.docx",
+        "destination_exists": true,
+        "destination_sha256": "4ba84018b94ae3d171dc0893a8530a1dec01d80fd198ffc5ce3913dddd0538b7",
+        "snapshot": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/发布记录/snapshots/20261129-share-95-good-deeds/0c39e7c4cf786fc9be2333319822a04e22ce8accc1b397f3ef33f0bc394243c0.4ba84018b94ae3d171dc0893a8530a1dec01d80fd198ffc5ce3913dddd0538b7.95众人以为美的事要留心去做.docx",
+        "snapshot_sha256": "4ba84018b94ae3d171dc0893a8530a1dec01d80fd198ffc5ce3913dddd0538b7",
+        "expected_sha256": "4ba84018b94ae3d171dc0893a8530a1dec01d80fd198ffc5ce3913dddd0538b7",
+        "state_status": "moved",
+        "pass": true
+      }
+    ]
+  },
+  "safe_resume_point": "Intake Move Gate PASS; continue extraction/PDF quality checks only for destination files",
+  "updated_at": "2026-11-28T23:08:41.875887+00:00"
+}

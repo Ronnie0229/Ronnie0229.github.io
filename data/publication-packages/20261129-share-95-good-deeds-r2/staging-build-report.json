@@ -1,0 +1,18 @@
+{
+  "status": "BUILT",
+  "website_isolated_root": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目-v13-owner-gate-consumer-integration-20261129",
+  "bundle": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目-v13-owner-gate-consumer-integration-20261129/data/publication-packages/20261129-share-95-good-deeds-r2",
+  "source_sha256": "4ba84018b94ae3d171dc0893a8530a1dec01d80fd198ffc5ce3913dddd0538b7",
+  "candidate_sha256": "b702e617064490eb506a41eb5e86c9141414aaae167857cc47a862870268708b",
+  "prepublish_sha256": "c8fff482cd06c676c3094b66fc8ea9ab73f91741e505829a7d73e824046a54db",
+  "record_count": 24,
+  "presentation_status": "PASS",
+  "presentation_manifest_sha256": "8d5aada755d429f76e8bcfbd4a8a0bb09e70bb0c83d2a165513c75bb3ee3e7a7",
+  "presentation_artifact_sha256": "07067105a54ef1461c5bba8ce5c015f4cfba4354b20319dd735120afdc6e36e6",
+  "paired_package_sha256": "ff817402baa7d1346c71c63c7b4b6176d95fd46bfd510248085dbfaf4fc4e871",
+  "publication_package_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目-v13-owner-gate-consumer-integration-20261129/data/publication-packages/20261129-share-95-good-deeds-r2/website-publication-package.v1.3.json",
+  "publication_package_sha256": "1a7504753606450095cf9e95b8e1fcb64edd1c6125dd2f00b6c6d986a9759a19",
+  "owner_gate_attestations_present": true,
+  "notification_policy": "manual_authorization_required",
+  "archive_status": "not_applicable"
+}
