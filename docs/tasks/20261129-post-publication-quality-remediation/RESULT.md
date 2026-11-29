@@ -2,7 +2,7 @@
 
 ## 状态
 
-`PRODUCTION_RELEASE_IN_PROGRESS`
+`PRODUCTION_CORRECTION_PUBLISHED_ONLINE_VERIFIED / EMAIL_NOTIFICATION_NOT_SENT`
 
 本记录是 2026-11-29 两篇文章发布任务的发布后质量补充，不覆盖此前的发布成功记录，也不把本次本地整改误报为已经部署。
 
@@ -62,10 +62,12 @@
 - 实际 Markdown 渲染指标：70 paragraphs、2 source/rendered headings、0 list items，未发现生产提示残留。
 - `npm run build`：357 pages PASS，构建日志未发现 warning/error/duplicate；`git diff --check` PASS。
 - Post/processed 两份文件 SHA-256 exact match。
-- 本地回归与 357 页构建全部通过。Owner 已授权本次 exact article correction 的 commit/push/deploy；生产发布正在执行。因文章 Markdown 文件位于既有 push trigger 路径，push 后将由原工作流正常触发邮件通知并等待部署完成；执行者不得取消或绕过。既有 run `46238688691` 仍保留 CANCELLED / 未发送事实，不手动重跑或补发。
+- 本地回归与 357 页构建全部通过。生产修正提交 `e768301ecb8549c4c3fe036f5dd19123a1b8d00a` 已 push 至 `main`；Cloudflare Pages Production deployment `c5517472-ff02-4b73-b920-69a4445c629f` 已列为 Active。线上 `/deployment.json` 回读 commit 与本次提交完全一致，builtAt=`2026-11-29T13:02:32.363Z`。
+- 线上文章页 HTTP 200；标题、Patrick、三个动作、ARM 说明均存在；1/2/3 编号提纲、讲员提示、投影片、照片/洗礼照片占位、圣餐提示均未出现。首页 HTTP 200 且文章仍列出；RSS 与 Sitemap HTTP 200，文章条目各恰好 1 次。
+- 邮件 workflow run `46265199704`（本次 push）`completed / success`，4 项保护测试通过且未被取消；但 `notify-deployed-posts.mjs` 明确输出 `No changed published posts were found in this push.`。检查脚本确认自动通知仅处理新增文章文件（`--diff-filter=A`），本次只是修改已存在文章，因此没有调用邮件 API、没有发送邮件。旧 run `46238688691` 的 `CANCELLED / 未发送` 事实仍保留。若需对该文章补发/手动发送，必须由 Owner 对 exact article slug 与 exact notification action 另行明确授权；本次未擅自 dispatch、补发或改变触发条件。
 
 ## 未完成项 / 后续授权边界
 
-1. Owner 已明确授权本次 Website-local correction 的正式 commit/push/deploy；当前正在执行并将在完成后记录 commit、deployment、线上正文及通知工作流证据。
+1. Website-local 正文整改已正式上线并完成线上验证；内容发布任务关闭。邮件通知未发送：本次修改现有文章未满足自动通知脚本“新增文章”条件。若 Owner 希望发送通知，需另行明确授权 exact article 的手动通知动作；不得擅自补发或修改既有自动触发规则。
 2. Sermon canonical 的正式中文原稿/冻结候选未修改；如需回写讲道整理 Owner 的正式中文原稿，属于跨项目写入，需独立明确授权。
-3. 既有邮件 run 的 CANCELLED 事实保留；本次不擅自重跑、补发或修改订阅通知。
+3. 既有邮件 run 的 CANCELLED 事实永久保留；本次新 run 正常成功但因修改文件非新增文章而未发送邮件。未执行手动补发。
