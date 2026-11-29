@@ -1,6 +1,6 @@
 # 个人网页项目状态
 
-## 2026-11-29｜两篇文章发布后质量整改（PRODUCTION_CORRECTION_PUBLISHED_ONLINE_VERIFIED / EMAIL_NOTIFICATION_NOT_SENT）
+## 2026-11-29｜两篇文章发布后质量整改（PRODUCTION_CORRECTION_PUBLISHED_ONLINE_VERIFIED / EMAIL_NOTIFICATION_SENT）
 
 - 对 Psalm 77 线上截图发现的公开内容缺陷完成 Website-local 修正：移除 1/2/3 讲员提纲的标题/列表呈现，将三项动作与 ARM 记忆说明保留为连贯正文；清除投影片、讲员提示、照片占位和圣餐环节等内部舞台标记。
 - Website post 与 processed mirror 完全一致，SHA-256=`bc1ad674bfe1edcd71d4a9abff0f9f5eb76ceeb1230668a330d075bedc39f5b3`（12,750 bytes）；articleId、title、date、author、scripture、slug 等身份字段未改变。原始 PDF、英文源稿、冻结中文 candidate 与 NAS archive 未修改。
@@ -8,8 +8,8 @@
 - `npm run build`：357 pages PASS，无 warning/error/duplicate；`git diff --check` PASS。
 - `AGENTS.md` 增加生产自动化不可擅自取消规则；`docs/content-publishing-error-prevention.md` 新增讲员提纲/舞台提示与邮件工作流权限两项防错规则；新增负向 fixture、文章专项 regression、email workflow protection test，并将该 test 接入邮件工作流发送前步骤。
 - 正文整改提交 `e768301ecb8549c4c3fe036f5dd19123a1b8d00a` 已 push；Cloudflare Pages deployment `c5517472-ff02-4b73-b920-69a4445c629f` Active，线上 `/deployment.json` 回读 commit 匹配。文章页 HTTP 200，标题/作者/三个动作/ARM 均存在，编号提纲与内部舞台提示均不存在；首页、RSS、Sitemap 验证通过（RSS/Sitemap 各 1 条）。
-- 邮件 run `46265199704` 正常 `completed / success`，保护测试 4/4 PASS；脚本输出 `No changed published posts were found in this push.`，因为该次为修改现有文章而非新增文件，故没有调用邮件 API、没有发送邮件。既有 run `46238688691` 的 CANCELLED / 未发送事实保留；若要手动发送，需另行授权 exact article notification，不擅自补发。
-- 事故与完整整改记录：`docs/tasks/20261129-post-publication-quality-remediation/RESULT.md`。当前状态：`PRODUCTION_CORRECTION_PUBLISHED_ONLINE_VERIFIED / EMAIL_NOTIFICATION_NOT_SENT`。
+- 自动 push 通知 run `46265199704` 成功但按规则未触发（本次是修改既有文章）。Owner 授权后，check-only run `46266342625` 确认 D1 无既有发送记录；正式发送 run `46267118084` 成功：1 篇、2 位收件人、2 成功、0 失败、0 跳过。D1 记录 ID `44` 状态 `sent`，时间 `2026-11-29T13:22:40.894Z`。发送后 check-only run `46267153900` 命中重复发送保护，确认已有 sent 记录，未发生重复发送。原 run `46238688691` 的 CANCELLED / 未发送历史永久保留。
+- 事故与完整整改记录：`docs/tasks/20261129-post-publication-quality-remediation/RESULT.md`。当前状态：`PRODUCTION_CORRECTION_PUBLISHED_ONLINE_VERIFIED / EMAIL_NOTIFICATION_SENT`。
 
 ## 2026-11-29 — 诗篇 77:10–15《记念神的信实（教会五周年）》发布（PUBLISHED_ONLINE_VERIFIED / RELEASE_CLOSED）
 

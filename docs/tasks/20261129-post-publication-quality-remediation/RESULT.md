@@ -2,7 +2,7 @@
 
 ## 状态
 
-`PRODUCTION_CORRECTION_PUBLISHED_ONLINE_VERIFIED / EMAIL_NOTIFICATION_NOT_SENT`
+`PRODUCTION_CORRECTION_PUBLISHED_ONLINE_VERIFIED / EMAIL_NOTIFICATION_SENT`
 
 本记录是 2026-11-29 两篇文章发布任务的发布后质量补充，不覆盖此前的发布成功记录；同时保留本次从本地整改、生产发布到线上验收的独立 chronology。
 
@@ -64,10 +64,13 @@
 - Post/processed 两份文件 SHA-256 exact match。
 - 本地回归与 357 页构建全部通过。生产修正提交 `e768301ecb8549c4c3fe036f5dd19123a1b8d00a` 已 push 至 `main`；Cloudflare Pages Production deployment `c5517472-ff02-4b73-b920-69a4445c629f` 已列为 Active。线上 `/deployment.json` 回读 commit 与本次提交完全一致，builtAt=`2026-11-29T13:02:32.363Z`。
 - 线上文章页 HTTP 200；标题、Patrick、三个动作、ARM 说明均存在；1/2/3 编号提纲、讲员提示、投影片、照片/洗礼照片占位、圣餐提示均未出现。首页 HTTP 200 且文章仍列出；RSS 与 Sitemap HTTP 200，文章条目各恰好 1 次。
-- 邮件 workflow run `46265199704`（本次 push）`completed / success`，4 项保护测试通过且未被取消；但 `notify-deployed-posts.mjs` 明确输出 `No changed published posts were found in this push.`。检查脚本确认自动通知仅处理新增文章文件（`--diff-filter=A`），本次只是修改已存在文章，因此没有调用邮件 API、没有发送邮件。旧 run `46238688691` 的 `CANCELLED / 未发送` 事实仍保留。若需对该文章补发/手动发送，必须由 Owner 对 exact article slug 与 exact notification action 另行明确授权；本次未擅自 dispatch、补发或改变触发条件。
+- 原 push workflow run `46265199704` `completed / success`，保护测试 4/4 PASS；因本次仅修改既有文章，自动新增文章检测未触发通知，未发送邮件。旧 run `46238688691` 的 `CANCELLED / 未发送` 事实永久保留。
+- Owner 随后明确批准对 exact slug `2026-11-29-诗篇-77-10-15记念神的信实-教会五周年` 手动发送。发送前 check-only workflow run `46266342625` `completed / success`：slug resolved，`existingSends=[]`，`hasSentOrSuccess=false`。
+- 正式发送 workflow run `46267118084` `completed / success`：`postCount=1`、`recipientCount=2`、`successCount=2`、`failedCount=0`、`skippedSlugs=[]`；D1 发送记录 ID `44`，状态 `sent`，时间 `2026-11-29T13:22:40.894Z`。
+- 发送后 check-only run `46267153900` 命中预期去重保护：D1 已有同 slug `sent` 记录，2/2 成功，因此脚本以 `D1 already contains a sent/success record for the target slug.` 拒绝重复发送。该 run 的失败结论是预期 duplicate guard 行为，不是发送失败。整个过程未取消任何 workflow、未更改自动触发条件或收件人。
 
 ## 未完成项 / 后续授权边界
 
-1. Website-local 正文整改已正式上线并完成线上验证；内容发布任务关闭。邮件通知未发送：本次修改现有文章未满足自动通知脚本“新增文章”条件。若 Owner 希望发送通知，需另行明确授权 exact article 的手动通知动作；不得擅自补发或修改既有自动触发规则。
+1. Website-local 正文整改已正式上线并完成线上验证；Owner 授权的手动邮件通知已发送，2/2 成功，D1 记录与去重保护回读通过。内容整改与通知任务均关闭。
 2. Sermon canonical 的正式中文原稿/冻结候选未修改；如需回写讲道整理 Owner 的正式中文原稿，属于跨项目写入，需独立明确授权。
-3. 既有邮件 run 的 CANCELLED 事实永久保留；本次新 run 正常成功但因修改文件非新增文章而未发送邮件。未执行手动补发。
+3. 既有邮件 run `46238688691` 的 CANCELLED 事实永久保留；本次手动通知通过独立 workflow dispatch 完成，没有重跑或改变该历史 run。
