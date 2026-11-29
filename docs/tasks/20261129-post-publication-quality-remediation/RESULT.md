@@ -4,7 +4,7 @@
 
 `PRODUCTION_CORRECTION_PUBLISHED_ONLINE_VERIFIED / EMAIL_NOTIFICATION_NOT_SENT`
 
-本记录是 2026-11-29 两篇文章发布任务的发布后质量补充，不覆盖此前的发布成功记录，也不把本次本地整改误报为已经部署。
+本记录是 2026-11-29 两篇文章发布任务的发布后质量补充，不覆盖此前的发布成功记录；同时保留本次从本地整改、生产发布到线上验收的独立 chronology。
 
 ## 覆盖对象
 
