@@ -1,12 +1,13 @@
 # 当前任务
 
-## 2026-11-29｜诗篇 77:10–15《记念神的信实（教会五周年）》发布（Website 导入 PASS；NAS 归档 PASS；线上发布待 Git/Cloudflare）
+## 2026-11-29｜诗篇 77:10–15《记念神的信实（教会五周年）》发布（PUBLISHED_ONLINE_VERIFIED / RELEASE_CLOSED）
 
 - 独立审核 Website consumer candidate alias 修复 10/10 PASS，0 FAIL / 0 BLOCKED；报告 SHA-256=`f27a25f8b837ac342c37cb6c82b8f94b950df1ec2ba3251f6312c0d405a729f9`。Master 已将两文件修复整合进 canonical。
 - importer 经文标题识别补丁已完成；Python 353/353、parser focused 11/11、Knowledge Layer 313/0/0、Tag Pipeline 27/27、Astro build 357 pages 全部 PASS。
 - v1.3 package validator 6/6 PASS；consumer dry-run 与 publish PASS，实际导入 1 篇。articleId=`post-6535b6fa308faeb8`；构建路由 slug=`2026-11-29-诗篇-77-10-15记念神的信实-教会五周年`。
 - NAS append-only archive 已完成：`/Volumes/share/教会讲道/20261129_诗篇77:10-15_记念神的信实（教会五周年）_Patrick`，3 files / 726,053 bytes，逐文件 SHA 与总字节校验 PASS。邮件通知关闭。
-- 任务结果：`docs/tasks/20261129-sermon-psalm77-5year-anniversary/RESULT.md`。当前尚待精确 Git commit/push、Cloudflare 自动部署与线上验收；完成前不得标记线上发布完成。
+- 内容提交 `c2424f502adb3f0674fe4ea2eec4a7eb074974de` 已 push；Cloudflare Pages deployment `22a559f2-e58f-4fe8-b9a5-63ea1dab355d` success。`/deployment.json` commit 匹配；文章页 HTTP 200 且标题/讲员/正文关键句通过；首页出现文章；RSS 标题 1 次；Sitemap 编码 URL 1 次。邮件 workflow `46238688691` 已取消，未发送邮件。
+- 任务结果：`docs/tasks/20261129-sermon-psalm77-5year-anniversary/RESULT.md`。最终状态 `PUBLISHED_ONLINE_VERIFIED / RELEASE_CLOSED`。
 
 ## 2026-11-29｜Website Consumer v1.3 Owner Gate canonical integration + Share article release（PUBLISHED_ONLINE_VERIFIED / RELEASE_CLOSED）
 

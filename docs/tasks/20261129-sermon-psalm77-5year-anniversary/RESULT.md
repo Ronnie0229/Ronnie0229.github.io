@@ -1,6 +1,6 @@
 # Psalm 77:10–15 — 5 周年讲道发布结果
 
-状态：Website 内容已正式导入并完成本地构建；NAS append-only 归档已完成。等待 Git 发布与 Cloudflare 线上验收，尚不宣称线上已发布。
+状态：PUBLISHED_ONLINE_VERIFIED / RELEASE_CLOSED。文章已进入 Cloudflare Pages production，文章页、首页、RSS、Sitemap 与 deployment.json 均完成线上验收。
 
 ## 内容身份
 
@@ -13,7 +13,7 @@
 - Website build route slug：`2026-11-29-诗篇-77-10-15记念神的信实-教会五周年`
 - Website canonical URL：`https://ronniecross.com/posts/2026-11-29-诗篇-77-10-15记念神的信实-教会五周年/`
 - Package slug identity：`2026-11-29-诗篇-77-10-15｜记念神的信实-教会五周年`
-- Source PDF SHA-256：`466e00df97c491cb39c2c5c6dee9e88bd01e706e590cb38f65f0ba72ecbc0c6`
+- Source PDF SHA-256：`466e00df97c491cb39c2c5c6ddee9e88bd01e706e590cb38f65f0ba72ecbc0c6`
 - Frozen Chinese candidate / official Chinese SHA-256：`c7f3ac26325fdd4f6d5325bd0932029cf8b6ec8ffb6527e9a38b57cd33add056`
 - English source SHA-256：`ddfd5b499cfc9ad807571719053df90dc8644b088c794323599e2e90fc280eaf`
 - Presentation artifact SHA-256：`20d42ec56d3f29b2c26246c360d83ff9783e192b32eede8dcb3bfec81525280b`
@@ -61,10 +61,26 @@
 - `notification_policy=manual_authorization_required`。
 - 未发送邮件或订阅通知；本轮邮件保持关闭。
 
-## 尚待闭合
+## Git / Cloudflare production 发布与线上验收
 
-- Website canonical changes / article / package / processed copy / task evidence 精确 Git commit。
-- Push 到 GitHub main。
-- Cloudflare Pages 自动部署。
-- 线上 `/deployment.json`、文章正文、RSS、Sitemap 验收。
-- 完成后更新本文件与 Website STATUS/current task 的线上发布提交和 deployment ID，最终状态改为 `PUBLISHED_ONLINE_VERIFIED / RELEASE_CLOSED`。
+- Git branch：`main`。
+- 内容发布提交：`c2424f502adb3f0674fe4ea2eec4a7eb074974de`（`Publish Psalm 77 five-year anniversary sermon`），已成功 push 到 `origin/main`。
+- Cloudflare Pages deployment：`22a559f2-e58f-4fe8-b9a5-63ea1dab355d`，GitHub Cloudflare check-run `141270350770`，结果 `completed / success`，完成时间 `2026-11-29T07:38:25Z`。
+- 线上 `/deployment.json` 回读：commit=`c2424f502adb3f0674fe4ea2eec4a7eb074974de`，builtAt=`2026-11-29T07:36:05.681Z`。
+- 文章 canonical URL：`https://ronniecross.com/posts/2026-11-29-%E8%AF%97%E7%AF%87-77-10-15%E8%AE%B0%E5%BF%B5%E7%A5%9E%E7%9A%84%E4%BF%A1%E5%AE%9E-%E6%95%99%E4%BC%9A%E4%BA%94%E5%91%A8%E5%B9%B4/`。
+- `verify_publication_release.py`：HTTP 200；标题、Patrick、经文正文关键句 3/3 均存在；`page_verified=true`、`ok=true`、`failures=[]`。使用本机 certifi CA bundle 解决 Python 3.13 默认 CA 缺失，不改变验证脚本。
+- 首页 HTTP 成功，最新文章标题及文章路由均出现。
+- RSS `/rss.xml`：HTTP 成功，文章标题恰好出现 1 次。
+- Sitemap `/sitemap.xml`：HTTP 成功，percent-encoded 文章 URL 恰好出现 1 次。
+- Cloudflare Pages deployment status：success。
+
+## 通知关闭确认
+
+- Push 自动触发了 Email published posts workflow run `46238688691`。
+- 已在其等待 Cloudflare deployment 阶段取消；最终状态 `completed / cancelled`。
+- Workflow log 只显示等待部署，随后记录 `The operation was canceled`；没有进入发送阶段，没有发送本篇邮件。
+- 邮件/订阅通知仍保持关闭。
+
+## 最终结论
+
+`PUBLISHED_ONLINE_VERIFIED / RELEASE_CLOSED`。内容、翻译忠实度、发布 package、Website 导入、Git push、Cloudflare production 部署、线上文章、首页、RSS、Sitemap 和 NAS append-only 归档均已闭合。历史 FAIL / BLOCKED chronology 保留；邮件通知未发送。
