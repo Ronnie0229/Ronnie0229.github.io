@@ -1,11 +1,11 @@
 # 当前任务
 
-## 2026-11-29｜Website Consumer v1.3 Owner Gate canonical integration + Share article release（AUDIT PASS_WITH_FINDINGS；ARTICLE IMPORTED；GIT RELEASE PENDING）
+## 2026-11-29｜Website Consumer v1.3 Owner Gate canonical integration + Share article release（PUBLISHED_ONLINE_VERIFIED / RELEASE_CLOSED）
 
 - Consumer 初审 A01–A13 为 12 PASS / 1 FAIL / 0 BLOCKED；A04 已最小整改，原始 FAIL 报告 SHA-256=`ca8d841371a7fff6230f041a18d30e202da88b0297b0ff625c534240b9a85ef1` 保留。R1 独立复审 `PASS_WITH_FINDINGS`，SHA-256=`2e111a039a984db22010fb9302b5e3209ba96dfbf6e0443f4b78db3a662d4ac9`。
 - Website canonical A01–A10 独立审核 10/10 PASS，20/20 SHA MATCH，整体 `PASS_WITH_FINDINGS`；唯一 finding 是环境未安装 Python `jsonschema`，未宣称 Draft 2020-12 meta-validation。报告 SHA-256=`ad7b4225b81c8d770623c1902279e82fe88b2cbb3741f69d3c2796a1b1f15fff`。
 - 《罗马书 12:17-21｜众人以为美的事要留心去做》已通过 canonical v1.3 plan、dry-run、publish；Owner Gate、五路径身份、presentation Gate 均 PASS。articleId=`post-a7627cf5df097be0`；slug=`2026-11-29-罗马书-12-17-21｜众人以为美的事要留心去做`；package SHA-256=`53d666ab4cbaeacc92ea03e114006d93c8dbdb9d7075823f2063a0c307323b05`。通知关闭，Share archive not_applicable。
-- 发布后本地验证：Python 349/349、Knowledge 312/0/0、Tag 27/27、Astro build 356 pages、diff-check PASS（CSV line-ending warning only）。Website GitHub `main` 远端仍为 `e33c356c931d154f07fcf70174eb8fafb88b0294`；当前等待 exact-scope commit/push 与 Cloudflare Pages 线上验收。
+- 发布后本地验证：Python 349/349、Knowledge 312/0/0、Tag 27/27、Astro build 356 pages、diff-check PASS（CSV line-ending warning only）。Website release commit `7d3598034c82dd5803868bef56b099715976979b` 已 push；Cloudflare Pages deployment ID=`fec85293-f462-4a5c-a72e-62a7640c6f2f`，source=`7d35980`；线上 `/deployment.json` exact commit match，builtAt=`2026-11-29T00:28:35.924Z`。文章页、RSS、Sitemap 均 HTTP 200；RSS 与 Sitemap 均包含文章条目。通知关闭，Share archive not_applicable，未访问 NAS。状态 `PUBLISHED_ONLINE_VERIFIED / RELEASE_CLOSED`。
 ## 2026-11-24｜Worktree hygiene closure（CLOSED；49 个文件已归档；2 个工作树已退休；分支保留；未 push）
 
 - 已归档 realtime-staging-test 与 read-aloud-listening-repairs 两个工作树的 49 个文件；SHA-256 回读全部 PASS。

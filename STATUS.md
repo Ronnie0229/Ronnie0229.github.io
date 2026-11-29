@@ -1,12 +1,12 @@
 # 个人网页项目状态
 
-## 2026-11-29 — Website Consumer v1.3 Owner Gate integration（CANONICAL AUDIT PASS_WITH_FINDINGS；ARTICLE IMPORTED；RELEASE PENDING）
+## 2026-11-29 — Website Consumer v1.3 Owner Gate integration + Share article（PUBLISHED_ONLINE_VERIFIED / RELEASE_CLOSED）
 
 - 历史首轮独立审核固定分母 A01–A13：12 PASS / 1 FAIL / 0 BLOCKED；唯一阻断 A04 为 Owner-Gate-bound v1.3 Schema 接受顶层 `fidelity_status=authorized_exception`。原报告保持不变，SHA-256=`ca8d841371a7fff6230f041a18d30e202da88b0297b0ff625c534240b9a85ef1`。A04 已完成最小整改；R1 独立复审 `PASS_WITH_FINDINGS`，报告 SHA-256=`2e111a039a984db22010fb9302b5e3209ba96dfbf6e0443f4b78db3a662d4ac9`。
 - Website canonical 固定分母 A01–A10 独立审核：10 PASS / 0 FAIL / 0 BLOCKED，整体 `PASS_WITH_FINDINGS`；20/20 冻结文件 SHA-256 MATCH。唯一非阻断 finding：环境未安装 Python `jsonschema`，未宣称完整 Draft 2020-12 meta-validation。独立报告 SHA-256=`ad7b4225b81c8d770623c1902279e82fe88b2cbb3741f69d3c2796a1b1f15fff`。初审 FAIL、A04 remediation、R1 与 canonical audit chronology 均保留。
 - 文章《罗马书 12:17-21｜众人以为美的事要留心去做》已按 Owner 对 exact article 的授权，在 Website canonical 重新构建 v1.3 package 并受控导入。slug=`2026-11-29-罗马书-12-17-21｜众人以为美的事要留心去做`；articleId=`post-a7627cf5df097be0`；source SHA=`4ba84018b94ae3d171dc0893a8530a1dec01d80fd198ffc5ce3913dddd0538b7`；candidate SHA=`b702e617064490eb506a41eb5e86c9141414aaae167857cc47a862870268708b`；canonical package SHA=`53d666ab4cbaeacc92ea03e114006d93c8dbdb9d7075823f2063a0c307323b05`。
 - Canonical Consumer plan / dry-run / publish 均 PASS；Owner Gate、五路径身份绑定、正文结构 Gate 均 PASS。正式导入 1 篇、版权复核 0、缺少经文 0。邮件通知保持 `manual_authorization_required`，未发送；Share archive=`not_applicable`，未访问 NAS archive。
-- 发布后验证：Full Python 349/349、Knowledge Layer 312 posts / 0 errors / 0 warnings、Tag Pipeline 27/27、Astro build 356 pages、`git diff --check` PASS（仅 CSV CRLF→LF 提示，无 diff-check error）。GitHub `main` 远端当前仍为基线 `e33c356c931d154f07fcf70174eb8fafb88b0294`。当前状态：`IMPORTED_BUILD_PASS / COMMIT_PUSH_DEPLOY_PENDING`。
+- 发布后验证：Full Python 349/349、Knowledge Layer 312 posts / 0 errors / 0 warnings、Tag Pipeline 27/27、Astro build 356 pages、`git diff --check` PASS（仅 CSV CRLF→LF 提示，无 diff-check error）。Website release commit `7d3598034c82dd5803868bef56b099715976979b` 已 push 至 GitHub `main`，Cloudflare Pages Production deployment ID=`fec85293-f462-4a5c-a72e-62a7640c6f2f`，source=`7d35980`。线上 `/deployment.json` 精确匹配 commit，builtAt=`2026-11-29T00:28:35.924Z`；文章页 HTTP 200、标题/正文/canonical identity 核验通过；`/rss.xml` HTTP 200 且含文章条目；`/sitemap.xml` HTTP 200 且含文章 URL，`robots.txt` 正确指向 `/sitemap.xml`。当前状态：`PUBLISHED_ONLINE_VERIFIED / RELEASE_CLOSED`。
 - 任务记录：`docs/tasks/20261129-website-v13-owner-gate-consumer-integration/`；文章发布证据由 Sermon task `tasks/current/20261129-share-95-good-deeds/` 管理。
 ## 2026-11-21 — 分享文章《神如何看待我们的善行？》已发布并完成通知（RELEASE_CLOSED）
 

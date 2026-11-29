@@ -52,8 +52,15 @@ Canonical package was rebuilt under the Website canonical content root; no isola
 - Tag Pipeline: 27/27 PASS.
 - Astro build: 356 pages PASS.
 - `git diff --check`: PASS; Git emitted only an informational CSV CRLF-to-LF warning.
-- GitHub `main` was checked read-only immediately before release and still pointed to the canonical base `e33c356c931d154f07fcf70174eb8fafb88b0294`.
+- GitHub `main` was checked read-only immediately before release and pointed to the canonical base `e33c356c931d154f07fcf70174eb8fafb88b0294`; release commit `7d3598034c82dd5803868bef56b099715976979b` was then pushed to `main`.
 
 ## Release closure
 
-Commit, push, Cloudflare Pages deployment and online verification are pending. After push, verify the exact deployment commit, target page HTTP 200 plus title/body identity, RSS and sitemap inclusion, and deployment metadata. Do not send email.
+- Website release commit: `7d3598034c82dd5803868bef56b099715976979b`; pushed to GitHub `main`. The commit parent is the canonical baseline `e33c356c931d154f07fcf70174eb8fafb88b0294`.
+- Cloudflare Pages Production deployment ID: `fec85293-f462-4a5c-a72e-62a7640c6f2f`; source commit: `7d35980`; Pages deployment URL: `https://fec85293.ronniecross.pages.dev`.
+- Live `https://ronniecross.com/deployment.json` returns HTTP 200 and reports exact commit `7d3598034c82dd5803868bef56b099715976979b`; `builtAt=2026-11-29T00:28:35.924Z`.
+- Article URL: `https://ronniecross.com/posts/2026-11-29-%E7%BD%97%E9%A9%AC%E4%B9%A6-12-17-21%E4%BC%97%E4%BA%BA%E4%BB%A5%E4%B8%BA%E7%BE%8E%E7%9A%84%E4%BA%8B%E8%A6%81%E7%95%99%E5%BF%83%E5%8E%BB%E5%81%9A/` returns HTTP 200. Live HTML title, H1, body text, canonical URL, author and publication metadata were verified.
+- `/rss.xml` returns HTTP 200 and contains the exact article title and URL. `/sitemap.xml` returns HTTP 200 and contains the exact article URL with lastmod `2026-11-29`; `/robots.txt` advertises `https://ronniecross.com/sitemap.xml`.
+- Notification remains `manual_authorization_required`; no email/notification was sent. Share archive remains `not_applicable`; NAS archive was not accessed.
+
+Release state: `PUBLISHED_ONLINE_VERIFIED / RELEASE_CLOSED`.
