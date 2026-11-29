@@ -1,5 +1,15 @@
 # 当前任务
 
+## 2026-11-29｜两篇文章发布后质量整改（PRODUCTION_RELEASE_IN_PROGRESS）
+
+- 对 Psalm 77 线上截图发现的公开内容缺陷完成 Website-local 修正：移除 1/2/3 讲员提纲的标题/列表呈现，将三项动作与 ARM 记忆说明保留为连贯正文；清除投影片、讲员提示、照片占位和圣餐环节等内部舞台标记。
+- Website post 与 processed mirror 完全一致，SHA-256=`bc1ad674bfe1edcd71d4a9abff0f9f5eb76ceeb1230668a330d075bedc39f5b3`（12,750 bytes）；articleId、title、date、author、scripture、slug 等身份字段未改变。原始 PDF、英文源稿、冻结中文 candidate 与 NAS archive 未修改。
+- Presentation Gate 实际文章 14 项全部 PASS；Sermon gate tests 22/22、email workflow protection tests 4/4，合计 26/26 PASS；70 个正文段落，0 列表项，未检出已知中文内部提示。
+- `npm run build`：357 pages PASS，无 warning/error/duplicate；`git diff --check` PASS。
+- `AGENTS.md` 增加生产自动化不可擅自取消规则；`docs/content-publishing-error-prevention.md` 新增讲员提纲/舞台提示与邮件工作流权限两项防错规则；新增负向 fixture、文章专项 regression、email workflow protection test，并将该 test 接入邮件工作流发送前步骤。
+- Owner 已于 2026-11-29 明确授权本次 exact article correction 的 commit/push/deploy。当前进入生产发布阶段；邮件 workflow 按原有 push trigger 正常运行，不手动取消、不跳过、不另行补发。既有 run `46238688691` 的 CANCELLED / 未发送事实永久保留。
+- 事故与完整整改记录：`docs/tasks/20261129-post-publication-quality-remediation/RESULT.md`。当前状态：`PRODUCTION_RELEASE_IN_PROGRESS`。
+
 ## 2026-11-29｜诗篇 77:10–15《记念神的信实（教会五周年）》发布（PUBLISHED_ONLINE_VERIFIED / RELEASE_CLOSED）
 
 - 独立审核 Website consumer candidate alias 修复 10/10 PASS，0 FAIL / 0 BLOCKED；报告 SHA-256=`f27a25f8b837ac342c37cb6c82b8f94b950df1ec2ba3251f6312c0d405a729f9`。Master 已将两文件修复整合进 canonical。

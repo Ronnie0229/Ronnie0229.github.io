@@ -93,7 +93,7 @@ Website future governance cold-start 必须能够稳定定位 current Project St
 
 以后讲道 Owner 规则变化时，不再双边复制 sermon 业务规则正文；网站只需检查上述 canonical reference 与 current default `website-publication-package/v1.3` / `content-presentation/v1` consumer/contract compatibility（以及需要时的 v1.0/v1.1/v1.2 历史兼容），并仅在网站自己的消费、显示或发布 Gate 需要调整时修改网站文档/实现。
 
-已发布讲道的批量复核属于网站正文修正流程时，仍须锁定 slug、标题、日期、articleId、作者、分类、经文和 source，禁止误触发邮件、补发、订阅通知或 `workflow_dispatch`；frontmatter 的 GEO/tag 规则继续由网站 Owner 维护。
+已发布讲道的批量复核属于网站正文修正流程时，仍须锁定 slug、标题、日期、articleId、作者、分类、经文和 source。邮件通知及其它生产自动化必须保持既有触发与依赖关系：不得擅自取消、跳过、禁用、重跑、补发或改变收件人/触发条件；工作流异常时先保留运行记录、读取日志并报告，只有 Owner 对 exact run / action 明确授权后才可改变状态。发布授权不等于取消通知授权；未提及邮件不代表允许取消。frontmatter 的 GEO/tag 规则继续由网站 Owner 维护。
 
 1. 不要依赖账号自身的聊天记忆；先读取仓库文档。
 2. 修改前先确认 `STATUS.md` 和 `docs/tasks/current.md`。

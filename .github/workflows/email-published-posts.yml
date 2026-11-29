@@ -41,6 +41,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Verify publication notification safeguards
+        run: node --test scripts/tests/test_email_workflow_protection.mjs
+
       - name: Wait for deployment and send email
         env:
           SITE_URL: https://ronniecross.com

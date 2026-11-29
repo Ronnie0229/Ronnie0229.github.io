@@ -242,3 +242,15 @@ test("FAIL regression: three declared points must not render as just two structu
   const check = result.output.checks.find((c) => c.id === "chinese_parallel_outline_structure");
   assert.ok(check.failures.some((f) => f.kind === "declared_outline_count_mismatch"));
 });
+
+test("Psalm 77 five-year public article keeps the three actions in prose and excludes internal outline/slide cues", () => {
+  const postPath = path.join(projectRoot, "src/content/posts/2026-11-29-诗篇-77-10-15｜记念神的信实-教会五周年.md");
+  const processedPath = path.join(projectRoot, "data/processed/整理后的讲道文章/2026-11-29-诗篇-77-10-15｜记念神的信实-教会五周年.md");
+  const post = fs.readFileSync(postPath, "utf8");
+  const processed = fs.readFileSync(processedPath, "utf8");
+  assert.equal(post, processed);
+  assert.match(post, /向神承认自己的惧怕，记念神所做的事，并因祂本来的所是而尊崇祂/);
+  assert.match(post, /ARM（手臂）/);
+  assert.doesNotMatch(post, /^#{1,3}\s*[123][）)]/m);
+  assert.doesNotMatch(post, /\[(?:讲员提示|投影片|照片|洗礼照片|照片投影片|十字架投影片|接下来进入)[^\]]*\]/);
+});
