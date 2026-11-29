@@ -1,0 +1,37 @@
+{
+  "interface": "content-presentation",
+  "version": "1.0",
+  "content_type": "sermon",
+  "profile": "sermon",
+  "candidate": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261129-sermon-psalm77-5year-anniversary/candidate/20261129_诗篇77章10-15节_记念神的信实_教会五周年_Patrick_中文.txt",
+    "sha256": "c7f3ac26325fdd4f6d5325bd0932029cf8b6ec8ffb6527e9a38b57cd33add056"
+  },
+  "artifact": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261129-sermon-psalm77-5year-anniversary-canonical-r1/presentation/20261129_诗篇77章10-15节_记念神的信实_教会五周年_Patrick.presentation.md",
+    "sha256": "12e8042a7a5ff85ed8ef60ed6284ef113a8027f240e8644e6fd1bef442503999"
+  },
+  "record_identity": {
+    "record_count": 3,
+    "record_ids": [
+      "r-001",
+      "r-002",
+      "r-003"
+    ],
+    "record_order_sha256": "24e952fe43ac787e203843e959841e11f01818d960507e9bdbff2c9e04c98fce",
+    "pair_set_sha256": "9fd1f7e48031edbbcd4730b5697dc813104bf066676ad7b367c15b072109f715"
+  },
+  "presentation_status": "mechanically_verified",
+  "text_identity_status": "exact_record_order_preserved",
+  "allowed_transformations": [
+    "blank_line_boundaries",
+    "h2_h3_headings"
+  ],
+  "validator": {
+    "name": "content-presentation-validator",
+    "version": "1.0.0",
+    "executed_at": "2026-11-29T12:08:50+09:00",
+    "report_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261129-sermon-psalm77-5year-anniversary-canonical-r1/presentation/report.json",
+    "report_sha256": "5d7554db04bbf39d66ee4efd594bfcb69ac141547df0a50259e14582ed5f833b"
+  }
+}

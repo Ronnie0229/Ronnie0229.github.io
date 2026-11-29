@@ -1,5 +1,13 @@
 # 个人网页项目状态
 
+## 2026-11-29 — 诗篇 77:10–15《记念神的信实（教会五周年）》发布（Website 导入 PASS；NAS 归档 PASS；线上发布待 Git/Cloudflare）
+
+- Website consumer candidate alias 修复独立审核 10/10 PASS，报告 SHA-256=`f27a25f8b837ac342c37cb6c82b8f94b950df1ec2ba3251f6312c0d405a729f9`；canonical integration 完成。
+- importer 对“诗篇77篇10节到15节”标题格式的识别修复已完成。全 Python 353/353、parser focused 11/11、Knowledge Layer 313/0/0、Tag Pipeline 27/27、Astro build 357 pages PASS。
+- v1.3 package validation 6/6 PASS；consumer dry-run / publish PASS，正式导入 1 篇。articleId=`post-6535b6fa308faeb8`；slug 路由以 build 输出为准：`2026-11-29-诗篇-77-10-15记念神的信实-教会五周年`。
+- NAS append-only archive 已完成：`/Volumes/share/教会讲道/20261129_诗篇77:10-15_记念神的信实（教会五周年）_Patrick`；3 files / 726,053 bytes，逐文件 SHA-256 与总字节校验 PASS。通知关闭。
+- 任务结果：`docs/tasks/20261129-sermon-psalm77-5year-anniversary/RESULT.md`。Git commit/push、Cloudflare deployment 与线上验收仍待完成。
+
 ## 2026-11-29 — Website Consumer v1.3 Owner Gate integration + Share article（PUBLISHED_ONLINE_VERIFIED / RELEASE_CLOSED）
 
 - 历史首轮独立审核固定分母 A01–A13：12 PASS / 1 FAIL / 0 BLOCKED；唯一阻断 A04 为 Owner-Gate-bound v1.3 Schema 接受顶层 `fidelity_status=authorized_exception`。原报告保持不变，SHA-256=`ca8d841371a7fff6230f041a18d30e202da88b0297b0ff625c534240b9a85ef1`。A04 已完成最小整改；R1 独立复审 `PASS_WITH_FINDINGS`，报告 SHA-256=`2e111a039a984db22010fb9302b5e3209ba96dfbf6e0443f4b78db3a662d4ac9`。

@@ -1,0 +1,80 @@
+{
+  "interface": "website-publication-package",
+  "version": "1.3",
+  "content_type": "sermon",
+  "prepublish": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261129-sermon-psalm77-5year-anniversary-canonical-r1/2026-11-29-诗篇-77-10-15｜记念神的信实（教会五周年）.md",
+    "sha256": "7ad5589e7470e8dad6f245d702ae440bff83f414d6f7ee56bc2727133ff29022"
+  },
+  "official_chinese": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261129-sermon-psalm77-5year-anniversary-canonical-r1/official-chinese.txt",
+    "sha256": "c7f3ac26325fdd4f6d5325bd0932029cf8b6ec8ffb6527e9a38b57cd33add056"
+  },
+  "english_source": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261129-sermon-psalm77-5year-anniversary-canonical-r1/unknown-date_Psalm 77_10-15 5year Anniversary - Google Docs.english-source.txt",
+    "sha256": "ddfd5b499cfc9ad807571719053df90dc8644b088c794323599e2e90fc280eaf"
+  },
+  "fidelity_status": "independently_verified",
+  "metadata": {
+    "slug": "2026-11-29-诗篇-77-10-15｜记念神的信实-教会五周年",
+    "publish_date": "2026-11-29",
+    "batch_id": "20261129-sermon-psalm77-5year-anniversary",
+    "content_type": "sermon",
+    "category": "教会讲道",
+    "speaker": "Patrick",
+    "source_language": "en",
+    "owner_gate_binding_version": "1.0"
+  },
+  "notification_policy": "manual_authorization_required",
+  "archive_status": "pending",
+  "translation_status": "translated",
+  "presentation": {
+    "manifest": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261129-sermon-psalm77-5year-anniversary-canonical-r1/presentation/manifest.json",
+    "artifact": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261129-sermon-psalm77-5year-anniversary-canonical-r1/presentation/20261129_诗篇77章10-15节_记念神的信实_教会五周年_Patrick.presentation.md",
+    "manifest_sha256": "f818599a8441216f235fef6a43bfb43ab72f3bdd49d8525c691d9f5be5ecd5a0",
+    "content_type": "sermon",
+    "profile": "sermon",
+    "presentation_status": "mechanically_verified",
+    "text_identity_status": "exact_record_order_preserved",
+    "candidate_sha256": "c7f3ac26325fdd4f6d5325bd0932029cf8b6ec8ffb6527e9a38b57cd33add056",
+    "artifact_sha256": "20d42ec56d3f29b2c26246c360d83ff9783e192b32eede8dcb3bfec81525280b",
+    "record_identity": {
+      "record_count": 3,
+      "record_order_sha256": "24e952fe43ac787e203843e959841e11f01818d960507e9bdbff2c9e04c98fce",
+      "pair_set_sha256": "9fd1f7e48031edbbcd4730b5697dc813104bf066676ad7b367c15b072109f715"
+    }
+  },
+  "owner_gate_attestations": {
+    "interface": "ronniecross-owner-gate-attestations",
+    "version": "1.0",
+    "subject": {
+      "content_type": "sermon",
+      "source_language": "en",
+      "translation_status": "translated",
+      "candidate_sha256": "c7f3ac26325fdd4f6d5325bd0932029cf8b6ec8ffb6527e9a38b57cd33add056",
+      "prepublish_sha256": "7ad5589e7470e8dad6f245d702ae440bff83f414d6f7ee56bc2727133ff29022",
+      "package_payload_sha256": "fa433057942b327d1c22f2de51949cd72e3e046f50f1bd657791f71084443b39"
+    },
+    "gates": {
+      "intake_move": {
+        "status": "PASS",
+        "evidence_sha256": "c0b450b712f8c4d24e0c314ff49f09e18c3585513d252dbf7875db80b2750f48",
+        "manifest_sha256": "7b837ffbaf70a9ee08e9ea39c0f2df6fb6b3ca4a909861d38bfcfd094c0f834c"
+      },
+      "project_bible": {
+        "status": "PASS",
+        "evidence_sha256": "06da6ea96aa82233d718531087fceee6339f1cf2234f52ef72a1e0a568810b7d",
+        "candidate_sha256": "c7f3ac26325fdd4f6d5325bd0932029cf8b6ec8ffb6527e9a38b57cd33add056",
+        "project_bible_sha256": "d710080ba0fa7ef1390d0065455ba0ac62aca8d7f664ad65fca6b550238738d0"
+      },
+      "translation_fidelity": {
+        "status": "PASS",
+        "evidence_sha256": "3ddf68e1f27f4d538e4ac6ccf7453331eabc3983a6b8d02ad1e654425e448088",
+        "candidate_sha256": "c7f3ac26325fdd4f6d5325bd0932029cf8b6ec8ffb6527e9a38b57cd33add056",
+        "source_sha256": "ddfd5b499cfc9ad807571719053df90dc8644b088c794323599e2e90fc280eaf",
+        "paired_package_sha256": "088a37fd626d6bab914a26630b8a2eb34b13b6526d48ae2709bc6a27998eb86b",
+        "fidelity_status": "independently_verified"
+      }
+    }
+  }
+}

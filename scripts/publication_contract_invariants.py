@@ -13,8 +13,15 @@ def validate_package_presentation_bindings(package: dict, manifest: dict) -> lis
 
     official_path = official.get("path")
     official_sha = official.get("sha256")
-    if candidate.get("path") != official_path:
-        errors.append("manifest candidate path does not match package official_chinese path")
+    candidate_path = candidate.get("path")
+    if not isinstance(candidate_path, str) or not candidate_path.strip():
+        errors.append("manifest candidate path is missing or invalid")
+    if not isinstance(official_path, str) or not official_path.strip():
+        errors.append("package official_chinese path is missing or invalid")
+    # The Owner manifest retains the task-local frozen candidate path. The
+    # Website package points at its own in-root, byte-identical publication
+    # copy. The consumer validates that copy's path containment and SHA-256
+    # separately; it must not resolve or read the Owner-local path.
     if candidate.get("sha256") != official_sha:
         errors.append("manifest candidate SHA-256 does not match package official_chinese SHA-256")
     if presentation.get("candidate_sha256") != official_sha:

@@ -128,6 +128,24 @@ class UnifiedPublicationContractStageATest(unittest.TestCase):
         package = load(self.fixtures / "website-publication-package-share.v1.3.valid.json")
         self.assertEqual(validate_package_presentation_bindings(package, manifest), [])
 
+    def test_cross_document_identity_validator_accepts_byte_identical_owner_candidate_alias(self):
+        manifest = load(self.fixtures / "content-presentation-sermon.valid.json")
+        package = load(self.fixtures / "website-publication-package-sermon.v1.3.valid.json")
+        manifest["candidate"]["path"] = "/owner/tasks/current/example/candidate.txt"
+        package["official_chinese"]["path"] = "data/raw/教会讲道/example/official-chinese.txt"
+        self.assertEqual(
+            manifest["candidate"]["sha256"],
+            package["official_chinese"]["sha256"],
+        )
+        self.assertEqual(validate_package_presentation_bindings(package, manifest), [])
+
+    def test_cross_document_identity_validator_rejects_missing_candidate_path(self):
+        manifest = load(self.fixtures / "content-presentation-sermon.valid.json")
+        package = load(self.fixtures / "website-publication-package-sermon.v1.3.valid.json")
+        manifest["candidate"]["path"] = "  "
+        errors = validate_package_presentation_bindings(package, manifest)
+        self.assertTrue(any("manifest candidate path is missing or invalid" in error for error in errors), errors)
+
     def test_cross_document_identity_validator_rejects_record_count_mismatch(self):
         manifest = load(self.fixtures / "content-presentation-share.valid.json")
         package = load(self.fixtures / "website-publication-package-share.v1.3.valid.json")

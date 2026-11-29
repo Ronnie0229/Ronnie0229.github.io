@@ -1,0 +1,43 @@
+{
+  "schema_version": "2.0",
+  "batch_id": "20261129-sermon-psalm77-5year-anniversary",
+  "manifest_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/发布记录/operation-manifests/20261129-sermon-psalm77-5year-anniversary.manifest.json",
+  "manifest_sha256": "7b837ffbaf70a9ee08e9ea39c0f2df6fb6b3ca4a909861d38bfcfd094c0f834c",
+  "provider": "interactive_chat",
+  "files": [
+    {
+      "manifest_index": 0,
+      "item_id": "cf9cd8e05b8e8b210488a527584d71467de01bb5160a840c1ff503ad9db2db70",
+      "source": "/Volumes/DevSSD/RonnieWork/RonnieCross/NAS/讲道收件/Psalm 77_10-15 5year Anniversary - Google Docs.pdf",
+      "destination": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/原始资料/sermon/20261129-sermon-psalm77-5year-anniversary/Psalm 77_10-15 5year Anniversary - Google Docs.pdf",
+      "sha256": "466e00df97c491cb39c2c5c6ddee9e88bd01e706e590cb38f65f0ba72ecbc0c6",
+      "snapshot": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/发布记录/snapshots/20261129-sermon-psalm77-5year-anniversary/cf9cd8e05b8e8b210488a527584d71467de01bb5160a840c1ff503ad9db2db70.466e00df97c491cb39c2c5c6ddee9e88bd01e706e590cb38f65f0ba72ecbc0c6.Psalm 77_10-15 5year Anniversary - Google Docs.pdf",
+      "status": "moved"
+    }
+  ],
+  "status": "awaiting_translation",
+  "intake_closure": {
+    "batch_id": "20261129-sermon-psalm77-5year-anniversary",
+    "manifest_sha256": "7b837ffbaf70a9ee08e9ea39c0f2df6fb6b3ca4a909861d38bfcfd094c0f834c",
+    "pass": true,
+    "errors": [],
+    "items": [
+      {
+        "manifest_index": 0,
+        "item_id": "cf9cd8e05b8e8b210488a527584d71467de01bb5160a840c1ff503ad9db2db70",
+        "source": "/Volumes/DevSSD/RonnieWork/RonnieCross/NAS/讲道收件/Psalm 77_10-15 5year Anniversary - Google Docs.pdf",
+        "source_exists": false,
+        "destination": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/原始资料/sermon/20261129-sermon-psalm77-5year-anniversary/Psalm 77_10-15 5year Anniversary - Google Docs.pdf",
+        "destination_exists": true,
+        "destination_sha256": "466e00df97c491cb39c2c5c6ddee9e88bd01e706e590cb38f65f0ba72ecbc0c6",
+        "snapshot": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/发布记录/snapshots/20261129-sermon-psalm77-5year-anniversary/cf9cd8e05b8e8b210488a527584d71467de01bb5160a840c1ff503ad9db2db70.466e00df97c491cb39c2c5c6ddee9e88bd01e706e590cb38f65f0ba72ecbc0c6.Psalm 77_10-15 5year Anniversary - Google Docs.pdf",
+        "snapshot_sha256": "466e00df97c491cb39c2c5c6ddee9e88bd01e706e590cb38f65f0ba72ecbc0c6",
+        "expected_sha256": "466e00df97c491cb39c2c5c6ddee9e88bd01e706e590cb38f65f0ba72ecbc0c6",
+        "state_status": "moved",
+        "pass": true
+      }
+    ]
+  },
+  "safe_resume_point": "Intake Move Gate PASS; continue extraction/PDF quality checks only for destination files",
+  "updated_at": "2026-11-29T00:41:02.948675+00:00"
+}

@@ -1,0 +1,112 @@
+{
+  "gate": "sermon-publication-presentation-structure/v2",
+  "candidate_id": "20261129_诗篇77:10-15_记念神的信实（教会五周年）_Patrick",
+  "status": "SERMON_PRESENTATION_STRUCTURE_PASS",
+  "legacy_mechanical_status": "MECHANICAL_PRESENTATION_PASS",
+  "completion_ceiling": "publication_structure_ready",
+  "source": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261129-sermon-psalm77-5year-anniversary-canonical-r1/presentation/20261129_诗篇77章10-15节_记念神的信实_教会五周年_Patrick.presentation.md",
+    "sha256": "20d42ec56d3f29b2c26246c360d83ff9783e192b32eede8dcb3bfec81525280b"
+  },
+  "rendered_html": {
+    "engine": "@astrojs/markdown-remark/createMarkdownProcessor",
+    "sha256": "c8348b1579cd0d9f239903ac7b987c0fcaf5f6e424afb8cfa1897efafc3566d6",
+    "output_path": null
+  },
+  "checks": [
+    {
+      "id": "production_residue",
+      "status": "PASS",
+      "failures": [],
+      "detail": "Blocks incident-proven PDF/page/slide production residue patterns only."
+    },
+    {
+      "id": "internal_workflow_note_in_public_body",
+      "status": "PASS",
+      "failures": [],
+      "detail": "Rejects recognized internal metadata-confirmation and staging markers in public sermon body."
+    },
+    {
+      "id": "duplicate_sermon_body_metadata_header",
+      "status": "PASS",
+      "failures": [],
+      "detail": "Blocks duplicated sermon title/speaker or event labels at the start of public article body; website frontmatter owns title and speaker."
+    },
+    {
+      "id": "scripture_label_fullwidth_colon",
+      "status": "PASS",
+      "failures": [],
+      "detail": "Checks controlled TTS-style scripture label lines end with Chinese full-width colon; does not judge scripture text exactness."
+    },
+    {
+      "id": "toc_heading_duplicate_numbering_risk",
+      "status": "PASS",
+      "failures": [],
+      "detail": "Current Website TOC is an ordered list over H2/H3; source H2/H3 must not carry an Arabic list-number prefix."
+    },
+    {
+      "id": "pseudo_ordered_list_requires_markdown_list",
+      "status": "PASS",
+      "failures": [],
+      "detail": "Two or more ordered items written as Chinese visual markers such as 1）/2） are not stable Markdown list blocks and must be normalized to standard Markdown list syntax before publication."
+    },
+    {
+      "id": "chinese_parallel_outline_structure",
+      "status": "PASS",
+      "failures": [],
+      "detail": "Chinese parallel outline items (一、二、三、 / （一）（二） / 第一、第二) must use uniform Markdown list syntax; mixed H2 and plain-line siblings are forbidden."
+    },
+    {
+      "id": "three_point_outline_h2_presence",
+      "status": "PASS",
+      "failures": [],
+      "detail": "An explicit three-part sermon outline must have exactly corresponding visible H2 chapter boundaries."
+    },
+    {
+      "id": "small_group_heading_public_label",
+      "status": "PASS",
+      "failures": [],
+      "detail": "Public sermon presentation uses the exact Chinese heading 小组分享; source-language helper label WAKACHIAI must not remain in the public H2/H3 heading."
+    },
+    {
+      "id": "itemized_section_source_structure",
+      "status": "PASS",
+      "failures": [],
+      "detail": "Recognized key-point/discussion sections require standard Markdown list items; after two or more consecutive list items, an immediately adjacent plain-text tail without a blank-line boundary is incomplete itemized structure."
+    },
+    {
+      "id": "itemized_section_rendered_blocks",
+      "status": "PASS",
+      "failures": [],
+      "detail": "Renders this exact source candidate with Astro's Markdown processor and requires independent rendered <li> blocks."
+    },
+    {
+      "id": "paragraph_collapse_guard",
+      "status": "PASS",
+      "failures": [],
+      "detail": "Long-form sermon content must not collapse into a single rendered paragraph."
+    },
+    {
+      "id": "rendered_block_density",
+      "status": "PASS",
+      "failures": [],
+      "detail": "Long-form sermon content requires a minimum rendered block density so multi-thousand-character bodies cannot pass as a few giant blocks."
+    },
+    {
+      "id": "heading_render_integrity",
+      "status": "PASS",
+      "failures": [],
+      "detail": "Every source H2/H3 presentation boundary must survive Markdown rendering as an H2/H3 boundary."
+    }
+  ],
+  "rendered_structure_metrics": {
+    "source_heading_count": 5,
+    "rendered_heading_count": 5,
+    "rendered_paragraph_count": 75,
+    "rendered_list_item_count": 2,
+    "rendered_blockquote_count": 0,
+    "rendered_text_chars": 4162,
+    "rendered_content_block_count": 82
+  },
+  "rendered_section_evidence": []
+}

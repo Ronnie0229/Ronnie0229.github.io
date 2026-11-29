@@ -1,0 +1,49 @@
+{
+  "validator": "content-presentation-validator",
+  "version": "1.0.0",
+  "content_type": "sermon",
+  "profile": "sermon",
+  "status": "PASS",
+  "presentation_status": "mechanically_verified",
+  "text_identity_status": "exact_record_order_preserved",
+  "candidate": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261129-sermon-psalm77-5year-anniversary/candidate/20261129_诗篇77章10-15节_记念神的信实_教会五周年_Patrick_中文.txt",
+    "sha256": "c7f3ac26325fdd4f6d5325bd0932029cf8b6ec8ffb6527e9a38b57cd33add056"
+  },
+  "artifact": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261129-sermon-psalm77-5year-anniversary-canonical-r1/presentation/20261129_诗篇77章10-15节_记念神的信实_教会五周年_Patrick.presentation.md",
+    "sha256": "20d42ec56d3f29b2c26246c360d83ff9783e192b32eede8dcb3bfec81525280b"
+  },
+  "paired_package": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261129-sermon-psalm77-5year-anniversary-canonical-r1/presentation/paired-record-identity.json",
+    "sha256": "088a37fd626d6bab914a26630b8a2eb34b13b6526d48ae2709bc6a27998eb86b",
+    "audit_id": "20261129-sermon-psalm77-5year-anniversary-r1-audit-02",
+    "pair_set_sha256": "9fd1f7e48031edbbcd4730b5697dc813104bf066676ad7b367c15b072109f715"
+  },
+  "record_identity": {
+    "record_count": 3,
+    "record_ids": [
+      "r-001",
+      "r-002",
+      "r-003"
+    ],
+    "record_order_sha256": "24e952fe43ac787e203843e959841e11f01818d960507e9bdbff2c9e04c98fce",
+    "pair_set_sha256": "9fd1f7e48031edbbcd4730b5697dc813104bf066676ad7b367c15b072109f715"
+  },
+  "restored_record_count": 3,
+  "restored_line_count": 96,
+  "allowed_transformations_used": [
+    "blank_line_boundaries",
+    "h2_h3_headings",
+    "standard_markdown_lists"
+  ],
+  "counts": {
+    "heading": 5,
+    "paragraph": 89,
+    "list_item": 2,
+    "blockquote": 0,
+    "emphasis": 0
+  },
+  "forbidden_constructs": [],
+  "first_mismatch": null
+}

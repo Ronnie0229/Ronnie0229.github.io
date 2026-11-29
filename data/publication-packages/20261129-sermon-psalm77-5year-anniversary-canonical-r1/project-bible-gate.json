@@ -1,0 +1,189 @@
+{
+  "schema_version": "scripture-bible-gate/v1",
+  "candidate_sha256": "c7f3ac26325fdd4f6d5325bd0932029cf8b6ec8ffb6527e9a38b57cd33add056",
+  "bible_sha256": "d710080ba0fa7ef1390d0065455ba0ac62aca8d7f664ad65fca6b550238738d0",
+  "direct_quote_count": 11,
+  "pass_count": 11,
+  "fail_count": 0,
+  "overall_pass": true,
+  "occurrences": [
+    {
+      "occurrence_id": "O01",
+      "reference": "Psalm 77:10-15 opening",
+      "book_code": "PSA",
+      "book_name": "诗篇",
+      "chapter": 77,
+      "verses": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "project_bible_text": "我便说：“这是我的懦弱， 但我要追念至高者显出右手之年代。”\n我要提说耶和华所行的， 我要记念你古时的奇事。\n我也要思想你的经营， 默念你的作为。\n神啊，你的作为是洁净的， 有何神大如神呢？\n你是行奇事的神， 你曾在列邦中彰显你的能力。\n你曾用你的膀臂赎了你的民， 就是雅各和约瑟的子孙。（细拉）",
+      "required_quote_text": "我便说：“这是我的懦弱， 但我要追念至高者显出右手之年代。”\n我要提说耶和华所行的， 我要记念你古时的奇事。\n我也要思想你的经营， 默念你的作为。\n神啊，你的作为是洁净的， 有何神大如神呢？\n你是行奇事的神， 你曾在列邦中彰显你的能力。\n你曾用你的膀臂赎了你的民， 就是雅各和约瑟的子孙。（细拉）",
+      "candidate_excerpt": "“我便说：‘这是我的懦弱，但我要追念至高者显出右手之年代。’\n我要提说耶和华所行的，我要记念你古时的奇事。\n我也要思想你的经营，默念你的作为。\n神啊，你的作为是洁净的，有何神大如神呢？\n你是行奇事的神，你曾在列邦中彰显你的能力。\n你曾用你的膀臂赎了你的民，就是雅各和约瑟的子孙。（细拉）”",
+      "match_after_whitespace_and_punctuation_normalization": true,
+      "pass": true
+    },
+    {
+      "occurrence_id": "O02",
+      "reference": "Psalm 77:2",
+      "book_code": "PSA",
+      "book_name": "诗篇",
+      "chapter": 77,
+      "verses": [
+        2
+      ],
+      "project_bible_text": "我在患难之日寻求主， 我在夜间不住地举手祷告， 我的心不肯受安慰。",
+      "required_quote_text": "我在患难之日寻求主， 我在夜间不住地举手祷告， 我的心不肯受安慰。",
+      "candidate_excerpt": "“我在患难之日寻求主，我在夜间不住地举手祷告，我的心不肯受安慰。”",
+      "match_after_whitespace_and_punctuation_normalization": true,
+      "pass": true
+    },
+    {
+      "occurrence_id": "O03",
+      "reference": "Psalm 77:9",
+      "book_code": "PSA",
+      "book_name": "诗篇",
+      "chapter": 77,
+      "verses": [
+        9
+      ],
+      "project_bible_text": "难道神忘记开恩， 因发怒就止住他的慈悲吗？（细拉）",
+      "required_quote_text": "难道神忘记开恩， 因发怒就止住他的慈悲吗？（细拉）",
+      "candidate_excerpt": "“难道神忘记开恩，因发怒就止住他的慈悲吗？（细拉）”",
+      "match_after_whitespace_and_punctuation_normalization": true,
+      "pass": true
+    },
+    {
+      "occurrence_id": "O04",
+      "reference": "Psalm 77:10 repeated",
+      "book_code": "PSA",
+      "book_name": "诗篇",
+      "chapter": 77,
+      "verses": [
+        10
+      ],
+      "project_bible_text": "我便说：“这是我的懦弱， 但我要追念至高者显出右手之年代。”",
+      "required_quote_text": "我便说：“这是我的懦弱， 但我要追念至高者显出右手之年代。”",
+      "candidate_excerpt": "“我便说：‘这是我的懦弱，但我要追念至高者显出右手之年代。’”",
+      "match_after_whitespace_and_punctuation_normalization": true,
+      "pass": true
+    },
+    {
+      "occurrence_id": "O05",
+      "reference": "Psalm 77:11-12 repeated",
+      "book_code": "PSA",
+      "book_name": "诗篇",
+      "chapter": 77,
+      "verses": [
+        11,
+        12
+      ],
+      "project_bible_text": "我要提说耶和华所行的， 我要记念你古时的奇事。\n我也要思想你的经营， 默念你的作为。",
+      "required_quote_text": "我要提说耶和华所行的， 我要记念你古时的奇事。\n我也要思想你的经营， 默念你的作为。",
+      "candidate_excerpt": "“我要提说耶和华所行的，我要记念你古时的奇事。\n我也要思想你的经营，默念你的作为。”",
+      "match_after_whitespace_and_punctuation_normalization": true,
+      "pass": true
+    },
+    {
+      "occurrence_id": "O06",
+      "reference": "Romans 8:31-32",
+      "book_code": "ROM",
+      "book_name": "罗马书",
+      "chapter": 8,
+      "verses": [
+        31,
+        32
+      ],
+      "project_bible_text": "既是这样，还有什么说的呢？神若帮助我们，谁能敌挡我们呢？\n神既不爱惜自己的儿子，为我们众人舍了，岂不也把万物和他一同白白地赐给我们吗？",
+      "required_quote_text": "既是这样，还有什么说的呢？神若帮助我们，谁能敌挡我们呢？\n神既不爱惜自己的儿子，为我们众人舍了，岂不也把万物和他一同白白地赐给我们吗？",
+      "candidate_excerpt": "“既是这样，还有什么说的呢？神若帮助我们，谁能敌挡我们呢？\n神既不爱惜自己的儿子，为我们众人舍了，岂不也把万物和他一同白白地赐给我们吗？”",
+      "match_after_whitespace_and_punctuation_normalization": true,
+      "pass": true
+    },
+    {
+      "occurrence_id": "O07",
+      "reference": "Psalm 77:13",
+      "book_code": "PSA",
+      "book_name": "诗篇",
+      "chapter": 77,
+      "verses": [
+        13
+      ],
+      "project_bible_text": "神啊，你的作为是洁净的， 有何神大如神呢？",
+      "required_quote_text": "神啊，你的作为是洁净的， 有何神大如神呢？",
+      "candidate_excerpt": "“神啊，你的作为是洁净的，有何神大如神呢？”",
+      "match_after_whitespace_and_punctuation_normalization": true,
+      "pass": true
+    },
+    {
+      "occurrence_id": "O08",
+      "reference": "Psalm 77:14",
+      "book_code": "PSA",
+      "book_name": "诗篇",
+      "chapter": 77,
+      "verses": [
+        14
+      ],
+      "project_bible_text": "你是行奇事的神， 你曾在列邦中彰显你的能力。",
+      "required_quote_text": "你是行奇事的神， 你曾在列邦中彰显你的能力。",
+      "candidate_excerpt": "“你是行奇事的神，你曾在列邦中彰显你的能力。”",
+      "match_after_whitespace_and_punctuation_normalization": true,
+      "pass": true
+    },
+    {
+      "occurrence_id": "O09",
+      "reference": "Psalm 77:13 partial echo",
+      "book_code": "PSA",
+      "book_name": "诗篇",
+      "chapter": 77,
+      "verses": [
+        13
+      ],
+      "project_bible_text": "神啊，你的作为是洁净的， 有何神大如神呢？",
+      "required_quote_text": "神啊，你的作为是洁净的",
+      "candidate_excerpt": "神啊，你的作为是洁净的。祢完全超越我的理解。",
+      "match_after_whitespace_and_punctuation_normalization": true,
+      "pass": true
+    },
+    {
+      "occurrence_id": "O10",
+      "reference": "Psalm 77:19",
+      "book_code": "PSA",
+      "book_name": "诗篇",
+      "chapter": 77,
+      "verses": [
+        19
+      ],
+      "project_bible_text": "你的道在海中， 你的路在大水中， 你的脚踪无人知道。",
+      "required_quote_text": "你的道在海中， 你的路在大水中， 你的脚踪无人知道。",
+      "candidate_excerpt": "“你的道在海中，你的路在大水中，你的脚踪无人知道。”",
+      "match_after_whitespace_and_punctuation_normalization": true,
+      "pass": true
+    },
+    {
+      "occurrence_id": "O11",
+      "reference": "Psalm 77:15 repeated",
+      "book_code": "PSA",
+      "book_name": "诗篇",
+      "chapter": 77,
+      "verses": [
+        15
+      ],
+      "project_bible_text": "你曾用你的膀臂赎了你的民， 就是雅各和约瑟的子孙。（细拉）",
+      "required_quote_text": "你曾用你的膀臂赎了你的民， 就是雅各和约瑟的子孙。（细拉）",
+      "candidate_excerpt": "“你曾用你的膀臂赎了你的民，就是雅各和约瑟的子孙。（细拉）”",
+      "match_after_whitespace_and_punctuation_normalization": true,
+      "pass": true
+    }
+  ],
+  "source_evidence": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261129-sermon-psalm77-5year-anniversary/scripture-bible-gate.json",
+    "sha256": "52bfedc34cf9d1db53ded39b7ebabfd989b9a1fdcf56755a6fb7e9b5890cb8ef",
+    "schema_version": "sermon-project-bible-gate/v1",
+    "status": "PASS"
+  }
+}

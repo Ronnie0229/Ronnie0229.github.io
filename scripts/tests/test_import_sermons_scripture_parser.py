@@ -31,6 +31,23 @@ class ImportSermonsScriptureParserTests(unittest.TestCase):
         scripture, _summary = title_parts("罗马书 12:1-2")
         self.assertEqual(scripture, "罗马书 12:1-2")
 
+    def test_psalm_pian_title_range_is_parsed(self) -> None:
+        scripture, _summary = title_parts("诗篇77篇10节到15节：记念神的信实")
+        self.assertEqual(scripture, "诗篇 77:10-15")
+
+    def test_psalm_pian_title_range_wins_over_later_body_cross_reference(self) -> None:
+        body = (
+            "诗篇77篇10节到15节：记念神的信实。"
+            "讲道中也提到罗马书8:31-32作为辅助经文。"
+        )
+        scripture, confidence = resolve_scripture(
+            "20261129_诗篇77篇10节到15节_记念神的信实_Patrick",
+            Path("20261129_诗篇77篇10节到15节_记念神的信实_Patrick_中文.txt"),
+            body,
+        )
+        self.assertEqual(scripture, "诗篇 77:10-15")
+        self.assertEqual(confidence, "high")
+
     def test_exact_p5_body_no_longer_yields_chapter_only_false_conflict(self) -> None:
         body = (
             "一个小型教会团体正在反思罗马书12章1至2节。"

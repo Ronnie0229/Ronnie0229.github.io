@@ -153,6 +153,22 @@ def title_parts(title: str) -> tuple[str, str]:
     normalized = re.sub(r"^(?:中文|福音\d+)", "", normalized).strip()
     books = "|".join(sorted((re.escape(book) for book in BOOKS), key=len, reverse=True))
 
+    psalm_style_match = re.search(
+        rf"(?P<book>{books})\s*(?P<chapter>\d+)篇(?P<verse>\d+)节"
+        rf"(?:(?:到|至)(?P<end_verse>\d+)节)?",
+        normalized,
+    )
+    if psalm_style_match:
+        book = psalm_style_match.group("book")
+        scripture = f"{book} {psalm_style_match.group('chapter')}:{psalm_style_match.group('verse')}"
+        if psalm_style_match.group("end_verse"):
+            scripture += f"-{psalm_style_match.group('end_verse')}"
+        summary = (
+            normalized[:psalm_style_match.start()] + normalized[psalm_style_match.end():]
+        ).strip(" _-:;，。")
+        summary = re.sub(r"^(?:系列:)?", "", summary).strip(" _-:;，。")
+        return scripture, summary
+
     spoken_match = re.search(
         rf"(?P<book>{books})\s*(?P<chapter>\d+)章(?P<verse>\d+)(?:节|(?=至))"
         rf"(?:(?:到|至)(?:(?P<end_chapter>\d+)章)?(?P<end_verse>\d+)节)?",
