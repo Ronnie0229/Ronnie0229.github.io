@@ -1,5 +1,41 @@
 # 个人网页项目状态
 
+## 2026-11-30 — Publication workflow stages 1–3 closed
+
+- Unified Share/Sermon v1.3 is in normal operational use; no new core build is required. The per-article v1.3 operational checklist is now recorded in `docs/统一内容整理与发布流程.md`, and `skills/article-workflow.md` has been aligned with the current package-bound production route and current Owner boundaries.
+- Current verification: Python 353/353, Node 28/28, Knowledge Layer 313/0/0, Tag Pipeline 27/27, Astro build 357 pages, diff-check PASS. Website `main` and `origin/main` both resolve to `1f7e5669ebdd36fd9dd8b4a459de7da33e14e3e0`; live `/deployment.json` matches. Sermon `master` and `origin/master` both resolve to `c9f8325ff6f87ab843aed2ca429f0836d0b2af8a`; both repositories are synchronized (`0/0`).
+- Live RSS/Sitemap return HTTP 200; Share 95 and Psalm 77 canonical article URLs return HTTP 200 after redirect. No production import, deployment, email, or NAS operation was performed for this closure.
+- TTS audio generation/distribution/site publication remains deferred until the language-model project remediation is complete. Textual scripture display normalization remains part of the existing pre-freeze content gate.
+- Website governance documents remain uncommitted; no stage/commit/push was performed. Sermon current-state docs remain uncommitted; no additional Git write was performed. Accepted PASS_WITH_FINDINGS remain disclosed and unchanged.
+## 2026-11-30 — Email edit-notification policy decision
+
+- Owner decision: `NO_CHANGE_REQUIRED`. Editing an already-published article does not automatically send email; important edits require separate exact Owner authorization; new-article notification behavior remains unchanged.
+- Decision follow-up `docs/tasks/20261129-email-notification-edit-boundary/DECISION_REQUIRED.md` is CLOSED. No notification code/configuration was changed and no email was sent for this decision.
+
+## 2026-11-30 — Git disposition review
+
+- Website absorbed-worktree archive payload has an exact 44-file manifest; independent checksum recheck: 44/44 MATCH.
+- Three absorbed Website source worktrees are retired 3/3; source branch refs remain. The Read-Aloud worktree remains active.
+- At the initial disposition-review epoch, no commit/push/merge had been performed. The exact 44-file archive payload was subsequently committed as `1f7e5669ebdd36fd9dd8b4a459de7da33e14e3e0`; current `HEAD` and `origin/main` match that SHA. The four companion archive-control records remain uncommitted and separately bounded; other Website dirty documentation paths remain outside that archive group. Full disposition: `docs/tasks/20261129-worktree-evidence-reconciliation/GIT_DISPOSITION_REVIEW_20261130.md`.
+- Email edit-notification policy is CLOSED as `NO_CHANGE_REQUIRED`; existing workflow behavior remains unchanged.
+
+## 2026-11-29｜已吸收 worktree 历史证据归档（CLOSED_WITH_EVIDENCE_RETAINED）
+
+- Website 三个已吸收实现 worktree 的 45 个 dirty paths 已完成归属核对；14 个源路径与 canonical 字节一致，其余历史 task、audit、package attempt 与旧版本快照均已保存在 canonical。
+- alias fix、旧 Owner Gate Consumer、v1.3 Consumer integration 的实现无需再次整合；当前 canonical 代码未被旧版本覆盖。相关证据见 `docs/tasks/20261129-worktree-evidence-reconciliation/RESULT.md`。
+- 归档对账完成时，三个来源 worktree 尚未退休；这是当时的 point-in-time 状态。随后 Owner 单独授权并于 2026-11-29 实际退休 3/3，post-check 确认三个目录 ABSENT、branch refs 保留；当前退休真值见 `docs/tasks/20261129-worktree-evidence-reconciliation/RETIREMENT_APPROVAL.md`。归档当时未 commit/push/deploy/import，未触发邮件或访问 NAS。邮件修改既有文章的自动化策略当时仍待决；该决策现已于 2026-11-30 由 Owner 明确作出并关闭为 `NO_CHANGE_REQUIRED`。
+- Sermon v1.3 integration 与早期 Presentation Safety / Owner Gate worktree 的历史证据也已由 Sermon Owner 归档；Sermon historical Remediation 01 SHA pointer reconciliation 已由 Sermon Owner 于 2026-11-30 正式关闭，双 Owner 当前报告 SHA 已重新核验，详见 Sermon `tasks/current/20261128-v13-owner-gate-presentation-safety-integration/REMEDIATION_01_SHA_POINTER_RECONCILIATION_20261130.md`。
+
+## 2026-11-29｜分享与讲道统一发布工作流最终 Master closure（CLOSED_WITH_ACCEPTED_FINDINGS）
+
+- Stage A/B PASS；Stage C/D/E/F 均按原固定合同由 Master 接受 PASS_WITH_FINDINGS；Stage F 双仓库 bounded release 已合并，Website production capability 已部署并核验。原独立审核 FAIL 与后续修复 chronology 均保留。
+- 2026-11-29 两篇真实文章均通过 Website canonical v1.3 package-bound consumer：Share《众人以为美的事要留心去做》、Sermon《记念神的信实（教会五周年）》；导入、部署与线上验证均完成。Sermon 的 NAS append-only archive 完成；经 Owner 授权后邮件 2/2 发送成功。
+- 本次 canonical workspace fresh build：357 pages PASS。没有剩余阻断性实现阶段，统一 Share/Sermon v1.3 工作流可用于下一篇文章（仍须逐篇冻结身份、Owner exact-object 授权及完整 Gate）。
+- 已逐项记录 Stage A 初始 FAIL 后续关闭、Consumer A04 初始 FAIL 经整改和 R1 独立复审关闭，以及 Stage C/D TOCTOU、Stage D D-12 dirty-lineage、Stage E E-AUDIT-01、Stage F F-08、Consumer jsonschema 环境限制的接受/处置状态。原始 FAIL chronology 保留；截至本次 2026-11-29 closure 记录形成时，Sermon 历史 SHA pointer reconciliation 仍为 OPEN cross-owner follow-up，随后于 2026-11-30 由 Sermon Owner 正式关闭。
+- 邮件自动 push detector 仅对新增文章触发；修改既有文章不会自动触发。此边界已登记并于 2026-11-30 由 Owner 明确关闭为 `NO_CHANGE_REQUIRED`，详见 `docs/tasks/20261129-email-notification-edit-boundary/DECISION_REQUIRED.md`；Psalm 77 整改邮件此前已通过 Owner 授权的独立手动 dispatch 发送。自动化规则未修改，也未实现新策略。
+- 最终 Master closure：`tasks/current/20261115-unified-share-sermon-publication-governance/CLOSURE_ADDENDUM_20261129.md`。在本次 2026-11-29 closure 记录形成时，Sermon construction 历史 Remediation 01 SHA pointers 仍是 OPEN cross-owner reconciliation follow-up；该项随后于 2026-11-30 由 Sermon Owner 在其 canonical workspace 正式关闭，Website closure 不代替 Sermon 作该项业务裁决。仅更新治理文档，未执行 commit/push/deploy。
+
+
 ## 2026-11-29｜两篇文章发布后质量整改（PRODUCTION_CORRECTION_PUBLISHED_ONLINE_VERIFIED / EMAIL_NOTIFICATION_SENT）
 
 - 对 Psalm 77 线上截图发现的公开内容缺陷完成 Website-local 修正：移除 1/2/3 讲员提纲的标题/列表呈现，将三项动作与 ARM 记忆说明保留为连贯正文；清除投影片、讲员提示、照片占位和圣餐环节等内部舞台标记。

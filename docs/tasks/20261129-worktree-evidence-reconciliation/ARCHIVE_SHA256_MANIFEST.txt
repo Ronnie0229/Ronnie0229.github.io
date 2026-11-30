@@ -1,0 +1,47 @@
+# Website archived worktree files — SHA-256 manifest
+# Generated: 2026-11-29
+# Files: 44
+eedd7f4ecfa872e0c7139bff4ebdd91b65b50fe52e5748b0aabcc934b89d90f1  docs/tasks/20261129-v13-candidate-alias-consumer-fix/TASK.md
+54c6a23b7defcae023ea567b0d63992d454fbdf11a3f6350687cd28b6333e17f  docs/tasks/20261129-v13-candidate-alias-consumer-fix/INDEPENDENT_AUDIT_REQUEST.md
+f27a25f8b837ac342c37cb6c82b8f94b950df1ec2ba3251f6312c0d405a729f9  docs/tasks/20261129-v13-candidate-alias-consumer-fix/INDEPENDENT_AUDIT_RESULT.md
+26335b37339021c0da03c000e9eefdaad87e0f4f64549b18385eb111de945089  docs/tasks/20261127-stage-f-v13-owner-gate-binding/TASK.md
+7f7c6d8cc1e364a2ee27f9e86482cc4dcf569e1194a73fc0393ff71fd2603f46  docs/tasks/20261127-stage-f-v13-owner-gate-binding/IMPLEMENTATION_RESULT.md
+94e5974cc7a34540afd3061d1c079309563565baaa8dd29144914acc33ab3e50  docs/tasks/20261127-stage-f-v13-owner-gate-binding/TEST_REPORT.md
+ba7b5c980a08835c88417352b194f286a92a4ee71a56a6829db3376e85b3cea7  docs/tasks/20261127-stage-f-v13-owner-gate-binding/NEXT_HANDOFF.md
+599d42c42e3ab400ded5c1db94c87714a6c8e2490b6de1141955cb2695524e38  docs/tasks/20261127-stage-f-v13-owner-gate-binding/provenance/source-snapshot/STATUS.md
+bde61b0e105eb98d2b2cddf91d47e392542d38107a2d6a2bd66e4932e57cf309  docs/tasks/20261127-stage-f-v13-owner-gate-binding/provenance/source-snapshot/docs/tasks/current.md
+fcc9533a0d6aacf81e53fb3e935086979b191fa74d26d9eaa7d9d805d03ad54d  docs/tasks/20261127-stage-f-v13-owner-gate-binding/provenance/source-snapshot/contracts/website-publication-package-v1.3.schema.json
+ebce31b2db21c57cededb6f107e6c90e249e3dcf8150a3ba1199b90461bc5e9e  docs/tasks/20261127-stage-f-v13-owner-gate-binding/provenance/source-snapshot/scripts/tests/test_validate_publication_package_v13.py
+2aa7ae713f4641def4512739b03020ce9600b803a80beb9c0b53c66136a55798  docs/tasks/20261127-stage-f-v13-owner-gate-binding/provenance/source-snapshot/scripts/validate_publication_package_v13.py
+d54b51a5ad2f35556be0c3f43e256558856dcff39bf2fcc3c7824da7593f77b2  docs/tasks/20261127-stage-f-v13-owner-gate-binding/provenance/source-snapshot/docs/owner-gate-attestations-v1.md
+f6a1cb533436e0e02e9a2e006f5c9df747de9d5bb93ad36d01a121afe282bcd5  data/publication-packages/20261129-share-95-good-deeds/extraction-report.json
+874821d2eb64fc968faa19a05d91a09b576d1dff3dbb1b7240bd190d57e4cd35  data/publication-packages/20261129-share-95-good-deeds/intake-state.json
+b702e617064490eb506a41eb5e86c9141414aaae167857cc47a862870268708b  data/publication-packages/20261129-share-95-good-deeds/official-chinese.txt
+45d1fd69fdebf5d99961a833ee8c1707c6736180748165c603857a2f6d05ff48  data/publication-packages/20261129-share-95-good-deeds/package-metadata.json
+c8fff482cd06c676c3094b66fc8ea9ab73f91741e505829a7d73e824046a54db  data/publication-packages/20261129-share-95-good-deeds/prepublish.md
+07067105a54ef1461c5bba8ce5c015f4cfba4354b20319dd735120afdc6e36e6  data/publication-packages/20261129-share-95-good-deeds/presentation/article.presentation.md
+dfcb01e7947b05556d8cb1feeb7fc3f01338b14ba261cc58694d50a3e15a5863  data/publication-packages/20261129-share-95-good-deeds/presentation/manifest.json
+914e3ec86abce59a503928a27919dd41b5ead34e58dd01fea85187d462890f0c  data/publication-packages/20261129-share-95-good-deeds/presentation/paired-record-identity.json
+57a13c0aabfb3f68c5862d08b9a40d314dd4fd520377f985ac288521a3e3e297  data/publication-packages/20261129-share-95-good-deeds/presentation/report.json
+25af1a2aee91bd954753b5cf899fd447eb6098f8574496c85e4e6857a3fa4a00  data/publication-packages/20261129-share-95-good-deeds/project-bible-gate-report.json
+d5d45c895fc10b350cd9f3d3fa908af833ebdbf2799065142989412ae2498501  data/publication-packages/20261129-share-95-good-deeds/source-extracted.txt
+3a10c4608ad552e26ac1ca973aee73054218d9d7653d8a8698a8d62ed719a112  data/publication-packages/20261129-share-95-good-deeds/website-publication-package.v1.3.json
+c8fff482cd06c676c3094b66fc8ea9ab73f91741e505829a7d73e824046a54db  data/publication-packages/20261129-share-95-good-deeds-r2/2026-11-29-罗马书-12-17-21｜众人以为美的事要留心去做.md
+f6a1cb533436e0e02e9a2e006f5c9df747de9d5bb93ad36d01a121afe282bcd5  data/publication-packages/20261129-share-95-good-deeds-r2/extraction-report.json
+874821d2eb64fc968faa19a05d91a09b576d1dff3dbb1b7240bd190d57e4cd35  data/publication-packages/20261129-share-95-good-deeds-r2/intake-state.json
+b702e617064490eb506a41eb5e86c9141414aaae167857cc47a862870268708b  data/publication-packages/20261129-share-95-good-deeds-r2/official-chinese.txt
+45d1fd69fdebf5d99961a833ee8c1707c6736180748165c603857a2f6d05ff48  data/publication-packages/20261129-share-95-good-deeds-r2/package-metadata.json
+07067105a54ef1461c5bba8ce5c015f4cfba4354b20319dd735120afdc6e36e6  data/publication-packages/20261129-share-95-good-deeds-r2/presentation/article.presentation.md
+8d5aada755d429f76e8bcfbd4a8a0bb09e70bb0c83d2a165513c75bb3ee3e7a7  data/publication-packages/20261129-share-95-good-deeds-r2/presentation/manifest.json
+ff817402baa7d1346c71c63c7b4b6176d95fd46bfd510248085dbfaf4fc4e871  data/publication-packages/20261129-share-95-good-deeds-r2/presentation/paired-record-identity.json
+1601b7684f54455050581c17c24e87c420db90d934252e410a5a6ea4267aaceb  data/publication-packages/20261129-share-95-good-deeds-r2/presentation/report.json
+25af1a2aee91bd954753b5cf899fd447eb6098f8574496c85e4e6857a3fa4a00  data/publication-packages/20261129-share-95-good-deeds-r2/project-bible-gate-report.json
+d5d45c895fc10b350cd9f3d3fa908af833ebdbf2799065142989412ae2498501  data/publication-packages/20261129-share-95-good-deeds-r2/source-extracted.txt
+89a91025fc9c93e2e565ebca22bf1a92916f561fa2ed5249e3429923eabc36ec  data/publication-packages/20261129-share-95-good-deeds-r2/staging-build-report.json
+1a7504753606450095cf9e95b8e1fcb64edd1c6125dd2f00b6c6d986a9759a19  data/publication-packages/20261129-share-95-good-deeds-r2/website-publication-package.v1.3.json
+f92b480dcc75da1da82e979151e53aa3b733f272f3f76f326b2f29e5fc283a4a  docs/tasks/20261129-website-v13-owner-gate-consumer-integration/provenance/source-snapshot/STATUS.md
+c5291820aeb2375d2250edd3c8902986e181ee193342a98b19c67a785ab1acd9  docs/tasks/20261129-website-v13-owner-gate-consumer-integration/provenance/source-snapshot/docs/tasks/current.md
+feda75381fef18fa5733f936e9ba59ed25d27c118694c663025fce14098de96e  docs/tasks/20261129-website-v13-owner-gate-consumer-integration/provenance/source-snapshot/scripts/tests/test_stage_e_synthetic_e2e.py
+cad64aa0406efe392d42216b9a8553bda5d938bd463216347f103bb94f5cc90e  docs/tasks/20261129-website-v13-owner-gate-consumer-integration/provenance/source-snapshot/scripts/tests/test_unified_publication_contract_stage_a.py
+d54b51a5ad2f35556be0c3f43e256558856dcff39bf2fcc3c7824da7593f77b2  docs/tasks/20261129-website-v13-owner-gate-consumer-integration/provenance/source-snapshot/docs/owner-gate-attestations-v1.md
+08606bf3592b8584f0fb18d15abc016bf61bdb12b383c7c6c8fae49585ae084b  docs/tasks/20261129-website-v13-owner-gate-consumer-integration/provenance/source-snapshot/TASK.md

@@ -1,5 +1,48 @@
 # 当前任务
 
+## 2026-11-30｜文章发布流程阶段 1–3 收尾（CLOSED / V1.3 OPERATIONAL）
+
+- 阶段 1 治理收尾：Sermon canonical 的过期 Git push HOLD 已按实际远端状态修正；45 个连续提交的推送成功状态、`HEAD` / `origin/master` SHA 与 `0/0` 同步结果已写入 Sermon `STATUS.md` 和 `tasks/current/index.md`。历史 HOLD 与推送前授权等待 chronology 保留。Sermon Remediation 01 SHA pointer reconciliation 已由 Sermon Owner 关闭，Website 当前记录已同步该 Owner 结论；邮件策略待决项维持 `NO_CHANGE_REQUIRED`。
+- 阶段 2 独立核查：Sermon 全 scripts suite 220/220 PASS；Website Python 353/353 PASS、Node 28/28 PASS、Knowledge Layer 313 posts / 0 errors / 0 warnings、Tag Pipeline 27/27 PASS、Astro build 357 pages PASS、`git diff --check` PASS。Sermon `master` / `origin/master`=`c9f8325ff6f87ab843aed2ca429f0836d0b2af8a`、差异 `0/0`；Website `main` / `origin/main`=`1f7e5669ebdd36fd9dd8b4a459de7da33e14e3e0`、差异 `0/0`。线上 `/deployment.json` 与 Website HEAD 精确匹配；RSS、Sitemap HTTP 200；Share 95 与 Psalm 77 canonical 页面跟随重定向后均 HTTP 200。
+- 阶段 3 运营固化：在 `docs/统一内容整理与发布流程.md` 新增 v1.3 单篇生产运营闭环检查清单；更新 `skills/article-workflow.md`，统一到 v1.3 package-bound 路径、当前 Sermon Owner fidelity/archive 边界、Mac canonical 路径和当前通知策略；明确 WeChat Official Account 不是本项目发布渠道。
+- 本轮仅修改治理/操作文档，没有修改发布代码、通知代码或配置；没有导入/发布新文章、部署、发送邮件或操作 NAS。Website 44-file archive payload 已由独立 commit `1f7e5669ebdd36fd9dd8b4a459de7da33e14e3e0` 收口，当前 `HEAD` / `origin/main` 一致；Website companion archive-control records 与其余治理/运营文档、Sermon 本轮证据文档仍未 stage/commit/push，并保持各自独立处置边界。
+- TTS 音频生成、分发和网站音频发布暂缓，待语言模型项目整改结束后再评估；正文经文显示规范化仍保留为候选冻结前的文本 Gate。
+- 既有 Stage C/D TOCTOU、Stage E synthetic dispatch stub、Stage F mocked subprocess、Consumer jsonschema 环境限制继续保持原有 `PASS_WITH_FINDINGS` 接受状态，不升级为阻塞，也不改写历史 FAIL/BLOCKED。
+- OB Feedback：`NO_OB_UPDATE_REQUIRED`；topics：Share/Sermon v1.3 operational checklist、notification policy、TTS deferral；source_paths：`docs/统一内容整理与发布流程.md`、`skills/article-workflow.md`、Sermon `STATUS.md` / `tasks/current/index.md`。
+## 2026-11-30｜已发布文章修改邮件通知策略（CLOSED — NO_CHANGE_REQUIRED）
+
+- Owner 明确决定维持现状：已发布文章修改不自动发送邮件；重要修改仍由 Owner 针对具体发送单独授权；新文章首次发布通知保持现有行为。
+- 策略待决任务 `docs/tasks/20261129-email-notification-edit-boundary/DECISION_REQUIRED.md` 已记录决定并关闭为 `NO_CHANGE_REQUIRED`。
+- 未修改通知 workflow、script、recipients、D1、duplicate guard 或通知内容；本任务未发送邮件。
+- Git disposition：本次策略关闭共更新 5 份治理记录文档；canonical `main`，无本任务代码变更。当前工作区另有既存 dirty paths，均保持原样；不 stage、不 commit、不 push。
+
+## 2026-11-29｜三棵已吸收 Website 来源 worktree 已退休（RETIREMENT_EXECUTED / POSTCHECK_PASS）
+
+- consumer-alias-fix（5 paths）、旧 Owner Gate Consumer（12 paths）、v1.3 Consumer integration（45 paths）逐棵复核通过；对应 canonical/provenance 证据完整，44/44 archive SHA-256 MATCH。
+- 三个来源分支相对 main 均无独有提交；分支保留。Read-Aloud 活动 worktree 不在本次退休范围。
+- 审批记录：`docs/tasks/20261129-worktree-evidence-reconciliation/RETIREMENT_APPROVAL.md`。
+- Owner 已授权并执行三次 exact-path `git worktree remove --force`，均 exit 0；post-check 确认三个目录 ABSENT，`git worktree list` 仅保留 canonical 与 Read-Aloud 活动 worktree。
+- 三个来源 branch refs 全部保留；44/44 archive SHA-256 MATCH；未 commit/push/merge/deploy、发布、发邮件或操作 NAS。
+- 2026-11-30 Git disposition review 已形成 44-file 精确 archive payload candidate；清单与处置见 `docs/tasks/20261129-worktree-evidence-reconciliation/GIT_DISPOSITION_REVIEW_20261130.md`。
+
+## 2026-11-29｜已吸收 worktree 历史证据归档（CLOSED_WITH_EVIDENCE_RETAINED）
+
+- Website 三个已吸收实现 worktree 已逐文件对账：alias fix、旧 Owner Gate Consumer、v1.3 Consumer integration。45 个未提交路径全部归属明确；代码不重复整合。
+- 已归档 alias fix 独立审核/任务 3 份、旧 Owner Gate 任务 4 份及旧版本快照 6 份；v1.3 integration 的两轮 Share package 历史 attempt 共 25 个文件路径、另 6 份旧状态/测试/任务快照。
+- 已确认 14 个源路径本来就与 canonical 字节一致；所有其余历史内容已按原路径或 provenance snapshot 保留。没有覆盖当前实现，也没有改动通知策略。
+- 相关正式结果：`docs/tasks/20261129-worktree-evidence-reconciliation/RESULT.md`。
+- 本条记录描述归档对账完成时的状态：三个来源 worktree 当时尚未退休；随后已由 Owner 单独授权并实际退休 3/3，post-check PASS，详见 `docs/tasks/20261129-worktree-evidence-reconciliation/RETIREMENT_APPROVAL.md`。归档当时没有 commit/push/deploy/import、邮件或 NAS 操作。Sermon 历史 Remediation 01 SHA pointer cross-owner follow-up 仍为 OPEN，不因本次归档或退休而关闭。
+
+## 2026-11-29｜统一 Share / Sermon v1.3 工作流最终 Master closure（CLOSED_WITH_ACCEPTED_FINDINGS）
+
+- Stage A/B PASS；Stage C/D/E/F 的 Master 接受状态及固定分母见统一治理 Task Index。Stage F 于 2026-11-20 的原始 release report 明确未执行真实文章导入；不要把后来的生产证据倒写为 Stage F 审核本身的测试。
+- 2026-11-29 两个真实对象（Share《众人以为美的事要留心去做》、Sermon《记念神的信实（教会五周年）》）已分别通过 v1.3 package-bound Consumer、导入和线上发布验证；Sermon NAS append-only archive 完成，邮件经 Owner 授权后 2/2 成功。证据与最终 Master closure：`tasks/current/20261115-unified-share-sermon-publication-governance/CLOSURE_ADDENDUM_20261129.md`。
+- 已修正 Task Index 中 Stage F 仍显示“生产发布进行中”的过期状态；Stage F 现在明确为 bounded release closed，真实文章级生产验证另行记载。
+- 已明确登记各项 PASS_WITH_FINDINGS：Stage A 中间轮次 finding 后续由 Remediation 02 / Re-Audit 02 关闭；Stage C/D TOCTOU、Stage D D-12 dirty-lineage、Stage E E-AUDIT-01、Stage F F-08、Website Consumer jsonschema 环境限制均按各自边界接受或保留。Stage B 首轮 FAIL 已由 Remediation 01 独立复审 PASS 关闭，但 Moses broader suite 9 PASS / 1 ERROR 仍作为 legacy coverage limitation 披露；原始 FAIL chronology 保留。
+- 在本次 Master closure 记录形成时，邮件修改既有文章不自动触发通知的边界已登记为 `docs/tasks/20261129-email-notification-edit-boundary/DECISION_REQUIRED.md`，当时状态为 `PENDING_OWNER_POLICY_DECISION`；该待决项随后已于 2026-11-30 由 Owner 明确关闭为 `NO_CHANGE_REQUIRED`。没有修改 workflow/script/recipients/D1/duplicate guard，也没有实现新策略。
+- Sermon construction 历史 Remediation 01 SHA pointers reconciliation 已由 Sermon Owner 于 2026-11-30 在其 canonical workspace 正式关闭；Website 仅同步该 Owner closure 事实，不代替 Sermon 作业务裁决。证据：`../讲道整理/tasks/current/20261128-v13-owner-gate-presentation-safety-integration/REMEDIATION_01_SHA_POINTER_RECONCILIATION_20261130.md`。
+- 本轮仅更新治理文档和任务登记；未 commit/push/deploy，未触碰生产邮件流程。
+
 ## 2026-11-29｜两篇文章发布后质量整改（PRODUCTION_CORRECTION_PUBLISHED_ONLINE_VERIFIED / EMAIL_NOTIFICATION_SENT）
 
 - 对 Psalm 77 线上截图发现的公开内容缺陷完成 Website-local 修正：移除 1/2/3 讲员提纲的标题/列表呈现，将三项动作与 ARM 记忆说明保留为连贯正文；清除投影片、讲员提示、照片占位和圣餐环节等内部舞台标记。
