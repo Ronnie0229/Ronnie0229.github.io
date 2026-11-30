@@ -7,13 +7,13 @@ This document is the operating workflow for another Codex account handling Ronni
 1. Publishing content to the RonnieCross website.
 2. Rewriting or adapting source material into Chinese faith articles suitable for public reading.
 
-When the user says “分享”, “讲道”, “整理发布”, or asks to publish material already placed in the intake folders, follow the unified Share/Sermon governance below. When the user asks for公众号版本 or article variants, follow the article adaptation workflow.
+When the user says “分享”, “讲道”, “整理发布”, or asks to publish material already placed in the intake folders, follow the unified Share/Sermon governance below. When the user asks for a blog/article draft or a personal reading/sharing adaptation, follow the article adaptation workflow. WeChat Official Account is not a publication channel for this project.
 
 ## Unified Share / Sermon governance
 
 Use the same source/fidelity (when translation occurs)/Project Bible/presentation identity/package/Website rendering and import-safety gates for both content types. Share keeps its source article structure and does not inherit sermon-only outline or ending requirements. Sermon keeps Full Sermon Mode and its existing sermon-specific gates. The only business differences are intake path, fallback person (Ronnie author / Patrick speaker; explicit identity wins), and archive (Share `not_applicable` with no NAS archive access; Sermon protected append-only NAS archive).
 
-The new controlled contract is `content-presentation/v1` + `website-publication-package/v1.3`. Until Stage F is separately enabled, production routes/defaults remain unchanged and v1.3 non-dry-run remains blocked. Never treat legacy Share import as a bypass or let the legacy Ronnie fallback override package-bound v1.3 metadata.
+The current production contract is `content-presentation/v1` + `website-publication-package/v1.3`. Stage F has been Master-accepted, released, deployed, and exercised by real Share and Sermon publications. All new content must use the v1.3 package-bound `publish-contract` route; exact-object Owner authorization and every independent quality gate remain mandatory. Never treat a legacy importer as a bypass or let legacy Ronnie/Patrick fallback override package-bound metadata.
 
 ## Required Reading
 
@@ -29,19 +29,18 @@ Before doing any content task, read these files in this repository:
 
 - `docs/codex-handoff-memory.md` is historical handoff context only; when it differs from current workflow docs, frozen contracts, or actual CLI behavior, it must not override them.
 - Sermon fidelity truth is owned by `讲道整理`, not by this website skill. Full Sermon Mode, E1, scripture/ending fidelity, audit/repair rounds, Attempt 3 final repair, and max-audit release semantics must be fresh-read from `../../讲道整理/docs/end-to-end-content-publishing-workflow.md §4.4.1/§4.4.2/§4.4.3`, `../../讲道整理/docs/translation-fidelity-quality-control.md`, and `../../讲道整理/docs/sermon-independent-audit-orchestration.md`.
-- Until Stage F is separately authorized and enabled, the current production sermon route consumes `website-publication-package/v1.2`: official Chinese/English identity and SHA, publication-facing fidelity status/evidence, prepublish Markdown, and publication metadata. v1.1 remains contract-stable compatibility for historical, already-generated, in-flight, and explicitly versioned packages. The v1.3 `content-presentation/v1` + `website-publication-package/v1.3` path is an explicit controlled candidate only (plan/dry-run) before Stage F. Do not re-evaluate sermon fidelity inside the website workflow.
+- The current production route for both Share and Sermon is `website-publication-package/v1.3` + `content-presentation/v1`. New objects must use the package-bound `publish-contract` consumer; v1.0/v1.1/v1.2 and historical `sermon-presentation/v1` are compatibility paths only for identified historical/in-flight objects. Do not re-evaluate sermon fidelity inside the Website workflow.
 - Website-owned checks remain local: package/identity/metadata validation, raw/processed/posts consistency, Markdown/rendering, TTS-friendly scripture display, frontmatter/SEO metadata, slug/articleId, build, Git, deploy, SEO, notification, and online verification.
 - A website build, mirror check, SHA match, JSON validity, or display check is not a sermon fidelity verdict.
-- When sermon Owner rules change, do not copy the new business rules here. Re-check the canonical reference and, before Stage F, the current production `website-publication-package/v1.2` route plus v1.1 historical compatibility; separately preserve v1.3 controlled-candidate compatibility. Update only website-owned consumer/display/publishing rules if required.
+- When Sermon Owner rules change, do not copy the new business rules here. Re-check the Sermon canonical reference and current v1.3 consumer compatibility, plus v1.0/v1.1/v1.2 historical compatibility only where an identified legacy object requires it. Update only Website-owned consumer/display/publishing rules if required.
 
 ## Source Of Truth
 
-- Formal local development repository: `C:\Users\caoyi\Projects\个人网页项目`
-- GitHub repository is the durable code/content source of truth.
+- Canonical local development repository: `/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目`.
+- GitHub is the durable code/content source of truth.
 - NAS is for intake, raw material, and protected archive. Do not run Node, Astro, Git, or file watchers on NAS.
-- Share intake: `\\RonnieNAS\tmp\分享`
-- Sermon intake: `\\RonnieNAS\tmp\讲道`
-- Protected sermon archive: `\\RonnieNAS\share\教会讲道`
+- Share intake: `\\RonnieNAS\tmp\分享`; Sermon intake: `\\RonnieNAS\tmp\讲道`.
+- Protected Sermon archive: `/Volumes/share/教会讲道` on the Mac when mounted. Before inbox inspection or archive work, follow `../AGENTS.md` and the current NAS mount/entrypoint probe; do not assume an unmounted share is empty or report archive completion without a verified mount and exact receipt.
 
 ## Website Publishing Workflow
 
@@ -94,59 +93,34 @@ For sermon material:
 - Preserve Markdown paragraph blank lines in the final Chinese TXT; do not compact the whole sermon into single-newline paragraphs.
 - Remove production-only markers such as `[WD]`, `[SLIDE]`, `[slide]`, `[SLIDE - ...]`, `[TIMELINE SLIDE - ...]`, `[MAP]`, and `[PAGE ...]`. If the marker line has no正文, delete the line; if it prefixes real正文, keep the正文.
 - Exclude `*.extracted.txt` from publishing; it is only a machine extraction aid.
-- Follow the translation fidelity rules in `docs/content-style.md`.
+- For translated Sermons, follow the current Sermon Owner fidelity authority and its release gate; `docs/content-style.md` is not a substitute for that authority. Use Website style rules only for Website-owned presentation/editorial concerns.
 
 ### Step 4: Archive Sermons
 
-For sermons only, copy the completed sermon folder to:
+For Sermons only, verify the exact-object append-only archive required by the current Sermon publication task/package. Sermon archive ownership and execution follow the Sermon Owner's current authority; do not manually copy a second archive or duplicate an already completed transaction.
 
-```text
-\\RonnieNAS\share\教会讲道
-```
-
-Rules:
-
-- `share` is protected archive storage.
-- Only add and read there.
-- Do not move, delete, overwrite, rename, or clean up files in `share`.
-- Verify archive file count, byte total, and SHA-256.
+- The protected archive is append-only: never move, delete, overwrite, rename, or clean up existing files.
+- Verify the exact archive receipt, file list/count, total bytes, and per-file SHA-256.
+- If the archive is pending or its identity cannot be verified, do not mark the publication fully closed.
 
 ### Step 5: Publish
 
-Stage F is enabled. New Share and Sermon content must use the v1.3 `content_workflow.py publish-contract` package-bound route with the `content-presentation/v1` artifact. Run `--mode plan` and `--mode dry-run` first. Only after the exact publication object has Owner authorization and all gates pass may the command use `--mode publish --allow-write`. The legacy commands below are retained for identified historical/in-flight compatibility only; do not use them for new content. Never publish without selecting one exact source object.
-
-For a share article:
+Stage F is enabled and the real v1.3 production path has been exercised. All new Share and Sermon objects must use the same package-bound command shape with the exact package and content root supplied by the current task:
 
 ```shell
-python scripts/content_workflow.py publish share --source-file "data/raw/分享/<file>" --dry-run --description "人工概括型摘要。" --tags "核心人物,核心地点,核心主题"
-python scripts/content_workflow.py publish share --source-file "data/raw/分享/<file>" --description "人工概括型摘要。" --tags "核心人物,核心地点,核心主题"
+python3 scripts/content_workflow.py publish-contract --contract <website-publication-package-v1.3.json> --schema contracts/website-publication-package-v1.3.schema.json --content-root <package-content-root> --mode plan
+python3 scripts/content_workflow.py publish-contract --contract <website-publication-package-v1.3.json> --schema contracts/website-publication-package-v1.3.schema.json --content-root <package-content-root> --mode dry-run
 ```
 
-For a sermon, the frozen Chinese TXT is fidelity authority, not the Website paragraph contract. First consume the verified `sermon-presentation/v1` artifact supplied by the Sermon Owner:
+Only after the exact frozen publication object has Owner authorization and every independent gate passes:
 
 ```shell
-python scripts/content_workflow.py publish sermon --folder "data/raw/教会讲道/<folder>" --presentation-file "<presentation-prepared.md>" --dry-run --description "人工概括型摘要。"
-python scripts/content_workflow.py publish sermon --folder "data/raw/教会讲道/<folder>" --presentation-file "<presentation-prepared.md>" --description "人工概括型摘要。"
+python3 scripts/content_workflow.py publish-contract --contract <website-publication-package-v1.3.json> --schema contracts/website-publication-package-v1.3.schema.json --content-root <package-content-root> --mode publish --allow-write
 ```
 
-A new sermon dry-run/publish without `--presentation-file` must fail with `PRESENTATION_ARTIFACT_REQUIRED`. Before production write, `scripts/validate_sermon_presentation.mjs` must return `SERMON_PRESENTATION_STRUCTURE_PASS` with `completion_ceiling=publication_structure_ready`.
+`--allow-write` is not Owner authorization. Never publish an unspecified or multi-object batch. Legacy `publish share|sermon` and direct importer commands are retained only for identified historical/in-flight compatibility; they are not the new-content route. The Website consumer validates the package, source/metadata identity, profile-specific presentation artifact, rendered structure, and archive boundary; it does not reissue Sermon fidelity or Project Bible approval.
 
-Both share and sermon commands accept `--tags` for manual precise tags. The website Tag Pipeline also adds scripture books and deterministic title matches. Sermons must never fall back to `讲道`, `教会讲道`, or the speaker name; when deterministic rules produce fewer than two precise tags, rerun dry-run with explicit `--tags`.
-
-If updating the same already-registered sermon source folder, add `--update-existing`; do not use it to create a new post or new slug.
-
-Then add missing article IDs:
-
-```shell
-node scripts/add_article_ids.mjs
-```
-
-Check generated files:
-
-- `data/processed/整理后的分享文章/`
-- `data/processed/整理后的讲道文章/`
-- `src/content/posts/`
-- `docs/内容整理报告/`
+For every object, inspect the generated `data/processed/` and `src/content/posts/` results, the article ID, import/report records, and the exact diff. Share must remain `archive_status=not_applicable` and must not touch the Sermon NAS archive. Sermon must have the exact append-only archive receipt required by its package/task.
 
 ### Step 6: Verify Locally
 
@@ -162,34 +136,33 @@ If Astro shows a stale duplicate-content warning after deleted or renamed conten
 
 Before commit:
 
-- Review `git diff`.
+- Use CodexPro `show_changes` (or the current authorized repository review interface) to inspect exact changed paths and diffs; do not use shell `git status` / `git diff` as a substitute for the controlled workspace review.
 - Ensure only the intended category changed.
 - Ensure import scripts did not delete unrelated posts or reports.
-- Ensure share publish used `--source-file` and sermon publish used `--folder`; unscoped publish commands are invalid.
+- Ensure the exact frozen v1.3 package and content root are bound to the intended single publication object; new content must use `publish-contract`, not legacy `--source-file` / `--folder` commands.
 - Ensure `description` is a manual summary, not a body excerpt, template, or placeholder.
 - Ensure Markdown paragraph blank lines are preserved in processed and posts, so the public article page renders separate paragraphs.
 - Ensure `[WD]`, `[SLIDE]`, `[MAP]`, `[PAGE]`, and similar source-only markers are absent from the final body.
-- If the user explicitly specified a publication date for a backfilled sermon/article, ensure frontmatter `date` preserves that date rather than the export day.
+- Sermon frontmatter `date` always uses the current organization/publication date; never infer it from the historical sermon date, source filename, or PDF. For non-Sermon Share articles, preserve a publication date explicitly specified by the user according to the applicable Share rules.
 - For sermons imported from the sermon-prep project, do not treat direct posts export as complete publishing until raw/source handoff, processed copy, articleId, build, online verification, and NAS archive status are all checked. NAS archive contents must be limited to the original source file, English source text, and final Chinese source text; do not archive prepublish MD, audit folders, website posts, or processed copies.
-- For sermons, check `sermon-import-registry.csv` and confirm slug/path stability before using `--update-existing`.
-- Ignore unrelated untracked folders unless the user asks about them.
+- For Sermon updates, verify the exact existing article identity and stable slug/path against the current Sermon registry and v1.3 package. Do not use legacy `--update-existing` commands for new v1.3 publication objects.
+- Preserve and classify unrelated dirty/untracked paths; do not stage, modify, delete, stash, or clean them as part of this article's publication.
 
-After push:
+After push/deployment:
 
-- Verify the live article URL returns `200`.
-- Confirm the live page contains expected title, category, scripture, author/speaker, and representative body text.
+- Verify the final canonical article URL returns `200` (follow canonical redirects).
+- Confirm `/deployment.json` identifies the exact release commit.
+- Confirm the live page contains expected title, category, scripture, author/speaker, summary, and representative body text; check that internal speaker notes/slide prompts are absent.
+- Confirm RSS and Sitemap return `200` and contain the new article exactly once.
+- Verify the applicable notification receipt. New-article notification behavior remains unchanged; edits to already-published articles do not automatically send email, and important edits require separate exact Owner authorization.
 
 ## Article Adaptation Workflow
 
-Use this when the user asks for article drafts, WeChat/公众号 style, or multiple publication variants rather than direct website publishing.
+Use this when the user asks for a blog/article draft or a personal reading/sharing adaptation rather than direct website publishing. WeChat Official Account is not a publication channel for this project.
 
 ### Default Output
 
-Unless the user says otherwise, produce three versions:
-
-1. 忠实整理版
-2. 公众号温和版
-3. 更安全表达版
+Produce one best-fit version by default. Provide multiple versions only when the user explicitly requests alternatives or different tones.
 
 ### Step 1: Understand The Source
 

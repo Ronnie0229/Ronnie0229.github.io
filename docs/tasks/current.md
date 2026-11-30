@@ -1,11 +1,19 @@
 # 当前任务
 
+## 2026-12-01｜Website / Sermon archive checkpoint 后状态文档校准（拟议文档收口前快照）
+
+- 本节记录本轮拟议文档收口开始前的观察快照；不将快照中的 dirty 状态表述为后续提交完成后的动态状态。
+- Website canonical：branch main，HEAD 与 origin/main 均为 f881e8c150b959e668c8319d4a0cf29ddf13f2c7；2026-12-01 push 成功，远端 SHA 已用 `git ls-remote` 核验；ahead 0 / behind 0。观察时无 staged 文件。
+- Website 观察时有 7 个未暂存路径：5 个既存业务/closure 文档分别为 v1.3 单篇运营清单（docs/统一内容整理与发布流程.md）、文章工作流 Skill（skills/article-workflow.md）、v1.3 Task Index（tasks/current/20261115-unified-share-sermon-publication-governance/TASK_INDEX.md）、邮件策略决策记录（docs/tasks/20261129-email-notification-edit-boundary/DECISION_REQUIRED.md）、v1.3 最终 closure addendum（tasks/current/20261115-unified-share-sermon-publication-governance/CLOSURE_ADDENDUM_20261129.md）；另有 STATUS.md 与本索引两份 currentness 状态文档修改。该七路径集合构成本次拟议 Website docs-only checkpoint 的精确审查边界。
+- Sermon canonical：branch master，HEAD 与 origin/master 均为 25124ec71d81e54fa871fddff50d69ce1556ba08；2026-12-01 push 成功，重新打开 canonical workspace 后确认本地与远端同步（ahead 0 / behind 0）。观察时仅 STATUS.md 与 tasks/current/index.md 两个未暂存状态文档修改，无 staged 文件。
+- 两个仓库的 archive evidence commits 均已 push；本轮只处理文档 Git checkpoint，不执行新的生产副作用。Owner 已于 2026-12-01 明确授权 Website 上述七路径与 Sermon 下述两路径分别执行精确 stage、staged readback 和 local commit；本次不包含 push。
+
 ## 2026-11-30｜文章发布流程阶段 1–3 收尾（CLOSED / V1.3 OPERATIONAL）
 
 - 阶段 1 治理收尾：Sermon canonical 的过期 Git push HOLD 已按实际远端状态修正；45 个连续提交的推送成功状态、`HEAD` / `origin/master` SHA 与 `0/0` 同步结果已写入 Sermon `STATUS.md` 和 `tasks/current/index.md`。历史 HOLD 与推送前授权等待 chronology 保留。Sermon Remediation 01 SHA pointer reconciliation 已由 Sermon Owner 关闭，Website 当前记录已同步该 Owner 结论；邮件策略待决项维持 `NO_CHANGE_REQUIRED`。
 - 阶段 2 独立核查：Sermon 全 scripts suite 220/220 PASS；Website Python 353/353 PASS、Node 28/28 PASS、Knowledge Layer 313 posts / 0 errors / 0 warnings、Tag Pipeline 27/27 PASS、Astro build 357 pages PASS、`git diff --check` PASS。Sermon `master` / `origin/master`=`c9f8325ff6f87ab843aed2ca429f0836d0b2af8a`、差异 `0/0`；Website `main` / `origin/main`=`1f7e5669ebdd36fd9dd8b4a459de7da33e14e3e0`、差异 `0/0`。线上 `/deployment.json` 与 Website HEAD 精确匹配；RSS、Sitemap HTTP 200；Share 95 与 Psalm 77 canonical 页面跟随重定向后均 HTTP 200。
 - 阶段 3 运营固化：在 `docs/统一内容整理与发布流程.md` 新增 v1.3 单篇生产运营闭环检查清单；更新 `skills/article-workflow.md`，统一到 v1.3 package-bound 路径、当前 Sermon Owner fidelity/archive 边界、Mac canonical 路径和当前通知策略；明确 WeChat Official Account 不是本项目发布渠道。
-- 本轮仅修改治理/操作文档，没有修改发布代码、通知代码或配置；没有导入/发布新文章、部署、发送邮件或操作 NAS。Website 44-file archive payload 已由独立 commit `1f7e5669ebdd36fd9dd8b4a459de7da33e14e3e0` 收口，当前 `HEAD` / `origin/main` 一致；Website companion archive-control records 与其余治理/运营文档、Sermon 本轮证据文档仍未 stage/commit/push，并保持各自独立处置边界。
+- 本轮仅修改治理/操作文档，没有修改发布代码、通知代码或配置；没有导入/发布新文章、部署、发送邮件或操作 NAS。该记录形成时，Website 44-file archive payload 已由独立 commit `1f7e5669ebdd36fd9dd8b4a459de7da33e14e3e0` 收口，四份 companion archive-control records 与其他治理/运营文档、Sermon 证据文档仍待独立处置。随后 Website 四份 archive-control records 连同 STATUS.md、docs/tasks/current.md 已于 2026-11-30 独立提交为 `f881e8c150b959e668c8319d4a0cf29ddf13f2c7`；Sermon 9 个精确归档路径已提交为 `25124ec71d81e54fa871fddff50d69ce1556ba08`。两提交均尚未 push；当前剩余文件归属见本索引顶部 2026-12-01 记录。
 - TTS 音频生成、分发和网站音频发布暂缓，待语言模型项目整改结束后再评估；正文经文显示规范化仍保留为候选冻结前的文本 Gate。
 - 既有 Stage C/D TOCTOU、Stage E synthetic dispatch stub、Stage F mocked subprocess、Consumer jsonschema 环境限制继续保持原有 `PASS_WITH_FINDINGS` 接受状态，不升级为阻塞，也不改写历史 FAIL/BLOCKED。
 - OB Feedback：`NO_OB_UPDATE_REQUIRED`；topics：Share/Sermon v1.3 operational checklist、notification policy、TTS deferral；source_paths：`docs/统一内容整理与发布流程.md`、`skills/article-workflow.md`、Sermon `STATUS.md` / `tasks/current/index.md`。

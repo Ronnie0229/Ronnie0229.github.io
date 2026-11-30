@@ -1,12 +1,27 @@
 # 个人网页项目状态
 
-## 2026-11-30 — Publication workflow stages 1–3 closed
+## 2026-12-01 — Git currentness 与剩余文档归属复核（拟议 checkpoint 前观察快照）
+
+- 本节记录拟议文档 checkpoint 开始前的观察快照，不作为 checkpoint 完成后的动态 Git 状态。
+- Canonical：/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目，branch main。
+- 本次观察时本地 HEAD 与 origin/main 均为 f881e8c150b959e668c8319d4a0cf29ddf13f2c7（docs: close Website worktree archive evidence）；2026-12-01 push 已成功，远端分支 SHA 已通过 `git ls-remote` 核验，本地与远端同步（ahead 0 / behind 0）。
+- 本次观察时没有 staged 文件；工作区有 7 个未暂存路径：5 个既存业务/closure 文档 dirty paths 已逐项审查并确认归属（清单如下），另有本轮 currentness 修正的 2 个状态记录修改（本文件与 docs/tasks/current.md）。
+  1. docs/统一内容整理与发布流程.md：新增单篇 v1.3 生产运营闭环检查清单。
+  2. skills/article-workflow.md：同步当前 v1.3 发布路径、Owner 边界与通知规则。
+  3. tasks/current/20261115-unified-share-sermon-publication-governance/TASK_INDEX.md：Stage F closure、跨 Owner Remediation 01 后续状态更新。
+  4. docs/tasks/20261129-email-notification-edit-boundary/DECISION_REQUIRED.md：邮件修改通知政策决定，已 CLOSED / NO_CHANGE_REQUIRED。
+  5. tasks/current/20261115-unified-share-sermon-publication-governance/CLOSURE_ADDENDUM_20261129.md：最终 closure addendum 及后续跨 Owner closure chronology。
+- 上述 5 个路径仍保持未暂存、未提交；它们不属于已提交的 44-file archive payload 或后续 archive-control checkpoint，也未被本次 push 包含。当前 7 个 dirty paths 的精确提交边界仍待单独审定与授权。
+- Sermon canonical 的 9 个精确归档路径已提交并于 2026-12-01 成功 push；远端状态见 Sermon Owner 的 STATUS.md 与 tasks/current/index.md。
+- 本次 push 只发布既有 local commit，不改变文章、发布流程实现、邮件策略、部署或生产状态；剩余文档的 stage/commit 仍是独立授权 Gate。
+
+## 2026-11-30 — Publication workflow stages 1–3 closed（该日 closure 观察时点快照）
 
 - Unified Share/Sermon v1.3 is in normal operational use; no new core build is required. The per-article v1.3 operational checklist is now recorded in `docs/统一内容整理与发布流程.md`, and `skills/article-workflow.md` has been aligned with the current package-bound production route and current Owner boundaries.
 - Current verification: Python 353/353, Node 28/28, Knowledge Layer 313/0/0, Tag Pipeline 27/27, Astro build 357 pages, diff-check PASS. Website `main` and `origin/main` both resolve to `1f7e5669ebdd36fd9dd8b4a459de7da33e14e3e0`; live `/deployment.json` matches. Sermon `master` and `origin/master` both resolve to `c9f8325ff6f87ab843aed2ca429f0836d0b2af8a`; both repositories are synchronized (`0/0`).
 - Live RSS/Sitemap return HTTP 200; Share 95 and Psalm 77 canonical article URLs return HTTP 200 after redirect. No production import, deployment, email, or NAS operation was performed for this closure.
 - TTS audio generation/distribution/site publication remains deferred until the language-model project remediation is complete. Textual scripture display normalization remains part of the existing pre-freeze content gate.
-- Website governance documents remain uncommitted; no stage/commit/push was performed. Sermon current-state docs remain uncommitted; no additional Git write was performed. Accepted PASS_WITH_FINDINGS remain disclosed and unchanged.
+- 在该 2026-11-30 closure 记录形成时，Website governance documents 与 Sermon current-state docs 尚未提交；这是当时的观察时点，不代表后续 Git 状态。随后 Website 已于 2026-11-30 将四份 archive-control records 与 STATUS.md、docs/tasks/current.md 共 6 个精确路径提交为 f881e8c；Sermon 已将 9 个精确路径提交为 25124ec。两个提交均尚未 push。Accepted PASS_WITH_FINDINGS remain disclosed and unchanged.
 ## 2026-11-30 — Email edit-notification policy decision
 
 - Owner decision: `NO_CHANGE_REQUIRED`. Editing an already-published article does not automatically send email; important edits require separate exact Owner authorization; new-article notification behavior remains unchanged.
@@ -16,7 +31,7 @@
 
 - Website absorbed-worktree archive payload has an exact 44-file manifest; independent checksum recheck: 44/44 MATCH.
 - Three absorbed Website source worktrees are retired 3/3; source branch refs remain. The Read-Aloud worktree remains active.
-- At the initial disposition-review epoch, no commit/push/merge had been performed. The exact 44-file archive payload was subsequently committed as `1f7e5669ebdd36fd9dd8b4a459de7da33e14e3e0`; current `HEAD` and `origin/main` match that SHA. The four companion archive-control records remain uncommitted and separately bounded; other Website dirty documentation paths remain outside that archive group. Full disposition: `docs/tasks/20261129-worktree-evidence-reconciliation/GIT_DISPOSITION_REVIEW_20261130.md`.
+- At the initial disposition-review epoch, no commit/push/merge had been performed. The exact 44-file archive payload was subsequently committed as `1f7e5669ebdd36fd9dd8b4a459de7da33e14e3e0`. At the later 2026-11-30 checkpoint, the four companion archive-control records plus `STATUS.md` and `docs/tasks/current.md` were committed as `f881e8c150b959e668c8319d4a0cf29ddf13f2c7`; the current local HEAD is that commit while `origin/main` remains at the 44-file payload commit. Five other Website dirty documentation paths remain separately bounded and are listed in the 2026-12-01 currentness entry above. Full disposition: `docs/tasks/20261129-worktree-evidence-reconciliation/GIT_DISPOSITION_REVIEW_20261130.md`.
 - Email edit-notification policy is CLOSED as `NO_CHANGE_REQUIRED`; existing workflow behavior remains unchanged.
 
 ## 2026-11-29｜已吸收 worktree 历史证据归档（CLOSED_WITH_EVIDENCE_RETAINED）
