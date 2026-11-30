@@ -1,5 +1,12 @@
 # 个人网页项目状态
 
+## 2026-12-01 — Push 后 Git 基线复核与状态文档收口
+
+- 本节记录本轮状态文档修正开始前的最新 canonical Git 基线。Canonical：`/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目`，branch `main`。
+- 本地 HEAD=`9583c3d13022bd6ebd197e986cbf3ec7e2fd67ba`（`docs: checkpoint publication workflow and closure records`）；`git ls-remote --heads origin main` 返回相同 SHA；分支同步差异为 `0 ahead / 0 behind`。
+- 本轮开始前工作区 clean：无 staged、unstaged 或 untracked 文件。此前记录的 `f881e8c` / 7 dirty paths 属于更早观察时点，保留为历史 chronology，不代表本轮开始时状态。
+- 本轮只修正 `STATUS.md` 与 `docs/tasks/current.md` 的 Git currentness 记录；随后对这两个精确路径执行 stage、staged readback 和 local commit。**本轮不 push**；push 后状态须在后续授权操作中另行核验。
+
 ## 2026-12-01 — Git currentness 与剩余文档归属复核（拟议 checkpoint 前观察快照）
 
 - 本节记录拟议文档 checkpoint 开始前的观察快照，不作为 checkpoint 完成后的动态 Git 状态。

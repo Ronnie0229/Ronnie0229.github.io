@@ -1,5 +1,12 @@
 # 当前任务
 
+## 2026-12-01｜Website 状态文档 post-push currentness 修正
+
+- 目标：使 Website current authority 准确反映最近一次已完成 push 后的 Git 基线，避免将更早的 `f881e8c` / 7 dirty paths 观察快照误读为当前状态。
+- 修正前 fresh read：canonical `main` HEAD=`9583c3d13022bd6ebd197e986cbf3ec7e2fd67ba`；`origin/main` 经 `git ls-remote` 核验为同一 SHA；ahead/behind=`0/0`；工作区 clean。
+- 本次 write-set 仅为 `STATUS.md` 与 `docs/tasks/current.md`。已完成两文件的状态记录修正、精确 stage、staged readback 与 local commit；未包含其他 Website dirty paths 或业务文件。
+- Git disposition：本地 checkpoint 已提交；**未 push**。远端仍以本次提交前已核验的 `9583c3d13022bd6ebd197e986cbf3ec7e2fd67ba` 为基线，后续 push 必须另行授权并验证。
+
 ## 2026-12-01｜Website / Sermon archive checkpoint 后状态文档校准（拟议文档收口前快照）
 
 - 本节记录本轮拟议文档收口开始前的观察快照；不将快照中的 dirty 状态表述为后续提交完成后的动态状态。
