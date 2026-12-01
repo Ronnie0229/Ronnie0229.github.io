@@ -1,15 +1,16 @@
 # 当前任务
 
-## 2026-12-01｜发布《圣经如何定义婚姻？》
+## 2026-12-01｜发布《圣经如何定义婚姻？》— 已完成
 
 - 原文：Mike Leake / Bible Study Tools；已取得完整中文翻译及 ronniecross.com 公开发布授权。
-- 翻译忠实度：Attempt 03 已正式接受，`release_ready / independently_verified`，7/7 complete，0 blocking findings。
+- 翻译忠实度：Attempt 03 正式接受，`release_ready / independently_verified`，7/7 complete，0 blocking findings。
 - Project Bible：CUVMPS Rv2 gate PASS；8 处书卷/章节引用通过，3 处直接经文引文精确匹配。
 - Presentation：`share_article` / `CONTENT_PRESENTATION_STRUCTURE_PASS`，7 组记录顺序和展示结构 PASS。
-- Website v1.3 canonical-r3 Consumer 与 dry-run PASS；文章已导入，articleId=`post-8f318a45423dfccb`，slug=`2026-12-01-圣经如何定义婚姻`。
-- 本地验证：Astro 358 pages PASS；tag fixtures 27/27；knowledge layer 314 posts、0 errors、0 warnings；相关 Share 和 v1.3 Consumer tests PASS。
-- 当前停点：本地导入和 build 已完成；commit/push 与线上部署核验待完成。
-- 邮件通知仍为 `manual_authorization_required`，未发送；NAS archive 不适用于本 Share 文章。
+- Website v1.3 canonical-r3 Consumer、dry-run、import 均 PASS；articleId=`post-8f318a45423dfccb`，slug=`2026-12-01-圣经如何定义婚姻`。
+- 本地验证：Astro 358 pages PASS；tag fixtures 27/27；knowledge layer 314 posts、0 errors、0 warnings；v1.3 Consumer 9/9、Share workflow 13/13、presentation 44/44、source identity 4/4 PASS。
+- Website commit `4b908292a21189a94b9a9819a787ede57a2ca078` 已 push；Cloudflare Production deployment `6d737a36-ce60-4061-8d02-c77f5b86dd6f`，builtAt=`2026-12-01T06:36:31.466Z`；线上 deployment.json、文章 HTTP 200、首页、RSS、Sitemap、search-index 均核验通过。
+- 自动邮件 workflow run `46591470017` 在发送步骤开始前取消，未发送邮件；通知策略仍为 `manual_authorization_required`。
+- NAS archive 不适用于本 Share 文章。
 
 ## 2026-12-01｜Website 状态文档 post-push currentness 修正
 
