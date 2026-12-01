@@ -7,7 +7,8 @@
 - 已同步修改 Website consumer 与 Sermon producer 两端的 v1.3 schema/validator/builder，并补充回归测试及工作流文档。
 - 验证：Sermon builder 15/15、exporter 2/2、prepublish 12/12；Website email protection 5/5、package validator 12/12、v1.3 consumer 40/40；Astro build 358 pages，全部 PASS。
 - 保留所有历史 package、历史 task、run `46591470017` 的 CANCELLED 事实；不重跑、不补发，不触发邮件。
-- 精确提交、push 与远端 readback：进行中。
+- Website `d181bee` 已 push 至 `origin/main`；Sermon `40120e6` 已 push 至 `origin/master`，远端 readback 均与本地 HEAD 一致。Sermon push 同时带上此前已有的 docs-only commit `2583537`；本次仅精确 stage 邮件策略 5 路径，其他 dirty/untracked 路径未纳入。
+- 本次没有修改文章 Markdown 路径，不触发新文章邮件 workflow；未发送、重跑或补发任何邮件。
 
 ## 2026-12-01｜发布《圣经如何定义婚姻？》— 已完成
 

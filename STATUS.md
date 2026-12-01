@@ -7,7 +7,8 @@
 - 修正覆盖 Website schema/validator/保护测试/AGENTS/邮件工作流文档，以及 Sermon v1.3 package builder/exporter/schema/prepublish generator 与测试。
 - 验证：Sermon builder 15/15、exporter 2/2、prepublish 12/12 PASS；Website email protection 5/5、package validator 12/12、v1.3 consumer 40/40 PASS；Astro build 358 pages PASS。
 - 本次不触发任何邮件、不重跑或补发 run `46591470017`，不修改收件人、D1 记录或实际发送服务配置。
-- Git commit/push 与远端 readback 待本任务收口后补记。
+- Website commit `d181bee` 已 push 至 `origin/main`，fresh open_workspace 确认 `HEAD=origin/main`、工作区 clean。Sermon commit `40120e6` 已 push 至 `origin/master`，fresh open_workspace 确认 `HEAD=origin/master`；该 push 同时包含此前已存在的 docs-only commit `2583537`，本次只 stage/commit 了邮件策略的 5 个精确路径，其他既存 dirty/untracked 内容未纳入。
+- 本次提交只改文档、package contract/producer/consumer 与测试，没有修改 `src/content/posts/**`，因此不匹配新文章邮件 workflow 的 push path filter；没有触发补发或邮件发送。
 
 ## 2026-12-01 — 《圣经如何定义婚姻？》Website 发布事务已完成
 
