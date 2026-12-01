@@ -175,10 +175,10 @@
       }
     },
     "notification_policy": {
+      "default": "normal_first_publish",
       "enum": [
         "normal_first_publish",
-        "suppress",
-        "manual_authorization_required"
+        "suppress"
       ]
     },
     "archive_status": {

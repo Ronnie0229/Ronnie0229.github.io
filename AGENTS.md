@@ -93,7 +93,7 @@ Website future governance cold-start 必须能够稳定定位 current Project St
 
 以后讲道 Owner 规则变化时，不再双边复制 sermon 业务规则正文；网站只需检查上述 canonical reference 与 current default `website-publication-package/v1.3` / `content-presentation/v1` consumer/contract compatibility（以及需要时的 v1.0/v1.1/v1.2 历史兼容），并仅在网站自己的消费、显示或发布 Gate 需要调整时修改网站文档/实现。
 
-已发布讲道的批量复核属于网站正文修正流程时，仍须锁定 slug、标题、日期、articleId、作者、分类、经文和 source。邮件通知及其它生产自动化必须保持既有触发与依赖关系：不得擅自取消、跳过、禁用、重跑、补发或改变收件人/触发条件；工作流异常时先保留运行记录、读取日志并报告，只有 Owner 对 exact run / action 明确授权后才可改变状态。发布授权不等于取消通知授权；未提及邮件不代表允许取消。frontmatter 的 GEO/tag 规则继续由网站 Owner 维护。
+已发布讲道的批量复核属于网站正文修正流程时，仍须锁定 slug、标题、日期、articleId、作者、分类、经文和 source。新文章通知恢复既有 `normal_first_publish`：首次正式发布新文章，main push 触发 `Email published posts`，等待线上部署确认后自动通知 confirmed 订阅者；修改已发布文章不发送新文章提醒，重复发送由 D1 去重，失败按现有重试机制处理。`suppress` 仅用于明确需要抑制通知的特殊修订；v1.3 新包不得使用 `manual_authorization_required`。邮件通知及其它生产自动化必须保持既有触发与依赖关系：不得擅自取消、跳过、禁用、重跑、补发或改变收件人/触发条件；工作流异常时先保留运行记录、读取日志并报告，只有 Owner 对 exact run / action 明确授权后才可改变状态。发布授权包含该文章既有 notification trigger；不得把“需要 Owner 批准发布”误读成“需要额外批准既有自动通知”，更不得擅自取消通知。frontmatter 的 GEO/tag 规则继续由网站 Owner 维护。
 
 1. 不要依赖账号自身的聊天记忆；先读取仓库文档。
 2. 修改前先确认 `STATUS.md` 和 `docs/tasks/current.md`。

@@ -102,7 +102,7 @@ scripts/notify-deployed-posts.mjs
 13. GitHub Actions 中间出现 `partial_failed` 时，不再立即让整个 run 失败；脚本会在同一次 run 内按 10 秒、30 秒退避最多自动重试 2 次。API 的 partial_failed 分支保证重试只选择上一批失败且当前仍 confirmed 的收件人。任一次重试后 `failedCount=0` 即视为成功；只有重试耗尽后仍有失败收件人，才触发 GitHub failure 通知。
 ```
 
-因此，Codex 整理文章并完成 commit / push 后，不需要再手工调用邮件 API。
+因此，Codex 整理文章并完成 commit / push 后，不需要再手工调用邮件 API。该行为是网站既有默认策略 `normal_first_publish`，不是可由每篇文章临时改成“人工批准邮件”的可选默认值。
 
 ## 当前边界
 

@@ -1,5 +1,14 @@
 # 当前任务
 
+## 2026-12-01｜恢复网站既有新文章邮件通知策略
+
+- 正式规则：`normal_first_publish`。首次正式发布新文章，main push 自动触发邮件工作流，等待部署确认后通知 confirmed 订阅者；修改已发布文章不发新文章提醒。
+- `suppress` 只用于明确的特殊修订/重复通知抑制；v1.3 新 package 禁止 `manual_authorization_required`。
+- 已同步修改 Website consumer 与 Sermon producer 两端的 v1.3 schema/validator/builder，并补充回归测试及工作流文档。
+- 验证：Sermon builder 15/15、exporter 2/2、prepublish 12/12；Website email protection 5/5、package validator 12/12、v1.3 consumer 40/40；Astro build 358 pages，全部 PASS。
+- 保留所有历史 package、历史 task、run `46591470017` 的 CANCELLED 事实；不重跑、不补发，不触发邮件。
+- 精确提交、push 与远端 readback：进行中。
+
 ## 2026-12-01｜发布《圣经如何定义婚姻？》— 已完成
 
 - 原文：Mike Leake / Bible Study Tools；已取得完整中文翻译及 ronniecross.com 公开发布授权。

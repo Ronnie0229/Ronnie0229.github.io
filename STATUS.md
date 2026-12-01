@@ -1,5 +1,14 @@
 # 个人网页项目状态
 
+## 2026-12-01 — 恢复网站既有新文章邮件通知策略
+
+- 决策：恢复 `normal_first_publish`。首次正式发布新文章，`main` push 自动触发 `Email published posts`，等待线上部署确认后自动通知 confirmed 订阅者；修改既有文章不发送新文章提醒；D1 去重及现有失败重试机制不变。
+- `suppress` 仅保留给明确的特殊修订/重复通知抑制；v1.3 新 package 不再接受 `manual_authorization_required`。历史 package、历史 task 与旧 run 保留原样，不改写 chronology。
+- 修正覆盖 Website schema/validator/保护测试/AGENTS/邮件工作流文档，以及 Sermon v1.3 package builder/exporter/schema/prepublish generator 与测试。
+- 验证：Sermon builder 15/15、exporter 2/2、prepublish 12/12 PASS；Website email protection 5/5、package validator 12/12、v1.3 consumer 40/40 PASS；Astro build 358 pages PASS。
+- 本次不触发任何邮件、不重跑或补发 run `46591470017`，不修改收件人、D1 记录或实际发送服务配置。
+- Git commit/push 与远端 readback 待本任务收口后补记。
+
 ## 2026-12-01 — 《圣经如何定义婚姻？》Website 发布事务已完成
 
 - 当前对象：Mike Leake / Bible Study Tools 原文《How Does the Bible Define Marriage》；完整中文翻译及 ronniecross.com 公开发布授权已核验。
@@ -11,7 +20,7 @@
 - Git：Website `main` 内容发布 commit=`4b908292a21189a94b9a9819a787ede57a2ca078` 已 push，`HEAD=origin/main`，工作区 clean。
 - Cloudflare：Git-triggered deployment `215c4e54-7a71-48e4-8287-db3c73ab0ae3` 出现 Deployment Not Found；按既有 fallback 用相同 commit identity 手动部署成功。Production deployment=`6d737a36-ce60-4061-8d02-c77f5b86dd6f`，source commit=`4b90829`，builtAt=`2026-12-01T06:36:31.466Z`。
 - 线上验收：`/deployment.json` commit 精确匹配；文章页 HTTP 200，标题、Mike Leake 作者及 Record 6 年龄归属修复指纹均存在；首页标题 1 次、RSS 标题 1 次、Sitemap 编码 slug 1 次、search-index 标题 1 次。
-- 邮件：push 自动触发的 workflow run `46591470017` 已在发送步骤开始前取消；日志确认 Wait for deployment and send email 被取消，没有发送邮件。策略仍为 `manual_authorization_required`。
+- 邮件历史事实：push 自动触发的 workflow run `46591470017` 后被执行者取消；日志显示 `Wait for deployment and send email` 步骤被取消。该次 package 当时标记 `manual_authorization_required`，属于本次恢复前的错误配置；run 的 CANCELLED chronology 保留，不重跑、不补发。
 - Share 文章 `archive_status=not_applicable`，未执行 NAS 归档。
 
 ## 2026-12-01 — Push 后 Git 基线复核与状态文档收口

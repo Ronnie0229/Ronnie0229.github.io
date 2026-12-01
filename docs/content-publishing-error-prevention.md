@@ -260,6 +260,17 @@
 - 验收必须分别记录文章上线、通知工作流状态和实际发送结果；不得把 HTTP 200 或 Cloudflare success 当成邮件发送成功。
 - 异常时保留原始 FAIL/BLOCKED/CANCELLED chronology，不得以取消制造表面成功，也不得未经授权补发。
 
+## 20. 新文章邮件通知恢复既有自动策略（2026-12-01）
+
+网站新文章通知的既有策略为 `normal_first_publish`，不得被文章级发布包改成默认人工批准：
+
+- 首次正式发布新文章：push 到 `main` 后自动触发 `.github/workflows/email-published-posts.yml`；工作流等待 Cloudflare `/deployment.json` 确认部署后，自动向 confirmed 订阅者发送新文章提醒。
+- 修改已经发布的文章：不发送“新文章提醒”；重要修订是否另行通知，按 Owner 对 exact article / send 的明确决定处理。
+- 多篇新文章同次 push 合并发送；D1 发送记录负责跳过已成功通知的文章；partial failure 按既有重试机制处理。
+- `suppress` 只用于明确的特殊修订/重复发布抑制。v1.3 新 package 仅允许 `normal_first_publish` 或 `suppress`，不再接受 `manual_authorization_required`。
+- Owner 授权发布 exact article 时，标准发布流程包含既有 notification trigger；不得把“没有单独提邮件”解释为取消自动通知的授权。不得擅自 cancel、skip、disable、rerun 或补发。
+- 文章上线、workflow 状态、实际邮件发送结果必须分别验收；不能用部署成功代替邮件发送成功。
+
 ## 文章移动端视觉检查清单
 
 文章发布、文章模板/CSS/TOC 修改或移动端导航修改后，至少执行以下人工或浏览器 smoke check。该检查不能只由 `npm run build` 代替：

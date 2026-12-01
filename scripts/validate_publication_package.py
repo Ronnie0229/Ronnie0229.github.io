@@ -270,7 +270,6 @@ def main() -> int:
     checks["notification_policy_accepted"] = package.get("notification_policy") in {
         "normal_first_publish",
         "suppress",
-        "manual_authorization_required",
     }
     if not checks["notification_policy_accepted"]:
         errors.append("invalid notification_policy")
