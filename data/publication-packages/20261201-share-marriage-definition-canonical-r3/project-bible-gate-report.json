@@ -1,0 +1,156 @@
+{
+  "schema_version": "project-bible-scripture-gate/v1",
+  "task_id": "20261201-share-marriage-definition",
+  "candidate_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261201-share-marriage-definition/translation/candidate.zh.txt",
+  "candidate_sha256": "e138502a567a35c521aeb9e50c9f160411286acd31865f5d5df591c1f889a528",
+  "project_bible": {
+    "version": "CUVMPS Rv2",
+    "verses_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/本地讲章翻译增强项目/03_bible/project_bible/project_cuvmps_verses.tsv",
+    "verses_sha256": "d710080ba0fa7ef1390d0065455ba0ac62aca8d7f664ad65fca6b550238738d0",
+    "books_sha256": "3708dbb2618f6d33494b66ead83dd97f5c778ce8ccc945827da0c1feeec1f66e",
+    "validation_report_sha256": "6d4192441f61ea8657987bdd46d866398229e4bce23705e48be86e0ed6ff48fe",
+    "validation_status": "pass",
+    "validation_generated_at_utc": "2026-11-15T07:55:58.959505+00:00"
+  },
+  "checks": {
+    "validation_status_pass": true,
+    "verses_sha_matches_validation": true,
+    "books_sha_matches_validation": true,
+    "controlled_book_count_66": true,
+    "verse_record_count_31020": true,
+    "all_references_resolved": true,
+    "all_direct_excerpts_match": true,
+    "all_checks_pass": true
+  },
+  "reference_count": 8,
+  "reference_checks": [
+    {
+      "ref": "GEN.2",
+      "book": "GEN",
+      "chapter": 2,
+      "kind": "chapter_allusion",
+      "context": "从《创世记》第二章开始",
+      "book_found": true,
+      "controlled_book_name": "创世记",
+      "controlled_book_abbr": "创",
+      "chapter_found": true
+    },
+    {
+      "ref": "MAL.2.14",
+      "book": "MAL",
+      "chapter": 2,
+      "verses": [
+        14
+      ],
+      "kind": "direct_excerpt",
+      "context": "《玛拉基书》2章14节",
+      "book_found": true,
+      "controlled_book_name": "玛拉基书",
+      "controlled_book_abbr": "玛",
+      "chapter_found": true
+    },
+    {
+      "ref": "EPH.5",
+      "book": "EPH",
+      "chapter": 5,
+      "kind": "chapter_paraphrase",
+      "context": "《以弗所书》第五章（两处释义/转述）",
+      "book_found": true,
+      "controlled_book_name": "以弗所书",
+      "controlled_book_abbr": "弗",
+      "chapter_found": true
+    },
+    {
+      "ref": "PRO.5.18",
+      "book": "PRO",
+      "chapter": 5,
+      "verses": [
+        18
+      ],
+      "kind": "direct_excerpt",
+      "context": "《箴言》5章18节",
+      "book_found": true,
+      "controlled_book_name": "箴言",
+      "controlled_book_abbr": "箴",
+      "chapter_found": true
+    },
+    {
+      "ref": "SNG",
+      "book": "SNG",
+      "kind": "book_allusion",
+      "context": "《雅歌》",
+      "book_found": true,
+      "controlled_book_name": "雅歌",
+      "controlled_book_abbr": "歌",
+      "chapter_found": true
+    },
+    {
+      "ref": "GEN.1.28",
+      "book": "GEN",
+      "chapter": 1,
+      "verses": [
+        28
+      ],
+      "kind": "direct_excerpt",
+      "context": "《创世记》1章28节",
+      "book_found": true,
+      "controlled_book_name": "创世记",
+      "controlled_book_abbr": "创",
+      "chapter_found": true
+    },
+    {
+      "ref": "DEU.6",
+      "book": "DEU",
+      "chapter": 6,
+      "kind": "chapter_allusion",
+      "context": "《申命记》第六章",
+      "book_found": true,
+      "controlled_book_name": "申命记",
+      "controlled_book_abbr": "申",
+      "chapter_found": true
+    },
+    {
+      "ref": "PSA.78",
+      "book": "PSA",
+      "chapter": 78,
+      "kind": "chapter_allusion",
+      "context": "《诗篇》第七十八篇",
+      "book_found": true,
+      "controlled_book_name": "诗篇",
+      "controlled_book_abbr": "诗",
+      "chapter_found": true
+    }
+  ],
+  "direct_excerpt_count": 3,
+  "quote_checks": [
+    {
+      "osis_id": "MAL.2.14",
+      "excerpt": "你盟约的妻",
+      "candidate_context": "称妻子为“你盟约的妻”",
+      "verse_found": true,
+      "candidate_contains_excerpt": true,
+      "exact_substring_of_cuvmps_verse": true
+    },
+    {
+      "osis_id": "PRO.5.18",
+      "excerpt": "要喜悦你幼年所娶的妻",
+      "candidate_context": "“要喜悦你幼年所娶的妻”",
+      "verse_found": true,
+      "candidate_contains_excerpt": true,
+      "exact_substring_of_cuvmps_verse": true
+    },
+    {
+      "osis_id": "GEN.1.28",
+      "excerpt": "生养众多",
+      "candidate_context": "“生养众多”命令",
+      "verse_found": true,
+      "candidate_contains_excerpt": true,
+      "exact_substring_of_cuvmps_verse": true
+    }
+  ],
+  "failed_references": [],
+  "failed_quotes": [],
+  "modifications_required": false,
+  "candidate_modified": false,
+  "result": "PASS"
+}

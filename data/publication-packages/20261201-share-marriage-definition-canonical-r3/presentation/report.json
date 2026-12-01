@@ -1,0 +1,53 @@
+{
+  "validator": "content-presentation-validator",
+  "version": "1.0.0",
+  "content_type": "share",
+  "profile": "share_article",
+  "status": "PASS",
+  "presentation_status": "mechanically_verified",
+  "text_identity_status": "exact_record_order_preserved",
+  "candidate": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261201-share-marriage-definition-canonical-r3/official-chinese.txt",
+    "sha256": "e138502a567a35c521aeb9e50c9f160411286acd31865f5d5df591c1f889a528"
+  },
+  "artifact": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261201-share-marriage-definition-canonical-r3/presentation/article.presentation.md",
+    "sha256": "1204d169f5ed67997bece9970fdb37903c89dd6a7d760abf45fc7926faef2b95"
+  },
+  "paired_package": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261201-share-marriage-definition-canonical-r3/presentation/paired-record-identity.json",
+    "sha256": "ed7f40a3a1b5661cce7a080bcf988b28a2c4616ee2f3f7b02693155ba5a3dfa6",
+    "audit_id": "20261201-share-marriage-definition-website-presentation-identity",
+    "pair_set_sha256": "60d41ca760a205d0365b53009d0f9b19bf20d81b039f64fdd2545d2aaf4d69d7"
+  },
+  "record_identity": {
+    "record_count": 7,
+    "record_ids": [
+      "r-001",
+      "r-002",
+      "r-003",
+      "r-004",
+      "r-005",
+      "r-006",
+      "r-007"
+    ],
+    "record_order_sha256": "c8b03aa823780030385257b8a81daec91f1b1037112aea2628fc46157fc57af6",
+    "pair_set_sha256": "60d41ca760a205d0365b53009d0f9b19bf20d81b039f64fdd2545d2aaf4d69d7"
+  },
+  "restored_record_count": 7,
+  "restored_line_count": 45,
+  "allowed_transformations_used": [
+    "blank_line_boundaries",
+    "blockquote",
+    "h2_h3_headings"
+  ],
+  "counts": {
+    "heading": 7,
+    "paragraph": 37,
+    "list_item": 0,
+    "blockquote": 1,
+    "emphasis": 0
+  },
+  "forbidden_constructs": [],
+  "first_mismatch": null
+}

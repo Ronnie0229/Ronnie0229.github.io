@@ -1,5 +1,17 @@
 # 个人网页项目状态
 
+## 2026-12-01 — 《圣经如何定义婚姻？》Website 发布事务
+
+- 当前对象：Mike Leake / Bible Study Tools 原文《How Does the Bible Define Marriage》；已取得完整中文翻译及 ronniecross.com 公开发布授权。
+- Fidelity：Attempt 03 已由 canonical state machine 接受，`release_ready` / `independently_verified`，7/7 complete，0 blocking findings。
+- Project Bible：正式 CUVMPS Rv2 scripture gate PASS；8 处书卷/章节引用已解析，3 处直接引文与受控经文文本精确匹配。
+- Presentation：`share_article` / `CONTENT_PRESENTATION_STRUCTURE_PASS`；7 组记录、正文顺序和展示结构验证通过。
+- Website Consumer：v1.3 canonical-r3 package 验证及 dry-run PASS；文章已导入，articleId=`post-8f318a45423dfccb`，slug=`2026-12-01-圣经如何定义婚姻`。
+- 本地构建：Astro 358 pages PASS；tag fixtures 27/27；knowledge layer 314 posts、0 errors、0 warnings；相关 Share/v1.3 测试通过。
+- 当前发布阶段：本地内容导入与构建验证完成；Git commit/push 与线上 deployment verification 尚待完成。
+- 通知策略：`manual_authorization_required`；本轮没有发送邮件。Share 文章 `archive_status=not_applicable`，未执行 NAS 归档。
+- 当前 Website canonical Git 基线：`main`，起始 HEAD=`87639f519de8bc5354db2bd118962451600bcc83`；本任务尚未形成新 commit。
+
 ## 2026-12-01 — Push 后 Git 基线复核与状态文档收口
 
 - 本节记录本轮状态文档修正开始前的最新 canonical Git 基线。Canonical：`/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目`，branch `main`。

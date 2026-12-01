@@ -1,0 +1,42 @@
+{
+  "interface": "content-presentation",
+  "version": "1.0",
+  "content_type": "share",
+  "profile": "share_article",
+  "candidate": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261201-share-marriage-definition-canonical-r3/official-chinese.txt",
+    "sha256": "e138502a567a35c521aeb9e50c9f160411286acd31865f5d5df591c1f889a528"
+  },
+  "artifact": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261201-share-marriage-definition-canonical-r3/presentation/article.presentation.md",
+    "sha256": "1204d169f5ed67997bece9970fdb37903c89dd6a7d760abf45fc7926faef2b95"
+  },
+  "record_identity": {
+    "record_count": 7,
+    "record_ids": [
+      "r-001",
+      "r-002",
+      "r-003",
+      "r-004",
+      "r-005",
+      "r-006",
+      "r-007"
+    ],
+    "record_order_sha256": "c8b03aa823780030385257b8a81daec91f1b1037112aea2628fc46157fc57af6",
+    "pair_set_sha256": "60d41ca760a205d0365b53009d0f9b19bf20d81b039f64fdd2545d2aaf4d69d7"
+  },
+  "presentation_status": "mechanically_verified",
+  "text_identity_status": "exact_record_order_preserved",
+  "allowed_transformations": [
+    "blank_line_boundaries",
+    "blockquote",
+    "h2_h3_headings"
+  ],
+  "validator": {
+    "name": "content-presentation-validator",
+    "version": "1.0.0",
+    "executed_at": "2026-12-01T15:23:52+09:00",
+    "report_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261201-share-marriage-definition-canonical-r3/presentation/report.json",
+    "report_sha256": "28f2a9f94c0a81a2a1ebf1999d12ba58a069b6443a4e2e286559c0fdda4c75ad"
+  }
+}

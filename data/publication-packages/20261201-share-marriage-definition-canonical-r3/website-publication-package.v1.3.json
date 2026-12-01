@@ -1,0 +1,74 @@
+{
+  "interface": "website-publication-package",
+  "version": "1.3",
+  "content_type": "share",
+  "prepublish": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261201-share-marriage-definition-canonical-r3/2026-12-01-圣经如何定义婚姻？.md",
+    "sha256": "3a5c6704faa20ce759b7335225dd7d9c473f47d97fc026475b9f28f4dd17440b"
+  },
+  "official_chinese": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261201-share-marriage-definition-canonical-r3/official-chinese.txt",
+    "sha256": "e138502a567a35c521aeb9e50c9f160411286acd31865f5d5df591c1f889a528"
+  },
+  "english_source": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/raw/分享/How Does the Bible Define Marriage.english-source.txt",
+    "sha256": "00ce7550ffcab27585d30a9944fad10fca52df12cd76f44c5920af941d26bcf9"
+  },
+  "fidelity_status": "independently_verified",
+  "metadata": {
+    "slug": "2026-12-01-圣经如何定义婚姻？",
+    "publish_date": "2026-12-01",
+    "batch_id": "20261201-share-marriage-definition",
+    "content_type": "share",
+    "category": "灵命成长",
+    "author": "Mike Leake",
+    "source_language": "en",
+    "owner_gate_binding_version": "1.0"
+  },
+  "notification_policy": "manual_authorization_required",
+  "archive_status": "not_applicable",
+  "translation_status": "translated",
+  "presentation": {
+    "manifest": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261201-share-marriage-definition-canonical-r3/presentation/manifest.json",
+    "artifact": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261201-share-marriage-definition-canonical-r3/presentation/article.presentation.md",
+    "manifest_sha256": "2a43526ea0dd7ee1a55321ab052dfa7f41c584dbe5877f233c4bc992a0b76c6e",
+    "content_type": "share",
+    "profile": "share_article",
+    "presentation_status": "mechanically_verified",
+    "text_identity_status": "exact_record_order_preserved",
+    "candidate_sha256": "e138502a567a35c521aeb9e50c9f160411286acd31865f5d5df591c1f889a528",
+    "artifact_sha256": "1204d169f5ed67997bece9970fdb37903c89dd6a7d760abf45fc7926faef2b95",
+    "record_identity": {
+      "record_count": 7,
+      "record_order_sha256": "c8b03aa823780030385257b8a81daec91f1b1037112aea2628fc46157fc57af6",
+      "pair_set_sha256": "60d41ca760a205d0365b53009d0f9b19bf20d81b039f64fdd2545d2aaf4d69d7"
+    }
+  },
+  "owner_gate_attestations": {
+    "interface": "ronniecross-owner-gate-attestations",
+    "version": "1.0",
+    "subject": {
+      "content_type": "share",
+      "source_language": "en",
+      "translation_status": "translated",
+      "candidate_sha256": "e138502a567a35c521aeb9e50c9f160411286acd31865f5d5df591c1f889a528",
+      "prepublish_sha256": "3a5c6704faa20ce759b7335225dd7d9c473f47d97fc026475b9f28f4dd17440b",
+      "package_payload_sha256": "f7bd8edbc83df0ca1d4281d7186f812fe625772ef0dc9d326bc0041446a26c18"
+    },
+    "gates": {
+      "intake_move": {
+        "status": "PASS",
+        "evidence_sha256": "03dfd4667f03d9a3065bdc0ebf3c18b12f1c45007fb60499baa20d82e361e156",
+        "manifest_sha256": "2f32a8588068fc69ec5e89e64ade4990807a90071e2c522503d1a1e48334c9ef"
+      },
+      "translation_fidelity": {
+        "status": "PASS",
+        "evidence_sha256": "28f2a9f94c0a81a2a1ebf1999d12ba58a069b6443a4e2e286559c0fdda4c75ad",
+        "candidate_sha256": "e138502a567a35c521aeb9e50c9f160411286acd31865f5d5df591c1f889a528",
+        "source_sha256": "00ce7550ffcab27585d30a9944fad10fca52df12cd76f44c5920af941d26bcf9",
+        "paired_package_sha256": "ed7f40a3a1b5661cce7a080bcf988b28a2c4616ee2f3f7b02693155ba5a3dfa6",
+        "fidelity_status": "independently_verified"
+      }
+    }
+  }
+}

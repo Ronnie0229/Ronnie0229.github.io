@@ -1,0 +1,43 @@
+{
+  "schema_version": "2.0",
+  "batch_id": "20261201-share-marriage-definition",
+  "manifest_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/发布记录/operation-manifests/20261201-share-marriage-definition.manifest.json",
+  "manifest_sha256": "2f32a8588068fc69ec5e89e64ade4990807a90071e2c522503d1a1e48334c9ef",
+  "provider": "interactive_chat",
+  "files": [
+    {
+      "manifest_index": 0,
+      "item_id": "f0fa33fbb393c108e71c8ffd6aab787344db45c61b9759b41051e2396217e4fe",
+      "source": "/Volumes/DevSSD/RonnieWork/RonnieCross/NAS/分享收件/How Does the Bible Define Marriage.pdf",
+      "destination": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/原始资料/share/20261201-share-marriage-definition/How Does the Bible Define Marriage.pdf",
+      "sha256": "e769a125300925a2720dfc3ef1f5c9ddc5a366a7034e42d9c9afe27862ef0fdf",
+      "snapshot": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/发布记录/snapshots/20261201-share-marriage-definition/f0fa33fbb393c108e71c8ffd6aab787344db45c61b9759b41051e2396217e4fe.e769a125300925a2720dfc3ef1f5c9ddc5a366a7034e42d9c9afe27862ef0fdf.How Does the Bible Define Marriage.pdf",
+      "status": "moved"
+    }
+  ],
+  "status": "awaiting_translation",
+  "intake_closure": {
+    "batch_id": "20261201-share-marriage-definition",
+    "manifest_sha256": "2f32a8588068fc69ec5e89e64ade4990807a90071e2c522503d1a1e48334c9ef",
+    "pass": true,
+    "errors": [],
+    "items": [
+      {
+        "manifest_index": 0,
+        "item_id": "f0fa33fbb393c108e71c8ffd6aab787344db45c61b9759b41051e2396217e4fe",
+        "source": "/Volumes/DevSSD/RonnieWork/RonnieCross/NAS/分享收件/How Does the Bible Define Marriage.pdf",
+        "source_exists": false,
+        "destination": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/原始资料/share/20261201-share-marriage-definition/How Does the Bible Define Marriage.pdf",
+        "destination_exists": true,
+        "destination_sha256": "e769a125300925a2720dfc3ef1f5c9ddc5a366a7034e42d9c9afe27862ef0fdf",
+        "snapshot": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/发布记录/snapshots/20261201-share-marriage-definition/f0fa33fbb393c108e71c8ffd6aab787344db45c61b9759b41051e2396217e4fe.e769a125300925a2720dfc3ef1f5c9ddc5a366a7034e42d9c9afe27862ef0fdf.How Does the Bible Define Marriage.pdf",
+        "snapshot_sha256": "e769a125300925a2720dfc3ef1f5c9ddc5a366a7034e42d9c9afe27862ef0fdf",
+        "expected_sha256": "e769a125300925a2720dfc3ef1f5c9ddc5a366a7034e42d9c9afe27862ef0fdf",
+        "state_status": "moved",
+        "pass": true
+      }
+    ]
+  },
+  "safe_resume_point": "Intake Move Gate PASS; continue extraction/PDF quality checks only for destination files",
+  "updated_at": "2026-12-01T01:02:31.684411+00:00"
+}

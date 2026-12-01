@@ -1,5 +1,16 @@
 # 当前任务
 
+## 2026-12-01｜发布《圣经如何定义婚姻？》
+
+- 原文：Mike Leake / Bible Study Tools；已取得完整中文翻译及 ronniecross.com 公开发布授权。
+- 翻译忠实度：Attempt 03 已正式接受，`release_ready / independently_verified`，7/7 complete，0 blocking findings。
+- Project Bible：CUVMPS Rv2 gate PASS；8 处书卷/章节引用通过，3 处直接经文引文精确匹配。
+- Presentation：`share_article` / `CONTENT_PRESENTATION_STRUCTURE_PASS`，7 组记录顺序和展示结构 PASS。
+- Website v1.3 canonical-r3 Consumer 与 dry-run PASS；文章已导入，articleId=`post-8f318a45423dfccb`，slug=`2026-12-01-圣经如何定义婚姻`。
+- 本地验证：Astro 358 pages PASS；tag fixtures 27/27；knowledge layer 314 posts、0 errors、0 warnings；相关 Share 和 v1.3 Consumer tests PASS。
+- 当前停点：本地导入和 build 已完成；commit/push 与线上部署核验待完成。
+- 邮件通知仍为 `manual_authorization_required`，未发送；NAS archive 不适用于本 Share 文章。
+
 ## 2026-12-01｜Website 状态文档 post-push currentness 修正
 
 - 目标：使 Website current authority 准确反映最近一次已完成 push 后的 Git 基线，避免将更早的 `f881e8c` / 7 dirty paths 观察快照误读为当前状态。
