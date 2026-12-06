@@ -1,0 +1,919 @@
+{
+  "schema_version": "sermon-source-inventory/v1",
+  "source_pdf_sha256": "4daa04786851448aead4c7e4d019b6ff7c752b5a6df53d2dec2c426ad8c53c20",
+  "source_extraction_sha256": "300d2b28231a628f0a0c4947f7e573c60da128e8c8d458fc9545a79be54e1a74",
+  "source_record_count": 182,
+  "source_inventory_sha256": "4424fa0738607adba6b7237408d347c952a46e63861ea6ec5bfd76bde421d765",
+  "records": [
+    {
+      "source_record_id": "SRC-001",
+      "page": 1,
+      "source_text": "神 与 我 们 同 在 大 家 早 上 好。"
+    },
+    {
+      "source_record_id": "SRC-002",
+      "page": 1,
+      "source_text": "今 天 我 们 开 始 一 个 圣 诞 讲 道 系 列 ， 题 目 是 \" 预 言 中 的 圣 诞 \" ， 因 为 今 年 我 们 要 从 旧 约 来 看 圣 诞。"
+    },
+    {
+      "source_record_id": "SRC-003",
+      "page": 1,
+      "source_text": "你 可 能 会 想 ： \" 等 一 下 ， 旧 约 里 哪 里 有 圣 诞？"
+    },
+    {
+      "source_record_id": "SRC-004",
+      "page": 1,
+      "source_text": "\" 圣 诞 是 关 于 弥 赛 亚 耶 稣 的 降 生。"
+    },
+    {
+      "source_record_id": "SRC-005",
+      "page": 1,
+      "source_text": "事 实 上 ， 整 本 圣 经 都 指 向 耶 稣 ， 连 耶 稣 自 己 也 知 道 这 一 点。"
+    },
+    {
+      "source_record_id": "SRC-006",
+      "page": 1,
+      "source_text": "请 看 路 加 福 音 24:27 ： \" 于 是 从 摩 西 和 众 先 知 起 ， 凡 经 上 所 指 着 自 己 的 话 都 给 他 们 讲 解 明 白 了。"
+    },
+    {
+      "source_record_id": "SRC-007",
+      "page": 1,
+      "source_text": "\" 再 看 约 翰 福 音 第 5 章。"
+    },
+    {
+      "source_record_id": "SRC-008",
+      "page": 1,
+      "source_text": "约 翰 福 音 5:39 ： \" 你 们 查 考 圣 经 ， 因 你 们 以 为 内 中 有 永 生 ；"
+    },
+    {
+      "source_record_id": "SRC-009",
+      "page": 1,
+      "source_text": "给 我 作 见 证 的 就 是 这 经。"
+    },
+    {
+      "source_record_id": "SRC-010",
+      "page": 1,
+      "source_text": "\" 你 看 ， 圣 经 这 本 书 不 是 一 本 普 通 的 书。"
+    },
+    {
+      "source_record_id": "SRC-011",
+      "page": 1,
+      "source_text": "是 神 亲 自 默 示 了 这 些 话 语 ， 好 让 我 们 认 识 祂。"
+    },
+    {
+      "source_record_id": "SRC-012",
+      "page": 1,
+      "source_text": "所 以 在 这 个 系 列 中 ， 我 们 要 看 旧 约 中 三 个 著 名 的 预 言 ， 这 些 预 言 都 在 圣 诞 时 应 验 在 耶 稣 基 督 身 上。"
+    },
+    {
+      "source_record_id": "SRC-013",
+      "page": 1,
+      "source_text": "今 天 我 们 来 看 以 赛 亚 书 7:10-14 。"
+    },
+    {
+      "source_record_id": "SRC-014",
+      "page": 1,
+      "source_text": "我 们 一 起 来 读。"
+    },
+    {
+      "source_record_id": "SRC-015",
+      "page": 1,
+      "source_text": "以 赛 亚 书 7:10-14 ： \" 耶 和 华 又 晓 谕 亚 哈 斯 说 ： 你 向 耶 和 华 你 的 神 求 一 个 兆 头 ： 或 求 显 在 深 处 ， 或 求 显 在 高 处。"
+    },
+    {
+      "source_record_id": "SRC-016",
+      "page": 1,
+      "source_text": "亚 哈 斯 说 ： 我 不 求 ；"
+    },
+    {
+      "source_record_id": "SRC-017",
+      "page": 1,
+      "source_text": "我 不 试 探 耶 和 华。"
+    },
+    {
+      "source_record_id": "SRC-018",
+      "page": 1,
+      "source_text": "以 赛 亚 说 ： 大 卫 家 啊 ， 你 们 当 听！"
+    },
+    {
+      "source_record_id": "SRC-019",
+      "page": 1,
+      "source_text": "你 们 使 人 厌 烦 岂 算 小 事 ， 还 要 使 我 的 神 厌 烦 吗？"
+    },
+    {
+      "source_record_id": "SRC-020",
+      "page": 1,
+      "source_text": "因 此 ， 主 自 己 要 给 你 们 一 个 兆 头 ， 必 有 童 女 怀 孕 生 子 ， 给 他 起 名 叫 以 马 内 利。"
+    },
+    {
+      "source_record_id": "SRC-021",
+      "page": 1,
+      "source_text": "\" 在 这 段 经 文 中 ， 我 们 看 到 一 个 伟 大 的 应 许 ， 就 是 那 位 要 来 的 ， 名 叫 以 马 内 利。"
+    },
+    {
+      "source_record_id": "SRC-022",
+      "page": 1,
+      "source_text": "【幻 灯 片 ： Īmmānū = 与 我 们 同 在 ， ēl = 神】"
+    },
+    {
+      "source_record_id": "SRC-023",
+      "page": 1,
+      "source_text": "\" 以 马 内 利 \" 的 意 思 是 \" 神 与 我 们 同 在 \" 。"
+    },
+    {
+      "source_record_id": "SRC-024",
+      "page": 1,
+      "source_text": "前 半 部 分 \" 以 马 努 \" 是 \" 与 我 们 同 在 \" ， \" 伊 勒 \" 是 \" 神 \" ， 所 以 就 是 \" 与 我 们 同 在 的 神 \" 。"
+    },
+    {
+      "source_record_id": "SRC-025",
+      "page": 1,
+      "source_text": "这 个 预 言 出 现 在 一 个 很 特 别 的 时 间 和 地 点。"
+    },
+    {
+      "source_record_id": "SRC-026",
+      "page": 1,
+      "source_text": "背 景 是 这 样 的 ： 大 约 在 公 元 前 734 年 ， 亚 哈 斯 王 统 治 着 犹 大 国 ， 因 为 那 时 以 色 列 国 已 经 分 裂 成 两 个 国 家 好 几 百 年 了。"
+    },
+    {
+      "source_record_id": "SRC-027",
+      "page": 1,
+      "source_text": "亚 哈 斯 是 一 个 邪 恶 的 王。"
+    },
+    {
+      "source_record_id": "SRC-028",
+      "page": 1,
+      "source_text": "他 甚 至 把 自 己 的 儿 子 献 给 偶 像 ， 敬 拜 摩 洛。"
+    },
+    {
+      "source_record_id": "SRC-029",
+      "page": 1,
+      "source_text": "亚 哈 斯 得 到 消 息 ， 北 方 的 以 色 列 各 支 派 ， 也 称 为 \" 以 法 莲 \" ， 已 经 和 亚 兰 （叙 利 亚） 结 盟 ， 要 来 攻 打 他 们。"
+    },
+    {
+      "source_record_id": "SRC-030",
+      "page": 1,
+      "source_text": "请 看 第 2 节 ： 以 赛 亚 书 7:2 ： \" 有 人 告 诉 大 卫 家 说 ： 亚 兰 与 以 法 莲 联 合。"
+    },
+    {
+      "source_record_id": "SRC-031",
+      "page": 1,
+      "source_text": "王 的 心 和 百 姓 的 心 都 跳 动 ， 好 像 林 中 的 树 被 风 吹 动 一 样。"
+    },
+    {
+      "source_record_id": "SRC-032",
+      "page": 1,
+      "source_text": "\" 他 们 非 常 害 怕。"
+    },
+    {
+      "source_record_id": "SRC-033",
+      "page": 1,
+      "source_text": "他 们 在 想 ： \" 神 会 拯 救 我 们 吗？"
+    },
+    {
+      "source_record_id": "SRC-034",
+      "page": 1,
+      "source_text": "\" 这 也 是 全 人 类 都 面 对 的 问 题。"
+    },
+    {
+      "source_record_id": "SRC-035",
+      "page": 1,
+      "source_text": "我 们 感 到 害 怕 ， 感 到 孤 单 ， 感 到 困 惑 ， 我 们 会 问 ： 神 真 的 与 我 们 同 在 吗？"
+    },
+    {
+      "source_record_id": "SRC-036",
+      "page": 1,
+      "source_text": "神 真 的 存 在 吗？"
+    },
+    {
+      "source_record_id": "SRC-037",
+      "page": 1,
+      "source_text": "这 个 世 界 有 这 么 多 邪 恶 ， 有 战 争 和 苦 难 ， 神 怎 么 可 能 与 我 们 同 在？"
+    },
+    {
+      "source_record_id": "SRC-038",
+      "page": 1,
+      "source_text": "当 我 正 经 历 抑 郁、 焦 虑、 不 公 义 的 时 候 ， 神 怎 么 可 能 与 我 同 在？"
+    },
+    {
+      "source_record_id": "SRC-039",
+      "page": 1,
+      "source_text": "\" 神 啊 ， 你 真 的 在 吗？"
+    },
+    {
+      "source_record_id": "SRC-040",
+      "page": 1,
+      "source_text": "\" 这 是 人 类 几 千 年 来 一 直 在 问 的 问 题 ， 而 这 个 问 题 最 深 刻 的 答 案 ， 就 在 圣 诞 节。"
+    },
+    {
+      "source_record_id": "SRC-041",
+      "page": 2,
+      "source_text": "神 在 圣 经 中 宣 告 ， 祂 与 我 们 同 在 ， 祂 是 我 们 的 救 主。"
+    },
+    {
+      "source_record_id": "SRC-042",
+      "page": 2,
+      "source_text": "问 题 是 ： 我 们 要 怎 样 回 应？"
+    },
+    {
+      "source_record_id": "SRC-043",
+      "page": 2,
+      "source_text": "我 们 是 相 信 祂 的 话 ， 还 是 忽 视 祂 的 话？"
+    },
+    {
+      "source_record_id": "SRC-044",
+      "page": 2,
+      "source_text": "今 天 我 们 来 看 三 种 回 应 ："
+    },
+    {
+      "source_record_id": "SRC-045",
+      "page": 2,
+      "source_text": "1. 亚 哈 斯 的 回 应 ： 不 信"
+    },
+    {
+      "source_record_id": "SRC-046",
+      "page": 2,
+      "source_text": "2. 约 瑟 的 回 应 ： 相 信"
+    },
+    {
+      "source_record_id": "SRC-047",
+      "page": 2,
+      "source_text": "3. 神 的 回 应 ： 恩 典"
+    },
+    {
+      "source_record_id": "SRC-048",
+      "page": 2,
+      "source_text": "我 们 怎 样 回 应 \" 以 马 内 利 ， 神 与 我 们 同 在 \" 这 个 应 许 ， 会 影 响 我 们 现 在 的 盼 望 和 喜 乐。"
+    },
+    {
+      "source_record_id": "SRC-049",
+      "page": 2,
+      "source_text": "虽 然 亚 哈 斯 是 一 个 邪 恶 的 王 ， 但 我 们 在 第 3 到 9 节 看 到 ， 神 差 遣 先 知 以 赛 亚 去 见 他 ， 告 诉 他 不 要 害 怕 ： 神 要 拯 救 犹 大 ， 他 们 所 惧 怕 的 灾 祸 不 会 发 生。"
+    },
+    {
+      "source_record_id": "SRC-050",
+      "page": 2,
+      "source_text": "不 仅 如 此 ， 请 看 第 10-11 节 ： 以 赛 亚 书 7:10-11 ： \" 耶 和 华 又 晓 谕 亚 哈 斯 说 ： 你 向 耶 和 华 你 的 神 求 一 个 兆 头 ： 或 求 显 在 深 处 ， 或 求 显 在 高 处。"
+    },
+    {
+      "source_record_id": "SRC-051",
+      "page": 2,
+      "source_text": "\" 神 不 仅 给 他 拯 救 的 应 许 ， 还 邀 请 亚 哈 斯 求 一 个 兆 头 ， 帮 助 他 信 靠 神 这 个 奇 妙 的 应 许。"
+    },
+    {
+      "source_record_id": "SRC-052",
+      "page": 2,
+      "source_text": "你 看 ， 神 知 道 我 们 的 信 心 很 软 弱。"
+    },
+    {
+      "source_record_id": "SRC-053",
+      "page": 2,
+      "source_text": "祂 知 道 要 相 信 一 整 支 联 军 被 消 灭 这 样 惊 人 的 事 ， 是 很 难 的。"
+    },
+    {
+      "source_record_id": "SRC-054",
+      "page": 2,
+      "source_text": "\" 不 可 能 ， 怎 么 会 发 生 这 种 事。"
+    },
+    {
+      "source_record_id": "SRC-055",
+      "page": 2,
+      "source_text": "\" 在 你 的 生 活 中 ， 有 没 有 什 么 事 情 是 你 对 神 说 \" 这 根 本 不 可 能 \" 的？"
+    },
+    {
+      "source_record_id": "SRC-056",
+      "page": 2,
+      "source_text": "那 个 人 不 可 能 改 变。"
+    },
+    {
+      "source_record_id": "SRC-057",
+      "page": 2,
+      "source_text": "我 不 可 能 胜 过 这 件 事。"
+    },
+    {
+      "source_record_id": "SRC-058",
+      "page": 2,
+      "source_text": "神 啊 ， 我 看 不 出 你 怎 么 能 带 我 走 过 这 一 切。"
+    },
+    {
+      "source_record_id": "SRC-059",
+      "page": 2,
+      "source_text": "亚 哈 斯 就 处 在 这 样 的 境 地。"
+    },
+    {
+      "source_record_id": "SRC-060",
+      "page": 2,
+      "source_text": "所 以 神 就 像 在 圣 经 中 常 常 做 的 那 样 ， 提 出 用 一 个 兆 头 来 坚 固 他 的 信 心。"
+    },
+    {
+      "source_record_id": "SRC-061",
+      "page": 2,
+      "source_text": "神 对 摩 西 这 样 做 过 ， 把 杖 变 成 蛇。"
+    },
+    {
+      "source_record_id": "SRC-062",
+      "page": 2,
+      "source_text": "神 对 基 甸 这 样 做 过 ， 用 湿 了 的 羊 毛。"
+    },
+    {
+      "source_record_id": "SRC-063",
+      "page": 2,
+      "source_text": "神 俯 就 我 们 的 程 度 ， 帮 助 我 们 学 习 凭 信 心 而 行 ， 就 像 一 个 孩 子 学 骑 自 行 车 时 ， 父 亲 主 动 帮 他 扶 稳 座 椅 一 样。"
+    },
+    {
+      "source_record_id": "SRC-064",
+      "page": 2,
+      "source_text": "但 亚 哈 斯 是 怎 样 回 应 的 呢？"
+    },
+    {
+      "source_record_id": "SRC-065",
+      "page": 2,
+      "source_text": "乍 看 之 下 好 像 很 属 灵 ， 对 吧？"
+    },
+    {
+      "source_record_id": "SRC-066",
+      "page": 2,
+      "source_text": "我 们 再 看 第 12 节。"
+    },
+    {
+      "source_record_id": "SRC-067",
+      "page": 2,
+      "source_text": "12 \" 亚 哈 斯 说 ： 我 不 求 ；"
+    },
+    {
+      "source_record_id": "SRC-068",
+      "page": 2,
+      "source_text": "我 不 试 探 耶 和 华。"
+    },
+    {
+      "source_record_id": "SRC-069",
+      "page": 2,
+      "source_text": "\" 亚 哈 斯 忽 视 了 神 的 邀 请。"
+    },
+    {
+      "source_record_id": "SRC-070",
+      "page": 2,
+      "source_text": "\" 神 啊 ， 我 怎 么 敢 向 你 求 这 个 呢。"
+    },
+    {
+      "source_record_id": "SRC-071",
+      "page": 2,
+      "source_text": "\" 其 实 他 真 正 的 意 思 是 ： 我 不 需 要。"
+    },
+    {
+      "source_record_id": "SRC-072",
+      "page": 2,
+      "source_text": "神 啊 ， 我 不 需 要 你 的 帮 助。"
+    },
+    {
+      "source_record_id": "SRC-073",
+      "page": 2,
+      "source_text": "他 用 宗 教 的 属 灵 外 表 ， 掩 饰 了 他 对 神 和 神 应 许 的 不 信。"
+    },
+    {
+      "source_record_id": "SRC-074",
+      "page": 2,
+      "source_text": "我 们 也 常 常 这 样。"
+    },
+    {
+      "source_record_id": "SRC-075",
+      "page": 2,
+      "source_text": "我 们 不 承 认 自 己 很 难 相 信 神 ， 反 而 装 作 很 坚 强。"
+    },
+    {
+      "source_record_id": "SRC-076",
+      "page": 2,
+      "source_text": "我 们 装 作 自 己 很 好、 很 忠 心、 很 属 灵 ， 可 以 靠 自 己 硬 撑 （日 语 叫 \" 頑 張 る \" ） ， 但 这 一 切 都 只 是 一 件 戏 服。"
+    },
+    {
+      "source_record_id": "SRC-077",
+      "page": 2,
+      "source_text": "那 是 一 个 面 具 ， 而 神 一 眼 就 看 穿 了。"
+    },
+    {
+      "source_record_id": "SRC-078",
+      "page": 2,
+      "source_text": "\" 你 根 本 不 相 信 ， 而 且 连 让 我 帮 助 你 相 信 都 不 愿 意！"
+    },
+    {
+      "source_record_id": "SRC-079",
+      "page": 2,
+      "source_text": "\" 这 基 本 上 就 是 神 责 备 亚 哈 斯 的 话。"
+    },
+    {
+      "source_record_id": "SRC-080",
+      "page": 2,
+      "source_text": "13 \" 以 赛 亚 说 ： 大 卫 家 啊 ， 你 们 当 听！"
+    },
+    {
+      "source_record_id": "SRC-081",
+      "page": 2,
+      "source_text": "你 们 使 人 厌 烦 岂 算 小 事 ， 还 要 使 我 的 神 厌 烦 吗？"
+    },
+    {
+      "source_record_id": "SRC-082",
+      "page": 3,
+      "source_text": "神 说 ， 你 的 不 信 任、 你 的 骄 傲、 你 的 不 信 使 我 厌 烦。"
+    },
+    {
+      "source_record_id": "SRC-083",
+      "page": 3,
+      "source_text": "不 只 是 你 亚 哈 斯 ， 你 的 不 信 已 经 影 响 了 整 个 国 家 ， 也 就 是 神 所 说 的 \" 大 卫 家 \" 。"
+    },
+    {
+      "source_record_id": "SRC-084",
+      "page": 3,
+      "source_text": "你 看 ， 亚 哈 斯 后 来 不 理 会 神 的 警 告 ， 去 信 靠 亚 述 人。"
+    },
+    {
+      "source_record_id": "SRC-085",
+      "page": 3,
+      "source_text": "他 甚 至 亵 渎 神 的 殿 ， 从 殿 里 拿 出 金 银 去 讨 好 亚 述 人 ， 最 后 竟 然 在 神 自 己 的 殿 里 设 立 了 偶 像 的 祭 坛！"
+    },
+    {
+      "source_record_id": "SRC-086",
+      "page": 3,
+      "source_text": "所 以 ， 亚 哈 斯 对 神 应 许 的 回 应 是 不 信。"
+    },
+    {
+      "source_record_id": "SRC-087",
+      "page": 3,
+      "source_text": "他 真 正 信 靠 的 是 什 么 ， 从 他 的 行 动 就 很 清 楚 了 ， 而 不 是 从 他 那 些 听 起 来 很 属 灵 的 话。"
+    },
+    {
+      "source_record_id": "SRC-088",
+      "page": 3,
+      "source_text": "那 么 我 们 应 该 怎 样 回 应 呢？"
+    },
+    {
+      "source_record_id": "SRC-089",
+      "page": 3,
+      "source_text": "让 我 们 把 时 间 快 进 到 耶 稣 降 生 的 时 候。"
+    },
+    {
+      "source_record_id": "SRC-090",
+      "page": 3,
+      "source_text": "2. 约 瑟 的 回 应 ： 相 信"
+    },
+    {
+      "source_record_id": "SRC-091",
+      "page": 3,
+      "source_text": "【为 了 节 省 时 间 ， 用 日 语 读】"
+    },
+    {
+      "source_record_id": "SRC-092",
+      "page": 3,
+      "source_text": "马 太 福 音 1:18-25 ： \" 耶 稣 基 督 降 生 的 事 记 在 下 面 ： 他 母 亲 马 利 亚 已 经 许 配 了 约 瑟 ， 还 没 有 迎 娶 ， 马 利 亚 就 从 圣 灵 怀 了 孕。"
+    },
+    {
+      "source_record_id": "SRC-093",
+      "page": 3,
+      "source_text": "她 丈 夫 约 瑟 是 个 义 人 ， 不 愿 意 明 明 地 羞 辱 她 ， 想 要 暗 暗 地 把 她 休 了。"
+    },
+    {
+      "source_record_id": "SRC-094",
+      "page": 3,
+      "source_text": "正 思 念 这 事 的 时 候 ， 有 主 的 使 者 向 他 梦 中 显 现 ， 说 ： 大 卫 的 子 孙 约 瑟 ， 不 要 怕！"
+    },
+    {
+      "source_record_id": "SRC-095",
+      "page": 3,
+      "source_text": "只 管 娶 过 你 的 妻 子 马 利 亚 来 ， 因 她 所 怀 的 孕 是 从 圣 灵 来 的。"
+    },
+    {
+      "source_record_id": "SRC-096",
+      "page": 3,
+      "source_text": "她 将 要 生 一 个 儿 子 ， 你 要 给 他 起 名 叫 耶 稣 ， 因 他 要 将 自 己 的 百 姓 从 罪 恶 里 救 出 来。"
+    },
+    {
+      "source_record_id": "SRC-097",
+      "page": 3,
+      "source_text": "这 一 切 的 事 成 就 是 要 应 验 主 藉 先 知 所 说 的 话 ， 说 ： 必 有 童 女 怀 孕 生 子 ；"
+    },
+    {
+      "source_record_id": "SRC-098",
+      "page": 3,
+      "source_text": "人 要 称 他 的 名 为 以 马 内 利。"
+    },
+    {
+      "source_record_id": "SRC-099",
+      "page": 3,
+      "source_text": "（以 马 内 利 翻 出 来 就 是 神 与 我 们 同 在。"
+    },
+    {
+      "source_record_id": "SRC-100",
+      "page": 3,
+      "source_text": "） 约 瑟 醒 了 ， 起 来 ， 就 遵 着 主 使 者 的 吩 咐 把 妻 子 娶 过 来 ；"
+    },
+    {
+      "source_record_id": "SRC-101",
+      "page": 3,
+      "source_text": "只 是 没 有 和 她 同 房 ， 等 她 生 了 儿 子 ， 就 给 他 起 名 叫 耶 稣。"
+    },
+    {
+      "source_record_id": "SRC-102",
+      "page": 3,
+      "source_text": "\" 在 这 里 我 们 看 到 ， 刚 才 在 以 赛 亚 书 第 7 章 读 到 的 那 个 著 名 预 言 ， 在 耶 稣 基 督 降 生 时 应 验 了。"
+    },
+    {
+      "source_record_id": "SRC-103",
+      "page": 3,
+      "source_text": "耶 稣 就 是 那 位 由 童 女 马 利 亚 所 生 的。"
+    },
+    {
+      "source_record_id": "SRC-104",
+      "page": 3,
+      "source_text": "这 将 是 拯 救 的 兆 头 ， 不 只 是 一 个 国 家 的 拯 救 ， 而 是 整 个 世 界 的 拯 救。"
+    },
+    {
+      "source_record_id": "SRC-105",
+      "page": 3,
+      "source_text": "耶 稣 就 是 \" 神 与 我 们 同 在 \" 的 证 明。"
+    },
+    {
+      "source_record_id": "SRC-106",
+      "page": 3,
+      "source_text": "你 看 ， 在 亚 哈 斯 的 时 代 ， 神 给 了 他 们 一 个 关 于 一 个 孩 子 要 出 生 的 兆 头。"
+    },
+    {
+      "source_record_id": "SRC-107",
+      "page": 3,
+      "source_text": "那 时 很 可 能 也 有 某 种 应 验 ： 就 是 当 某 个 孩 子 长 到 一 定 年 纪 时 ， 犹 大 就 会 从 敌 人 手 中 被 拯 救 出 来。"
+    },
+    {
+      "source_record_id": "SRC-108",
+      "page": 3,
+      "source_text": "旧 约 的 预 言 常 常 有 我 们 所 说 的 \" 双 重 应 验 \" ： 在 当 时 有 一 个 应 验 ， 而 这 个 应 验 是 将 来 要 发 生 之 事 的 影 子 或 预 表。"
+    },
+    {
+      "source_record_id": "SRC-109",
+      "page": 3,
+      "source_text": "约 瑟 当 时 处 境 很 艰 难 ， 他 非 常 苦 恼。"
+    },
+    {
+      "source_record_id": "SRC-110",
+      "page": 3,
+      "source_text": "他 要 娶 的 女 子 马 利 亚 怀 孕 了 ， 而 他 知 道 自 己 不 是 孩 子 的 父 亲。"
+    },
+    {
+      "source_record_id": "SRC-111",
+      "page": 3,
+      "source_text": "他 的 盼 望 和 梦 想 好 像 都 破 碎 了。"
+    },
+    {
+      "source_record_id": "SRC-112",
+      "page": 3,
+      "source_text": "这 种 事 怎 么 会 发 生 在 他 身 上？"
+    },
+    {
+      "source_record_id": "SRC-113",
+      "page": 3,
+      "source_text": "正 如 神 对 亚 哈 斯 说 话 ， 神 也 藉 着 天 使 对 约 瑟 说 话 ， 告 诉 他 不 要 害 怕 ， 要 信 靠 神 的 计 划 ， 娶 马 利 亚 为 妻 ， 因 为 她 所 怀 的 孩 子 是 从 圣 灵 来 的 ， 不 是 从 别 的 男 人 来 的。"
+    },
+    {
+      "source_record_id": "SRC-114",
+      "page": 3,
+      "source_text": "这 真 是 难 以 相 信 的 事 ， 极 其 难 以 相 信。"
+    },
+    {
+      "source_record_id": "SRC-115",
+      "page": 3,
+      "source_text": "从 来 没 有 人 听 说 过 这 样 的 事。"
+    },
+    {
+      "source_record_id": "SRC-116",
+      "page": 3,
+      "source_text": "约 瑟 明 白 这 怎 么 可 能 吗？"
+    },
+    {
+      "source_record_id": "SRC-117",
+      "page": 3,
+      "source_text": "\" 好 的 ， 圣 灵 在 马 利 亚 身 上 做 了 一 件 事 ， 现 在 有 了 一 个 婴 孩 ， 嗯 ， 明 白 了 ， 很 合 理。"
+    },
+    {
+      "source_record_id": "SRC-118",
+      "page": 3,
+      "source_text": "\" 不 ， 他 怎 么 可 能 明 白！"
+    },
+    {
+      "source_record_id": "SRC-119",
+      "page": 3,
+      "source_text": "但 是 ， 虽 然 他 不 明 白 ， 他 还 是 选 择 了 相 信。"
+    },
+    {
+      "source_record_id": "SRC-120",
+      "page": 4,
+      "source_text": "我 们 知 道 他 选 择 了 相 信 ， 因 为 他 顺 服 了 神 ， 娶 了 马 利 亚 为 妻。"
+    },
+    {
+      "source_record_id": "SRC-121",
+      "page": 4,
+      "source_text": "这 可 不 是 一 个 小 小 的 信 心 之 举。"
+    },
+    {
+      "source_record_id": "SRC-122",
+      "page": 4,
+      "source_text": "在 当 时 的 犹 太 文 化 中 ， 娶 一 个 已 经 怀 孕 的 女 子 是 非 常 丢 脸 的 事。"
+    },
+    {
+      "source_record_id": "SRC-123",
+      "page": 4,
+      "source_text": "约 瑟 甘 愿 承 受 羞 辱 和 别 人 的 论 断 ， 因 为 他 相 信 神 的 应 许。"
+    },
+    {
+      "source_record_id": "SRC-124",
+      "page": 4,
+      "source_text": "他 相 信 以 马 内 利 ， \" 神 与 我 们 同 在 \" 。"
+    },
+    {
+      "source_record_id": "SRC-125",
+      "page": 4,
+      "source_text": "朋 友 们 ， 我 们 是 这 样 回 应 自 己 的 恐 惧 吗？"
+    },
+    {
+      "source_record_id": "SRC-126",
+      "page": 4,
+      "source_text": "当 我 们 面 对 看 起 来 不 可 能 的 难 处 ， 面 对 那 些 我 们 想 说 \" 神 不 可 能 解 决 这 件 事 \" 的 事 情 时 ， 我 们 是 这 样 回 应 的 吗？"
+    },
+    {
+      "source_record_id": "SRC-127",
+      "page": 4,
+      "source_text": "你 可 能 会 想 说 ： \" 哼 ， 如 果 我 也 像 约 瑟 一 样 ， 晚 上 有 天 使 在 异 象 中 向 我 显 现 ， 如 果 我 也 有 那 样 的 兆 头 ， 我 也 会 相 信！"
+    },
+    {
+      "source_record_id": "SRC-128",
+      "page": 4,
+      "source_text": "\" 对 此 ， 我 的 回 答 是 ： 我 们 已 经 得 到 了 最 大 的 兆 头 ， 一 个 约 瑟 没 有 的 兆 头 ： 十 字 架 和 复 活。"
+    },
+    {
+      "source_record_id": "SRC-129",
+      "page": 4,
+      "source_text": "这 就 带 我 们 来 到 第 三 点。"
+    },
+    {
+      "source_record_id": "SRC-130",
+      "page": 4,
+      "source_text": "3. 神 的 回 应 ： 恩 典"
+    },
+    {
+      "source_record_id": "SRC-131",
+      "page": 4,
+      "source_text": "你 看 ， 以 赛 亚 书 这 段 经 文 让 我 觉 得 很 有 意 思 的 是 ： 虽 然 亚 哈 斯 不 信 ， 虽 然 亚 哈 斯 很 邪 恶 ， 神 不 仅 仍 然 给 他 一 个 兆 头 ， 而 且 还 成 就 了 祂 的 应 许。"
+    },
+    {
+      "source_record_id": "SRC-132",
+      "page": 4,
+      "source_text": "这 合 理 吗？"
+    },
+    {
+      "source_record_id": "SRC-133",
+      "page": 4,
+      "source_text": "你 会 说 ： \" 等 一 下 ， 他 根 本 不 信 靠 神 ， 神 却 还 是 拯 救 了 他 们 的 国 家？"
+    },
+    {
+      "source_record_id": "SRC-134",
+      "page": 4,
+      "source_text": "\" 这 就 叫 恩 典。"
+    },
+    {
+      "source_record_id": "SRC-135",
+      "page": 4,
+      "source_text": "是 我 们 不 配 得 的 ， 不 是 靠 功 劳 得 来 的。"
+    },
+    {
+      "source_record_id": "SRC-136",
+      "page": 4,
+      "source_text": "即 使 我 们 不 与 神 同 在 ， 神 仍 向 我 们 显 明 祂 与 我 们 同 在。"
+    },
+    {
+      "source_record_id": "SRC-137",
+      "page": 4,
+      "source_text": "即 使 我 们 不 信 靠 祂 ， 神 仍 向 我 们 显 明 祂 爱 我 们。"
+    },
+    {
+      "source_record_id": "SRC-138",
+      "page": 4,
+      "source_text": "即 使 我 们 忘 记 祂、 假 装 属 灵、 信 靠 别 的 东 西 ， 神 仍 向 我 们 施 恩 典。"
+    },
+    {
+      "source_record_id": "SRC-139",
+      "page": 4,
+      "source_text": "即 使 我 们 失 信 ， 神 仍 是 信 实 的。"
+    },
+    {
+      "source_record_id": "SRC-140",
+      "page": 4,
+      "source_text": "这 就 是 圣 经 里 的 神 ， 这 也 正 是 圣 诞 节 的 意 义。"
+    },
+    {
+      "source_record_id": "SRC-141",
+      "page": 4,
+      "source_text": "神 亲 自 来 到 这 个 世 界。"
+    },
+    {
+      "source_record_id": "SRC-142",
+      "page": 4,
+      "source_text": "祂 证 明 了 自 己 不 是 一 位 遥 远 的 神。"
+    },
+    {
+      "source_record_id": "SRC-143",
+      "page": 4,
+      "source_text": "不 ， 祂 离 开 天 堂 ， 以 一 个 软 弱 无 助 的 婴 孩 的 样 式 降 临。"
+    },
+    {
+      "source_record_id": "SRC-144",
+      "page": 4,
+      "source_text": "那 就 是 耶 稣 基 督。"
+    },
+    {
+      "source_record_id": "SRC-145",
+      "page": 4,
+      "source_text": "正 如 我 们 刚 才 读 到 的 ， 祂 来 是 要 拯 救 祂 的 百 姓 脱 离 他 们 的 罪。"
+    },
+    {
+      "source_record_id": "SRC-146",
+      "page": 4,
+      "source_text": "尽 管 人 类 拒 绝 祂、 嘲 笑 祂、 向 祂 吐 唾 沫、 把 祂 钉 在 十 字 架 上。"
+    },
+    {
+      "source_record_id": "SRC-147",
+      "page": 4,
+      "source_text": "约 翰 福 音 1:10-11 ： \" 他 在 世 界 ， 世 界 也 是 藉 着 他 造 的 ， 世 界 却 不 认 识 他。"
+    },
+    {
+      "source_record_id": "SRC-148",
+      "page": 4,
+      "source_text": "他 到 自 己 的 地 方 来 ， 自 己 的 人 倒 不 接 待 他。"
+    },
+    {
+      "source_record_id": "SRC-149",
+      "page": 4,
+      "source_text": "\" 你 看 ， 人 们 都 在 寻 找 兆 头。"
+    },
+    {
+      "source_record_id": "SRC-150",
+      "page": 4,
+      "source_text": "神 真 的 存 在 吗？"
+    },
+    {
+      "source_record_id": "SRC-151",
+      "page": 4,
+      "source_text": "祂 真 的 与 我 同 在 吗？"
+    },
+    {
+      "source_record_id": "SRC-152",
+      "page": 4,
+      "source_text": "如 果 祂 在 星 空 中 写 下 \" 我 是 神 \" ， 或 者 差 天 使 来 ， 或 者 回 应 我 的 祷 告 ， 那 我 就 会 相 信。"
+    },
+    {
+      "source_record_id": "SRC-153",
+      "page": 4,
+      "source_text": "但 我 今 天 要 告 诉 你 ， 神 已 经 做 了 一 件 远 比 我 们 所 能 求 的 任 何 兆 头 更 伟 大 的 事。"
+    },
+    {
+      "source_record_id": "SRC-154",
+      "page": 4,
+      "source_text": "祂 亲 自 来 到 我 们 的 世 界 ， 为 你 舍 了 自 己 的 生 命 ， 并 且 从 死 里 复 活 ， 今 天 仍 然 活 着。"
+    },
+    {
+      "source_record_id": "SRC-155",
+      "page": 4,
+      "source_text": "\" 其 他 所 有 的 宗 教 ， 都 是 由 一 位 先 知 或 教 师 创 立 的 ， 他 们 来 告 诉 我 们 如 何 找 到 神。"
+    },
+    {
+      "source_record_id": "SRC-156",
+      "page": 4,
+      "source_text": "但 基 督 教 说 ： ' 不 ， 我 们 的 创 始 者 耶 稣 基 督 ， 就 是 来 寻 找 你 的 神。"
+    },
+    {
+      "source_record_id": "SRC-157",
+      "page": 4,
+      "source_text": "'\"—— 提 姆 · 凯 勒 我 很 喜 欢 马 太 福 音 的 一 点 是 ， 它 以 \" 神 与 我 们 同 在 \" 开 始 ， 也 以 \" 神 与 我 们 同 在 \" 结 束。"
+    },
+    {
+      "source_record_id": "SRC-158",
+      "page": 4,
+      "source_text": "在 马 太 福 音 第 1 章 ， 耶 稣 被 称 为 以 马 内 利 ， 是 神 真 实 存 在 并 与 我 们 同 在 的 活 证 据。"
+    },
+    {
+      "source_record_id": "SRC-159",
+      "page": 4,
+      "source_text": "马 太 在 第 28 章 结 束 他 的 福 音 书 时 ， 记 载 了 耶 稣 宣 告 的 这 些 话 ："
+    },
+    {
+      "source_record_id": "SRC-160",
+      "page": 5,
+      "source_text": "马 太 福 音 28:19-20 ： \" 所 以 ， 你 们 要 去 ， 使 万 民 作 我 的 门 徒 ， 奉 父、 子、 圣 灵 的 名 给 他 们 施 洗。"
+    },
+    {
+      "source_record_id": "SRC-161",
+      "page": 5,
+      "source_text": "凡 我 所 吩 咐 你 们 的 ， 都 教 训 他 们 遵 守 ， 我 就 常 与 你 们 同 在 ， 直 到 世 界 的 末 了。"
+    },
+    {
+      "source_record_id": "SRC-162",
+      "page": 5,
+      "source_text": "\" 我 就 常 与 你 们 同 在。"
+    },
+    {
+      "source_record_id": "SRC-163",
+      "page": 5,
+      "source_text": "神 从 始 至 终 都 与 我 们 同 在。"
+    },
+    {
+      "source_record_id": "SRC-164",
+      "page": 5,
+      "source_text": "如 果 你 记 得 神 与 我 们 同 在 ， 一 切 都 会 改 变。"
+    },
+    {
+      "source_record_id": "SRC-165",
+      "page": 5,
+      "source_text": "我 们 不 再 被 恐 惧 控 制 ， 而 能 在 盼 望 中 行 走。"
+    },
+    {
+      "source_record_id": "SRC-166",
+      "page": 5,
+      "source_text": "我 们 不 再 假 装 一 切 都 好 ， 而 能 拥 有 真 正 的 平 安。"
+    },
+    {
+      "source_record_id": "SRC-167",
+      "page": 5,
+      "source_text": "为 什 么？"
+    },
+    {
+      "source_record_id": "SRC-168",
+      "page": 5,
+      "source_text": "因 为 我 们 知 道 ： 如 果 神 亲 自 为 我 走 上 十 字 架 ， 那 祂 现 在 怎 么 会 在 这 里 撇 下 我 呢？"
+    },
+    {
+      "source_record_id": "SRC-169",
+      "page": 5,
+      "source_text": "如 果 耶 稣 从 死 里 复 活 了 ， 还 有 什 么 事 对 祂 来 说 太 难 吗？"
+    },
+    {
+      "source_record_id": "SRC-170",
+      "page": 5,
+      "source_text": "绝 对 没 有。"
+    },
+    {
+      "source_record_id": "SRC-171",
+      "page": 5,
+      "source_text": "如 果 你 从 来 没 有 把 信 心 放 在 耶 稣 基 督 身 上 ， 我 鼓 励 你 今 天 就 这 样 做。"
+    },
+    {
+      "source_record_id": "SRC-172",
+      "page": 5,
+      "source_text": "这 份 平 安、 这 份 喜 乐、 这 份 盼 望 ， 只 有 当 你 选 择 接 受 祂 的 恩 典 ， 并 且 说 \" 我 不 再 仰 望 别 的 东 西 ， 而 是 仰 望 你 ， 神 \" 的 时 候 才 会 临 到。"
+    },
+    {
+      "source_record_id": "SRC-173",
+      "page": 5,
+      "source_text": "我 要 相 信 你 ， 用 我 的 一 生 顺 服 你。"
+    },
+    {
+      "source_record_id": "SRC-174",
+      "page": 5,
+      "source_text": "你 就 会 经 历 这 句 话 的 真 实 ： 约 翰 福 音 1:12 ： \" 凡 接 待 他 的 ， 就 是 信 他 名 的 人 ， 他 就 赐 他 们 权 柄 ， 作 神 的 儿 女。"
+    },
+    {
+      "source_record_id": "SRC-175",
+      "page": 5,
+      "source_text": "\" 这 个 故 事 我 以 前 讲 过 ， 但 我 清 楚 地 记 得 ， 我 的 一 个 儿 子 非 常 害 怕 走 路 去 新 学 校。"
+    },
+    {
+      "source_record_id": "SRC-176",
+      "page": 5,
+      "source_text": "他 害 怕 别 人 会 怎 么 想 ， 害 怕 未 知 的 一 切。"
+    },
+    {
+      "source_record_id": "SRC-177",
+      "page": 5,
+      "source_text": "这 件 新 的、 可 怕 的 事 怎 么 可 能 是 好 事 呢？"
+    },
+    {
+      "source_record_id": "SRC-178",
+      "page": 5,
+      "source_text": "但 当 他 看 着 我 ， 握 住 我 的 手 时 ， 他 突 然 就 有 了 往 前 走 的 勇 气。"
+    },
+    {
+      "source_record_id": "SRC-179",
+      "page": 5,
+      "source_text": "他 有 了 平 安 去 面 对 他 的 恐 惧。"
+    },
+    {
+      "source_record_id": "SRC-180",
+      "page": 5,
+      "source_text": "神 向 你 伸 出 祂 的 手。"
+    },
+    {
+      "source_record_id": "SRC-181",
+      "page": 5,
+      "source_text": "你 愿 意 握 住 吗？"
+    },
+    {
+      "source_record_id": "SRC-182",
+      "page": 5,
+      "source_text": "让 我 们 一 起 向 与 我 们 同 在 的 神 祷 告。"
+    }
+  ]
+}

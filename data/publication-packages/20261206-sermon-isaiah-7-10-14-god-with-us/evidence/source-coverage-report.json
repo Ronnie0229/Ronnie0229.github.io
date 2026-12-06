@@ -1,0 +1,2365 @@
+{
+  "schema_version": "sermon-source-coverage/v1",
+  "status": "PASS",
+  "verifier": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/scripts/verify_sermon_source_coverage.py",
+    "sha256": "23734ad5141565469b7024741835ae36db268a5073e8c28e69c9d6f4ee21f26e"
+  },
+  "source_pdf": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/原始资料/sermon/20261206-sermon-isaiah-7-10-14-god-with-us/Isaiah 7_10-14 God With Us Chinese.pdf",
+    "sha256": "4daa04786851448aead4c7e4d019b6ff7c752b5a6df53d2dec2c426ad8c53c20",
+    "bytes": 651827
+  },
+  "source_extraction": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261206-sermon-isaiah-7-10-14-god-with-us/source/source-extraction.txt",
+    "sha256": "300d2b28231a628f0a0c4947f7e573c60da128e8c8d458fc9545a79be54e1a74",
+    "bytes": 16770
+  },
+  "source_inventory": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261206-sermon-isaiah-7-10-14-god-with-us/source-coverage/attempt-09/source-inventory.json",
+    "sha256": "15cee11b7cb67cc6fb6563a74168c1b1f5bc78cb52b4867676346bc56d789e0c",
+    "inventory_sha256": "4424fa0738607adba6b7237408d347c952a46e63861ea6ec5bfd76bde421d765",
+    "record_count": 182
+  },
+  "candidate": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261206-sermon-isaiah-7-10-14-god-with-us/candidate/20261206_以赛亚书7章10节到14节_神与我们同在_Patrick_中文.txt",
+    "sha256": "812f1bb0cb266eeaf202ff5fdbfb1dffff9d450bb063a091c895da4c1b6489e6",
+    "bytes": 13014
+  },
+  "scripture_gate": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261206-sermon-isaiah-7-10-14-god-with-us/scripture-bible-gate.json",
+    "sha256": "21701572b909473b09cb101cbabe8c58baad2220e595b39868b6d973fb346187",
+    "direct_quote_count": 11,
+    "quote_checks": {
+      "O01": {
+        "candidate_offset": 127,
+        "quote_sha256": "26e9bb6f62b15d33d996419bd5c361adac2fac16bb45bfcd345fc694daeb5f4a"
+      },
+      "O02": {
+        "candidate_offset": 174,
+        "quote_sha256": "ab447d03aa963d2d05236478403307b39c818e7a6ed1de3688265825f01e01c6"
+      },
+      "O03": {
+        "candidate_offset": 311,
+        "quote_sha256": "7df690b2ce7dab8b071c91ca3eefbbc69ec21d1ddc520b0b7643a5f57e3b3922"
+      },
+      "O04": {
+        "candidate_offset": 653,
+        "quote_sha256": "12f0ac16373f7d4f776a48f0b346daca64d4659f39dd91a9a4fcf558b3681799"
+      },
+      "O05": {
+        "candidate_offset": 1038,
+        "quote_sha256": "b5fd016213c0127a45ad9624b2c5a5dc33e99bc56feaffb33614747d18bf9fd6"
+      },
+      "O06": {
+        "candidate_offset": 1358,
+        "quote_sha256": "0cb8fe3c869872a0521f7b1b17c175a5ace2da466bb48a8a683bd8a322d48685"
+      },
+      "O07": {
+        "candidate_offset": 1555,
+        "quote_sha256": "e517d42028c874fd0a801c9c05cface218d0d2ee991fb12924160b6ac14f2bd7"
+      },
+      "O08": {
+        "candidate_offset": 1802,
+        "quote_sha256": "88087c8321921ecde2a718cb6a5a524ad1fe0678623595c7fb90d6bca4f1ee50"
+      },
+      "O09": {
+        "candidate_offset": 3040,
+        "quote_sha256": "b624b22c72371dc2f2fcc794d152166cfe0b0718e61bd44e194041bd1c742fd6"
+      },
+      "O10": {
+        "candidate_offset": 3362,
+        "quote_sha256": "851e903a3d28a422bb22d01c81c78d2c641e0b984a3e81ab77746a326f99c9a3"
+      },
+      "O11": {
+        "candidate_offset": 3661,
+        "quote_sha256": "bfc52296b447cda086d07df65344428b562cbcf36b89032d5c04e05b3db45d03"
+      }
+    }
+  },
+  "scripture_mappings": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261206-sermon-isaiah-7-10-14-god-with-us/scripture-mappings.json",
+    "sha256": "f490b6f8eaae1f3371c18e785a542ce79dbe30167876f0ae043e77cb809937e7",
+    "mapped_source_record_count": 31,
+    "mapped_occurrence_count": 11
+  },
+  "transformations": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261206-sermon-isaiah-7-10-14-god-with-us/source-transformations.json",
+    "sha256": "c8f2b431bce4e1ce0f371d053d288da68783a404dcb295ffe23133afa1f46b6c"
+  },
+  "source_record_count": 182,
+  "exact_record_count": 148,
+  "transformed_record_count": 3,
+  "scripture_mapped_record_count": 31,
+  "unaccounted_record_count": 0,
+  "unused_transformation_count": 0,
+  "order_deviation_count": 0,
+  "accounted_record_count": 182,
+  "exact_records": [
+    {
+      "source_record_id": "SRC-001",
+      "page": 1,
+      "source_text": "神 与 我 们 同 在 大 家 早 上 好。",
+      "source_normalized_sha256": "23a580f9c2075d5cb1102d404057e8386f11e630c4fcc5227ef95f8789af14b1",
+      "candidate_offset": 15
+    },
+    {
+      "source_record_id": "SRC-002",
+      "page": 1,
+      "source_text": "今 天 我 们 开 始 一 个 圣 诞 讲 道 系 列 ， 题 目 是 \" 预 言 中 的 圣 诞 \" ， 因 为 今 年 我 们 要 从 旧 约 来 看 圣 诞。",
+      "source_normalized_sha256": "09f18bae6d7e4d26bcad8c8f7d25f317487047c2cc2ea14f537d61798be245ad",
+      "candidate_offset": 26
+    },
+    {
+      "source_record_id": "SRC-003",
+      "page": 1,
+      "source_text": "你 可 能 会 想 ： \" 等 一 下 ， 旧 约 里 哪 里 有 圣 诞？",
+      "source_normalized_sha256": "922fc0b19438b011bf4d77bd9ef84f9cf9bd81849f1736ff5ac61a9c8deda5e7",
+      "candidate_offset": 63
+    },
+    {
+      "source_record_id": "SRC-004",
+      "page": 1,
+      "source_text": "\" 圣 诞 是 关 于 弥 赛 亚 耶 稣 的 降 生。",
+      "source_normalized_sha256": "2d210f5dc419c5d23e63c54f38678bf6f9513f3eabe0f88c1bdbf082b25392e1",
+      "candidate_offset": 79
+    },
+    {
+      "source_record_id": "SRC-005",
+      "page": 1,
+      "source_text": "事 实 上 ， 整 本 圣 经 都 指 向 耶 稣 ， 连 耶 稣 自 己 也 知 道 这 一 点。",
+      "source_normalized_sha256": "4bdcf03866146c93ef616fd9e72484b3942f6c65f8e1deb37843ff6bba51bbaa",
+      "candidate_offset": 92
+    },
+    {
+      "source_record_id": "SRC-007",
+      "page": 1,
+      "source_text": "\" 再 看 约 翰 福 音 第 5 章。",
+      "source_normalized_sha256": "b10f88cb21c8a30557a86c927717946f9b672206d1e2951ff6382d220c9da30f",
+      "candidate_offset": 156
+    },
+    {
+      "source_record_id": "SRC-010",
+      "page": 1,
+      "source_text": "\" 你 看 ， 圣 经 这 本 书 不 是 一 本 普 通 的 书。",
+      "source_normalized_sha256": "72120001a25b680ecdd0410c5f00f6afed256bc21f204a70968455bcbdfe26cd",
+      "candidate_offset": 200
+    },
+    {
+      "source_record_id": "SRC-011",
+      "page": 1,
+      "source_text": "是 神 亲 自 默 示 了 这 些 话 语 ， 好 让 我 们 认 识 祂。",
+      "source_normalized_sha256": "0bac4bfd399f9399ee3b6115c25eee04cc4d56fb1f2dff7c3e0b48fc6af49c40",
+      "candidate_offset": 215
+    },
+    {
+      "source_record_id": "SRC-012",
+      "page": 1,
+      "source_text": "所 以 在 这 个 系 列 中 ， 我 们 要 看 旧 约 中 三 个 著 名 的 预 言 ， 这 些 预 言 都 在 圣 诞 时 应 验 在 耶 稣 基 督 身 上。",
+      "source_normalized_sha256": "cd9a5b96ac43ce305da1235476d66793f0ef74faf2b672346d7c81c3cd27e6bc",
+      "candidate_offset": 233
+    },
+    {
+      "source_record_id": "SRC-014",
+      "page": 1,
+      "source_text": "我 们 一 起 来 读。",
+      "source_normalized_sha256": "3dc7df95aaea7423cc2272a8438292449020095ba53759078af812f54362d9aa",
+      "candidate_offset": 292
+    },
+    {
+      "source_record_id": "SRC-021",
+      "page": 1,
+      "source_text": "\" 在 这 段 经 文 中 ， 我 们 看 到 一 个 伟 大 的 应 许 ， 就 是 那 位 要 来 的 ， 名 叫 以 马 内 利。",
+      "source_normalized_sha256": "4d7e7ae039bfa89d600ab3eab958edbfa2d086f0f17597574fde1879306ec06f",
+      "candidate_offset": 421
+    },
+    {
+      "source_record_id": "SRC-023",
+      "page": 1,
+      "source_text": "\" 以 马 内 利 \" 的 意 思 是 \" 神 与 我 们 同 在 \" 。",
+      "source_normalized_sha256": "5e5798a9d228abaf4edd213dc4f21f13b371a93441bfc2dd8cfd68eca622a334",
+      "candidate_offset": 467
+    },
+    {
+      "source_record_id": "SRC-024",
+      "page": 1,
+      "source_text": "前 半 部 分 \" 以 马 努 \" 是 \" 与 我 们 同 在 \" ， \" 伊 勒 \" 是 \" 神 \" ， 所 以 就 是 \" 与 我 们 同 在 的 神 \" 。",
+      "source_normalized_sha256": "9610d78ddfa29a3f16d65de811d21ab5c2ac4fa6850423cbea8b1f77f8f24c7f",
+      "candidate_offset": 481
+    },
+    {
+      "source_record_id": "SRC-025",
+      "page": 1,
+      "source_text": "这 个 预 言 出 现 在 一 个 很 特 别 的 时 间 和 地 点。",
+      "source_normalized_sha256": "fbace642df5c46c97469f7bcff75b6ddab56d1e2819c88aa44a3be5f1d4fbb72",
+      "candidate_offset": 509
+    },
+    {
+      "source_record_id": "SRC-026",
+      "page": 1,
+      "source_text": "背 景 是 这 样 的 ： 大 约 在 公 元 前 734 年 ， 亚 哈 斯 王 统 治 着 犹 大 国 ， 因 为 那 时 以 色 列 国 已 经 分 裂 成 两 个 国 家 好 几 百 年 了。",
+      "source_normalized_sha256": "99b97374583764c5531a26e570a6721fe9b17f143f2ea42a51638fde29b4d0b3",
+      "candidate_offset": 527
+    },
+    {
+      "source_record_id": "SRC-027",
+      "page": 1,
+      "source_text": "亚 哈 斯 是 一 个 邪 恶 的 王。",
+      "source_normalized_sha256": "1853bb6c3e5ac4fc2ba9a0989e4f236c6a2924a7e9a1ec63dd879e907e292426",
+      "candidate_offset": 575
+    },
+    {
+      "source_record_id": "SRC-028",
+      "page": 1,
+      "source_text": "他 甚 至 把 自 己 的 儿 子 献 给 偶 像 ， 敬 拜 摩 洛。",
+      "source_normalized_sha256": "f5b942ec998e826b3db97dd7a3b23f977d426ecd8b4781ad57388a524edef624",
+      "candidate_offset": 585
+    },
+    {
+      "source_record_id": "SRC-029",
+      "page": 1,
+      "source_text": "亚 哈 斯 得 到 消 息 ， 北 方 的 以 色 列 各 支 派 ， 也 称 为 \" 以 法 莲 \" ， 已 经 和 亚 兰 （叙 利 亚） 结 盟 ， 要 来 攻 打 他 们。",
+      "source_normalized_sha256": "7d326e796d19d518d08459b3141fd0983be2feb257471ed28add5a8c21ef266a",
+      "candidate_offset": 602
+    },
+    {
+      "source_record_id": "SRC-032",
+      "page": 1,
+      "source_text": "\" 他 们 非 常 害 怕。",
+      "source_normalized_sha256": "d19d9b811bb787d29ab3fe00d76dcaff324bf57119012edac61cde17dee50694",
+      "candidate_offset": 695
+    },
+    {
+      "source_record_id": "SRC-033",
+      "page": 1,
+      "source_text": "他 们 在 想 ： \" 神 会 拯 救 我 们 吗？",
+      "source_normalized_sha256": "42c1a6a041922d63c8a4091ce7d8b7839a635ea214da9acdb968dba98aa31149",
+      "candidate_offset": 701
+    },
+    {
+      "source_record_id": "SRC-034",
+      "page": 1,
+      "source_text": "\" 这 也 是 全 人 类 都 面 对 的 问 题。",
+      "source_normalized_sha256": "ac6a1cd84723724cf951ab17c84f3e390b83d7df1b4f4c6e21c3566ed7f5ae87",
+      "candidate_offset": 712
+    },
+    {
+      "source_record_id": "SRC-035",
+      "page": 1,
+      "source_text": "我 们 感 到 害 怕 ， 感 到 孤 单 ， 感 到 困 惑 ， 我 们 会 问 ： 神 真 的 与 我 们 同 在 吗？",
+      "source_normalized_sha256": "e617618b87e7d69b1183da48cc322cc0b2d6fbe3c3542ec7bca54b6a3a5978fe",
+      "candidate_offset": 724
+    },
+    {
+      "source_record_id": "SRC-036",
+      "page": 1,
+      "source_text": "神 真 的 存 在 吗？",
+      "source_normalized_sha256": "defeb27461dc945a33a243c3b4b1c451d5c7a92ee924aa15dd5341dec9bb0399",
+      "candidate_offset": 751
+    },
+    {
+      "source_record_id": "SRC-037",
+      "page": 1,
+      "source_text": "这 个 世 界 有 这 么 多 邪 恶 ， 有 战 争 和 苦 难 ， 神 怎 么 可 能 与 我 们 同 在？",
+      "source_normalized_sha256": "f96bcd7d7636ec53f249aeee5a8e12f3eb4a1e5821aa3caeaba2e7475b2f9821",
+      "candidate_offset": 757
+    },
+    {
+      "source_record_id": "SRC-038",
+      "page": 1,
+      "source_text": "当 我 正 经 历 抑 郁、 焦 虑、 不 公 义 的 时 候 ， 神 怎 么 可 能 与 我 同 在？",
+      "source_normalized_sha256": "ec0bf4d29e2303059a66f0d6dbaed0f38624b1dd1d4c77e4530d27313cb85a95",
+      "candidate_offset": 783
+    },
+    {
+      "source_record_id": "SRC-039",
+      "page": 1,
+      "source_text": "\" 神 啊 ， 你 真 的 在 吗？",
+      "source_normalized_sha256": "3b3192433ce56f584d3445eb4d4843202543f4cd057303b727f93f473f2624f5",
+      "candidate_offset": 807
+    },
+    {
+      "source_record_id": "SRC-040",
+      "page": 1,
+      "source_text": "\" 这 是 人 类 几 千 年 来 一 直 在 问 的 问 题 ， 而 这 个 问 题 最 深 刻 的 答 案 ， 就 在 圣 诞 节。",
+      "source_normalized_sha256": "f3aec712ebcdecfe4e7cb4c4bfc2c2393ca56baefc446fcf55a634556c0e7a6c",
+      "candidate_offset": 814
+    },
+    {
+      "source_record_id": "SRC-041",
+      "page": 2,
+      "source_text": "神 在 圣 经 中 宣 告 ， 祂 与 我 们 同 在 ， 祂 是 我 们 的 救 主。",
+      "source_normalized_sha256": "31fcf6edd6dc4018648cb8d213861435629761566ae1369c982918b38ae816b1",
+      "candidate_offset": 845
+    },
+    {
+      "source_record_id": "SRC-042",
+      "page": 2,
+      "source_text": "问 题 是 ： 我 们 要 怎 样 回 应？",
+      "source_normalized_sha256": "06859238f01ac12fed3f6864853b510294a56b40a956a0c60acec2ce690ad03e",
+      "candidate_offset": 865
+    },
+    {
+      "source_record_id": "SRC-043",
+      "page": 2,
+      "source_text": "我 们 是 相 信 祂 的 话 ， 还 是 忽 视 祂 的 话？",
+      "source_normalized_sha256": "8d8ec0bd8130c9d9f306c3b9693725ead352d9aad4df734b6f6c04011fd0beaa",
+      "candidate_offset": 875
+    },
+    {
+      "source_record_id": "SRC-044",
+      "page": 2,
+      "source_text": "今 天 我 们 来 看 三 种 回 应 ：",
+      "source_normalized_sha256": "e0876ecb439ebcb7b6f5620405071c4e43132415ce92397340b60f0fba6c4a24",
+      "candidate_offset": 890
+    },
+    {
+      "source_record_id": "SRC-045",
+      "page": 2,
+      "source_text": "1. 亚 哈 斯 的 回 应 ： 不 信",
+      "source_normalized_sha256": "4d434785ab0cc34729d65e2ef96edcb0c8a53d0bf13bd919959b3a2ab475dc05",
+      "candidate_offset": 900
+    },
+    {
+      "source_record_id": "SRC-046",
+      "page": 2,
+      "source_text": "2. 约 瑟 的 回 应 ： 相 信",
+      "source_normalized_sha256": "3d9a6cb2c59796f7e453fabe793219734eceb3e5bdd53e35b2abc7e0dcd1abce",
+      "candidate_offset": 908
+    },
+    {
+      "source_record_id": "SRC-047",
+      "page": 2,
+      "source_text": "3. 神 的 回 应 ： 恩 典",
+      "source_normalized_sha256": "48937b88dcf9d68e0545d1ebe830f02e2cbc2354d46aeb7c4fcfa6f9aebe3d42",
+      "candidate_offset": 915
+    },
+    {
+      "source_record_id": "SRC-048",
+      "page": 2,
+      "source_text": "我 们 怎 样 回 应 \" 以 马 内 利 ， 神 与 我 们 同 在 \" 这 个 应 许 ， 会 影 响 我 们 现 在 的 盼 望 和 喜 乐。",
+      "source_normalized_sha256": "186c89d709767a9c65c8a0a07e73bebd3b14749f9206c56fdcdc31b784d7482d",
+      "candidate_offset": 921
+    },
+    {
+      "source_record_id": "SRC-049",
+      "page": 2,
+      "source_text": "虽 然 亚 哈 斯 是 一 个 邪 恶 的 王 ， 但 我 们 在 第 3 到 9 节 看 到 ， 神 差 遣 先 知 以 赛 亚 去 见 他 ， 告 诉 他 不 要 害 怕 ： 神 要 拯 救 犹 大 ， 他 们 所 惧 怕 的 灾 祸 不 会 发 生。",
+      "source_normalized_sha256": "2eec0c0eb0ce5675a48a8d9078796901a613054046b460ea62de18f2b57fa92c",
+      "candidate_offset": 954
+    },
+    {
+      "source_record_id": "SRC-051",
+      "page": 2,
+      "source_text": "\" 神 不 仅 给 他 拯 救 的 应 许 ， 还 邀 请 亚 哈 斯 求 一 个 兆 头 ， 帮 助 他 信 靠 神 这 个 奇 妙 的 应 许。",
+      "source_normalized_sha256": "4a8faf295e6cbca1367eb59f6d785312a6d1655d96cad012df298f077e78663b",
+      "candidate_offset": 1073
+    },
+    {
+      "source_record_id": "SRC-052",
+      "page": 2,
+      "source_text": "你 看 ， 神 知 道 我 们 的 信 心 很 软 弱。",
+      "source_normalized_sha256": "a519b4d3e9807affc6866d33021834da9886b2291967cffd5e2a2d8f4b330890",
+      "candidate_offset": 1107
+    },
+    {
+      "source_record_id": "SRC-053",
+      "page": 2,
+      "source_text": "祂 知 道 要 相 信 一 整 支 联 军 被 消 灭 这 样 惊 人 的 事 ， 是 很 难 的。",
+      "source_normalized_sha256": "8e1d03753b44cf8446ef96fe6be5621b290d7a58f80dae842f4a7c01fda2d50f",
+      "candidate_offset": 1120
+    },
+    {
+      "source_record_id": "SRC-054",
+      "page": 2,
+      "source_text": "\" 不 可 能 ， 怎 么 会 发 生 这 种 事。",
+      "source_normalized_sha256": "f4c4ab777ff97d8016e5cb2961fffc4548fc1eb27176edff255db350eb443907",
+      "candidate_offset": 1144
+    },
+    {
+      "source_record_id": "SRC-055",
+      "page": 2,
+      "source_text": "\" 在 你 的 生 活 中 ， 有 没 有 什 么 事 情 是 你 对 神 说 \" 这 根 本 不 可 能 \" 的？",
+      "source_normalized_sha256": "d9de0ec3f35022a2c43768b4ee269078761bbbd0ac7cb0b1f99e1028b392c190",
+      "candidate_offset": 1155
+    },
+    {
+      "source_record_id": "SRC-056",
+      "page": 2,
+      "source_text": "那 个 人 不 可 能 改 变。",
+      "source_normalized_sha256": "5f81a9301cc99bb1092e6d50955bba91960414b393a90f35033443cf9f1b61d9",
+      "candidate_offset": 1180
+    },
+    {
+      "source_record_id": "SRC-057",
+      "page": 2,
+      "source_text": "我 不 可 能 胜 过 这 件 事。",
+      "source_normalized_sha256": "b208429f46e5451afe23fd74ee11ea8df8cc4b9ed6dd409043c134f190017054",
+      "candidate_offset": 1188
+    },
+    {
+      "source_record_id": "SRC-058",
+      "page": 2,
+      "source_text": "神 啊 ， 我 看 不 出 你 怎 么 能 带 我 走 过 这 一 切。",
+      "source_normalized_sha256": "5d8b71fb934612d8274202c7644fd05c8e7c234591abc06ff1267d1fbc44b89e",
+      "candidate_offset": 1197
+    },
+    {
+      "source_record_id": "SRC-059",
+      "page": 2,
+      "source_text": "亚 哈 斯 就 处 在 这 样 的 境 地。",
+      "source_normalized_sha256": "4af2a3fe58c87e1c9467ef67542945b76b677ef8fad889024a4b61b2009913c6",
+      "candidate_offset": 1214
+    },
+    {
+      "source_record_id": "SRC-060",
+      "page": 2,
+      "source_text": "所 以 神 就 像 在 圣 经 中 常 常 做 的 那 样 ， 提 出 用 一 个 兆 头 来 坚 固 他 的 信 心。",
+      "source_normalized_sha256": "dcea8ce49386cb34f3f919e6f784bf7acb7ea8fa8050cc54ac90df55f3b32cd0",
+      "candidate_offset": 1225
+    },
+    {
+      "source_record_id": "SRC-061",
+      "page": 2,
+      "source_text": "神 对 摩 西 这 样 做 过 ， 把 杖 变 成 蛇。",
+      "source_normalized_sha256": "d0590159235afd44eae06445d2af54ca0b9f4596bdaa6897f80a68db4001c3a5",
+      "candidate_offset": 1254
+    },
+    {
+      "source_record_id": "SRC-062",
+      "page": 2,
+      "source_text": "神 对 基 甸 这 样 做 过 ， 用 湿 了 的 羊 毛。",
+      "source_normalized_sha256": "b038c6ad5fd592c3f63c95bbe3e786ed711b65ed87bf335cdc8a2f50fd18429f",
+      "candidate_offset": 1267
+    },
+    {
+      "source_record_id": "SRC-063",
+      "page": 2,
+      "source_text": "神 俯 就 我 们 的 程 度 ， 帮 助 我 们 学 习 凭 信 心 而 行 ， 就 像 一 个 孩 子 学 骑 自 行 车 时 ， 父 亲 主 动 帮 他 扶 稳 座 椅 一 样。",
+      "source_normalized_sha256": "9778f36f3f3d8af7b2c4e0132aa81f8cbcc793909bbfa0ea3284599606c8b6fa",
+      "candidate_offset": 1281
+    },
+    {
+      "source_record_id": "SRC-064",
+      "page": 2,
+      "source_text": "但 亚 哈 斯 是 怎 样 回 应 的 呢？",
+      "source_normalized_sha256": "6593a1608e1750b9ceea3a034ebb265acb13789ed5e0e685637caddb29beb78b",
+      "candidate_offset": 1324
+    },
+    {
+      "source_record_id": "SRC-065",
+      "page": 2,
+      "source_text": "乍 看 之 下 好 像 很 属 灵 ， 对 吧？",
+      "source_normalized_sha256": "025ea411c670685cc1d0d08d7b182328c7c1f07dfcc304cfc7cbbe0f7f9c23c7",
+      "candidate_offset": 1335
+    },
+    {
+      "source_record_id": "SRC-066",
+      "page": 2,
+      "source_text": "我 们 再 看 第 12 节。",
+      "source_normalized_sha256": "7360a4b1425500f6b42f3895b114231af9d5c72ad2d61b3bcc613da687474cac",
+      "candidate_offset": 1346
+    },
+    {
+      "source_record_id": "SRC-069",
+      "page": 2,
+      "source_text": "\" 亚 哈 斯 忽 视 了 神 的 邀 请。",
+      "source_normalized_sha256": "f3e96964aa7e0738620a99b2623db003a76c9af6835a6d36cc535f79a81050b7",
+      "candidate_offset": 1372
+    },
+    {
+      "source_record_id": "SRC-070",
+      "page": 2,
+      "source_text": "\" 神 啊 ， 我 怎 么 敢 向 你 求 这 个 呢。",
+      "source_normalized_sha256": "9975d12feb14b935cc322d38e79f58dffd215f5e63450c15e5eee415e052e306",
+      "candidate_offset": 1382
+    },
+    {
+      "source_record_id": "SRC-071",
+      "page": 2,
+      "source_text": "\" 其 实 他 真 正 的 意 思 是 ： 我 不 需 要。",
+      "source_normalized_sha256": "ab7d90a7ffe0a5ee8cf2b54760085a608a143921e7a49ce09d968dfa7b851de8",
+      "candidate_offset": 1394
+    },
+    {
+      "source_record_id": "SRC-072",
+      "page": 2,
+      "source_text": "神 啊 ， 我 不 需 要 你 的 帮 助。",
+      "source_normalized_sha256": "94811eea995a8c2823c0aeb0b84bd456746858a9c89c9c4e3e4cc5d46f71d8b6",
+      "candidate_offset": 1407
+    },
+    {
+      "source_record_id": "SRC-073",
+      "page": 2,
+      "source_text": "他 用 宗 教 的 属 灵 外 表 ， 掩 饰 了 他 对 神 和 神 应 许 的 不 信。",
+      "source_normalized_sha256": "15a60d9a0c0de519e3b16fc3704e1c71d2d76fab677e39a4498b9b9284206aca",
+      "candidate_offset": 1417
+    },
+    {
+      "source_record_id": "SRC-074",
+      "page": 2,
+      "source_text": "我 们 也 常 常 这 样。",
+      "source_normalized_sha256": "b3c473ab6c6f7bdb17764cc30e58586047e8a9f0606c481eb481434c983b5cc0",
+      "candidate_offset": 1439
+    },
+    {
+      "source_record_id": "SRC-075",
+      "page": 2,
+      "source_text": "我 们 不 承 认 自 己 很 难 相 信 神 ， 反 而 装 作 很 坚 强。",
+      "source_normalized_sha256": "fd21528b7b4126271929d455272fea58bb8ecb922c77782e391e02ecd2fe7a31",
+      "candidate_offset": 1446
+    },
+    {
+      "source_record_id": "SRC-076",
+      "page": 2,
+      "source_text": "我 们 装 作 自 己 很 好、 很 忠 心、 很 属 灵 ， 可 以 靠 自 己 硬 撑 （日 语 叫 \" 頑 張 る \" ） ， 但 这 一 切 都 只 是 一 件 戏 服。",
+      "source_normalized_sha256": "97b96d8780fea776fa1c2fa3d431fb5170ed7f704af4671021bf76b322d9df6c",
+      "candidate_offset": 1465
+    },
+    {
+      "source_record_id": "SRC-077",
+      "page": 2,
+      "source_text": "那 是 一 个 面 具 ， 而 神 一 眼 就 看 穿 了。",
+      "source_normalized_sha256": "796807b6911965d36787409ff98023b884f67c254e7f94d41ac5a3c59d80b238",
+      "candidate_offset": 1503
+    },
+    {
+      "source_record_id": "SRC-078",
+      "page": 2,
+      "source_text": "\" 你 根 本 不 相 信 ， 而 且 连 让 我 帮 助 你 相 信 都 不 愿 意！",
+      "source_normalized_sha256": "5aa412dfcd8204cf5683fbd9209b868216d8726cdb2b0d39165373996236a051",
+      "candidate_offset": 1517
+    },
+    {
+      "source_record_id": "SRC-079",
+      "page": 2,
+      "source_text": "\" 这 基 本 上 就 是 神 责 备 亚 哈 斯 的 话。",
+      "source_normalized_sha256": "3304d528adb2d25505fbac20149a17d465c2575c8f6866ef7763541cf2872459",
+      "candidate_offset": 1537
+    },
+    {
+      "source_record_id": "SRC-082",
+      "page": 3,
+      "source_text": "神 说 ， 你 的 不 信 任、 你 的 骄 傲、 你 的 不 信 使 我 厌 烦。",
+      "source_normalized_sha256": "8e16ce392dcd172e3118fced2d9bce277141f31d45be40d12e80fa061d7d1687",
+      "candidate_offset": 1586
+    },
+    {
+      "source_record_id": "SRC-083",
+      "page": 3,
+      "source_text": "不 只 是 你 亚 哈 斯 ， 你 的 不 信 已 经 影 响 了 整 个 国 家 ， 也 就 是 神 所 说 的 \" 大 卫 家 \" 。",
+      "source_normalized_sha256": "9f672900aeb66fea0eaa5b635e173568d0acd43f0c9711c1eba4a42f183b98c8",
+      "candidate_offset": 1605
+    },
+    {
+      "source_record_id": "SRC-084",
+      "page": 3,
+      "source_text": "你 看 ， 亚 哈 斯 后 来 不 理 会 神 的 警 告 ， 去 信 靠 亚 述 人。",
+      "source_normalized_sha256": "571ac50225d1febd844ac35a981b7901dd60f14868312e7a705efba72e33371d",
+      "candidate_offset": 1635
+    },
+    {
+      "source_record_id": "SRC-085",
+      "page": 3,
+      "source_text": "他 甚 至 亵 渎 神 的 殿 ， 从 殿 里 拿 出 金 银 去 讨 好 亚 述 人 ， 最 后 竟 然 在 神 自 己 的 殿 里 设 立 了 偶 像 的 祭 坛！",
+      "source_normalized_sha256": "21b7e1a4b8c8afbbb1d6587b486254747db35538667b3ad8b296c27b3925097c",
+      "candidate_offset": 1655
+    },
+    {
+      "source_record_id": "SRC-086",
+      "page": 3,
+      "source_text": "所 以 ， 亚 哈 斯 对 神 应 许 的 回 应 是 不 信。",
+      "source_normalized_sha256": "044bd46fd99b119c80d5a9053c5d5a8ba6c4136349ae0550b9bdc0c4066513fc",
+      "candidate_offset": 1695
+    },
+    {
+      "source_record_id": "SRC-087",
+      "page": 3,
+      "source_text": "他 真 正 信 靠 的 是 什 么 ， 从 他 的 行 动 就 很 清 楚 了 ， 而 不 是 从 他 那 些 听 起 来 很 属 灵 的 话。",
+      "source_normalized_sha256": "f0fb99ff2c8daa3e465a21993ee26e2da3e43009a3392d1a68ea44f10aa5628a",
+      "candidate_offset": 1710
+    },
+    {
+      "source_record_id": "SRC-088",
+      "page": 3,
+      "source_text": "那 么 我 们 应 该 怎 样 回 应 呢？",
+      "source_normalized_sha256": "c4a8a81bd5baf4e9fea587f84fc97853776cb59bec0d9bc916fe61ed94c84760",
+      "candidate_offset": 1744
+    },
+    {
+      "source_record_id": "SRC-089",
+      "page": 3,
+      "source_text": "让 我 们 把 时 间 快 进 到 耶 稣 降 生 的 时 候。",
+      "source_normalized_sha256": "07a45532fa25ceb95b3e756e267b21e9bad547543af589843d94300f554366e5",
+      "candidate_offset": 1755
+    },
+    {
+      "source_record_id": "SRC-090",
+      "page": 3,
+      "source_text": "2. 约 瑟 的 回 应 ： 相 信",
+      "source_normalized_sha256": "3d9a6cb2c59796f7e453fabe793219734eceb3e5bdd53e35b2abc7e0dcd1abce",
+      "candidate_offset": 1771
+    },
+    {
+      "source_record_id": "SRC-102",
+      "page": 3,
+      "source_text": "\" 在 这 里 我 们 看 到 ， 刚 才 在 以 赛 亚 书 第 7 章 读 到 的 那 个 著 名 预 言 ， 在 耶 稣 基 督 降 生 时 应 验 了。",
+      "source_normalized_sha256": "797e5fb7db9ae3a1b59cadf31ca9cd3fc7d5ba8a7f3597b442d821ef02006933",
+      "candidate_offset": 2053
+    },
+    {
+      "source_record_id": "SRC-103",
+      "page": 3,
+      "source_text": "耶 稣 就 是 那 位 由 童 女 马 利 亚 所 生 的。",
+      "source_normalized_sha256": "bd26b9d2e4dc33b3a206aa5319554a8b50a2ed6cea0fe5c7d43fe40150523ef0",
+      "candidate_offset": 2090
+    },
+    {
+      "source_record_id": "SRC-104",
+      "page": 3,
+      "source_text": "这 将 是 拯 救 的 兆 头 ， 不 只 是 一 个 国 家 的 拯 救 ， 而 是 整 个 世 界 的 拯 救。",
+      "source_normalized_sha256": "3aa4190e6bf198323817b1360a1ba1bbcc24419e075ddc66d380411e6eb67621",
+      "candidate_offset": 2105
+    },
+    {
+      "source_record_id": "SRC-105",
+      "page": 3,
+      "source_text": "耶 稣 就 是 \" 神 与 我 们 同 在 \" 的 证 明。",
+      "source_normalized_sha256": "383afedc055d84abaf9bdde876786af791fdb5e422ba6e1227ce7898bbaebd31",
+      "candidate_offset": 2132
+    },
+    {
+      "source_record_id": "SRC-106",
+      "page": 3,
+      "source_text": "你 看 ， 在 亚 哈 斯 的 时 代 ， 神 给 了 他 们 一 个 关 于 一 个 孩 子 要 出 生 的 兆 头。",
+      "source_normalized_sha256": "ac1de793914f16923195b24ee85f69c7331b13b52f012d6c36d7a82611260b73",
+      "candidate_offset": 2145
+    },
+    {
+      "source_record_id": "SRC-107",
+      "page": 3,
+      "source_text": "那 时 很 可 能 也 有 某 种 应 验 ： 就 是 当 某 个 孩 子 长 到 一 定 年 纪 时 ， 犹 大 就 会 从 敌 人 手 中 被 拯 救 出 来。",
+      "source_normalized_sha256": "22d31044f5c4870ddd35f56c94d5894b0a7be216f2e801de52b73a76f102e03d",
+      "candidate_offset": 2173
+    },
+    {
+      "source_record_id": "SRC-108",
+      "page": 3,
+      "source_text": "旧 约 的 预 言 常 常 有 我 们 所 说 的 \" 双 重 应 验 \" ： 在 当 时 有 一 个 应 验 ， 而 这 个 应 验 是 将 来 要 发 生 之 事 的 影 子 或 预 表。",
+      "source_normalized_sha256": "118353ceb919b2fd26476ab46f17919dd9a96d4109ee19a3d9d0f4a32dc64029",
+      "candidate_offset": 2212
+    },
+    {
+      "source_record_id": "SRC-109",
+      "page": 3,
+      "source_text": "约 瑟 当 时 处 境 很 艰 难 ， 他 非 常 苦 恼。",
+      "source_normalized_sha256": "5232b6f94d58517bd6f2e6e5252ef1e7b7cb4b90d48e068593772db494d36035",
+      "candidate_offset": 2256
+    },
+    {
+      "source_record_id": "SRC-110",
+      "page": 3,
+      "source_text": "他 要 娶 的 女 子 马 利 亚 怀 孕 了 ， 而 他 知 道 自 己 不 是 孩 子 的 父 亲。",
+      "source_normalized_sha256": "0dbf8632cd1644d016ec4cbf18fa2d5c88035b68ec206d759c18b3b4e4d91adc",
+      "candidate_offset": 2270
+    },
+    {
+      "source_record_id": "SRC-111",
+      "page": 3,
+      "source_text": "他 的 盼 望 和 梦 想 好 像 都 破 碎 了。",
+      "source_normalized_sha256": "8b7395c9c62b3ea3e87cbd7a9eb3727332610572fbb990faa6814c07989de4c1",
+      "candidate_offset": 2295
+    },
+    {
+      "source_record_id": "SRC-112",
+      "page": 3,
+      "source_text": "这 种 事 怎 么 会 发 生 在 他 身 上？",
+      "source_normalized_sha256": "e72d8b1f6ecb72184b3f2330549a97ba2dfbdf7c17fbe50ed9a1af91c2d766b8",
+      "candidate_offset": 2308
+    },
+    {
+      "source_record_id": "SRC-113",
+      "page": 3,
+      "source_text": "正 如 神 对 亚 哈 斯 说 话 ， 神 也 藉 着 天 使 对 约 瑟 说 话 ， 告 诉 他 不 要 害 怕 ， 要 信 靠 神 的 计 划 ， 娶 马 利 亚 为 妻 ， 因 为 她 所 怀 的 孩 子 是 从 圣 灵 来 的 ， 不 是 从 别 的 男 人 来 的。",
+      "source_normalized_sha256": "cfe8aad5c4d20e719d04a7c362f6c6bbffc1131223e36499c18a510ca71090ff",
+      "candidate_offset": 2320
+    },
+    {
+      "source_record_id": "SRC-114",
+      "page": 3,
+      "source_text": "这 真 是 难 以 相 信 的 事 ， 极 其 难 以 相 信。",
+      "source_normalized_sha256": "d212bf242e2717a8cce5ec7eb68636cc7d6d73f5828310980d1932a228aa8357",
+      "candidate_offset": 2383
+    },
+    {
+      "source_record_id": "SRC-115",
+      "page": 3,
+      "source_text": "从 来 没 有 人 听 说 过 这 样 的 事。",
+      "source_normalized_sha256": "cc2d2472c8f7ecaf10ac25adbe32bb7e182d0c8ef8bb45b438e480298e917672",
+      "candidate_offset": 2398
+    },
+    {
+      "source_record_id": "SRC-116",
+      "page": 3,
+      "source_text": "约 瑟 明 白 这 怎 么 可 能 吗？",
+      "source_normalized_sha256": "ecf8e6ec32fc38bc3841106705a08d7f932abe498f2ae46cd565e41986987cf0",
+      "candidate_offset": 2410
+    },
+    {
+      "source_record_id": "SRC-117",
+      "page": 3,
+      "source_text": "\" 好 的 ， 圣 灵 在 马 利 亚 身 上 做 了 一 件 事 ， 现 在 有 了 一 个 婴 孩 ， 嗯 ， 明 白 了 ， 很 合 理。",
+      "source_normalized_sha256": "a1f9be289259cbb4fb266aa3e07b3b0a219c68a4e36c5cf422069b1d486d41f1",
+      "candidate_offset": 2420
+    },
+    {
+      "source_record_id": "SRC-118",
+      "page": 3,
+      "source_text": "\" 不 ， 他 怎 么 可 能 明 白！",
+      "source_normalized_sha256": "ee904e5e6ef1237c9c671698c9922ca7cfe9d35f043c0d380349764a81e59f31",
+      "candidate_offset": 2450
+    },
+    {
+      "source_record_id": "SRC-119",
+      "page": 3,
+      "source_text": "但 是 ， 虽 然 他 不 明 白 ， 他 还 是 选 择 了 相 信。",
+      "source_normalized_sha256": "f8b4415cc51ea568d51ca5a013e554d1f9526f625011889ed0edb3396c8be816",
+      "candidate_offset": 2458
+    },
+    {
+      "source_record_id": "SRC-120",
+      "page": 4,
+      "source_text": "我 们 知 道 他 选 择 了 相 信 ， 因 为 他 顺 服 了 神 ， 娶 了 马 利 亚 为 妻。",
+      "source_normalized_sha256": "135acbcd9d8e60d154096cadd2d28fb9edd10d83b79a1db51ac88898f4bbb4dc",
+      "candidate_offset": 2474
+    },
+    {
+      "source_record_id": "SRC-121",
+      "page": 4,
+      "source_text": "这 可 不 是 一 个 小 小 的 信 心 之 举。",
+      "source_normalized_sha256": "20c5e839129dac366f88dd670f43ee2b187aa61a3245638dbbd17ee5cfefda4f",
+      "candidate_offset": 2498
+    },
+    {
+      "source_record_id": "SRC-122",
+      "page": 4,
+      "source_text": "在 当 时 的 犹 太 文 化 中 ， 娶 一 个 已 经 怀 孕 的 女 子 是 非 常 丢 脸 的 事。",
+      "source_normalized_sha256": "66fd6b8a6011d8db1039b3e65d1481324b7e9068234810b7db9df9863dbe5837",
+      "candidate_offset": 2511
+    },
+    {
+      "source_record_id": "SRC-123",
+      "page": 4,
+      "source_text": "约 瑟 甘 愿 承 受 羞 辱 和 别 人 的 论 断 ， 因 为 他 相 信 神 的 应 许。",
+      "source_normalized_sha256": "95228ba7dee9a34e9ab78e6e0227fbbc4ff61a05faf2f352c35aca795b4fe533",
+      "candidate_offset": 2537
+    },
+    {
+      "source_record_id": "SRC-124",
+      "page": 4,
+      "source_text": "他 相 信 以 马 内 利 ， \" 神 与 我 们 同 在 \" 。",
+      "source_normalized_sha256": "643a005ee123fd24a09fcfd4a9189b5962bd8e1b6b22404c07f4fdda27b775c8",
+      "candidate_offset": 2560
+    },
+    {
+      "source_record_id": "SRC-125",
+      "page": 4,
+      "source_text": "朋 友 们 ， 我 们 是 这 样 回 应 自 己 的 恐 惧 吗？",
+      "source_normalized_sha256": "129417e5fb66fb79d987cefbb004928ddbd033f6851d653989ef0aeddc120426",
+      "candidate_offset": 2573
+    },
+    {
+      "source_record_id": "SRC-126",
+      "page": 4,
+      "source_text": "当 我 们 面 对 看 起 来 不 可 能 的 难 处 ， 面 对 那 些 我 们 想 说 \" 神 不 可 能 解 决 这 件 事 \" 的 事 情 时 ， 我 们 是 这 样 回 应 的 吗？",
+      "source_normalized_sha256": "f9398bbc01203b327c6fcd630cbef9a4b5a22ba982dd56c6b29730fa61117e96",
+      "candidate_offset": 2589
+    },
+    {
+      "source_record_id": "SRC-127",
+      "page": 4,
+      "source_text": "你 可 能 会 想 说 ： \" 哼 ， 如 果 我 也 像 约 瑟 一 样 ， 晚 上 有 天 使 在 异 象 中 向 我 显 现 ， 如 果 我 也 有 那 样 的 兆 头 ， 我 也 会 相 信！",
+      "source_normalized_sha256": "49d5e02d16951b3adafd521ea71737cb96b8ec5c410d7342fa31b2d0ae958fe6",
+      "candidate_offset": 2633
+    },
+    {
+      "source_record_id": "SRC-128",
+      "page": 4,
+      "source_text": "\" 对 此 ， 我 的 回 答 是 ： 我 们 已 经 得 到 了 最 大 的 兆 头 ， 一 个 约 瑟 没 有 的 兆 头 ： 十 字 架 和 复 活。",
+      "source_normalized_sha256": "542c9f8a446ca49b431ecf3efc1b5b7af9b0c6773e6586c93f54f6d5139a3ef2",
+      "candidate_offset": 2677
+    },
+    {
+      "source_record_id": "SRC-129",
+      "page": 4,
+      "source_text": "这 就 带 我 们 来 到 第 三 点。",
+      "source_normalized_sha256": "a39f12aaeecf2a577dde35618b9f2b2beb98fbbd3f53bb503bed05b456ed629c",
+      "candidate_offset": 2711
+    },
+    {
+      "source_record_id": "SRC-130",
+      "page": 4,
+      "source_text": "3. 神 的 回 应 ： 恩 典",
+      "source_normalized_sha256": "48937b88dcf9d68e0545d1ebe830f02e2cbc2354d46aeb7c4fcfa6f9aebe3d42",
+      "candidate_offset": 2721
+    },
+    {
+      "source_record_id": "SRC-131",
+      "page": 4,
+      "source_text": "你 看 ， 以 赛 亚 书 这 段 经 文 让 我 觉 得 很 有 意 思 的 是 ： 虽 然 亚 哈 斯 不 信 ， 虽 然 亚 哈 斯 很 邪 恶 ， 神 不 仅 仍 然 给 他 一 个 兆 头 ， 而 且 还 成 就 了 祂 的 应 许。",
+      "source_normalized_sha256": "4d06d555c9186bd1282d43e1a7dcdf6c62f2ddf06d2980d42afe3eec3026946c",
+      "candidate_offset": 2727
+    },
+    {
+      "source_record_id": "SRC-132",
+      "page": 4,
+      "source_text": "这 合 理 吗？",
+      "source_normalized_sha256": "7cb6b931be241748862a1177feeea098424043e167207ab4e9827df1dc9da0ab",
+      "candidate_offset": 2783
+    },
+    {
+      "source_record_id": "SRC-133",
+      "page": 4,
+      "source_text": "你 会 说 ： \" 等 一 下 ， 他 根 本 不 信 靠 神 ， 神 却 还 是 拯 救 了 他 们 的 国 家？",
+      "source_normalized_sha256": "ad68735b1956be0f3f39b01756d0a778620e0bd614e3fbf961fa4f2bfb06d5c0",
+      "candidate_offset": 2787
+    },
+    {
+      "source_record_id": "SRC-134",
+      "page": 4,
+      "source_text": "\" 这 就 叫 恩 典。",
+      "source_normalized_sha256": "3ff385e76abcf136c5adedf4842021e5f3c3a4232f5eb646fb88cd55d7761e6e",
+      "candidate_offset": 2812
+    },
+    {
+      "source_record_id": "SRC-135",
+      "page": 4,
+      "source_text": "是 我 们 不 配 得 的 ， 不 是 靠 功 劳 得 来 的。",
+      "source_normalized_sha256": "c4725ea369ba234d7a70e96994639ac83406910ebbcfbb7a933be46f0c68c5de",
+      "candidate_offset": 2817
+    },
+    {
+      "source_record_id": "SRC-136",
+      "page": 4,
+      "source_text": "即 使 我 们 不 与 神 同 在 ， 神 仍 向 我 们 显 明 祂 与 我 们 同 在。",
+      "source_normalized_sha256": "fcbae326b6b46caaf88fda082dc71cbeef0a5946faf215bb33f63e2bcdc94f3b",
+      "candidate_offset": 2832
+    },
+    {
+      "source_record_id": "SRC-137",
+      "page": 4,
+      "source_text": "即 使 我 们 不 信 靠 祂 ， 神 仍 向 我 们 显 明 祂 爱 我 们。",
+      "source_normalized_sha256": "a1847c3b0c9af6b0defdaff4858c9cf43bf523a56268f1c4ca118e2886a17135",
+      "candidate_offset": 2854
+    },
+    {
+      "source_record_id": "SRC-138",
+      "page": 4,
+      "source_text": "即 使 我 们 忘 记 祂、 假 装 属 灵、 信 靠 别 的 东 西 ， 神 仍 向 我 们 施 恩 典。",
+      "source_normalized_sha256": "b1960c0b1391722c36b54f8eaf943ff240c96f735554cf0cd7e47367bbbc237d",
+      "candidate_offset": 2873
+    },
+    {
+      "source_record_id": "SRC-139",
+      "page": 4,
+      "source_text": "即 使 我 们 失 信 ， 神 仍 是 信 实 的。",
+      "source_normalized_sha256": "92e539cac362112b5aa7f0afa40c4212ef2dd8da8183f791bbac208cfd9ee716",
+      "candidate_offset": 2898
+    },
+    {
+      "source_record_id": "SRC-140",
+      "page": 4,
+      "source_text": "这 就 是 圣 经 里 的 神 ， 这 也 正 是 圣 诞 节 的 意 义。",
+      "source_normalized_sha256": "3ae76cfef364b4310ce6b1d0ceb3249b648654e33e8a2131ebb58c11efd83c01",
+      "candidate_offset": 2910
+    },
+    {
+      "source_record_id": "SRC-141",
+      "page": 4,
+      "source_text": "神 亲 自 来 到 这 个 世 界。",
+      "source_normalized_sha256": "0cbc2fa744270ef281ebbc198cc8fd54369590a3619d55bffcb3a5a1e997e10b",
+      "candidate_offset": 2928
+    },
+    {
+      "source_record_id": "SRC-142",
+      "page": 4,
+      "source_text": "祂 证 明 了 自 己 不 是 一 位 遥 远 的 神。",
+      "source_normalized_sha256": "136ec8e888d89b200de5fcce4d05520b12f2c0c8354b247f5061a628ec716dc8",
+      "candidate_offset": 2937
+    },
+    {
+      "source_record_id": "SRC-143",
+      "page": 4,
+      "source_text": "不 ， 祂 离 开 天 堂 ， 以 一 个 软 弱 无 助 的 婴 孩 的 样 式 降 临。",
+      "source_normalized_sha256": "0e6b4ec464b426518930a5909fd3cc41bbd46985d085e51bd34da7c04936a8df",
+      "candidate_offset": 2951
+    },
+    {
+      "source_record_id": "SRC-144",
+      "page": 4,
+      "source_text": "那 就 是 耶 稣 基 督。",
+      "source_normalized_sha256": "180c6d1a471b7ac475c88d3f832699c6acebef6bceea83606b888683b63b4005",
+      "candidate_offset": 2972
+    },
+    {
+      "source_record_id": "SRC-145",
+      "page": 4,
+      "source_text": "正 如 我 们 刚 才 读 到 的 ， 祂 来 是 要 拯 救 祂 的 百 姓 脱 离 他 们 的 罪。",
+      "source_normalized_sha256": "508fc322e767d2bb9b58d1228f81a8e621974574b18d62563aa76398ec2b569b",
+      "candidate_offset": 2979
+    },
+    {
+      "source_record_id": "SRC-146",
+      "page": 4,
+      "source_text": "尽 管 人 类 拒 绝 祂、 嘲 笑 祂、 向 祂 吐 唾 沫、 把 祂 钉 在 十 字 架 上。",
+      "source_normalized_sha256": "0055168fb60818bf79f85c4c96b7c96dd4dac5c96afe04337abede43a4b62164",
+      "candidate_offset": 3004
+    },
+    {
+      "source_record_id": "SRC-149",
+      "page": 4,
+      "source_text": "\" 你 看 ， 人 们 都 在 寻 找 兆 头。",
+      "source_normalized_sha256": "e79f64f76bc3ab2ea323a7f4c36c16c896c74454db81fd7eaa3364a36bdf7d88",
+      "candidate_offset": 3077
+    },
+    {
+      "source_record_id": "SRC-150",
+      "page": 4,
+      "source_text": "神 真 的 存 在 吗？",
+      "source_normalized_sha256": "defeb27461dc945a33a243c3b4b1c451d5c7a92ee924aa15dd5341dec9bb0399",
+      "candidate_offset": 3087
+    },
+    {
+      "source_record_id": "SRC-151",
+      "page": 4,
+      "source_text": "祂 真 的 与 我 同 在 吗？",
+      "source_normalized_sha256": "f272a29d677a90fd27f9efce13b07af6e5d53b6e42ca87a08202e59c30e56974",
+      "candidate_offset": 3093
+    },
+    {
+      "source_record_id": "SRC-152",
+      "page": 4,
+      "source_text": "如 果 祂 在 星 空 中 写 下 \" 我 是 神 \" ， 或 者 差 天 使 来 ， 或 者 回 应 我 的 祷 告 ， 那 我 就 会 相 信。",
+      "source_normalized_sha256": "954ee2fb44ceed9d291f0b72119daa8fb8bc507eb3a24772bb552872548cc8e0",
+      "candidate_offset": 3101
+    },
+    {
+      "source_record_id": "SRC-153",
+      "page": 4,
+      "source_text": "但 我 今 天 要 告 诉 你 ， 神 已 经 做 了 一 件 远 比 我 们 所 能 求 的 任 何 兆 头 更 伟 大 的 事。",
+      "source_normalized_sha256": "7a2e7b4e825e4bd828f2d7036a4fee04a06b4d1d82cdbeb5b2e5515381d666ef",
+      "candidate_offset": 3133
+    },
+    {
+      "source_record_id": "SRC-154",
+      "page": 4,
+      "source_text": "祂 亲 自 来 到 我 们 的 世 界 ， 为 你 舍 了 自 己 的 生 命 ， 并 且 从 死 里 复 活 ， 今 天 仍 然 活 着。",
+      "source_normalized_sha256": "810048b3f77468fec15e411ab8efec4387bfec91b7b3053933d45fac36f45db6",
+      "candidate_offset": 3165
+    },
+    {
+      "source_record_id": "SRC-155",
+      "page": 4,
+      "source_text": "\" 其 他 所 有 的 宗 教 ， 都 是 由 一 位 先 知 或 教 师 创 立 的 ， 他 们 来 告 诉 我 们 如 何 找 到 神。",
+      "source_normalized_sha256": "d5b7dcaff98c6bcd8ae9923f45a88016565ba4bd9115ed3080d811c40c278792",
+      "candidate_offset": 3197
+    },
+    {
+      "source_record_id": "SRC-156",
+      "page": 4,
+      "source_text": "但 基 督 教 说 ： ' 不 ， 我 们 的 创 始 者 耶 稣 基 督 ， 就 是 来 寻 找 你 的 神。",
+      "source_normalized_sha256": "732bf467539aa68464e203ab3739bb38c2db937c6173ea8d81658f058f54857c",
+      "candidate_offset": 3229
+    },
+    {
+      "source_record_id": "SRC-157",
+      "page": 4,
+      "source_text": "'\"—— 提 姆 · 凯 勒 我 很 喜 欢 马 太 福 音 的 一 点 是 ， 它 以 \" 神 与 我 们 同 在 \" 开 始 ， 也 以 \" 神 与 我 们 同 在 \" 结 束。",
+      "source_normalized_sha256": "7262363fcaecfe92b08e915169b1974b177f38948d9c4d84ceb99787f1791cee",
+      "candidate_offset": 3253
+    },
+    {
+      "source_record_id": "SRC-158",
+      "page": 4,
+      "source_text": "在 马 太 福 音 第 1 章 ， 耶 稣 被 称 为 以 马 内 利 ， 是 神 真 实 存 在 并 与 我 们 同 在 的 活 证 据。",
+      "source_normalized_sha256": "b5d0f42786fb69f10a1d70f02c4ffd7c0eb18da1fb9b26b802e6133fe40f94c2",
+      "candidate_offset": 3289
+    },
+    {
+      "source_record_id": "SRC-159",
+      "page": 4,
+      "source_text": "马 太 在 第 28 章 结 束 他 的 福 音 书 时 ， 记 载 了 耶 稣 宣 告 的 这 些 话 ：",
+      "source_normalized_sha256": "3bbce23d5b4cf6e7793b06d2fa40a20ca4065bd511bbba5eda398923bc0718ce",
+      "candidate_offset": 3322
+    },
+    {
+      "source_record_id": "SRC-162",
+      "page": 5,
+      "source_text": "\" 我 就 常 与 你 们 同 在。",
+      "source_normalized_sha256": "634b4913e0a3347c8b77ffda406b19370a3a684371b26dda5bade4d3446890d5",
+      "candidate_offset": 3403
+    },
+    {
+      "source_record_id": "SRC-163",
+      "page": 5,
+      "source_text": "神 从 始 至 终 都 与 我 们 同 在。",
+      "source_normalized_sha256": "0a4aa2759d9b448c0011ec52b8e7270dc500386d56c3851406b7fd8ab6cd045f",
+      "candidate_offset": 3426
+    },
+    {
+      "source_record_id": "SRC-164",
+      "page": 5,
+      "source_text": "如 果 你 记 得 神 与 我 们 同 在 ， 一 切 都 会 改 变。",
+      "source_normalized_sha256": "54c8b1246b6aa5a60bccf12da98a01fc21720389b20504d8e5e2b08d03391d44",
+      "candidate_offset": 3437
+    },
+    {
+      "source_record_id": "SRC-165",
+      "page": 5,
+      "source_text": "我 们 不 再 被 恐 惧 控 制 ， 而 能 在 盼 望 中 行 走。",
+      "source_normalized_sha256": "3e8410a93a205bbd4fb68165de98399f102ea21888116e9a07f8fbeb78862cce",
+      "candidate_offset": 3454
+    },
+    {
+      "source_record_id": "SRC-166",
+      "page": 5,
+      "source_text": "我 们 不 再 假 装 一 切 都 好 ， 而 能 拥 有 真 正 的 平 安。",
+      "source_normalized_sha256": "ac5c3c5d744d935ba3fcd10b39bf59d672e2a5260af0f073524c64600210acc7",
+      "candidate_offset": 3471
+    },
+    {
+      "source_record_id": "SRC-167",
+      "page": 5,
+      "source_text": "为 什 么？",
+      "source_normalized_sha256": "1b919bb47883c5cf41210023ddd2d64744fbb1fc6a37353f773eb26443b705ce",
+      "candidate_offset": 3490
+    },
+    {
+      "source_record_id": "SRC-168",
+      "page": 5,
+      "source_text": "因 为 我 们 知 道 ： 如 果 神 亲 自 为 我 走 上 十 字 架 ， 那 祂 现 在 怎 么 会 在 这 里 撇 下 我 呢？",
+      "source_normalized_sha256": "97ce267830634794088544d9a37de0d3e18b079eca1b651242f20db56deec933",
+      "candidate_offset": 3493
+    },
+    {
+      "source_record_id": "SRC-169",
+      "page": 5,
+      "source_text": "如 果 耶 稣 从 死 里 复 活 了 ， 还 有 什 么 事 对 祂 来 说 太 难 吗？",
+      "source_normalized_sha256": "7db6f1184d8001bb68d45f9e394de3b91730d03f2816a502fd448ad4fb28d52c",
+      "candidate_offset": 3525
+    },
+    {
+      "source_record_id": "SRC-170",
+      "page": 5,
+      "source_text": "绝 对 没 有。",
+      "source_normalized_sha256": "3ac7af5b4bbf25da308a49974d57b7594bc557e3c470ad2729edb6ba98af79c2",
+      "candidate_offset": 3547
+    },
+    {
+      "source_record_id": "SRC-171",
+      "page": 5,
+      "source_text": "如 果 你 从 来 没 有 把 信 心 放 在 耶 稣 基 督 身 上 ， 我 鼓 励 你 今 天 就 这 样 做。",
+      "source_normalized_sha256": "fe3a14e457478eec83579982a83001858ac947efda37c67c7d848e16265e902e",
+      "candidate_offset": 3551
+    },
+    {
+      "source_record_id": "SRC-172",
+      "page": 5,
+      "source_text": "这 份 平 安、 这 份 喜 乐、 这 份 盼 望 ， 只 有 当 你 选 择 接 受 祂 的 恩 典 ， 并 且 说 \" 我 不 再 仰 望 别 的 东 西 ， 而 是 仰 望 你 ， 神 \" 的 时 候 才 会 临 到。",
+      "source_normalized_sha256": "40acffedaedb66c33c29273e7b5d92a0374a6ed02e855028841dda5b3f6079a9",
+      "candidate_offset": 3579
+    },
+    {
+      "source_record_id": "SRC-173",
+      "page": 5,
+      "source_text": "我 要 相 信 你 ， 用 我 的 一 生 顺 服 你。",
+      "source_normalized_sha256": "ffe350fe2dea99ab86729af7e39aa1ea1e24a458646fd3d9c4a8aedfa684d4dd",
+      "candidate_offset": 3628
+    },
+    {
+      "source_record_id": "SRC-175",
+      "page": 5,
+      "source_text": "\" 这 个 故 事 我 以 前 讲 过 ， 但 我 清 楚 地 记 得 ， 我 的 一 个 儿 子 非 常 害 怕 走 路 去 新 学 校。",
+      "source_normalized_sha256": "83bd2569abdfb5121bbd454d2879fee7eefed3ccdb684a160a75f5f1bf2f3ed7",
+      "candidate_offset": 3685
+    },
+    {
+      "source_record_id": "SRC-176",
+      "page": 5,
+      "source_text": "他 害 怕 别 人 会 怎 么 想 ， 害 怕 未 知 的 一 切。",
+      "source_normalized_sha256": "286742dd51bb7bb2547cf4ce7fac59de0dcc45cef2f71850919d584b499db5c6",
+      "candidate_offset": 3717
+    },
+    {
+      "source_record_id": "SRC-177",
+      "page": 5,
+      "source_text": "这 件 新 的、 可 怕 的 事 怎 么 可 能 是 好 事 呢？",
+      "source_normalized_sha256": "8969bca11076340e4e7a21778c0a8030ff4839ba9d5c65a5744a0eaa6b8f5ba4",
+      "candidate_offset": 3733
+    },
+    {
+      "source_record_id": "SRC-178",
+      "page": 5,
+      "source_text": "但 当 他 看 着 我 ， 握 住 我 的 手 时 ， 他 突 然 就 有 了 往 前 走 的 勇 气。",
+      "source_normalized_sha256": "138776b343922b78b4cda4b566c18a7bb0778ed830ed1613304ed5b2cce3b5be",
+      "candidate_offset": 3749
+    },
+    {
+      "source_record_id": "SRC-179",
+      "page": 5,
+      "source_text": "他 有 了 平 安 去 面 对 他 的 恐 惧。",
+      "source_normalized_sha256": "771cfe871049e2f362d09737aa5657c88e975b658f589be90488f05945c3fb0a",
+      "candidate_offset": 3773
+    },
+    {
+      "source_record_id": "SRC-180",
+      "page": 5,
+      "source_text": "神 向 你 伸 出 祂 的 手。",
+      "source_normalized_sha256": "4f99287c3da51b1d18ca7c7db7076768a0c6d2c64e172864ccc88ca2eb3c2f92",
+      "candidate_offset": 3785
+    },
+    {
+      "source_record_id": "SRC-181",
+      "page": 5,
+      "source_text": "你 愿 意 握 住 吗？",
+      "source_normalized_sha256": "284bb8777ff3a7c67fea0f68cd251c45de88104279c35c758c1973405c7b13b3",
+      "candidate_offset": 3793
+    },
+    {
+      "source_record_id": "SRC-182",
+      "page": 5,
+      "source_text": "让 我 们 一 起 向 与 我 们 同 在 的 神 祷 告。",
+      "source_normalized_sha256": "5721e6046f07c7530e0fb25fdb30213f042b4bee425e220628768501a1504f0c",
+      "candidate_offset": 3799
+    }
+  ],
+  "transformed_records": [
+    {
+      "source_record_id": "SRC-013",
+      "page": 1,
+      "source_text": "今 天 我 们 来 看 以 赛 亚 书 7:10-14 。",
+      "source_normalized_sha256": "830f53a67fc4620e95694569d4252d5bb4e02d79c8ec4007b906eb1ebc175659",
+      "candidate_text": "今天我们来看以赛亚书7章10节到14节。",
+      "reason": "按受控经文显示规范将紧凑引用以赛亚书7:10-14改为中文口读格式；经卷、章节与节数保持不变。",
+      "evidence": "PDF page 1 source record SRC-013 contains 以赛亚书7:10-14; the candidate states 以赛亚书7章10节到14节. This is display normalization only.",
+      "candidate_offset": 273
+    },
+    {
+      "source_record_id": "SRC-022",
+      "page": 1,
+      "source_text": "【幻 灯 片 ： Īmmānū = 与 我 们 同 在 ， ēl = 神】",
+      "source_normalized_sha256": "22ad7197e71505f4985cf84bb19e3be2a55d9161ded4a20da245f3da46b9a0c0",
+      "candidate_text": "Īmmānū = 与我们同在，ēl = 神",
+      "reason": "移除仅用于投影片的内部包装标记，保留完整的词源说明内容，不删减实质信息。",
+      "evidence": "PDF page 1 source record SRC-022 is 【幻灯片： Īmmānū = 与我们同在，ēl = 神】; the candidate retains the complete explanatory payload in parentheses.",
+      "candidate_offset": 451
+    },
+    {
+      "source_record_id": "SRC-091",
+      "page": 3,
+      "source_text": "【为 了 节 省 时 间 ， 用 日 语 读】",
+      "source_normalized_sha256": "a486de7ba32ce3f44bb85bc17fbbad8f3b6fd2545872a72619320a6f879894cf",
+      "candidate_text": "为了节省时间，用日语朗读",
+      "reason": "将讲台执行提示改为读者可理解的括注，并将口语动词‘读’规范为‘朗读’，不改变提示信息。",
+      "evidence": "PDF page 3 source record SRC-091 is 【为了节省时间，用日语读】; the candidate preserves it as （为了节省时间，用日语朗读。）",
+      "candidate_offset": 1778
+    }
+  ],
+  "scripture_mapped_records": [
+    {
+      "source_record_id": "SRC-006",
+      "page": 1,
+      "source_text": "请 看 路 加 福 音 24:27 ： \" 于 是 从 摩 西 和 众 先 知 起 ， 凡 经 上 所 指 着 自 己 的 话 都 给 他 们 讲 解 明 白 了。",
+      "occurrence_id": "O01",
+      "reason": "The frozen PDF explicitly introduces and quotes Luke 24:27.",
+      "evidence": "PDF page 1; source record SRC-006 contains the Luke 24:27 citation and quoted verse.",
+      "candidate_offset": 127
+    },
+    {
+      "source_record_id": "SRC-008",
+      "page": 1,
+      "source_text": "约 翰 福 音 5:39 ： \" 你 们 查 考 圣 经 ， 因 你 们 以 为 内 中 有 永 生 ；",
+      "occurrence_id": "O02",
+      "reason": "The frozen PDF explicitly introduces and quotes John 5:39; the source extraction splits the verse at its semicolon.",
+      "evidence": "PDF page 1; source records SRC-008 and SRC-009 jointly contain the complete quoted verse.",
+      "candidate_offset": 174
+    },
+    {
+      "source_record_id": "SRC-009",
+      "page": 1,
+      "source_text": "给 我 作 见 证 的 就 是 这 经。",
+      "occurrence_id": "O02",
+      "reason": "The frozen PDF explicitly introduces and quotes John 5:39; the source extraction splits the verse at its semicolon.",
+      "evidence": "PDF page 1; source records SRC-008 and SRC-009 jointly contain the complete quoted verse.",
+      "candidate_offset": 174
+    },
+    {
+      "source_record_id": "SRC-015",
+      "page": 1,
+      "source_text": "以 赛 亚 书 7:10-14 ： \" 耶 和 华 又 晓 谕 亚 哈 斯 说 ： 你 向 耶 和 华 你 的 神 求 一 个 兆 头 ： 或 求 显 在 深 处 ， 或 求 显 在 高 处。",
+      "occurrence_id": "O03",
+      "reason": "The frozen PDF quotes Isaiah 7:10-14 across six sentence records.",
+      "evidence": "PDF page 1; source records SRC-015 through SRC-020 form the complete quoted passage.",
+      "candidate_offset": 311
+    },
+    {
+      "source_record_id": "SRC-016",
+      "page": 1,
+      "source_text": "亚 哈 斯 说 ： 我 不 求 ；",
+      "occurrence_id": "O03",
+      "reason": "The frozen PDF quotes Isaiah 7:10-14 across six sentence records.",
+      "evidence": "PDF page 1; source records SRC-015 through SRC-020 form the complete quoted passage.",
+      "candidate_offset": 311
+    },
+    {
+      "source_record_id": "SRC-017",
+      "page": 1,
+      "source_text": "我 不 试 探 耶 和 华。",
+      "occurrence_id": "O03",
+      "reason": "The frozen PDF quotes Isaiah 7:10-14 across six sentence records.",
+      "evidence": "PDF page 1; source records SRC-015 through SRC-020 form the complete quoted passage.",
+      "candidate_offset": 311
+    },
+    {
+      "source_record_id": "SRC-018",
+      "page": 1,
+      "source_text": "以 赛 亚 说 ： 大 卫 家 啊 ， 你 们 当 听！",
+      "occurrence_id": "O03",
+      "reason": "The frozen PDF quotes Isaiah 7:10-14 across six sentence records.",
+      "evidence": "PDF page 1; source records SRC-015 through SRC-020 form the complete quoted passage.",
+      "candidate_offset": 311
+    },
+    {
+      "source_record_id": "SRC-019",
+      "page": 1,
+      "source_text": "你 们 使 人 厌 烦 岂 算 小 事 ， 还 要 使 我 的 神 厌 烦 吗？",
+      "occurrence_id": "O03",
+      "reason": "The frozen PDF quotes Isaiah 7:10-14 across six sentence records.",
+      "evidence": "PDF page 1; source records SRC-015 through SRC-020 form the complete quoted passage.",
+      "candidate_offset": 311
+    },
+    {
+      "source_record_id": "SRC-020",
+      "page": 1,
+      "source_text": "因 此 ， 主 自 己 要 给 你 们 一 个 兆 头 ， 必 有 童 女 怀 孕 生 子 ， 给 他 起 名 叫 以 马 内 利。",
+      "occurrence_id": "O03",
+      "reason": "The frozen PDF quotes Isaiah 7:10-14 across six sentence records.",
+      "evidence": "PDF page 1; source records SRC-015 through SRC-020 form the complete quoted passage.",
+      "candidate_offset": 311
+    },
+    {
+      "source_record_id": "SRC-030",
+      "page": 1,
+      "source_text": "请 看 第 2 节 ： 以 赛 亚 书 7:2 ： \" 有 人 告 诉 大 卫 家 说 ： 亚 兰 与 以 法 莲 联 合。",
+      "occurrence_id": "O04",
+      "reason": "The frozen PDF quotes Isaiah 7:2 across two sentence records.",
+      "evidence": "PDF page 1; source records SRC-030 and SRC-031 form the complete quoted verse.",
+      "candidate_offset": 653
+    },
+    {
+      "source_record_id": "SRC-031",
+      "page": 1,
+      "source_text": "王 的 心 和 百 姓 的 心 都 跳 动 ， 好 像 林 中 的 树 被 风 吹 动 一 样。",
+      "occurrence_id": "O04",
+      "reason": "The frozen PDF quotes Isaiah 7:2 across two sentence records.",
+      "evidence": "PDF page 1; source records SRC-030 and SRC-031 form the complete quoted verse.",
+      "candidate_offset": 653
+    },
+    {
+      "source_record_id": "SRC-050",
+      "page": 2,
+      "source_text": "不 仅 如 此 ， 请 看 第 10-11 节 ： 以 赛 亚 书 7:10-11 ： \" 耶 和 华 又 晓 谕 亚 哈 斯 说 ： 你 向 耶 和 华 你 的 神 求 一 个 兆 头 ： 或 求 显 在 深 处 ， 或 求 显 在 高 处。",
+      "occurrence_id": "O05",
+      "reason": "The frozen PDF repeats Isaiah 7:10-11 as a direct quotation.",
+      "evidence": "PDF page 2; source record SRC-050 contains the citation and quoted passage.",
+      "candidate_offset": 1038
+    },
+    {
+      "source_record_id": "SRC-067",
+      "page": 2,
+      "source_text": "12 \" 亚 哈 斯 说 ： 我 不 求 ；",
+      "occurrence_id": "O06",
+      "reason": "The frozen PDF separately repeats Isaiah 7:12 in two sentence records.",
+      "evidence": "PDF page 2; source records SRC-067 and SRC-068 contain the repeated verse quotation.",
+      "candidate_offset": 1358
+    },
+    {
+      "source_record_id": "SRC-068",
+      "page": 2,
+      "source_text": "我 不 试 探 耶 和 华。",
+      "occurrence_id": "O06",
+      "reason": "The frozen PDF separately repeats Isaiah 7:12 in two sentence records.",
+      "evidence": "PDF page 2; source records SRC-067 and SRC-068 contain the repeated verse quotation.",
+      "candidate_offset": 1358
+    },
+    {
+      "source_record_id": "SRC-080",
+      "page": 2,
+      "source_text": "13 \" 以 赛 亚 说 ： 大 卫 家 啊 ， 你 们 当 听！",
+      "occurrence_id": "O07",
+      "reason": "The frozen PDF separately repeats Isaiah 7:13 in two sentence records.",
+      "evidence": "PDF page 2; source records SRC-080 and SRC-081 contain the repeated verse quotation.",
+      "candidate_offset": 1555
+    },
+    {
+      "source_record_id": "SRC-081",
+      "page": 2,
+      "source_text": "你 们 使 人 厌 烦 岂 算 小 事 ， 还 要 使 我 的 神 厌 烦 吗？",
+      "occurrence_id": "O07",
+      "reason": "The frozen PDF separately repeats Isaiah 7:13 in two sentence records.",
+      "evidence": "PDF page 2; source records SRC-080 and SRC-081 contain the repeated verse quotation.",
+      "candidate_offset": 1555
+    },
+    {
+      "source_record_id": "SRC-092",
+      "page": 3,
+      "source_text": "马 太 福 音 1:18-25 ： \" 耶 稣 基 督 降 生 的 事 记 在 下 面 ： 他 母 亲 马 利 亚 已 经 许 配 了 约 瑟 ， 还 没 有 迎 娶 ， 马 利 亚 就 从 圣 灵 怀 了 孕。",
+      "occurrence_id": "O08",
+      "reason": "The frozen PDF quotes Matthew 1:18-25 across ten sentence records.",
+      "evidence": "PDF page 3; source records SRC-092 through SRC-101 form the complete quoted passage.",
+      "candidate_offset": 1802
+    },
+    {
+      "source_record_id": "SRC-093",
+      "page": 3,
+      "source_text": "她 丈 夫 约 瑟 是 个 义 人 ， 不 愿 意 明 明 地 羞 辱 她 ， 想 要 暗 暗 地 把 她 休 了。",
+      "occurrence_id": "O08",
+      "reason": "The frozen PDF quotes Matthew 1:18-25 across ten sentence records.",
+      "evidence": "PDF page 3; source records SRC-092 through SRC-101 form the complete quoted passage.",
+      "candidate_offset": 1802
+    },
+    {
+      "source_record_id": "SRC-094",
+      "page": 3,
+      "source_text": "正 思 念 这 事 的 时 候 ， 有 主 的 使 者 向 他 梦 中 显 现 ， 说 ： 大 卫 的 子 孙 约 瑟 ， 不 要 怕！",
+      "occurrence_id": "O08",
+      "reason": "The frozen PDF quotes Matthew 1:18-25 across ten sentence records.",
+      "evidence": "PDF page 3; source records SRC-092 through SRC-101 form the complete quoted passage.",
+      "candidate_offset": 1802
+    },
+    {
+      "source_record_id": "SRC-095",
+      "page": 3,
+      "source_text": "只 管 娶 过 你 的 妻 子 马 利 亚 来 ， 因 她 所 怀 的 孕 是 从 圣 灵 来 的。",
+      "occurrence_id": "O08",
+      "reason": "The frozen PDF quotes Matthew 1:18-25 across ten sentence records.",
+      "evidence": "PDF page 3; source records SRC-092 through SRC-101 form the complete quoted passage.",
+      "candidate_offset": 1802
+    },
+    {
+      "source_record_id": "SRC-096",
+      "page": 3,
+      "source_text": "她 将 要 生 一 个 儿 子 ， 你 要 给 他 起 名 叫 耶 稣 ， 因 他 要 将 自 己 的 百 姓 从 罪 恶 里 救 出 来。",
+      "occurrence_id": "O08",
+      "reason": "The frozen PDF quotes Matthew 1:18-25 across ten sentence records.",
+      "evidence": "PDF page 3; source records SRC-092 through SRC-101 form the complete quoted passage.",
+      "candidate_offset": 1802
+    },
+    {
+      "source_record_id": "SRC-097",
+      "page": 3,
+      "source_text": "这 一 切 的 事 成 就 是 要 应 验 主 藉 先 知 所 说 的 话 ， 说 ： 必 有 童 女 怀 孕 生 子 ；",
+      "occurrence_id": "O08",
+      "reason": "The frozen PDF quotes Matthew 1:18-25 across ten sentence records.",
+      "evidence": "PDF page 3; source records SRC-092 through SRC-101 form the complete quoted passage.",
+      "candidate_offset": 1802
+    },
+    {
+      "source_record_id": "SRC-098",
+      "page": 3,
+      "source_text": "人 要 称 他 的 名 为 以 马 内 利。",
+      "occurrence_id": "O08",
+      "reason": "The frozen PDF quotes Matthew 1:18-25 across ten sentence records.",
+      "evidence": "PDF page 3; source records SRC-092 through SRC-101 form the complete quoted passage.",
+      "candidate_offset": 1802
+    },
+    {
+      "source_record_id": "SRC-099",
+      "page": 3,
+      "source_text": "（以 马 内 利 翻 出 来 就 是 神 与 我 们 同 在。",
+      "occurrence_id": "O08",
+      "reason": "The frozen PDF quotes Matthew 1:18-25 across ten sentence records.",
+      "evidence": "PDF page 3; source records SRC-092 through SRC-101 form the complete quoted passage.",
+      "candidate_offset": 1802
+    },
+    {
+      "source_record_id": "SRC-100",
+      "page": 3,
+      "source_text": "） 约 瑟 醒 了 ， 起 来 ， 就 遵 着 主 使 者 的 吩 咐 把 妻 子 娶 过 来 ；",
+      "occurrence_id": "O08",
+      "reason": "The frozen PDF quotes Matthew 1:18-25 across ten sentence records.",
+      "evidence": "PDF page 3; source records SRC-092 through SRC-101 form the complete quoted passage.",
+      "candidate_offset": 1802
+    },
+    {
+      "source_record_id": "SRC-101",
+      "page": 3,
+      "source_text": "只 是 没 有 和 她 同 房 ， 等 她 生 了 儿 子 ， 就 给 他 起 名 叫 耶 稣。",
+      "occurrence_id": "O08",
+      "reason": "The frozen PDF quotes Matthew 1:18-25 across ten sentence records.",
+      "evidence": "PDF page 3; source records SRC-092 through SRC-101 form the complete quoted passage.",
+      "candidate_offset": 1802
+    },
+    {
+      "source_record_id": "SRC-147",
+      "page": 4,
+      "source_text": "约 翰 福 音 1:10-11 ： \" 他 在 世 界 ， 世 界 也 是 藉 着 他 造 的 ， 世 界 却 不 认 识 他。",
+      "occurrence_id": "O09",
+      "reason": "The frozen PDF quotes John 1:10-11 across two sentence records.",
+      "evidence": "PDF page 4; source records SRC-147 and SRC-148 form the complete quoted passage.",
+      "candidate_offset": 3040
+    },
+    {
+      "source_record_id": "SRC-148",
+      "page": 4,
+      "source_text": "他 到 自 己 的 地 方 来 ， 自 己 的 人 倒 不 接 待 他。",
+      "occurrence_id": "O09",
+      "reason": "The frozen PDF quotes John 1:10-11 across two sentence records.",
+      "evidence": "PDF page 4; source records SRC-147 and SRC-148 form the complete quoted passage.",
+      "candidate_offset": 3040
+    },
+    {
+      "source_record_id": "SRC-160",
+      "page": 5,
+      "source_text": "马 太 福 音 28:19-20 ： \" 所 以 ， 你 们 要 去 ， 使 万 民 作 我 的 门 徒 ， 奉 父、 子、 圣 灵 的 名 给 他 们 施 洗。",
+      "occurrence_id": "O10",
+      "reason": "The frozen PDF quotes Matthew 28:19-20 across two sentence records.",
+      "evidence": "PDF page 5; source records SRC-160 and SRC-161 form the complete quoted passage.",
+      "candidate_offset": 3362
+    },
+    {
+      "source_record_id": "SRC-161",
+      "page": 5,
+      "source_text": "凡 我 所 吩 咐 你 们 的 ， 都 教 训 他 们 遵 守 ， 我 就 常 与 你 们 同 在 ， 直 到 世 界 的 末 了。",
+      "occurrence_id": "O10",
+      "reason": "The frozen PDF quotes Matthew 28:19-20 across two sentence records.",
+      "evidence": "PDF page 5; source records SRC-160 and SRC-161 form the complete quoted passage.",
+      "candidate_offset": 3362
+    },
+    {
+      "source_record_id": "SRC-174",
+      "page": 5,
+      "source_text": "你 就 会 经 历 这 句 话 的 真 实 ： 约 翰 福 音 1:12 ： \" 凡 接 待 他 的 ， 就 是 信 他 名 的 人 ， 他 就 赐 他 们 权 柄 ， 作 神 的 儿 女。",
+      "occurrence_id": "O11",
+      "reason": "The frozen PDF quotes John 1:12.",
+      "evidence": "PDF page 5; source record SRC-174 contains the citation and quoted verse.",
+      "candidate_offset": 3661
+    }
+  ],
+  "matched_positions": [
+    {
+      "source_record_id": "SRC-001",
+      "candidate_offset": 15,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-002",
+      "candidate_offset": 26,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-003",
+      "candidate_offset": 63,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-004",
+      "candidate_offset": 79,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-005",
+      "candidate_offset": 92,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-006",
+      "candidate_offset": 127,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-007",
+      "candidate_offset": 156,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-008",
+      "candidate_offset": 174,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-009",
+      "candidate_offset": 174,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-010",
+      "candidate_offset": 200,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-011",
+      "candidate_offset": 215,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-012",
+      "candidate_offset": 233,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-013",
+      "candidate_offset": 273,
+      "match_type": "transformation"
+    },
+    {
+      "source_record_id": "SRC-014",
+      "candidate_offset": 292,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-015",
+      "candidate_offset": 311,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-016",
+      "candidate_offset": 311,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-017",
+      "candidate_offset": 311,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-018",
+      "candidate_offset": 311,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-019",
+      "candidate_offset": 311,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-020",
+      "candidate_offset": 311,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-021",
+      "candidate_offset": 421,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-022",
+      "candidate_offset": 451,
+      "match_type": "transformation"
+    },
+    {
+      "source_record_id": "SRC-023",
+      "candidate_offset": 467,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-024",
+      "candidate_offset": 481,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-025",
+      "candidate_offset": 509,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-026",
+      "candidate_offset": 527,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-027",
+      "candidate_offset": 575,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-028",
+      "candidate_offset": 585,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-029",
+      "candidate_offset": 602,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-030",
+      "candidate_offset": 653,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-031",
+      "candidate_offset": 653,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-032",
+      "candidate_offset": 695,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-033",
+      "candidate_offset": 701,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-034",
+      "candidate_offset": 712,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-035",
+      "candidate_offset": 724,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-036",
+      "candidate_offset": 751,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-037",
+      "candidate_offset": 757,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-038",
+      "candidate_offset": 783,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-039",
+      "candidate_offset": 807,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-040",
+      "candidate_offset": 814,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-041",
+      "candidate_offset": 845,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-042",
+      "candidate_offset": 865,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-043",
+      "candidate_offset": 875,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-044",
+      "candidate_offset": 890,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-045",
+      "candidate_offset": 900,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-046",
+      "candidate_offset": 908,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-047",
+      "candidate_offset": 915,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-048",
+      "candidate_offset": 921,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-049",
+      "candidate_offset": 954,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-050",
+      "candidate_offset": 1038,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-051",
+      "candidate_offset": 1073,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-052",
+      "candidate_offset": 1107,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-053",
+      "candidate_offset": 1120,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-054",
+      "candidate_offset": 1144,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-055",
+      "candidate_offset": 1155,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-056",
+      "candidate_offset": 1180,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-057",
+      "candidate_offset": 1188,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-058",
+      "candidate_offset": 1197,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-059",
+      "candidate_offset": 1214,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-060",
+      "candidate_offset": 1225,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-061",
+      "candidate_offset": 1254,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-062",
+      "candidate_offset": 1267,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-063",
+      "candidate_offset": 1281,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-064",
+      "candidate_offset": 1324,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-065",
+      "candidate_offset": 1335,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-066",
+      "candidate_offset": 1346,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-067",
+      "candidate_offset": 1358,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-068",
+      "candidate_offset": 1358,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-069",
+      "candidate_offset": 1372,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-070",
+      "candidate_offset": 1382,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-071",
+      "candidate_offset": 1394,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-072",
+      "candidate_offset": 1407,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-073",
+      "candidate_offset": 1417,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-074",
+      "candidate_offset": 1439,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-075",
+      "candidate_offset": 1446,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-076",
+      "candidate_offset": 1465,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-077",
+      "candidate_offset": 1503,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-078",
+      "candidate_offset": 1517,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-079",
+      "candidate_offset": 1537,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-080",
+      "candidate_offset": 1555,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-081",
+      "candidate_offset": 1555,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-082",
+      "candidate_offset": 1586,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-083",
+      "candidate_offset": 1605,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-084",
+      "candidate_offset": 1635,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-085",
+      "candidate_offset": 1655,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-086",
+      "candidate_offset": 1695,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-087",
+      "candidate_offset": 1710,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-088",
+      "candidate_offset": 1744,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-089",
+      "candidate_offset": 1755,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-090",
+      "candidate_offset": 1771,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-091",
+      "candidate_offset": 1778,
+      "match_type": "transformation"
+    },
+    {
+      "source_record_id": "SRC-092",
+      "candidate_offset": 1802,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-093",
+      "candidate_offset": 1802,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-094",
+      "candidate_offset": 1802,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-095",
+      "candidate_offset": 1802,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-096",
+      "candidate_offset": 1802,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-097",
+      "candidate_offset": 1802,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-098",
+      "candidate_offset": 1802,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-099",
+      "candidate_offset": 1802,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-100",
+      "candidate_offset": 1802,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-101",
+      "candidate_offset": 1802,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-102",
+      "candidate_offset": 2053,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-103",
+      "candidate_offset": 2090,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-104",
+      "candidate_offset": 2105,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-105",
+      "candidate_offset": 2132,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-106",
+      "candidate_offset": 2145,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-107",
+      "candidate_offset": 2173,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-108",
+      "candidate_offset": 2212,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-109",
+      "candidate_offset": 2256,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-110",
+      "candidate_offset": 2270,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-111",
+      "candidate_offset": 2295,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-112",
+      "candidate_offset": 2308,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-113",
+      "candidate_offset": 2320,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-114",
+      "candidate_offset": 2383,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-115",
+      "candidate_offset": 2398,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-116",
+      "candidate_offset": 2410,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-117",
+      "candidate_offset": 2420,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-118",
+      "candidate_offset": 2450,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-119",
+      "candidate_offset": 2458,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-120",
+      "candidate_offset": 2474,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-121",
+      "candidate_offset": 2498,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-122",
+      "candidate_offset": 2511,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-123",
+      "candidate_offset": 2537,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-124",
+      "candidate_offset": 2560,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-125",
+      "candidate_offset": 2573,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-126",
+      "candidate_offset": 2589,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-127",
+      "candidate_offset": 2633,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-128",
+      "candidate_offset": 2677,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-129",
+      "candidate_offset": 2711,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-130",
+      "candidate_offset": 2721,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-131",
+      "candidate_offset": 2727,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-132",
+      "candidate_offset": 2783,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-133",
+      "candidate_offset": 2787,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-134",
+      "candidate_offset": 2812,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-135",
+      "candidate_offset": 2817,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-136",
+      "candidate_offset": 2832,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-137",
+      "candidate_offset": 2854,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-138",
+      "candidate_offset": 2873,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-139",
+      "candidate_offset": 2898,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-140",
+      "candidate_offset": 2910,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-141",
+      "candidate_offset": 2928,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-142",
+      "candidate_offset": 2937,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-143",
+      "candidate_offset": 2951,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-144",
+      "candidate_offset": 2972,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-145",
+      "candidate_offset": 2979,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-146",
+      "candidate_offset": 3004,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-147",
+      "candidate_offset": 3040,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-148",
+      "candidate_offset": 3040,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-149",
+      "candidate_offset": 3077,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-150",
+      "candidate_offset": 3087,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-151",
+      "candidate_offset": 3093,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-152",
+      "candidate_offset": 3101,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-153",
+      "candidate_offset": 3133,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-154",
+      "candidate_offset": 3165,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-155",
+      "candidate_offset": 3197,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-156",
+      "candidate_offset": 3229,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-157",
+      "candidate_offset": 3253,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-158",
+      "candidate_offset": 3289,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-159",
+      "candidate_offset": 3322,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-160",
+      "candidate_offset": 3362,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-161",
+      "candidate_offset": 3362,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-162",
+      "candidate_offset": 3403,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-163",
+      "candidate_offset": 3426,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-164",
+      "candidate_offset": 3437,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-165",
+      "candidate_offset": 3454,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-166",
+      "candidate_offset": 3471,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-167",
+      "candidate_offset": 3490,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-168",
+      "candidate_offset": 3493,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-169",
+      "candidate_offset": 3525,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-170",
+      "candidate_offset": 3547,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-171",
+      "candidate_offset": 3551,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-172",
+      "candidate_offset": 3579,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-173",
+      "candidate_offset": 3628,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-174",
+      "candidate_offset": 3661,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-175",
+      "candidate_offset": 3685,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-176",
+      "candidate_offset": 3717,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-177",
+      "candidate_offset": 3733,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-178",
+      "candidate_offset": 3749,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-179",
+      "candidate_offset": 3773,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-180",
+      "candidate_offset": 3785,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-181",
+      "candidate_offset": 3793,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-182",
+      "candidate_offset": 3799,
+      "match_type": "exact"
+    }
+  ],
+  "order_deviations": [],
+  "unaccounted_records": [],
+  "unused_transformations": [],
+  "coverage_contract": "Every non-empty source extraction record is inventoried. Every source record must be found in the candidate in source order, be mapped to an exact Project Bible occurrence bound to the candidate SHA, or have a source-normalized-SHA-bound explicit target, reason, and evidence. Every Project Bible occurrence must be mapped to one or more source records. Unaccounted records, stale mappings, unused transformations, or source-order deviations fail closed."
+}

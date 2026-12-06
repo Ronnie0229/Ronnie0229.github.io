@@ -1,0 +1,10 @@
+{
+  "schema_version": "sermon-candidate-lock/v1",
+  "candidate_path": "tasks/current/20261206-sermon-isaiah-7-10-14-god-with-us/candidate/20261206_以赛亚书7章10节到14节_神与我们同在_Patrick_中文.txt",
+  "official_chinese_path": "中文原稿/20261206_以赛亚书7章10节到14节_神与我们同在_Patrick_中文.txt",
+  "candidate_sha256": "812f1bb0cb266eeaf202ff5fdbfb1dffff9d450bb063a091c895da4c1b6489e6",
+  "official_chinese_sha256": "812f1bb0cb266eeaf202ff5fdbfb1dffff9d450bb063a091c895da4c1b6489e6",
+  "bytes": 13014,
+  "source_pdf_sha256": "4daa04786851448aead4c7e4d019b6ff7c752b5a6df53d2dec2c426ad8c53c20",
+  "frozen": true
+}

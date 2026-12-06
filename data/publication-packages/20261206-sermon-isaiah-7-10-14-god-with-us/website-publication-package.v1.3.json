@@ -1,0 +1,79 @@
+{
+  "interface": "website-publication-package",
+  "version": "1.3",
+  "content_type": "sermon",
+  "prepublish": {
+    "path": "data/publication-packages/20261206-sermon-isaiah-7-10-14-god-with-us/prepublish.md",
+    "sha256": "f09e9857798e2cbf62ad8009295707d955767d54517de49ffa9780078ad043e5"
+  },
+  "official_chinese": {
+    "path": "data/raw/教会讲道/20261206_以赛亚书7章10节到14节_神与我们同在_Patrick/20261206_以赛亚书7章10节到14节_神与我们同在_Patrick_中文.txt",
+    "sha256": "812f1bb0cb266eeaf202ff5fdbfb1dffff9d450bb063a091c895da4c1b6489e6"
+  },
+  "english_source": {
+    "path": "data/raw/教会讲道/20261206_以赛亚书7章10节到14节_神与我们同在_Patrick/Isaiah 7_10-14 God With Us Chinese.pdf",
+    "sha256": "4daa04786851448aead4c7e4d019b6ff7c752b5a6df53d2dec2c426ad8c53c20"
+  },
+  "fidelity_status": "not_required",
+  "metadata": {
+    "slug": "2026-12-06-以赛亚书-7-10-14｜神与我们同在",
+    "publish_date": "2026-12-06",
+    "batch_id": "20261206-sermon-isaiah-7-10-14-god-with-us",
+    "content_type": "sermon",
+    "category": "教会讲道",
+    "speaker": "Patrick",
+    "source_language": "zh",
+    "owner_gate_binding_version": "1.0"
+  },
+  "notification_policy": "normal_first_publish",
+  "archive_status": "archived",
+  "translation_status": "not_translated",
+  "presentation": {
+    "manifest": "data/publication-packages/20261206-sermon-isaiah-7-10-14-god-with-us/presentation/content-presentation-manifest.json",
+    "artifact": "data/publication-packages/20261206-sermon-isaiah-7-10-14-god-with-us/presentation/sermon-body.presentation.md",
+    "manifest_sha256": "513b5cd26c9b94a5853e3ce734db801d1217c3dc6826d19e513e26cb69847435",
+    "content_type": "sermon",
+    "profile": "sermon",
+    "presentation_status": "mechanically_verified",
+    "text_identity_status": "exact_record_order_preserved",
+    "candidate_sha256": "812f1bb0cb266eeaf202ff5fdbfb1dffff9d450bb063a091c895da4c1b6489e6",
+    "artifact_sha256": "812f1bb0cb266eeaf202ff5fdbfb1dffff9d450bb063a091c895da4c1b6489e6",
+    "record_identity": {
+      "record_count": 97,
+      "record_order_sha256": "f8ad37e4ce878f155b16076aadad6ed666bf4d17027e79cb7554f636a0e10b25",
+      "pair_set_sha256": "f4ce43a750384e29c3511db00e44676a5ab6f238c2a3f0a3401b31dc3dde7664"
+    }
+  },
+  "owner_gate_attestations": {
+    "interface": "ronniecross-owner-gate-attestations",
+    "version": "1.0",
+    "subject": {
+      "content_type": "sermon",
+      "source_language": "zh",
+      "translation_status": "not_translated",
+      "candidate_sha256": "812f1bb0cb266eeaf202ff5fdbfb1dffff9d450bb063a091c895da4c1b6489e6",
+      "prepublish_sha256": "f09e9857798e2cbf62ad8009295707d955767d54517de49ffa9780078ad043e5",
+      "package_payload_sha256": "1030baa3f9306803a2327bac9a4da4fc1d4aaee60ffa46654430a8019868ee94"
+    },
+    "gates": {
+      "intake_move": {
+        "status": "PASS",
+        "evidence_sha256": "77875fbe1a11818f2f2dd6e341b750ccd006de755d10e87c8842198438260bad",
+        "manifest_sha256": "9a9756deb38c7dc45ba6459659bb4f57873d676081c5d3cfbda454cb6a95ba3d"
+      },
+      "project_bible": {
+        "status": "PASS",
+        "evidence_sha256": "21701572b909473b09cb101cbabe8c58baad2220e595b39868b6d973fb346187",
+        "candidate_sha256": "812f1bb0cb266eeaf202ff5fdbfb1dffff9d450bb063a091c895da4c1b6489e6",
+        "project_bible_sha256": "d710080ba0fa7ef1390d0065455ba0ac62aca8d7f664ad65fca6b550238738d0"
+      },
+      "source_coverage": {
+        "status": "PASS",
+        "evidence_sha256": "8fa41653d4ccb38d87829eab687bd9523d6d0b0a1603cfc45d47c77f84079e95",
+        "candidate_sha256": "812f1bb0cb266eeaf202ff5fdbfb1dffff9d450bb063a091c895da4c1b6489e6",
+        "source_inventory_sha256": "4424fa0738607adba6b7237408d347c952a46e63861ea6ec5bfd76bde421d765",
+        "source_record_count": 182
+      }
+    }
+  }
+}

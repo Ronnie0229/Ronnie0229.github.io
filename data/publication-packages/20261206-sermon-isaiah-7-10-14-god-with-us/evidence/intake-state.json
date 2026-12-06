@@ -1,0 +1,43 @@
+{
+  "schema_version": "2.0",
+  "batch_id": "20261206-sermon-isaiah-7-10-14-god-with-us",
+  "manifest_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/发布记录/operation-manifests/20261206-sermon-isaiah-7-10-14-god-with-us.manifest.json",
+  "manifest_sha256": "9a9756deb38c7dc45ba6459659bb4f57873d676081c5d3cfbda454cb6a95ba3d",
+  "provider": "interactive_chat",
+  "files": [
+    {
+      "manifest_index": 0,
+      "item_id": "0c43b124e775b3a75c6568e4c67a979e3bdecce4dd3aa418f78549490452a357",
+      "source": "/Volumes/DevSSD/RonnieWork/RonnieCross/NAS/讲道收件/Isaiah 7_10-14 God With Us Chinese.pdf",
+      "destination": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/原始资料/sermon/20261206-sermon-isaiah-7-10-14-god-with-us/Isaiah 7_10-14 God With Us Chinese.pdf",
+      "sha256": "4daa04786851448aead4c7e4d019b6ff7c752b5a6df53d2dec2c426ad8c53c20",
+      "snapshot": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261206-sermon-isaiah-7-10-14-god-with-us/intake/snapshots/0c43b124e775b3a75c6568e4c67a979e3bdecce4dd3aa418f78549490452a357.4daa04786851448aead4c7e4d019b6ff7c752b5a6df53d2dec2c426ad8c53c20.Isaiah 7_10-14 God With Us Chinese.pdf",
+      "status": "moved"
+    }
+  ],
+  "status": "awaiting_translation",
+  "intake_closure": {
+    "batch_id": "20261206-sermon-isaiah-7-10-14-god-with-us",
+    "manifest_sha256": "9a9756deb38c7dc45ba6459659bb4f57873d676081c5d3cfbda454cb6a95ba3d",
+    "pass": true,
+    "errors": [],
+    "items": [
+      {
+        "manifest_index": 0,
+        "item_id": "0c43b124e775b3a75c6568e4c67a979e3bdecce4dd3aa418f78549490452a357",
+        "source": "/Volumes/DevSSD/RonnieWork/RonnieCross/NAS/讲道收件/Isaiah 7_10-14 God With Us Chinese.pdf",
+        "source_exists": false,
+        "destination": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/原始资料/sermon/20261206-sermon-isaiah-7-10-14-god-with-us/Isaiah 7_10-14 God With Us Chinese.pdf",
+        "destination_exists": true,
+        "destination_sha256": "4daa04786851448aead4c7e4d019b6ff7c752b5a6df53d2dec2c426ad8c53c20",
+        "snapshot": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261206-sermon-isaiah-7-10-14-god-with-us/intake/snapshots/0c43b124e775b3a75c6568e4c67a979e3bdecce4dd3aa418f78549490452a357.4daa04786851448aead4c7e4d019b6ff7c752b5a6df53d2dec2c426ad8c53c20.Isaiah 7_10-14 God With Us Chinese.pdf",
+        "snapshot_sha256": "4daa04786851448aead4c7e4d019b6ff7c752b5a6df53d2dec2c426ad8c53c20",
+        "expected_sha256": "4daa04786851448aead4c7e4d019b6ff7c752b5a6df53d2dec2c426ad8c53c20",
+        "state_status": "moved",
+        "pass": true
+      }
+    ]
+  },
+  "safe_resume_point": "Intake Move Gate PASS; continue extraction/PDF quality checks only for destination files",
+  "updated_at": "2026-12-06T00:15:58.279085+00:00"
+}

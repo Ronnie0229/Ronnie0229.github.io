@@ -1,0 +1,709 @@
+{
+  "schema_version": "translation-paired-record-audit-package/v1",
+  "audit_id": "20261206-sermon-isaiah-7-10-14-god-with-us-presentation-identity-website-r5",
+  "source": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261206-sermon-isaiah-7-10-14-god-with-us/presentation/identity-source.txt",
+    "sha256": "812f1bb0cb266eeaf202ff5fdbfb1dffff9d450bb063a091c895da4c1b6489e6"
+  },
+  "candidate": {
+    "path": "data/publication-packages/20261206-sermon-isaiah-7-10-14-god-with-us/presentation/candidate.txt",
+    "sha256": "812f1bb0cb266eeaf202ff5fdbfb1dffff9d450bb063a091c895da4c1b6489e6"
+  },
+  "record_count": 97,
+  "records": [
+    {
+      "record_id": 1,
+      "source_text": "经文：",
+      "candidate_text": "经文：",
+      "source_text_sha256": "858c8063693e4b0ce9d62a8625ad1c87e7d888d655e29c3b5f2569154cff1b6b",
+      "candidate_text_sha256": "858c8063693e4b0ce9d62a8625ad1c87e7d888d655e29c3b5f2569154cff1b6b"
+    },
+    {
+      "record_id": 2,
+      "source_text": "以赛亚书7章10节到14节：",
+      "candidate_text": "以赛亚书7章10节到14节：",
+      "source_text_sha256": "06e8fc14d290cc089bd98f4500f5144b3aa45ca0a1ad1b9adfb2179a59228df8",
+      "candidate_text_sha256": "06e8fc14d290cc089bd98f4500f5144b3aa45ca0a1ad1b9adfb2179a59228df8"
+    },
+    {
+      "record_id": 3,
+      "source_text": "## 神与我们同在",
+      "candidate_text": "## 神与我们同在",
+      "source_text_sha256": "3d4358b67b212a33440b93a62db86b2359cec3f8f376c0095c5744e0c40d2326",
+      "candidate_text_sha256": "3d4358b67b212a33440b93a62db86b2359cec3f8f376c0095c5744e0c40d2326"
+    },
+    {
+      "record_id": 4,
+      "source_text": "大家早上好。今天我们开始一个圣诞讲道系列，题目是\"预言中的圣诞\"，因为今年我们要从旧约来看圣诞。你可能会想：\"等一下，旧约里哪里有圣诞？\"圣诞是关于弥赛亚耶稣的降生。",
+      "candidate_text": "大家早上好。今天我们开始一个圣诞讲道系列，题目是\"预言中的圣诞\"，因为今年我们要从旧约来看圣诞。你可能会想：\"等一下，旧约里哪里有圣诞？\"圣诞是关于弥赛亚耶稣的降生。",
+      "source_text_sha256": "0bf97a34838103fd73c4a91a90f9c3b02632e4ebc2198a3450378565b172101f",
+      "candidate_text_sha256": "0bf97a34838103fd73c4a91a90f9c3b02632e4ebc2198a3450378565b172101f"
+    },
+    {
+      "record_id": 5,
+      "source_text": "事实上，整本圣经都指向耶稣，连耶稣自己也知道这一点。",
+      "candidate_text": "事实上，整本圣经都指向耶稣，连耶稣自己也知道这一点。",
+      "source_text_sha256": "b6d7066eb342f3a3bc4861a1b0ca67d3b1e61f81e2341800473088a738b211f2",
+      "candidate_text_sha256": "b6d7066eb342f3a3bc4861a1b0ca67d3b1e61f81e2341800473088a738b211f2"
+    },
+    {
+      "record_id": 6,
+      "source_text": "请看路加福音24章27节：",
+      "candidate_text": "请看路加福音24章27节：",
+      "source_text_sha256": "9423bcf8c1ca44577038d1ccaeace7200daa62778d9c403ec7746a391ecaa58e",
+      "candidate_text_sha256": "9423bcf8c1ca44577038d1ccaeace7200daa62778d9c403ec7746a391ecaa58e"
+    },
+    {
+      "record_id": 7,
+      "source_text": "\"于是从摩西和众先知起，凡经上所指着自己的话，都给他们讲解明白了。\"",
+      "candidate_text": "\"于是从摩西和众先知起，凡经上所指着自己的话，都给他们讲解明白了。\"",
+      "source_text_sha256": "58d7c0046549c6aa4c962bcb36a9e9e55fd5c064a799c34dbfb688aa1dc863c7",
+      "candidate_text_sha256": "58d7c0046549c6aa4c962bcb36a9e9e55fd5c064a799c34dbfb688aa1dc863c7"
+    },
+    {
+      "record_id": 8,
+      "source_text": "再看约翰福音第5章。",
+      "candidate_text": "再看约翰福音第5章。",
+      "source_text_sha256": "3699e44899da7952186762570e3f38e5063a56bfddd5159bf0b9065c7cda7f1c",
+      "candidate_text_sha256": "3699e44899da7952186762570e3f38e5063a56bfddd5159bf0b9065c7cda7f1c"
+    },
+    {
+      "record_id": 9,
+      "source_text": "约翰福音5章39节：",
+      "candidate_text": "约翰福音5章39节：",
+      "source_text_sha256": "66e3d02243c287d6cec38f7ed0023749c226cd749633050ddf499d2a2d0815f4",
+      "candidate_text_sha256": "66e3d02243c287d6cec38f7ed0023749c226cd749633050ddf499d2a2d0815f4"
+    },
+    {
+      "record_id": 10,
+      "source_text": "“你们查考圣经 ，因你们以为内中有永生。给我作见证的就是这经，”",
+      "candidate_text": "“你们查考圣经 ，因你们以为内中有永生。给我作见证的就是这经，”",
+      "source_text_sha256": "6db2307f2175a898d2be0f54a5574ec90b289a17cd7eecd2e92af9e8977b9227",
+      "candidate_text_sha256": "6db2307f2175a898d2be0f54a5574ec90b289a17cd7eecd2e92af9e8977b9227"
+    },
+    {
+      "record_id": 11,
+      "source_text": "你看，圣经这本书不是一本普通的书。",
+      "candidate_text": "你看，圣经这本书不是一本普通的书。",
+      "source_text_sha256": "b2eb008e7eea358f843780a83b1c9ea00d34fe9c09fce55df652c36dfce86569",
+      "candidate_text_sha256": "b2eb008e7eea358f843780a83b1c9ea00d34fe9c09fce55df652c36dfce86569"
+    },
+    {
+      "record_id": 12,
+      "source_text": "是神亲自默示了这些话语，好让我们认识祂。所以在这个系列中，我们要看旧约中三个著名的预言，这些预言都在圣诞时应验在耶稣基督身上。今天我们来看以赛亚书7章10节到14节。",
+      "candidate_text": "是神亲自默示了这些话语，好让我们认识祂。所以在这个系列中，我们要看旧约中三个著名的预言，这些预言都在圣诞时应验在耶稣基督身上。今天我们来看以赛亚书7章10节到14节。",
+      "source_text_sha256": "16cffa6a1fdaec49a0447ec0698ed2290f6be54281ac435dafca3e316ff29cbb",
+      "candidate_text_sha256": "16cffa6a1fdaec49a0447ec0698ed2290f6be54281ac435dafca3e316ff29cbb"
+    },
+    {
+      "record_id": 13,
+      "source_text": "我们一起来读。",
+      "candidate_text": "我们一起来读。",
+      "source_text_sha256": "a9866e2c94096ef23d70a0a4644769d56e9489561c3a76e13285debf0bbbc898",
+      "candidate_text_sha256": "a9866e2c94096ef23d70a0a4644769d56e9489561c3a76e13285debf0bbbc898"
+    },
+    {
+      "record_id": 14,
+      "source_text": "以赛亚书7章10节到14节：",
+      "candidate_text": "以赛亚书7章10节到14节：",
+      "source_text_sha256": "06e8fc14d290cc089bd98f4500f5144b3aa45ca0a1ad1b9adfb2179a59228df8",
+      "candidate_text_sha256": "06e8fc14d290cc089bd98f4500f5144b3aa45ca0a1ad1b9adfb2179a59228df8"
+    },
+    {
+      "record_id": 15,
+      "source_text": "\"耶和华又晓谕亚哈斯说：",
+      "candidate_text": "\"耶和华又晓谕亚哈斯说：",
+      "source_text_sha256": "e012529903fc99e13c6e56c26c8e3b068b951dbc59d3cbf97b22b989f1d7e87c",
+      "candidate_text_sha256": "e012529903fc99e13c6e56c26c8e3b068b951dbc59d3cbf97b22b989f1d7e87c"
+    },
+    {
+      "record_id": 16,
+      "source_text": "“你向耶和华你的神求一个兆头，或求显在深处，或求显在高处。”",
+      "candidate_text": "“你向耶和华你的神求一个兆头，或求显在深处，或求显在高处。”",
+      "source_text_sha256": "5385dd5f213a821d5bc10145c15b14108b5df61321380d1f305206222eee5c66",
+      "candidate_text_sha256": "5385dd5f213a821d5bc10145c15b14108b5df61321380d1f305206222eee5c66"
+    },
+    {
+      "record_id": 17,
+      "source_text": "亚哈斯说：“我不求，我不试探耶和华。”",
+      "candidate_text": "亚哈斯说：“我不求，我不试探耶和华。”",
+      "source_text_sha256": "e79a7b2e15e049a2d74f177c4e8fc4fca874a2fba10ee4b290ce9005bb296943",
+      "candidate_text_sha256": "e79a7b2e15e049a2d74f177c4e8fc4fca874a2fba10ee4b290ce9005bb296943"
+    },
+    {
+      "record_id": 18,
+      "source_text": "以赛亚说：“大卫家啊，你们当听！你们使人厌烦岂算小事？还要使我的神厌烦吗？",
+      "candidate_text": "以赛亚说：“大卫家啊，你们当听！你们使人厌烦岂算小事？还要使我的神厌烦吗？",
+      "source_text_sha256": "42b351b4db63259c5fc0609a3f9cec8a5b15f0743dc6114a57eeda8ee848b0d0",
+      "candidate_text_sha256": "42b351b4db63259c5fc0609a3f9cec8a5b15f0743dc6114a57eeda8ee848b0d0"
+    },
+    {
+      "record_id": 19,
+      "source_text": "因此，主自己要给你们一个兆头，必有童女怀孕生子，给他起名叫以马内利。”\"",
+      "candidate_text": "因此，主自己要给你们一个兆头，必有童女怀孕生子，给他起名叫以马内利。”\"",
+      "source_text_sha256": "a529454ed8c28c8aa84fa665610955ab0449957ea96c595a0f6d5f3dcb54431a",
+      "candidate_text_sha256": "a529454ed8c28c8aa84fa665610955ab0449957ea96c595a0f6d5f3dcb54431a"
+    },
+    {
+      "record_id": 20,
+      "source_text": "在这段经文中，我们看到一个伟大的应许，就是那位要来的，名叫以马内利。（Īmmānū = 与我们同在，ēl = 神）\"以马内利\"的意思是\"神与我们同在\"。",
+      "candidate_text": "在这段经文中，我们看到一个伟大的应许，就是那位要来的，名叫以马内利。（Īmmānū = 与我们同在，ēl = 神）\"以马内利\"的意思是\"神与我们同在\"。",
+      "source_text_sha256": "0fae11d896867bb97cb032491ba477c349a8ba7b69970a41f9d714e4eac95544",
+      "candidate_text_sha256": "0fae11d896867bb97cb032491ba477c349a8ba7b69970a41f9d714e4eac95544"
+    },
+    {
+      "record_id": 21,
+      "source_text": "前半部分\"以马努\"是\"与我们同在\"，\"伊勒\"是\"神\"，所以就是\"与我们同在的神\"。这个预言出现在一个很特别的时间和地点。背景是这样的：大约在公元前734年，亚哈斯王统治着犹大国，因为那时以色列国已经分裂成两个国家好几百年了。",
+      "candidate_text": "前半部分\"以马努\"是\"与我们同在\"，\"伊勒\"是\"神\"，所以就是\"与我们同在的神\"。这个预言出现在一个很特别的时间和地点。背景是这样的：大约在公元前734年，亚哈斯王统治着犹大国，因为那时以色列国已经分裂成两个国家好几百年了。",
+      "source_text_sha256": "eae4a6fd95cab1ca7569edacc7f2fc9be70c9d694b8bf0cfb49d85ed8f25b983",
+      "candidate_text_sha256": "eae4a6fd95cab1ca7569edacc7f2fc9be70c9d694b8bf0cfb49d85ed8f25b983"
+    },
+    {
+      "record_id": 22,
+      "source_text": "亚哈斯是一个邪恶的王。他甚至把自己的儿子献给偶像，敬拜摩洛。亚哈斯得到消息，北方的以色列各支派，也称为\"以法莲\"，已经和亚兰（叙利亚）结盟，要来攻打他们。",
+      "candidate_text": "亚哈斯是一个邪恶的王。他甚至把自己的儿子献给偶像，敬拜摩洛。亚哈斯得到消息，北方的以色列各支派，也称为\"以法莲\"，已经和亚兰（叙利亚）结盟，要来攻打他们。",
+      "source_text_sha256": "0c1898adc62d799cf4adf73175ddb0b6d13c3cf87371488bff0a622f4faa731b",
+      "candidate_text_sha256": "0c1898adc62d799cf4adf73175ddb0b6d13c3cf87371488bff0a622f4faa731b"
+    },
+    {
+      "record_id": 23,
+      "source_text": "请看第2节：",
+      "candidate_text": "请看第2节：",
+      "source_text_sha256": "a8eef44afce9caf36804afe4a649a917412b2a75f70f1bda32f9f24a7496d5a3",
+      "candidate_text_sha256": "a8eef44afce9caf36804afe4a649a917412b2a75f70f1bda32f9f24a7496d5a3"
+    },
+    {
+      "record_id": 24,
+      "source_text": "以赛亚书7章2节：",
+      "candidate_text": "以赛亚书7章2节：",
+      "source_text_sha256": "bb4519934f26281b13a9b87570c2dfa91ae587f36a79c831ae0b23c854965c98",
+      "candidate_text_sha256": "bb4519934f26281b13a9b87570c2dfa91ae587f36a79c831ae0b23c854965c98"
+    },
+    {
+      "record_id": 25,
+      "source_text": "\"有人告诉大卫家说：“亚兰与以法莲已经同盟。”王的心和百姓的心就都跳动，好像林中的树被风吹动一样。\"",
+      "candidate_text": "\"有人告诉大卫家说：“亚兰与以法莲已经同盟。”王的心和百姓的心就都跳动，好像林中的树被风吹动一样。\"",
+      "source_text_sha256": "f94595bafab38a589aee48cdba4687e540df6110a62c3a9f23cb4c743f00917c",
+      "candidate_text_sha256": "f94595bafab38a589aee48cdba4687e540df6110a62c3a9f23cb4c743f00917c"
+    },
+    {
+      "record_id": 26,
+      "source_text": "他们非常害怕。他们在想：\"神会拯救我们吗？\"这也是全人类都面对的问题。我们感到害怕，感到孤单，感到困惑，我们会问：神真的与我们同在吗？",
+      "candidate_text": "他们非常害怕。他们在想：\"神会拯救我们吗？\"这也是全人类都面对的问题。我们感到害怕，感到孤单，感到困惑，我们会问：神真的与我们同在吗？",
+      "source_text_sha256": "100702a31ebfca9f392afbcd3758a2ed6cd6f7eaf88b1c14e294e55a299bbf32",
+      "candidate_text_sha256": "100702a31ebfca9f392afbcd3758a2ed6cd6f7eaf88b1c14e294e55a299bbf32"
+    },
+    {
+      "record_id": 27,
+      "source_text": "神真的存在吗？这个世界有这么多邪恶，有战争和苦难，神怎么可能与我们同在？当我正经历抑郁、焦虑、不公义的时候，神怎么可能与我同在？",
+      "candidate_text": "神真的存在吗？这个世界有这么多邪恶，有战争和苦难，神怎么可能与我们同在？当我正经历抑郁、焦虑、不公义的时候，神怎么可能与我同在？",
+      "source_text_sha256": "83ea007316a87081f2d8c41065878d7c1d1c30e78abe657f4ad850849f625ce8",
+      "candidate_text_sha256": "83ea007316a87081f2d8c41065878d7c1d1c30e78abe657f4ad850849f625ce8"
+    },
+    {
+      "record_id": 28,
+      "source_text": "\"神啊，你真的在吗？\"这是人类几千年来一直在问的问题，而这个问题最深刻的答案，就在圣诞节。",
+      "candidate_text": "\"神啊，你真的在吗？\"这是人类几千年来一直在问的问题，而这个问题最深刻的答案，就在圣诞节。",
+      "source_text_sha256": "ca4e90e7201bd7739f9fa3ef2f6bb120880adee86cc3ab81ebd28c2a3a51ca7f",
+      "candidate_text_sha256": "ca4e90e7201bd7739f9fa3ef2f6bb120880adee86cc3ab81ebd28c2a3a51ca7f"
+    },
+    {
+      "record_id": 29,
+      "source_text": "神在圣经中宣告，祂与我们同在，祂是我们的救主。问题是：我们要怎样回应？我们是相信祂的话，还是忽视祂的话？",
+      "candidate_text": "神在圣经中宣告，祂与我们同在，祂是我们的救主。问题是：我们要怎样回应？我们是相信祂的话，还是忽视祂的话？",
+      "source_text_sha256": "64bcc9921c973f41bef4f9b4a83644692582e74042935151e601b486bab52cc1",
+      "candidate_text_sha256": "64bcc9921c973f41bef4f9b4a83644692582e74042935151e601b486bab52cc1"
+    },
+    {
+      "record_id": 30,
+      "source_text": "今天我们来看三种回应：",
+      "candidate_text": "今天我们来看三种回应：",
+      "source_text_sha256": "27287bac803313960535c997ebddebb6942971f4e9e374ecf52fce569377a7cb",
+      "candidate_text_sha256": "27287bac803313960535c997ebddebb6942971f4e9e374ecf52fce569377a7cb"
+    },
+    {
+      "record_id": 31,
+      "source_text": "## 亚哈斯的回应：不信",
+      "candidate_text": "## 亚哈斯的回应：不信",
+      "source_text_sha256": "eb0ddaee587bdd9c01d386c9cf57517a7709c995ed630db41b091f2eea009ce0",
+      "candidate_text_sha256": "eb0ddaee587bdd9c01d386c9cf57517a7709c995ed630db41b091f2eea009ce0"
+    },
+    {
+      "record_id": 32,
+      "source_text": "## 约瑟的回应：相信",
+      "candidate_text": "## 约瑟的回应：相信",
+      "source_text_sha256": "185928f2b0a51790187f4aca98bc59872db3a87abd0c62e3d749930ae4540598",
+      "candidate_text_sha256": "185928f2b0a51790187f4aca98bc59872db3a87abd0c62e3d749930ae4540598"
+    },
+    {
+      "record_id": 33,
+      "source_text": "## 神的回应：恩典",
+      "candidate_text": "## 神的回应：恩典",
+      "source_text_sha256": "621b9760a552b5b8f93ffa94a2863882b0ecca1b99893caa466f78807b9cdcae",
+      "candidate_text_sha256": "621b9760a552b5b8f93ffa94a2863882b0ecca1b99893caa466f78807b9cdcae"
+    },
+    {
+      "record_id": 34,
+      "source_text": "我们怎样回应\"以马内利，神与我们同在\"这个应许，会影响我们现在的盼望和喜乐。虽然亚哈斯是一个邪恶的王，但我们在第3到9节看到，神差遣先知以赛亚去见他，告诉他不要害怕：神要拯救犹大，他们所惧怕的灾祸不会发生。不仅如此，请看第10-11节：",
+      "candidate_text": "我们怎样回应\"以马内利，神与我们同在\"这个应许，会影响我们现在的盼望和喜乐。虽然亚哈斯是一个邪恶的王，但我们在第3到9节看到，神差遣先知以赛亚去见他，告诉他不要害怕：神要拯救犹大，他们所惧怕的灾祸不会发生。不仅如此，请看第10-11节：",
+      "source_text_sha256": "9021261c53581894e37d3e23268bd04a59b3f6e556078bfdd48c917905256119",
+      "candidate_text_sha256": "9021261c53581894e37d3e23268bd04a59b3f6e556078bfdd48c917905256119"
+    },
+    {
+      "record_id": 35,
+      "source_text": "以赛亚书7章10节到11节：",
+      "candidate_text": "以赛亚书7章10节到11节：",
+      "source_text_sha256": "27c606403eefb94566b3ab57ec39dd1a2068d59a8ebd0b70a3e96a8e35fb2580",
+      "candidate_text_sha256": "27c606403eefb94566b3ab57ec39dd1a2068d59a8ebd0b70a3e96a8e35fb2580"
+    },
+    {
+      "record_id": 36,
+      "source_text": "\"耶和华又晓谕亚哈斯说：",
+      "candidate_text": "\"耶和华又晓谕亚哈斯说：",
+      "source_text_sha256": "e012529903fc99e13c6e56c26c8e3b068b951dbc59d3cbf97b22b989f1d7e87c",
+      "candidate_text_sha256": "e012529903fc99e13c6e56c26c8e3b068b951dbc59d3cbf97b22b989f1d7e87c"
+    },
+    {
+      "record_id": 37,
+      "source_text": "“你向耶和华你的神求一个兆头，或求显在深处，或求显在高处。”\"",
+      "candidate_text": "“你向耶和华你的神求一个兆头，或求显在深处，或求显在高处。”\"",
+      "source_text_sha256": "1484d24dea835732d5136167abba1427d81675eeb3e3cfcc76a9d324989b911d",
+      "candidate_text_sha256": "1484d24dea835732d5136167abba1427d81675eeb3e3cfcc76a9d324989b911d"
+    },
+    {
+      "record_id": 38,
+      "source_text": "神不仅给他拯救的应许，还邀请亚哈斯求一个兆头，帮助他信靠神这个奇妙的应许。",
+      "candidate_text": "神不仅给他拯救的应许，还邀请亚哈斯求一个兆头，帮助他信靠神这个奇妙的应许。",
+      "source_text_sha256": "0a8f13ead57fedf3bf88340749853e3dd04a012c724e51e9af6932c213feaf56",
+      "candidate_text_sha256": "0a8f13ead57fedf3bf88340749853e3dd04a012c724e51e9af6932c213feaf56"
+    },
+    {
+      "record_id": 39,
+      "source_text": "你看，神知道我们的信心很软弱。祂知道要相信一整支联军被消灭这样惊人的事，是很难的。\"不可能，怎么会发生这种事。\"在你的生活中，有没有什么事情是你对神说\"这根本不可能\"的？",
+      "candidate_text": "你看，神知道我们的信心很软弱。祂知道要相信一整支联军被消灭这样惊人的事，是很难的。\"不可能，怎么会发生这种事。\"在你的生活中，有没有什么事情是你对神说\"这根本不可能\"的？",
+      "source_text_sha256": "770ccb00e61286bae4664ad08b2f56881340b83d70922a10048075529c4195ee",
+      "candidate_text_sha256": "770ccb00e61286bae4664ad08b2f56881340b83d70922a10048075529c4195ee"
+    },
+    {
+      "record_id": 40,
+      "source_text": "那个人不可能改变。我不可能胜过这件事。神啊，我看不出你怎么能带我走过这一切。",
+      "candidate_text": "那个人不可能改变。我不可能胜过这件事。神啊，我看不出你怎么能带我走过这一切。",
+      "source_text_sha256": "d26108d1fe778b80ce1dc332cafaf88a2cdb07f2673d3ad7ab3a2c7129aa33c1",
+      "candidate_text_sha256": "d26108d1fe778b80ce1dc332cafaf88a2cdb07f2673d3ad7ab3a2c7129aa33c1"
+    },
+    {
+      "record_id": 41,
+      "source_text": "亚哈斯就处在这样的境地。所以神就像在圣经中常常做的那样，提出用一个兆头来坚固他的信心。神对摩西这样做过，把杖变成蛇。",
+      "candidate_text": "亚哈斯就处在这样的境地。所以神就像在圣经中常常做的那样，提出用一个兆头来坚固他的信心。神对摩西这样做过，把杖变成蛇。",
+      "source_text_sha256": "2627144ba305463f26b49627544a8b1973f23a942ca806b536f64cc3a6ea1ce9",
+      "candidate_text_sha256": "2627144ba305463f26b49627544a8b1973f23a942ca806b536f64cc3a6ea1ce9"
+    },
+    {
+      "record_id": 42,
+      "source_text": "神对基甸这样做过，用湿了的羊毛。神俯就我们的程度，帮助我们学习凭信心而行，就像一个孩子学骑自行车时，父亲主动帮他扶稳座椅一样。但亚哈斯是怎样回应的呢？",
+      "candidate_text": "神对基甸这样做过，用湿了的羊毛。神俯就我们的程度，帮助我们学习凭信心而行，就像一个孩子学骑自行车时，父亲主动帮他扶稳座椅一样。但亚哈斯是怎样回应的呢？",
+      "source_text_sha256": "86b7f066fcfae42744ce8a65949551b78a519c5368e7afa180d27baeb8775b09",
+      "candidate_text_sha256": "86b7f066fcfae42744ce8a65949551b78a519c5368e7afa180d27baeb8775b09"
+    },
+    {
+      "record_id": 43,
+      "source_text": "乍看之下好像很属灵，对吧？我们再看第12节。",
+      "candidate_text": "乍看之下好像很属灵，对吧？我们再看第12节。",
+      "source_text_sha256": "d983a9c9154da6e8b0c121d99be99b95f8a6c6fc6f3d6577edc657a14501d481",
+      "candidate_text_sha256": "d983a9c9154da6e8b0c121d99be99b95f8a6c6fc6f3d6577edc657a14501d481"
+    },
+    {
+      "record_id": 44,
+      "source_text": "第12节：亚哈斯说：“我不求，我不试探耶和华。”",
+      "candidate_text": "第12节：亚哈斯说：“我不求，我不试探耶和华。”",
+      "source_text_sha256": "60fd8c6bf3f432f4ab0999bea0babf9d4beaa24c679159270502b95da0127371",
+      "candidate_text_sha256": "60fd8c6bf3f432f4ab0999bea0babf9d4beaa24c679159270502b95da0127371"
+    },
+    {
+      "record_id": 45,
+      "source_text": "亚哈斯忽视了神的邀请。",
+      "candidate_text": "亚哈斯忽视了神的邀请。",
+      "source_text_sha256": "860c3867f5366d477a802378095ca80483f4cad818eb0facdae50ff9666404a6",
+      "candidate_text_sha256": "860c3867f5366d477a802378095ca80483f4cad818eb0facdae50ff9666404a6"
+    },
+    {
+      "record_id": 46,
+      "source_text": "\"神啊，我怎么敢向你求这个呢。\"其实他真正的意思是：我不需要。神啊，我不需要你的帮助。他用宗教的属灵外表，掩饰了他对神和神应许的不信。",
+      "candidate_text": "\"神啊，我怎么敢向你求这个呢。\"其实他真正的意思是：我不需要。神啊，我不需要你的帮助。他用宗教的属灵外表，掩饰了他对神和神应许的不信。",
+      "source_text_sha256": "cfd8a00a2256e4062cdecad1ef7bf63a77a3442e64717bc0a6cb6536bed168d0",
+      "candidate_text_sha256": "cfd8a00a2256e4062cdecad1ef7bf63a77a3442e64717bc0a6cb6536bed168d0"
+    },
+    {
+      "record_id": 47,
+      "source_text": "我们也常常这样。我们不承认自己很难相信神，反而装作很坚强。我们装作自己很好、很忠心、很属灵，可以靠自己硬撑（日语叫\"頑張る\"），但这一切都只是一件戏服。",
+      "candidate_text": "我们也常常这样。我们不承认自己很难相信神，反而装作很坚强。我们装作自己很好、很忠心、很属灵，可以靠自己硬撑（日语叫\"頑張る\"），但这一切都只是一件戏服。",
+      "source_text_sha256": "d12a9645c96feea9e0bea1b179ce03136934143df776a7f8c0bd0acc6e25a9c5",
+      "candidate_text_sha256": "d12a9645c96feea9e0bea1b179ce03136934143df776a7f8c0bd0acc6e25a9c5"
+    },
+    {
+      "record_id": 48,
+      "source_text": "那是一个面具，而神一眼就看穿了。\"你根本不相信，而且连让我帮助你相信都不愿意！\"这基本上就是神责备亚哈斯的话。",
+      "candidate_text": "那是一个面具，而神一眼就看穿了。\"你根本不相信，而且连让我帮助你相信都不愿意！\"这基本上就是神责备亚哈斯的话。",
+      "source_text_sha256": "33b91c26246d7eb687211660c66744fe15d3d457e1009162907ecbc6508793b0",
+      "candidate_text_sha256": "33b91c26246d7eb687211660c66744fe15d3d457e1009162907ecbc6508793b0"
+    },
+    {
+      "record_id": 49,
+      "source_text": "第13节：以赛亚说：“大卫家啊，你们当听！你们使人厌烦岂算小事？还要使我的神厌烦吗？”",
+      "candidate_text": "第13节：以赛亚说：“大卫家啊，你们当听！你们使人厌烦岂算小事？还要使我的神厌烦吗？”",
+      "source_text_sha256": "751042cf8ff99c71820ca255d86a636460970e6432916b0e5cdc6211f50e691a",
+      "candidate_text_sha256": "751042cf8ff99c71820ca255d86a636460970e6432916b0e5cdc6211f50e691a"
+    },
+    {
+      "record_id": 50,
+      "source_text": "神说，你的不信任、你的骄傲、你的不信使我厌烦。不只是你亚哈斯，你的不信已经影响了整个国家，也就是神所说的\"大卫家\"。你看，亚哈斯后来不理会神的警告，去信靠亚述人。",
+      "candidate_text": "神说，你的不信任、你的骄傲、你的不信使我厌烦。不只是你亚哈斯，你的不信已经影响了整个国家，也就是神所说的\"大卫家\"。你看，亚哈斯后来不理会神的警告，去信靠亚述人。",
+      "source_text_sha256": "c707fba2954fe2e412ec86590d4b37b4bf26a461e27a80b5417341f930e9d2b1",
+      "candidate_text_sha256": "c707fba2954fe2e412ec86590d4b37b4bf26a461e27a80b5417341f930e9d2b1"
+    },
+    {
+      "record_id": 51,
+      "source_text": "他甚至亵渎神的殿，从殿里拿出金银去讨好亚述人，最后竟然在神自己的殿里设立了偶像的祭坛！所以，亚哈斯对神应许的回应是不信。他真正信靠的是什么，从他的行动就很清楚了，而不是从他那些听起来很属灵的话。",
+      "candidate_text": "他甚至亵渎神的殿，从殿里拿出金银去讨好亚述人，最后竟然在神自己的殿里设立了偶像的祭坛！所以，亚哈斯对神应许的回应是不信。他真正信靠的是什么，从他的行动就很清楚了，而不是从他那些听起来很属灵的话。",
+      "source_text_sha256": "c91c4b7550341cc12162d717dd208d033779d0aba8afe301c5b907e38d214965",
+      "candidate_text_sha256": "c91c4b7550341cc12162d717dd208d033779d0aba8afe301c5b907e38d214965"
+    },
+    {
+      "record_id": 52,
+      "source_text": "那么我们应该怎样回应呢？让我们把时间快进到耶稣降生的时候。",
+      "candidate_text": "那么我们应该怎样回应呢？让我们把时间快进到耶稣降生的时候。",
+      "source_text_sha256": "a186d6d85f39e9a7595e26cc4dc0fa35668edfca96f56f670792660cc5fa94b4",
+      "candidate_text_sha256": "a186d6d85f39e9a7595e26cc4dc0fa35668edfca96f56f670792660cc5fa94b4"
+    },
+    {
+      "record_id": 53,
+      "source_text": "## 约瑟的回应：相信",
+      "candidate_text": "## 约瑟的回应：相信",
+      "source_text_sha256": "185928f2b0a51790187f4aca98bc59872db3a87abd0c62e3d749930ae4540598",
+      "candidate_text_sha256": "185928f2b0a51790187f4aca98bc59872db3a87abd0c62e3d749930ae4540598"
+    },
+    {
+      "record_id": 54,
+      "source_text": "（为了节省时间，用日语朗读。）",
+      "candidate_text": "（为了节省时间，用日语朗读。）",
+      "source_text_sha256": "758278033aa033bf358c1de37a31b3ffdd56b74c3919528f25881aac285c0b25",
+      "candidate_text_sha256": "758278033aa033bf358c1de37a31b3ffdd56b74c3919528f25881aac285c0b25"
+    },
+    {
+      "record_id": 55,
+      "source_text": "马太福音1章18节到25节：",
+      "candidate_text": "马太福音1章18节到25节：",
+      "source_text_sha256": "a14b5a4c0bddabf34990c10e366c46b9dabcfb6621fcc36efd4fb562a2cb9146",
+      "candidate_text_sha256": "a14b5a4c0bddabf34990c10e366c46b9dabcfb6621fcc36efd4fb562a2cb9146"
+    },
+    {
+      "record_id": 56,
+      "source_text": "\"耶稣基督降生的事记在下面：他母亲马利亚已经许配了约瑟，还没有迎娶，马利亚就从圣灵怀了孕。",
+      "candidate_text": "\"耶稣基督降生的事记在下面：他母亲马利亚已经许配了约瑟，还没有迎娶，马利亚就从圣灵怀了孕。",
+      "source_text_sha256": "efaf7c9fdf6fe14c6aefa6cc474c2ca91ddb8692ebe5dc6f4e032a00fb078fb6",
+      "candidate_text_sha256": "efaf7c9fdf6fe14c6aefa6cc474c2ca91ddb8692ebe5dc6f4e032a00fb078fb6"
+    },
+    {
+      "record_id": 57,
+      "source_text": "她丈夫约瑟是个义人，不愿意明明地羞辱她，想要暗暗地把她休了。",
+      "candidate_text": "她丈夫约瑟是个义人，不愿意明明地羞辱她，想要暗暗地把她休了。",
+      "source_text_sha256": "a01b21fa5d0588a6c03b3278da6f79e5c6ae3c4f8a4ea88d82e4a95b47c0edc4",
+      "candidate_text_sha256": "a01b21fa5d0588a6c03b3278da6f79e5c6ae3c4f8a4ea88d82e4a95b47c0edc4"
+    },
+    {
+      "record_id": 58,
+      "source_text": "正思念这事的时候，有主的使者向他梦中显现，说：“大卫的子孙约瑟，不要怕，只管娶过你的妻子马利亚来，因她所怀的孕是从圣灵来的。",
+      "candidate_text": "正思念这事的时候，有主的使者向他梦中显现，说：“大卫的子孙约瑟，不要怕，只管娶过你的妻子马利亚来，因她所怀的孕是从圣灵来的。",
+      "source_text_sha256": "2c2e55fd46702a32314ba6526798dc4b22d7e8d8e07e72af99f99f77e9c14205",
+      "candidate_text_sha256": "2c2e55fd46702a32314ba6526798dc4b22d7e8d8e07e72af99f99f77e9c14205"
+    },
+    {
+      "record_id": 59,
+      "source_text": "她将要生一个儿子，你要给他起名叫耶稣，因他要将自己的百姓从罪恶里救出来。”",
+      "candidate_text": "她将要生一个儿子，你要给他起名叫耶稣，因他要将自己的百姓从罪恶里救出来。”",
+      "source_text_sha256": "a797cd5cbf0db4c113c0ff585de90eaad8ddee57fad99c1ef63663d0a53362e8",
+      "candidate_text_sha256": "a797cd5cbf0db4c113c0ff585de90eaad8ddee57fad99c1ef63663d0a53362e8"
+    },
+    {
+      "record_id": 60,
+      "source_text": "这一切的事成就，是要应验主藉先知所说的话说：",
+      "candidate_text": "这一切的事成就，是要应验主藉先知所说的话说：",
+      "source_text_sha256": "288a6ca681d03704f557578a2476b6d7066fcb515b6cb81c897bf5b72804b267",
+      "candidate_text_sha256": "288a6ca681d03704f557578a2476b6d7066fcb515b6cb81c897bf5b72804b267"
+    },
+    {
+      "record_id": 61,
+      "source_text": "“必有童女怀孕生子， 人要称他的名为以马内利。” （“以马内利”翻出来就是“神与我们同在”。）",
+      "candidate_text": "“必有童女怀孕生子， 人要称他的名为以马内利。” （“以马内利”翻出来就是“神与我们同在”。）",
+      "source_text_sha256": "a95e381f09898d4734ce3f2f48be342f77803bc0880a27f70539d747ad04e976",
+      "candidate_text_sha256": "a95e381f09898d4734ce3f2f48be342f77803bc0880a27f70539d747ad04e976"
+    },
+    {
+      "record_id": 62,
+      "source_text": "约瑟醒了，起来，就遵着主使者的吩咐把妻子娶过来，",
+      "candidate_text": "约瑟醒了，起来，就遵着主使者的吩咐把妻子娶过来，",
+      "source_text_sha256": "1b65854747fa1ffa60a84a48a8126de98a9135e0b780fd0af558752dc94edba9",
+      "candidate_text_sha256": "1b65854747fa1ffa60a84a48a8126de98a9135e0b780fd0af558752dc94edba9"
+    },
+    {
+      "record_id": 63,
+      "source_text": "只是没有和她同房，等她生了儿子，就给他起名叫耶稣。\"在这里我们看到，刚才在以赛亚书第7章读到的那个著名预言，在耶稣基督降生时应验了。耶稣就是那位由童女马利亚所生的。",
+      "candidate_text": "只是没有和她同房，等她生了儿子，就给他起名叫耶稣。\"在这里我们看到，刚才在以赛亚书第7章读到的那个著名预言，在耶稣基督降生时应验了。耶稣就是那位由童女马利亚所生的。",
+      "source_text_sha256": "9bf60aad8aa0df236f22d64b505c16633d8277f92e7bafdeef8a67ce836ad1b3",
+      "candidate_text_sha256": "9bf60aad8aa0df236f22d64b505c16633d8277f92e7bafdeef8a67ce836ad1b3"
+    },
+    {
+      "record_id": 64,
+      "source_text": "这将是拯救的兆头，不只是一个国家的拯救，而是整个世界的拯救。耶稣就是\"神与我们同在\"的证明。你看，在亚哈斯的时代，神给了他们一个关于一个孩子要出生的兆头。",
+      "candidate_text": "这将是拯救的兆头，不只是一个国家的拯救，而是整个世界的拯救。耶稣就是\"神与我们同在\"的证明。你看，在亚哈斯的时代，神给了他们一个关于一个孩子要出生的兆头。",
+      "source_text_sha256": "2a9e90ce42e73bb7f400df65cad71d758ce564257dfae26acf95d2aa0ca9103b",
+      "candidate_text_sha256": "2a9e90ce42e73bb7f400df65cad71d758ce564257dfae26acf95d2aa0ca9103b"
+    },
+    {
+      "record_id": 65,
+      "source_text": "那时很可能也有某种应验：就是当某个孩子长到一定年纪时，犹大就会从敌人手中被拯救出来。旧约的预言常常有我们所说的\"双重应验\"：在当时有一个应验，而这个应验是将来要发生之事的影子或预表。约瑟当时处境很艰难，他非常苦恼。",
+      "candidate_text": "那时很可能也有某种应验：就是当某个孩子长到一定年纪时，犹大就会从敌人手中被拯救出来。旧约的预言常常有我们所说的\"双重应验\"：在当时有一个应验，而这个应验是将来要发生之事的影子或预表。约瑟当时处境很艰难，他非常苦恼。",
+      "source_text_sha256": "11b6baf5a505137099e9068e17209a889971d8785e9a1c75b08bbd66a7c1390b",
+      "candidate_text_sha256": "11b6baf5a505137099e9068e17209a889971d8785e9a1c75b08bbd66a7c1390b"
+    },
+    {
+      "record_id": 66,
+      "source_text": "他要娶的女子马利亚怀孕了，而他知道自己不是孩子的父亲。他的盼望和梦想好像都破碎了。这种事怎么会发生在他身上？",
+      "candidate_text": "他要娶的女子马利亚怀孕了，而他知道自己不是孩子的父亲。他的盼望和梦想好像都破碎了。这种事怎么会发生在他身上？",
+      "source_text_sha256": "bd405953b6484cde0665edd41c5e8205f833d28d310fe1830270a0f9419604d6",
+      "candidate_text_sha256": "bd405953b6484cde0665edd41c5e8205f833d28d310fe1830270a0f9419604d6"
+    },
+    {
+      "record_id": 67,
+      "source_text": "正如神对亚哈斯说话，神也藉着天使对约瑟说话，告诉他不要害怕，要信靠神的计划，娶马利亚为妻，因为她所怀的孩子是从圣灵来的，不是从别的男人来的。这真是难以相信的事，极其难以相信。从来没有人听说过这样的事。",
+      "candidate_text": "正如神对亚哈斯说话，神也藉着天使对约瑟说话，告诉他不要害怕，要信靠神的计划，娶马利亚为妻，因为她所怀的孩子是从圣灵来的，不是从别的男人来的。这真是难以相信的事，极其难以相信。从来没有人听说过这样的事。",
+      "source_text_sha256": "ec9fff3cb5694517e0e22cab1f8dc65c0612c96fb53eadbe2df567f9eb93b81b",
+      "candidate_text_sha256": "ec9fff3cb5694517e0e22cab1f8dc65c0612c96fb53eadbe2df567f9eb93b81b"
+    },
+    {
+      "record_id": 68,
+      "source_text": "约瑟明白这怎么可能吗？\"好的，圣灵在马利亚身上做了一件事，现在有了一个婴孩，嗯，明白了，很合理。\"不，他怎么可能明白！但是，虽然他不明白，他还是选择了相信。",
+      "candidate_text": "约瑟明白这怎么可能吗？\"好的，圣灵在马利亚身上做了一件事，现在有了一个婴孩，嗯，明白了，很合理。\"不，他怎么可能明白！但是，虽然他不明白，他还是选择了相信。",
+      "source_text_sha256": "9e7a106e8187b721c23efd555c4d690e4e80f58e55d5c5f53f335bc76b99bc24",
+      "candidate_text_sha256": "9e7a106e8187b721c23efd555c4d690e4e80f58e55d5c5f53f335bc76b99bc24"
+    },
+    {
+      "record_id": 69,
+      "source_text": "我们知道他选择了相信，因为他顺服了神，娶了马利亚为妻。这可不是一个小小的信心之举。在当时的犹太文化中，娶一个已经怀孕的女子是非常丢脸的事。",
+      "candidate_text": "我们知道他选择了相信，因为他顺服了神，娶了马利亚为妻。这可不是一个小小的信心之举。在当时的犹太文化中，娶一个已经怀孕的女子是非常丢脸的事。",
+      "source_text_sha256": "24642e1ed098afb899742a332b53d9fc20f1d957baeb12576a1c349066e4be42",
+      "candidate_text_sha256": "24642e1ed098afb899742a332b53d9fc20f1d957baeb12576a1c349066e4be42"
+    },
+    {
+      "record_id": 70,
+      "source_text": "约瑟甘愿承受羞辱和别人的论断，因为他相信神的应许。他相信以马内利，\"神与我们同在\"。朋友们，我们是这样回应自己的恐惧吗？",
+      "candidate_text": "约瑟甘愿承受羞辱和别人的论断，因为他相信神的应许。他相信以马内利，\"神与我们同在\"。朋友们，我们是这样回应自己的恐惧吗？",
+      "source_text_sha256": "a0be6531b3bbc34aa7201de03e2c0d76c2cabf83e47f6019a5c215de2e15e988",
+      "candidate_text_sha256": "a0be6531b3bbc34aa7201de03e2c0d76c2cabf83e47f6019a5c215de2e15e988"
+    },
+    {
+      "record_id": 71,
+      "source_text": "当我们面对看起来不可能的难处，面对那些我们想说\"神不可能解决这件事\"的事情时，我们是这样回应的吗？你可能会想说：\"哼，如果我也像约瑟一样，晚上有天使在异象中向我显现，如果我也有那样的兆头，我也会相信！\"对此，我的回答是：我们已经得到了最大的兆头，一个约瑟没有的兆头：十字架和复活。这就带我们来到第三点。",
+      "candidate_text": "当我们面对看起来不可能的难处，面对那些我们想说\"神不可能解决这件事\"的事情时，我们是这样回应的吗？你可能会想说：\"哼，如果我也像约瑟一样，晚上有天使在异象中向我显现，如果我也有那样的兆头，我也会相信！\"对此，我的回答是：我们已经得到了最大的兆头，一个约瑟没有的兆头：十字架和复活。这就带我们来到第三点。",
+      "source_text_sha256": "24e2e4a479857e62b4be4db375b4465c2f0ceaf859053e4b112fa95cdbe5905c",
+      "candidate_text_sha256": "24e2e4a479857e62b4be4db375b4465c2f0ceaf859053e4b112fa95cdbe5905c"
+    },
+    {
+      "record_id": 72,
+      "source_text": "## 神的回应：恩典",
+      "candidate_text": "## 神的回应：恩典",
+      "source_text_sha256": "621b9760a552b5b8f93ffa94a2863882b0ecca1b99893caa466f78807b9cdcae",
+      "candidate_text_sha256": "621b9760a552b5b8f93ffa94a2863882b0ecca1b99893caa466f78807b9cdcae"
+    },
+    {
+      "record_id": 73,
+      "source_text": "你看，以赛亚书这段经文让我觉得很有意思的是：虽然亚哈斯不信，虽然亚哈斯很邪恶，神不仅仍然给他一个兆头，而且还成就了祂的应许。这合理吗？你会说：\"等一下，他根本不信靠神，神却还是拯救了他们的国家？\"这就叫恩典。",
+      "candidate_text": "你看，以赛亚书这段经文让我觉得很有意思的是：虽然亚哈斯不信，虽然亚哈斯很邪恶，神不仅仍然给他一个兆头，而且还成就了祂的应许。这合理吗？你会说：\"等一下，他根本不信靠神，神却还是拯救了他们的国家？\"这就叫恩典。",
+      "source_text_sha256": "d72a6ad756cccfa93f285e79ebd4678a9c8ffdac0e040e2303e99398f211d2ea",
+      "candidate_text_sha256": "d72a6ad756cccfa93f285e79ebd4678a9c8ffdac0e040e2303e99398f211d2ea"
+    },
+    {
+      "record_id": 74,
+      "source_text": "是我们不配得的，不是靠功劳得来的。即使我们不与神同在，神仍向我们显明祂与我们同在。即使我们不信靠祂，神仍向我们显明祂爱我们。",
+      "candidate_text": "是我们不配得的，不是靠功劳得来的。即使我们不与神同在，神仍向我们显明祂与我们同在。即使我们不信靠祂，神仍向我们显明祂爱我们。",
+      "source_text_sha256": "fca60794e089f1103fa6f4c20b2322de2b0abf9e0b7369dfafb3e098344eeef9",
+      "candidate_text_sha256": "fca60794e089f1103fa6f4c20b2322de2b0abf9e0b7369dfafb3e098344eeef9"
+    },
+    {
+      "record_id": 75,
+      "source_text": "即使我们忘记祂、假装属灵、信靠别的东西，神仍向我们施恩典。即使我们失信，神仍是信实的。这就是圣经里的神，这也正是圣诞节的意义。",
+      "candidate_text": "即使我们忘记祂、假装属灵、信靠别的东西，神仍向我们施恩典。即使我们失信，神仍是信实的。这就是圣经里的神，这也正是圣诞节的意义。",
+      "source_text_sha256": "88f13513b091b32ad1c9b8e4fae7c5c7f6c5ad4ceba093b50998c86238a01212",
+      "candidate_text_sha256": "88f13513b091b32ad1c9b8e4fae7c5c7f6c5ad4ceba093b50998c86238a01212"
+    },
+    {
+      "record_id": 76,
+      "source_text": "神亲自来到这个世界。祂证明了自己不是一位遥远的神。不，祂离开天堂，以一个软弱无助的婴孩的样式降临。",
+      "candidate_text": "神亲自来到这个世界。祂证明了自己不是一位遥远的神。不，祂离开天堂，以一个软弱无助的婴孩的样式降临。",
+      "source_text_sha256": "75a7807cfa508d1b55c98b41b65e8a1022cb9311ed433fdca59f278605571504",
+      "candidate_text_sha256": "75a7807cfa508d1b55c98b41b65e8a1022cb9311ed433fdca59f278605571504"
+    },
+    {
+      "record_id": 77,
+      "source_text": "那就是耶稣基督。正如我们刚才读到的，祂来是要拯救祂的百姓脱离他们的罪。尽管人类拒绝祂、嘲笑祂、向祂吐唾沫、把祂钉在十字架上。",
+      "candidate_text": "那就是耶稣基督。正如我们刚才读到的，祂来是要拯救祂的百姓脱离他们的罪。尽管人类拒绝祂、嘲笑祂、向祂吐唾沫、把祂钉在十字架上。",
+      "source_text_sha256": "7b1bd8c9e69f4f4262222e08852b29af0a8d573b840dd487696844490e04402f",
+      "candidate_text_sha256": "7b1bd8c9e69f4f4262222e08852b29af0a8d573b840dd487696844490e04402f"
+    },
+    {
+      "record_id": 78,
+      "source_text": "约翰福音1章10节到11节：",
+      "candidate_text": "约翰福音1章10节到11节：",
+      "source_text_sha256": "24e96dc1a3bf4c5ed3ba175f3fd2a6b9305b8d1f584b3e60b0fa1cefc56c8746",
+      "candidate_text_sha256": "24e96dc1a3bf4c5ed3ba175f3fd2a6b9305b8d1f584b3e60b0fa1cefc56c8746"
+    },
+    {
+      "record_id": 79,
+      "source_text": "\"他在世界，世界也是藉着他造的，世界却不认识他。",
+      "candidate_text": "\"他在世界，世界也是藉着他造的，世界却不认识他。",
+      "source_text_sha256": "f1cd27fc9d5ca975fb38794809aff84436cefac6b9ce33e908894a27c6e61bb0",
+      "candidate_text_sha256": "f1cd27fc9d5ca975fb38794809aff84436cefac6b9ce33e908894a27c6e61bb0"
+    },
+    {
+      "record_id": 80,
+      "source_text": "他到自己的地方来，自己的人倒不接待他。\"",
+      "candidate_text": "他到自己的地方来，自己的人倒不接待他。\"",
+      "source_text_sha256": "398cfca077adfd4d7234ab4fec79c98f8d355df5e5a86b0855e2908b3c8fd03d",
+      "candidate_text_sha256": "398cfca077adfd4d7234ab4fec79c98f8d355df5e5a86b0855e2908b3c8fd03d"
+    },
+    {
+      "record_id": 81,
+      "source_text": "你看，人们都在寻找兆头。神真的存在吗？祂真的与我同在吗？",
+      "candidate_text": "你看，人们都在寻找兆头。神真的存在吗？祂真的与我同在吗？",
+      "source_text_sha256": "bcfe080ac84415dfae7db5ffb066920ad3030200fe36d25af5ed4cf414522637",
+      "candidate_text_sha256": "bcfe080ac84415dfae7db5ffb066920ad3030200fe36d25af5ed4cf414522637"
+    },
+    {
+      "record_id": 82,
+      "source_text": "如果祂在星空中写下\"我是神\"，或者差天使来，或者回应我的祷告，那我就会相信。但我今天要告诉你，神已经做了一件远比我们所能求的任何兆头更伟大的事。祂亲自来到我们的世界，为你舍了自己的生命，并且从死里复活，今天仍然活着。",
+      "candidate_text": "如果祂在星空中写下\"我是神\"，或者差天使来，或者回应我的祷告，那我就会相信。但我今天要告诉你，神已经做了一件远比我们所能求的任何兆头更伟大的事。祂亲自来到我们的世界，为你舍了自己的生命，并且从死里复活，今天仍然活着。",
+      "source_text_sha256": "ddb48ff2628383f7c8231dc65cbe252479be475ba25a6e7f2a5d5389d7594ed9",
+      "candidate_text_sha256": "ddb48ff2628383f7c8231dc65cbe252479be475ba25a6e7f2a5d5389d7594ed9"
+    },
+    {
+      "record_id": 83,
+      "source_text": "\"其他所有的宗教，都是由一位先知或教师创立的，他们来告诉我们如何找到神。但基督教说：' 不，我们的创始者耶稣基督，就是来寻找你的神。'\"—— 提姆·凯勒。",
+      "candidate_text": "\"其他所有的宗教，都是由一位先知或教师创立的，他们来告诉我们如何找到神。但基督教说：' 不，我们的创始者耶稣基督，就是来寻找你的神。'\"—— 提姆·凯勒。",
+      "source_text_sha256": "03ab90d8b5c59658bb7ae2ce16797feefea54c5901945f5dda89f375473cbc8a",
+      "candidate_text_sha256": "03ab90d8b5c59658bb7ae2ce16797feefea54c5901945f5dda89f375473cbc8a"
+    },
+    {
+      "record_id": 84,
+      "source_text": "我很喜欢马太福音的一点是，它以\"神与我们同在\"开始，也以\"神与我们同在\"结束。在马太福音第1章，耶稣被称为以马内利，是神真实存在并与我们同在的活证据。马太在第28章结束他的福音书时，记载了耶稣宣告的这些话：",
+      "candidate_text": "我很喜欢马太福音的一点是，它以\"神与我们同在\"开始，也以\"神与我们同在\"结束。在马太福音第1章，耶稣被称为以马内利，是神真实存在并与我们同在的活证据。马太在第28章结束他的福音书时，记载了耶稣宣告的这些话：",
+      "source_text_sha256": "0efff782b97b4a3635cb49b850da98fdf7af129c57184cf6367be6a71a45a487",
+      "candidate_text_sha256": "0efff782b97b4a3635cb49b850da98fdf7af129c57184cf6367be6a71a45a487"
+    },
+    {
+      "record_id": 85,
+      "source_text": "马太福音28章19节到20节：",
+      "candidate_text": "马太福音28章19节到20节：",
+      "source_text_sha256": "a62d72e2d110dc900763f5fe520c1de02c7ac05dd1e7548f267130bedc38b80b",
+      "candidate_text_sha256": "a62d72e2d110dc900763f5fe520c1de02c7ac05dd1e7548f267130bedc38b80b"
+    },
+    {
+      "record_id": 86,
+      "source_text": "\"所以你们要去，使万民做我的门徒，奉父、子、圣灵的名给他们施洗，",
+      "candidate_text": "\"所以你们要去，使万民做我的门徒，奉父、子、圣灵的名给他们施洗，",
+      "source_text_sha256": "47c3c8d4209d8a5f2dcb79d3130ce1166842599fb5113233eefef36c4cc64f05",
+      "candidate_text_sha256": "47c3c8d4209d8a5f2dcb79d3130ce1166842599fb5113233eefef36c4cc64f05"
+    },
+    {
+      "record_id": 87,
+      "source_text": "凡我所吩咐你们的，都教训他们遵守。我就常与你们同在，直到世界的末了。”\"",
+      "candidate_text": "凡我所吩咐你们的，都教训他们遵守。我就常与你们同在，直到世界的末了。”\"",
+      "source_text_sha256": "200fcb1f3550437e642c53950f3ab640f208e66faaf4eebfa02b6f85e7c4a7b4",
+      "candidate_text_sha256": "200fcb1f3550437e642c53950f3ab640f208e66faaf4eebfa02b6f85e7c4a7b4"
+    },
+    {
+      "record_id": 88,
+      "source_text": "我就常与你们同在。神从始至终都与我们同在。如果你记得神与我们同在，一切都会改变。",
+      "candidate_text": "我就常与你们同在。神从始至终都与我们同在。如果你记得神与我们同在，一切都会改变。",
+      "source_text_sha256": "ba60e1fc639ccbc9d84620f310a646a73ad7c33cac0c4ce9b7f6f229dae9bdba",
+      "candidate_text_sha256": "ba60e1fc639ccbc9d84620f310a646a73ad7c33cac0c4ce9b7f6f229dae9bdba"
+    },
+    {
+      "record_id": 89,
+      "source_text": "我们不再被恐惧控制，而能在盼望中行走。我们不再假装一切都好，而能拥有真正的平安。为什么？",
+      "candidate_text": "我们不再被恐惧控制，而能在盼望中行走。我们不再假装一切都好，而能拥有真正的平安。为什么？",
+      "source_text_sha256": "d28aa3c1149cf0a12cb1b92fe006dc304a1472297b049fdc550ce9a0dd3d3215",
+      "candidate_text_sha256": "d28aa3c1149cf0a12cb1b92fe006dc304a1472297b049fdc550ce9a0dd3d3215"
+    },
+    {
+      "record_id": 90,
+      "source_text": "因为我们知道：如果神亲自为我走上十字架，那祂现在怎么会在这里撇下我呢？如果耶稣从死里复活了，还有什么事对祂来说太难吗？绝对没有。",
+      "candidate_text": "因为我们知道：如果神亲自为我走上十字架，那祂现在怎么会在这里撇下我呢？如果耶稣从死里复活了，还有什么事对祂来说太难吗？绝对没有。",
+      "source_text_sha256": "48f7fe0154fc0b27f3edfa30484da6c46f09bdf672d00ca44c76edebe6aedf12",
+      "candidate_text_sha256": "48f7fe0154fc0b27f3edfa30484da6c46f09bdf672d00ca44c76edebe6aedf12"
+    },
+    {
+      "record_id": 91,
+      "source_text": "如果你从来没有把信心放在耶稣基督身上，我鼓励你今天就这样做。这份平安、这份喜乐、这份盼望，只有当你选择接受祂的恩典，并且说\"我不再仰望别的东西，而是仰望你，神\"的时候才会临到。我要相信你，用我的一生顺服你。",
+      "candidate_text": "如果你从来没有把信心放在耶稣基督身上，我鼓励你今天就这样做。这份平安、这份喜乐、这份盼望，只有当你选择接受祂的恩典，并且说\"我不再仰望别的东西，而是仰望你，神\"的时候才会临到。我要相信你，用我的一生顺服你。",
+      "source_text_sha256": "b11244f7f4851f4022df84bc7ff0941988208ebb08c7dad1cb906cc2d3b0d3b7",
+      "candidate_text_sha256": "b11244f7f4851f4022df84bc7ff0941988208ebb08c7dad1cb906cc2d3b0d3b7"
+    },
+    {
+      "record_id": 92,
+      "source_text": "你就会经历这句话的真实：",
+      "candidate_text": "你就会经历这句话的真实：",
+      "source_text_sha256": "99a1e2d383500b1570ad1f3ded5b408917af6ef731dcb17441d9fe0e534a2339",
+      "candidate_text_sha256": "99a1e2d383500b1570ad1f3ded5b408917af6ef731dcb17441d9fe0e534a2339"
+    },
+    {
+      "record_id": 93,
+      "source_text": "约翰福音1章12节：",
+      "candidate_text": "约翰福音1章12节：",
+      "source_text_sha256": "a4eb024e5ffc3a24d21b6b90054f2dbd9b23eb5503badea5bdca9d331f9c5ec1",
+      "candidate_text_sha256": "a4eb024e5ffc3a24d21b6b90054f2dbd9b23eb5503badea5bdca9d331f9c5ec1"
+    },
+    {
+      "record_id": 94,
+      "source_text": "\"凡接待他的，就是信他名的人，他就赐他们权柄做神的儿女。\"",
+      "candidate_text": "\"凡接待他的，就是信他名的人，他就赐他们权柄做神的儿女。\"",
+      "source_text_sha256": "7c05f4eb92dc7784ddc745da7019486f9ff22493fcc4bf2efe484597bff7a64b",
+      "candidate_text_sha256": "7c05f4eb92dc7784ddc745da7019486f9ff22493fcc4bf2efe484597bff7a64b"
+    },
+    {
+      "record_id": 95,
+      "source_text": "这个故事我以前讲过，但我清楚地记得，我的一个儿子非常害怕走路去新学校。他害怕别人会怎么想，害怕未知的一切。这件新的、可怕的事怎么可能是好事呢？",
+      "candidate_text": "这个故事我以前讲过，但我清楚地记得，我的一个儿子非常害怕走路去新学校。他害怕别人会怎么想，害怕未知的一切。这件新的、可怕的事怎么可能是好事呢？",
+      "source_text_sha256": "86527b7f200aae5e0870d301afc94ed5c473d912277b24c8deaa74c351d13245",
+      "candidate_text_sha256": "86527b7f200aae5e0870d301afc94ed5c473d912277b24c8deaa74c351d13245"
+    },
+    {
+      "record_id": 96,
+      "source_text": "但当他看着我，握住我的手时，他突然就有了往前走的勇气。他有了平安去面对他的恐惧。神向你伸出祂的手。",
+      "candidate_text": "但当他看着我，握住我的手时，他突然就有了往前走的勇气。他有了平安去面对他的恐惧。神向你伸出祂的手。",
+      "source_text_sha256": "d7d2629a6ada86e72afc3ccc3d5c14558f27050074e5e494d0250d81675b9ea5",
+      "candidate_text_sha256": "d7d2629a6ada86e72afc3ccc3d5c14558f27050074e5e494d0250d81675b9ea5"
+    },
+    {
+      "record_id": 97,
+      "source_text": "你愿意握住吗？让我们一起向与我们同在的神祷告。",
+      "candidate_text": "你愿意握住吗？让我们一起向与我们同在的神祷告。",
+      "source_text_sha256": "a1d2da5f6f8cf743af1c5803dc93886c355de921789722452aa4d6d78df34208",
+      "candidate_text_sha256": "a1d2da5f6f8cf743af1c5803dc93886c355de921789722452aa4d6d78df34208"
+    }
+  ],
+  "pair_set_sha256": "f4ce43a750384e29c3511db00e44676a5ab6f238c2a3f0a3401b31dc3dde7664",
+  "provenance": {
+    "purpose": "content-presentation exact candidate record identity binding only",
+    "identity_only": true,
+    "translation_audit": false,
+    "source_language": "zh",
+    "candidate_language": "zh",
+    "translation_status": "not_translated",
+    "fidelity_status": "not_required",
+    "note": "The source identity file is a byte-identical copy of the Chinese candidate used only to bind presentation record identity. It is not the original PDF and is not a translation-fidelity audit. Original PDF-to-candidate completeness is independently verified by the bound source-coverage report.",
+    "source_coverage_report_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261206-sermon-isaiah-7-10-14-god-with-us/source-coverage/attempt-09/source-coverage-report.json",
+    "source_coverage_report_sha256": "8fa41653d4ccb38d87829eab687bd9523d6d0b0a1603cfc45d47c77f84079e95",
+    "source_pdf_sha256": "4daa04786851448aead4c7e4d019b6ff7c752b5a6df53d2dec2c426ad8c53c20",
+    "candidate_sha256": "812f1bb0cb266eeaf202ff5fdbfb1dffff9d450bb063a091c895da4c1b6489e6"
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "schema_version": "scripture-bible-gate/v1",
+  "task_id": "20261206-sermon-isaiah-7-10-14-god-with-us",
+  "authority": "CUVMPS Rv2 Project Bible",
+  "bible_sha256": "d710080ba0fa7ef1390d0065455ba0ac62aca8d7f664ad65fca6b550238738d0",
+  "project_bible": {
+    "verses_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/本地讲章翻译增强项目/03_bible/project_bible/project_cuvmps_verses.tsv",
+    "verses_sha256": "d710080ba0fa7ef1390d0065455ba0ac62aca8d7f664ad65fca6b550238738d0",
+    "books_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/本地讲章翻译增强项目/03_bible/project_bible/project_cuvmps_books.tsv",
+    "books_sha256": "3708dbb2618f6d33494b66ead83dd97f5c778ce8ccc945827da0c1feeec1f66e",
+    "validation_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/本地讲章翻译增强项目/03_bible/project_bible/project_cuvmps_validation.json",
+    "validation_sha256": "6d4192441f61ea8657987bdd46d866398229e4bce23705e48be86e0ed6ff48fe"
+  },
+  "source_pdf_sha256": "4daa04786851448aead4c7e4d019b6ff7c752b5a6df53d2dec2c426ad8c53c20",
+  "source_extraction_sha256": "300d2b28231a628f0a0c4947f7e573c60da128e8c8d458fc9545a79be54e1a74",
+  "candidate_sha256": "812f1bb0cb266eeaf202ff5fdbfb1dffff9d450bb063a091c895da4c1b6489e6",
+  "direct_quote_count": 11,
+  "pass_count": 11,
+  "fail_count": 0,
+  "overall_pass": true,
+  "occurrences": [
+    {
+      "occurrence_id": "O01",
+      "reference": "Luke 24:27",
+      "book_code": "LUK",
+      "chapter": 24,
+      "verses": [
+        27
+      ],
+      "verse_count": 1,
+      "quote": "于是从摩西和众先知起，凡经上所指着自己的话，都给他们讲解明白了。",
+      "candidate_offset": 127,
+      "pass": true,
+      "result": "PASS_EXACT_PROJECT_BIBLE_TEXT",
+      "source_record_ids": [
+        "SRC-006"
+      ]
+    },
+    {
+      "occurrence_id": "O02",
+      "reference": "John 5:39",
+      "book_code": "JHN",
+      "chapter": 5,
+      "verses": [
+        39
+      ],
+      "verse_count": 1,
+      "quote": "“你们查考圣经 ，因你们以为内中有永生。给我作见证的就是这经，",
+      "candidate_offset": 174,
+      "pass": true,
+      "result": "PASS_EXACT_PROJECT_BIBLE_TEXT",
+      "source_record_ids": [
+        "SRC-008",
+        "SRC-009"
+      ]
+    },
+    {
+      "occurrence_id": "O03",
+      "reference": "Isaiah 7:10-14",
+      "book_code": "ISA",
+      "chapter": 7,
+      "verses": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "verse_count": 5,
+      "quote": "耶和华又晓谕亚哈斯说：\n“你向耶和华你的神求一个兆头，或求显在深处，或求显在高处。”\n亚哈斯说：“我不求，我不试探耶和华。”\n以赛亚说：“大卫家啊，你们当听！你们使人厌烦岂算小事？还要使我的神厌烦吗？\n因此，主自己要给你们一个兆头，必有童女怀孕生子，给他起名叫以马内利。",
+      "candidate_offset": 311,
+      "pass": true,
+      "result": "PASS_EXACT_PROJECT_BIBLE_TEXT",
+      "source_record_ids": [
+        "SRC-015",
+        "SRC-016",
+        "SRC-017",
+        "SRC-018",
+        "SRC-019",
+        "SRC-020"
+      ]
+    },
+    {
+      "occurrence_id": "O04",
+      "reference": "Isaiah 7:2",
+      "book_code": "ISA",
+      "chapter": 7,
+      "verses": [
+        2
+      ],
+      "verse_count": 1,
+      "quote": "有人告诉大卫家说：“亚兰与以法莲已经同盟。”王的心和百姓的心就都跳动，好像林中的树被风吹动一样。",
+      "candidate_offset": 653,
+      "pass": true,
+      "result": "PASS_EXACT_PROJECT_BIBLE_TEXT",
+      "source_record_ids": [
+        "SRC-030",
+        "SRC-031"
+      ]
+    },
+    {
+      "occurrence_id": "O05",
+      "reference": "Isaiah 7:10-11 (repeated)",
+      "book_code": "ISA",
+      "chapter": 7,
+      "verses": [
+        10,
+        11
+      ],
+      "verse_count": 2,
+      "quote": "耶和华又晓谕亚哈斯说：\n“你向耶和华你的神求一个兆头，或求显在深处，或求显在高处。”",
+      "candidate_offset": 1038,
+      "pass": true,
+      "result": "PASS_EXACT_PROJECT_BIBLE_TEXT",
+      "source_record_ids": [
+        "SRC-050"
+      ]
+    },
+    {
+      "occurrence_id": "O06",
+      "reference": "Isaiah 7:12 (repeated)",
+      "book_code": "ISA",
+      "chapter": 7,
+      "verses": [
+        12
+      ],
+      "verse_count": 1,
+      "quote": "亚哈斯说：“我不求，我不试探耶和华。”",
+      "candidate_offset": 1358,
+      "pass": true,
+      "result": "PASS_EXACT_PROJECT_BIBLE_TEXT",
+      "source_record_ids": [
+        "SRC-067",
+        "SRC-068"
+      ]
+    },
+    {
+      "occurrence_id": "O07",
+      "reference": "Isaiah 7:13 (repeated)",
+      "book_code": "ISA",
+      "chapter": 7,
+      "verses": [
+        13
+      ],
+      "verse_count": 1,
+      "quote": "以赛亚说：“大卫家啊，你们当听！你们使人厌烦岂算小事？还要使我的神厌烦吗？",
+      "candidate_offset": 1555,
+      "pass": true,
+      "result": "PASS_EXACT_PROJECT_BIBLE_TEXT",
+      "source_record_ids": [
+        "SRC-080",
+        "SRC-081"
+      ]
+    },
+    {
+      "occurrence_id": "O08",
+      "reference": "Matthew 1:18-25",
+      "book_code": "MAT",
+      "chapter": 1,
+      "verses": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "verse_count": 8,
+      "quote": "耶稣基督降生的事记在下面：他母亲马利亚已经许配了约瑟，还没有迎娶，马利亚就从圣灵怀了孕。\n她丈夫约瑟是个义人，不愿意明明地羞辱她，想要暗暗地把她休了。\n正思念这事的时候，有主的使者向他梦中显现，说：“大卫的子孙约瑟，不要怕，只管娶过你的妻子马利亚来，因她所怀的孕是从圣灵来的。\n她将要生一个儿子，你要给他起名叫耶稣，因他要将自己的百姓从罪恶里救出来。”\n这一切的事成就，是要应验主藉先知所说的话说：\n“必有童女怀孕生子， 人要称他的名为以马内利。” （“以马内利”翻出来就是“神与我们同在”。）\n约瑟醒了，起来，就遵着主使者的吩咐把妻子娶过来，\n只是没有和她同房，等她生了儿子，就给他起名叫耶稣。",
+      "candidate_offset": 1802,
+      "pass": true,
+      "result": "PASS_EXACT_PROJECT_BIBLE_TEXT",
+      "source_record_ids": [
+        "SRC-092",
+        "SRC-093",
+        "SRC-094",
+        "SRC-095",
+        "SRC-096",
+        "SRC-097",
+        "SRC-098",
+        "SRC-099",
+        "SRC-100",
+        "SRC-101"
+      ]
+    },
+    {
+      "occurrence_id": "O09",
+      "reference": "John 1:10-11",
+      "book_code": "JHN",
+      "chapter": 1,
+      "verses": [
+        10,
+        11
+      ],
+      "verse_count": 2,
+      "quote": "他在世界，世界也是藉着他造的，世界却不认识他。\n他到自己的地方来，自己的人倒不接待他。",
+      "candidate_offset": 3040,
+      "pass": true,
+      "result": "PASS_EXACT_PROJECT_BIBLE_TEXT",
+      "source_record_ids": [
+        "SRC-147",
+        "SRC-148"
+      ]
+    },
+    {
+      "occurrence_id": "O10",
+      "reference": "Matthew 28:19-20",
+      "book_code": "MAT",
+      "chapter": 28,
+      "verses": [
+        19,
+        20
+      ],
+      "verse_count": 2,
+      "quote": "所以你们要去，使万民做我的门徒，奉父、子、圣灵的名给他们施洗，\n凡我所吩咐你们的，都教训他们遵守。我就常与你们同在，直到世界的末了。”",
+      "candidate_offset": 3362,
+      "pass": true,
+      "result": "PASS_EXACT_PROJECT_BIBLE_TEXT",
+      "source_record_ids": [
+        "SRC-160",
+        "SRC-161"
+      ]
+    },
+    {
+      "occurrence_id": "O11",
+      "reference": "John 1:12",
+      "book_code": "JHN",
+      "chapter": 1,
+      "verses": [
+        12
+      ],
+      "verse_count": 1,
+      "quote": "凡接待他的，就是信他名的人，他就赐他们权柄做神的儿女。",
+      "candidate_offset": 3661,
+      "pass": true,
+      "result": "PASS_EXACT_PROJECT_BIBLE_TEXT",
+      "source_record_ids": [
+        "SRC-174"
+      ]
+    }
+  ]
+}

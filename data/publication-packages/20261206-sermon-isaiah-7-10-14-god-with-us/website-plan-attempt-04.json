@@ -1,0 +1,38 @@
+{
+  "interface": "website-publication-package-controlled-consumption",
+  "version": "1.0",
+  "contract_version": "1.3",
+  "mode": "plan",
+  "validation_passed": true,
+  "read_only": true,
+  "command": null,
+  "slug": "2026-12-06-以赛亚书-7-10-14｜神与我们同在",
+  "notification_policy": "normal_first_publish",
+  "archive_status": "pending",
+  "validator_report": {
+    "interface": "website-publication-package-consumer-validation",
+    "version": "1.0",
+    "contract_version": "1.3",
+    "contract": "data/publication-packages/20261206-sermon-isaiah-7-10-14-god-with-us/website-publication-package.v1.3.json",
+    "consumer": "个人网页项目",
+    "read_only": true,
+    "pass": true,
+    "checks": {
+      "schema_valid": true,
+      "five_identity_paths_distinct": true,
+      "translation_fidelity_pair_valid": true,
+      "archive_semantics_valid": true,
+      "owner_gate_binding_present": true,
+      "owner_gate_binding_valid": true
+    },
+    "errors": [],
+    "normalized": {
+      "slug": "2026-12-06-以赛亚书-7-10-14｜神与我们同在",
+      "content_type": "sermon",
+      "profile": "sermon",
+      "notification_policy": "normal_first_publish",
+      "archive_status": "pending"
+    }
+  },
+  "prepublication_structure_gate": null
+}

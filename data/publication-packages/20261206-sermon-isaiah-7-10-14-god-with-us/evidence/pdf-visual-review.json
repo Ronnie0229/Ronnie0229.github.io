@@ -1,0 +1,43 @@
+{
+  "schema_version": "sermon-pdf-visual-review/v1",
+  "task_id": "20261206-sermon-isaiah-7-10-14-god-with-us",
+  "source_pdf_sha256": "4daa04786851448aead4c7e4d019b6ff7c752b5a6df53d2dec2c426ad8c53c20",
+  "page_count": 6,
+  "reviewed_at": "2026-12-06T09:37:41.803922+09:00",
+  "reviewed_pages": [
+    {
+      "page": 1,
+      "status": "PASS",
+      "observation": "单栏正文；标题、开场、路加福音24:27与约翰福音5:39引文及以赛亚书7:10-14引文均可见；投影片词源注释已识别并保留其实质内容。"
+    },
+    {
+      "page": 2,
+      "status": "PASS",
+      "observation": "单栏正文；三项回应结构、以赛亚书7:2、7:10-11、7:12、7:13引文均可见；无图表或额外图片文字。"
+    },
+    {
+      "page": 3,
+      "status": "PASS",
+      "observation": "单栏正文；约瑟回应段落、日语朗读提示及马太福音1:18-25引文均可见。"
+    },
+    {
+      "page": 4,
+      "status": "PASS",
+      "observation": "单栏正文；恩典段落、约翰福音1:10-11引文及提姆·凯勒引语均可见。"
+    },
+    {
+      "page": 5,
+      "status": "PASS",
+      "observation": "单栏正文；马太福音28:19-20、约翰福音1:12引文及结尾祷告邀请均可见。"
+    },
+    {
+      "page": 6,
+      "status": "PASS",
+      "observation": "整页空白；无正文、图片、表格或脚注内容。"
+    }
+  ],
+  "layout_risks": [],
+  "image_only_content": false,
+  "tables_or_diagrams": false,
+  "overall_pass": true
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "sermon-presentation-metadata-additions/v1",
+  "candidate_sha256": "812f1bb0cb266eeaf202ff5fdbfb1dffff9d450bb063a091c895da4c1b6489e6",
+  "source_pdf_sha256": "4daa04786851448aead4c7e4d019b6ff7c752b5a6df53d2dec2c426ad8c53c20",
+  "primary_scripture": "以赛亚书7章10节到14节",
+  "added_lines": [
+    "经文：",
+    "以赛亚书7章10节到14节："
+  ],
+  "classification": "presentation_metadata_not_source_prose",
+  "reason": "The primary passage is explicitly identified by the source title, folder/file metadata, Project Bible gate and source-coverage mapping. This visible label is placed before the sermon’s original opening supporting citations so the Website importer does not mistake Luke 24:27 for the primary passage. No source proposition, quotation, prayer, question, conclusion or original paragraph order was removed or reordered.",
+  "source_body_starts_after_added_label": true
+}
