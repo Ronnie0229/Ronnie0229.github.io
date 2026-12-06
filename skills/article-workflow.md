@@ -105,7 +105,7 @@ For Sermons only, verify the exact-object append-only archive required by the cu
 
 ### Step 5: Publish
 
-Stage F is enabled and the real v1.3 production path has been exercised. All new Share and Sermon objects must use the same package-bound command shape with the exact package and content root supplied by the current task:
+Stage F is enabled and the real v1.3 production path has been exercised. All new Share and Sermon objects must use the same package-bound command shape with the exact package and content root supplied by the current task. Before freezing the presentation artifact/package, execute the targeted preflight in `docs/content-publishing-error-prevention.md` §21 (source identity, Owner primary scripture, public scripture label, TOC/H2 numbering, rendered structure, metadata alignment). Attempt 05–08 are retained as historical FAIL chronology; their prevention rules are mandatory for the next publication:
 
 ```shell
 python3 scripts/content_workflow.py publish-contract --contract <website-publication-package-v1.3.json> --schema contracts/website-publication-package-v1.3.schema.json --content-root <package-content-root> --mode plan

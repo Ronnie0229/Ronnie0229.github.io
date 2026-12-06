@@ -1,5 +1,13 @@
 # 个人网页项目状态
 
+## 2026-12-07｜发布流程前置预检加固与文档收口
+
+- 将 2026-12-06 讲道发布 Attempt 05–08 的失败原因固化为下一篇 Share / Sermon 的强制前置预检，规则见 `docs/content-publishing-error-prevention.md` §21。
+- 同步统一发布流程清单与 `skills/article-workflow.md`，明确 package freeze 前检查 Owner 主经文、公开经文标签、TOC/H2 编号、结构 Gate 与 metadata 对齐。
+- 仅修改流程文档及项目状态记录；未修改业务代码、文章内容、package、部署或邮件配置。
+- 回归验证：Sermon Presentation Node tests 22/22 PASS；Python prepublication structure gate 5/5 PASS。Python 测试输出中的 FAIL 状态为负向 fixture 的预期结果，unittest 总结果 OK。
+- Git：本次仅对精确文档收口范围执行本地提交，不 push。无 build/deploy/import/NAS/email 操作。
+
 ## 2026-12-06｜《神与我们同在》首次发布完成
 
 - Owner 规则：未注明讲员默认 Patrick；讲道日期采用发布日期 2026-12-06。

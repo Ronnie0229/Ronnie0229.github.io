@@ -305,3 +305,45 @@
 - [ ] 已完成文章移动端视觉检查：TOC 对齐正确，目录锚点不会被 sticky header 遮挡，编号列表保持纵向独立排列。
 - [ ] 正式域名线上 URL 通过 200 验证。
 - [ ] `STATUS.md` 和 `docs/tasks/current.md` 已更新。
+
+## 21. 2026-12-06 以赛亚书讲道发布复盘：前置预检冻结规则
+
+本节把 2026-12-06《以赛亚书 7:10-14｜神与我们同在》发布中 Attempt 05–08 暴露的问题转化为下一篇 Share / Sermon 可复用的前置检查。历史 FAIL 必须保留；本节只记录后续预防规则，不把历史失败改写为 PASS。
+
+### 事故—规则映射
+
+| 历史记录 | 失败表现 | 后续固定规则 | 负责边界 |
+|---|---|---|---|
+| Attempt 05 | H2 标题带阿拉伯数字前缀，和网站自动编号 TOC 重复 | 若网站 TOC 自动编号，H2/H3 标题不得再带阿拉伯数字序号；保留标题语义，不以删除章节内容解决 | Website presentation validator |
+| Attempt 06 | 正文首个可识别经文与 Owner 确认的主经文不一致 | 主经文只以 Owner 确认的 publication metadata / Project Bible gate 为权威；比对来源主经文、Owner 主经文、package scripture/frontmatter。正文首次出现的经文不能自动覆盖主经文；冲突即停止并回到 Owner 核实 | Sermon Owner / Project Bible；Website 只消费冻结值 |
+| Attempt 07 | 主经文标签使用 compact reference，不符合公开展示文本约定 | 分开检查机器 metadata 与公开展示文本：机器字段可按 schema 使用规范化值；正文展示标签必须使用完整中文书卷及章/节范围，不得把机器 compact value 直接复制成公开标签 | Owner 冻结展示文本；Website 检查渲染输入 |
+| Attempt 08 | 经文标签行未以全角冒号结束 | 使用 `scripts/validate_sermon_presentation.mjs` 的 `scripture_label_fullwidth_colon` 硬门；不通过时修复 presentation artifact 并重新验证 | Website presentation validator |
+
+### 下一篇文章的前置预检顺序
+
+在冻结 presentation artifact 和 v1.3 package 之前，按以下顺序完成一次性预检：
+
+1. **来源与类型**：锁定唯一 source object、content type、语言和来源 SHA。讲道确认 PDF 提取没有丢页首/页尾、经文、例子或结束语；中文原稿直接作为来源时，明确记录 `translation_status=not_translated`、`fidelity_status=not_required`，不得虚构翻译审核。
+2. **主经文身份**：确认 Owner 的唯一主经文及完整范围；核对来源、Project Bible / Owner gate、publication metadata、package 和最终 frontmatter。主经文与正文中其他引用分开记录。冲突即 BLOCKED，不用“正文第一个经文”猜测。
+3. **公开经文标签**：分别确认机器字段与公开显示文本。公开标签使用完整中文书卷名和完整章/节范围；标签行以全角冒号 `：` 结束。不得把 compact machine reference 当作展示标签。
+4. **标题与 TOC**：检查 H2/H3 层级和顺序。网站 TOC 自动编号时，H2/H3 不得携带阿拉伯数字前缀；正文真正需要的编号列表必须使用标准 Markdown list，而不是伪列表文本。
+5. **Presentation 与正文结构**：检查段落空行、列表、引文、祷告、问题、结尾和来源制作标记；讲道必须使用独立 body-only presentation artifact，不能把 fidelity record boundary 当作 Markdown paragraph boundary。
+6. **机器硬门**：运行 `scripts/validate_sermon_presentation.mjs`（由 v1.3 plan/dry-run/consumer 正式调用）。至少确认 `scripture_label_fullwidth_colon`、`toc_heading_duplicate_numbering_risk`、`paragraph_collapse_guard`、`rendered_block_density`、`heading_render_integrity` 及 profile-specific checks 全部 PASS。不得手工把报告改成 PASS。
+7. **Metadata/package 对齐**：逐项核对 title、date、category、author/speaker、scripture、description、tags、slug、articleId、source identity、presentation SHA、notification_policy、archive_status。讲道 date 按本次整理发布日期；首次新文章默认 `normal_first_publish`；讲道归档必须 append-only。
+8. **只读预览**：生成 v1.3 package 后先执行 `publish-contract --mode plan` 和 `publish-contract --mode dry-run`。人工检查完整报告和最终渲染正文；只有同一 frozen object 的所有 Gate 通过后才允许正式导入。
+9. **导入后差异复核**：检查本篇 raw/processed/posts、articleId、镜像、报告、精确 Git diff。任何非本篇改动都先分类；不得把其他 dirty files 一并 stage/commit。
+10. **发布后分维度验收**：分别核验 build、commit/push、deployment identity、canonical 页面正文、RSS/Sitemap/search index，以及通知 workflow 和 provider 实际发送结果。HTTP 200 不等于内容身份正确，也不等于邮件发送成功。讲道 NAS archive 独立核验文件清单、数量、字节数和逐文件 SHA。
+
+### Stop / Resume 规则
+
+- 任一来源身份、主经文、Owner gate、展示标签、TOC/标题结构、package identity 或 archive 状态冲突：立即 BLOCKED；不进入下一阶段，不以口头解释替代证据。
+- 发现 presentation/格式问题：只修正 presentation artifact；重新计算 SHA、重跑对应 validator、重新生成/验证 package 与 plan/dry-run。不得沿用旧 SHA 的 PASS。
+- 发现主经文或经文语义问题：退回 Sermon Owner / Project Bible authority；Website 不自行裁决，也不以结构 validator 代替语义审查。
+- 同一轮可定位的格式缺陷应聚合修复后一次性重跑相关 Gate，避免逐条碎片化 dry-run。
+- 保留每次 Attempt 的输入身份、失败原因、修复范围和重测结果；新 PASS 只关闭对应问题，不删除旧 FAIL。
+
+### 本次规则覆盖验证
+
+2026-12-06 Website dry-run Attempt 04 记录 `scripture_label_fullwidth_colon`、`toc_heading_duplicate_numbering_risk`、`paragraph_collapse_guard`、`rendered_block_density`、`heading_render_integrity` 全部 PASS。这证明 Attempt 05、08 类 presentation 问题已有机器硬门；Attempt 06、07 类主经文身份与公开标签仍需在 package freeze 前执行 Owner metadata 对齐和人工预检，不能误称为 Website validator 已自动判定。
+
+冻结原则：**下一篇文章沿用本节预检，不重新发明流程；只有真实新缺陷才追加规则，并保留原有 chronology。**

@@ -1,5 +1,14 @@
 # 当前任务
 
+## 2026-12-07｜发布流程前置预检加固与 Website 文档收口
+
+- 用户批准将 2026-12-06 发布复盘加固为下一篇文章可直接复用的标准流程。
+- 精确流程文件：`docs/content-publishing-error-prevention.md` §21、`docs/统一内容整理与发布流程.md`、`skills/article-workflow.md`。
+- 固化 Attempt 05–08 的事故—规则映射、package freeze 前预检顺序、Stop/Resume 条件；明确 Owner 主经文/Project Bible 由 Sermon Owner 裁决，Website Validator 只负责展示结构硬门。
+- 验证：`node scripts/tests/test_sermon_presentation_gate.mjs` 22/22 PASS；`python3 -m unittest scripts.tests.test_sermon_prepublication_structure_gate` 5/5 PASS。
+- 仅文档修改；未改业务代码、文章、package、部署、邮件或 NAS。本阶段仅执行精确本地 Git 提交，不 push；随后进入 Sermon 两篇文章任务证据归档阶段。
+
+
 ## 2026-12-06｜《神与我们同在》首次发布完成
 
 - Owner 规则：未注明讲员默认 Patrick；讲道日期采用发布日期 2026-12-06。
