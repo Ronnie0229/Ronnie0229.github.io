@@ -1,13 +1,14 @@
 # 当前任务
 
-## 2026-12-06｜《神与我们同在》首次发布（部署等待中）
+## 2026-12-06｜《神与我们同在》首次发布完成
 
-- Owner 规则已确认：未注明讲员默认 Patrick；讲道日期采用发布日期 2026-12-06。
+- Owner 规则：未注明讲员默认 Patrick；讲道日期采用发布日期 2026-12-06。
 - NAS 讲道归档已追加原始 PDF 与正式中文稿，两份文件 SHA-256 均核验匹配。
 - Website v1.3 package owner-gate / identity paths / rendered structure 验证 PASS；正式 consumer import PASS，Imported=1。
-- 本地 `npm run build` PASS，360 pages。文章 commit `39a6edbe9050979a9e740fd8ed3c89d614cf4ce4` 已 push；元数据收口 commit `aef3975` 已 push；`main=origin/main`。
-- Cloudflare Pages 当前 `/deployment.json` 仍报告旧 commit `f1e6b9e8`；目标文章线上 HTTP 404，故部署尚未闭合。GitHub 邮件 workflow run `47593559564` 正在等待部署，未确认发送，不手动补发。
-- 当前执行环境没有 `CLOUDFLARE_API_TOKEN`，也没有 Wrangler CLI；按 DEPLOY.md 不绕过既有部署边界。等待 Cloudflare Pages Git-triggered deployment；若自动部署超时，记录 BLOCKED 并请求具备授权的 Cloudflare 部署通道。
+- 本地 `npm run build` PASS，360 pages。文章 commit `39a6edbe9050979a9e740fd8ed3c89d614cf4ce4`、元数据收口 commit `aef3975`、部署等待状态记录 commit `3d34bb4` 均已 push。
+- Cloudflare Pages `/deployment.json` 已核验部署 commit `39a6edbe9050979a9e740fd8ed3c89d614cf4ce4`，builtAt `2026-12-06T01:32:59.820Z`；文章页 HTTP 200，标题、Patrick、主经文与正文指纹均存在。首页、RSS、Sitemap、search-index 均 HTTP 200；文章在首页/RSS/search-index 可检索，Sitemap 编码 slug 出现 1 次。
+- 邮件 workflow run `47593559564` SUCCESS：1 篇文章，2 位 confirmed recipients，2/2 发送成功，0 失败；不需要手动补发。
+- 最终状态：NAS archive PASS；Website import PASS；build PASS；Git push PASS；Cloudflare production deploy PASS；email notification PASS。
 
 ## 2026-12-01｜恢复网站既有新文章邮件通知策略
 

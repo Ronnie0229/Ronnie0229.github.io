@@ -34,7 +34,7 @@
     "pdf-visual-review.json": "bfde7bae8fe21bd787e3857c042877e8702886607e4470fd77d327f722e171a8",
     "presentation-metadata-additions.json": "c493e27bd72c62385f05f645e44681ce34467b0fe98b76e346b4054d6350ac97",
     "publication-metadata-contract.json": "83f58bf2a99a77c4f0baf99e12f0935496d605912577e8194a8708db98438dfd",
-    "publication-metadata.json": "c4925ddc4f7a3349cfd52d7b2c8d3266b635ce06f3232258edeab3bd175baa20",
+    "publication-metadata.json": "f1759a25b9e57606d1dc26c8d8de808ec33303ad902add28e7535bccb9c9a649",
     "scripture-bible-gate.json": "21701572b909473b09cb101cbabe8c58baad2220e595b39868b6d973fb346187",
     "source-coverage-report.json": "8fa41653d4ccb38d87829eab687bd9523d6d0b0a1603cfc45d47c77f84079e95",
     "source-inventory.json": "15cee11b7cb67cc6fb6563a74168c1b1f5bc78cb52b4867676346bc56d789e0c",
@@ -82,12 +82,26 @@
       "value": "以赛亚书7章10节到14节"
     }
   },
-  "release_status": "website_imported_git_pushed_cloudflare_deployment_pending_email_automation_waiting",
-  "release_blockers": [
-    "Cloudflare Pages deployment for commit 39a6edbe9050979a9e740fd8ed3c89d614cf4ce4 has not yet appeared at deployment.json."
-  ],
-  "side_effects_not_performed": [
-    "Cloudflare Pages deployment confirmation",
-    "new-article email automation (existing workflow is waiting for deployment)"
-  ]
+  "release_status": "published",
+  "release_blockers": [],
+  "side_effects_not_performed": [],
+  "website_import": {
+    "status": "PASS",
+    "imported_count": 1,
+    "slug": "2026-12-06-以赛亚书-7-10-14神与我们同在"
+  },
+  "cloudflare_deployment": {
+    "status": "PASS",
+    "commit": "39a6edbe9050979a9e740fd8ed3c89d614cf4ce4",
+    "built_at": "2026-12-06T01:32:59.820Z",
+    "article_http_status": 200
+  },
+  "notification": {
+    "status": "PASS",
+    "workflow_run_id": 47593559564,
+    "post_count": 1,
+    "recipient_count": 2,
+    "success_count": 2,
+    "failed_count": 0
+  }
 }
