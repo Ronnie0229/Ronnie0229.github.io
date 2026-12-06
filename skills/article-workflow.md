@@ -139,7 +139,7 @@ Before commit:
 - Use CodexPro `show_changes` (or the current authorized repository review interface) to inspect exact changed paths and diffs; do not use shell `git status` / `git diff` as a substitute for the controlled workspace review.
 - Ensure only the intended category changed.
 - Ensure import scripts did not delete unrelated posts or reports.
-- Ensure the exact frozen v1.3 package and content root are bound to the intended single publication object; new content must use `publish-contract`, not legacy `--source-file` / `--folder` commands.
+- Ensure the exact frozen v1.3 package and content root are bound to the intended single publication object; new content must use `publish-contract`, not legacy `--source-file` / `--folder` commands. Check `notification_policy`: first publication defaults to `normal_first_publish`; `suppress` requires an explicit task-local reason; `manual_authorization_required` is invalid for new v1.3 packages.
 - Ensure `description` is a manual summary, not a body excerpt, template, or placeholder.
 - Ensure Markdown paragraph blank lines are preserved in processed and posts, so the public article page renders separate paragraphs.
 - Ensure `[WD]`, `[SLIDE]`, `[MAP]`, `[PAGE]`, and similar source-only markers are absent from the final body.
@@ -154,7 +154,7 @@ After push/deployment:
 - Confirm `/deployment.json` identifies the exact release commit.
 - Confirm the live page contains expected title, category, scripture, author/speaker, summary, and representative body text; check that internal speaker notes/slide prompts are absent.
 - Confirm RSS and Sitemap return `200` and contain the new article exactly once.
-- Verify the applicable notification receipt. New-article notification behavior remains unchanged; edits to already-published articles do not automatically send email, and important edits require separate exact Owner authorization.
+- Verify notification as a separate release dimension. First publication of a new article uses `normal_first_publish`; exact-object publication authorization includes the existing notification trigger, which runs after the main push and waits for the matching Cloudflare deployment. Edits to already-published articles do not send a new-article email; important edits require separate exact Owner authorization. `suppress` is only for explicit special revisions. Never use `manual_authorization_required` in a new v1.3 package. Never cancel, skip, disable, rerun, resend, or alter recipients/triggers/retry/D1 behavior without Owner authorization for the exact run/action. If a run is pending or abnormal, preserve its ID/logs and report; distinguish workflow state from provider-confirmed delivery.
 
 ## Article Adaptation Workflow
 

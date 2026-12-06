@@ -19,7 +19,7 @@
 - Website v1.3 canonical-r3 Consumer、dry-run、import 均 PASS；articleId=`post-8f318a45423dfccb`，slug=`2026-12-01-圣经如何定义婚姻`。
 - 本地验证：Astro 358 pages PASS；tag fixtures 27/27；knowledge layer 314 posts、0 errors、0 warnings；v1.3 Consumer 9/9、Share workflow 13/13、presentation 44/44、source identity 4/4 PASS。
 - Website commit `4b908292a21189a94b9a9819a787ede57a2ca078` 已 push；Cloudflare Production deployment `6d737a36-ce60-4061-8d02-c77f5b86dd6f`，builtAt=`2026-12-01T06:36:31.466Z`；线上 deployment.json、文章 HTTP 200、首页、RSS、Sitemap、search-index 均核验通过。
-- 自动邮件 workflow run `46591470017` 在发送步骤开始前取消，未发送邮件；通知策略仍为 `manual_authorization_required`。
+- 自动邮件 workflow run `46591470017` 在发送步骤开始前取消；该 run 未完成发送步骤，但 provider delivery logs 未独立核验。发布时 package 使用的 `manual_authorization_required` 后被确认是策略错误，已于 2026-12-01 在 Producer/Consumer 两端恢复既有 `normal_first_publish`。取消事件保留为未经授权的 CANCELLED chronology，不重跑、不补发；当前通知规则以本文件上方的“恢复网站既有新文章邮件通知策略”记录及 `AGENTS.md` 为准。
 - NAS archive 不适用于本 Share 文章。
 
 ## 2026-12-01｜Website 状态文档 post-push currentness 修正
