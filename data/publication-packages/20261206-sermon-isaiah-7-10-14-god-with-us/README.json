@@ -23,9 +23,9 @@
     "validator_report": "data/publication-packages/20261206-sermon-isaiah-7-10-14-god-with-us/presentation/presentation-validation-report.json",
     "manifest": "data/publication-packages/20261206-sermon-isaiah-7-10-14-god-with-us/presentation/content-presentation-manifest.json",
     "identity_source_sha256": "812f1bb0cb266eeaf202ff5fdbfb1dffff9d450bb063a091c895da4c1b6489e6",
-    "paired_package_sha256": "438d666b5926db3a9df070933cec305951a170f9116bfd8ca59138f9fbd75ed2",
-    "validator_report_sha256": "77fb0aa6ba38355c56b0b0f70b12ba792c9e687397d57a30b393067399125131",
-    "manifest_sha256": "ca024ae4e0aeff5cb644f2241c5acb0d4fbc082b0311f6b8ee83e3818c267cba"
+    "paired_package_sha256": "2e64b93c9de44a70a6ab3c72e6eb1cdc93db5062da7c37721638ba70a7976a94",
+    "validator_report_sha256": "8a02154c1abb19a95c443b507db0a8c328c2383a7febe34430c164d48f6cebc0",
+    "manifest_sha256": "513b5cd26c9b94a5853e3ce734db801d1217c3dc6826d19e513e26cb69847435"
   },
   "evidence": {
     "candidate-lock.json": "dbd6f4bdad64441559d125796ef8dd0cbfa3dd1b6a1e602a0fcdf45d5a9a34db",
@@ -34,21 +34,21 @@
     "pdf-visual-review.json": "bfde7bae8fe21bd787e3857c042877e8702886607e4470fd77d327f722e171a8",
     "presentation-metadata-additions.json": "c493e27bd72c62385f05f645e44681ce34467b0fe98b76e346b4054d6350ac97",
     "publication-metadata-contract.json": "83f58bf2a99a77c4f0baf99e12f0935496d605912577e8194a8708db98438dfd",
-    "publication-metadata.json": "6855c4c592b1de5f88b2129ab1cb8bda43b3b985cd8462def767d49419951343",
+    "publication-metadata.json": "c4925ddc4f7a3349cfd52d7b2c8d3266b635ce06f3232258edeab3bd175baa20",
     "scripture-bible-gate.json": "21701572b909473b09cb101cbabe8c58baad2220e595b39868b6d973fb346187",
     "source-coverage-report.json": "8fa41653d4ccb38d87829eab687bd9523d6d0b0a1603cfc45d47c77f84079e95",
     "source-inventory.json": "15cee11b7cb67cc6fb6563a74168c1b1f5bc78cb52b4867676346bc56d789e0c",
     "source-provenance.json": "586247462b6b7293f79fc03a6b9f1bcd8ba9a064f27dcfdd58df74397343b79b"
   },
   "notification_policy": "normal_first_publish",
-  "archive_status": "pending",
+  "archive_status": "archived",
   "prepublish": {
     "path": "data/publication-packages/20261206-sermon-isaiah-7-10-14-god-with-us/prepublish.md",
     "sha256": "f09e9857798e2cbf62ad8009295707d955767d54517de49ffa9780078ad043e5"
   },
   "website_publication_package": {
     "path": "data/publication-packages/20261206-sermon-isaiah-7-10-14-god-with-us/website-publication-package.v1.3.json",
-    "sha256": "646b06a1bf97a15e1dd69f44f2e709bf7b1b39723de3a86a3a60a1a2395e222b",
+    "sha256": "a47cc7b5363a3f045ea3cb6f7604d6fd52393d03aebbaa32aa5357062ff93ee3",
     "contract_version": "1.3",
     "schema_validation": "PASS"
   },
@@ -68,30 +68,26 @@
   },
   "metadata_verification": {
     "speaker": {
-      "status": "needs_confirmation",
-      "provisional_value": "Patrick",
-      "evidence": "No speaker name found in extracted PDF text; current value is a project default, not source-verified."
+      "status": "confirmed_by_project_default",
+      "value": "Patrick",
+      "basis": "Owner confirmed the project rule: omitted speaker defaults to Patrick."
     },
     "sermon_date": {
-      "status": "needs_confirmation",
-      "value": null
+      "status": "owner_confirmed_publish_date",
+      "value": "2026-12-06",
+      "basis": "Owner confirmed sermon date equals publication date."
     },
     "primary_scripture": {
       "status": "PASS",
       "value": "以赛亚书7章10节到14节"
     }
   },
-  "release_status": "blocked_by_speaker_confirmation_nas_archive_and_owner_release_authorization",
+  "release_status": "website_imported_git_pushed_cloudflare_deployment_pending_email_automation_waiting",
   "release_blockers": [
-    "speaker confirmation (current package value Patrick is provisional only)",
-    "Sermon NAS append-only archive",
-    "exact Owner authorization for this article's formal Website import/release"
+    "Cloudflare Pages deployment for commit 39a6edbe9050979a9e740fd8ed3c89d614cf4ce4 has not yet appeared at deployment.json."
   ],
   "side_effects_not_performed": [
-    "Website import",
-    "article Git commit/push",
-    "Cloudflare deployment",
-    "new-article email trigger",
-    "Sermon NAS archive"
+    "Cloudflare Pages deployment confirmation",
+    "new-article email automation (existing workflow is waiting for deployment)"
   ]
 }
