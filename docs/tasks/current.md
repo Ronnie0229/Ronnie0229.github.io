@@ -1,5 +1,14 @@
 # 当前任务
 
+## 2026-12-06｜《神与我们同在》首次发布（部署等待中）
+
+- Owner 规则已确认：未注明讲员默认 Patrick；讲道日期采用发布日期 2026-12-06。
+- NAS 讲道归档已追加原始 PDF 与正式中文稿，两份文件 SHA-256 均核验匹配。
+- Website v1.3 package owner-gate / identity paths / rendered structure 验证 PASS；正式 consumer import PASS，Imported=1。
+- 本地 `npm run build` PASS，360 pages。文章 commit `39a6edbe9050979a9e740fd8ed3c89d614cf4ce4` 已 push；元数据收口 commit `aef3975` 已 push；`main=origin/main`。
+- Cloudflare Pages 当前 `/deployment.json` 仍报告旧 commit `f1e6b9e8`；目标文章线上 HTTP 404，故部署尚未闭合。GitHub 邮件 workflow run `47593559564` 正在等待部署，未确认发送，不手动补发。
+- 当前执行环境没有 `CLOUDFLARE_API_TOKEN`，也没有 Wrangler CLI；按 DEPLOY.md 不绕过既有部署边界。等待 Cloudflare Pages Git-triggered deployment；若自动部署超时，记录 BLOCKED 并请求具备授权的 Cloudflare 部署通道。
+
 ## 2026-12-01｜恢复网站既有新文章邮件通知策略
 
 - 正式规则：`normal_first_publish`。首次正式发布新文章，main push 自动触发邮件工作流，等待部署确认后通知 confirmed 订阅者；修改已发布文章不发新文章提醒。
