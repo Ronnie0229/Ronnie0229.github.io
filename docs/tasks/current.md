@@ -1,5 +1,11 @@
 # 当前任务
 
+## 2026-12-07｜历史分支引用清理（本地 ref deletion）
+
+- 用户授权仅删除精确本地分支 `publish/20260830-faith-like-rahab`；已在 Website canonical workspace 使用 `git branch -d --` 删除成功。
+- 删除后该分支 `git branch --list` 无输出；canonical HEAD 保持 `ef3ca40ef2add583a24d0486e3eed578d666d347`，工作树 clean，worktree list 未变化。
+- 未删除远端分支；未修改业务源码、文章、构建、部署或通知状态。
+
 ## 2026-12-07｜发布流程前置预检加固与 Website 文档收口
 
 - 用户批准将 2026-12-06 发布复盘加固为下一篇文章可直接复用的标准流程。
