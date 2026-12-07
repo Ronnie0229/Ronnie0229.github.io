@@ -1,0 +1,2539 @@
+From 105ced1b6a499e287e45f97ecb4d2a94db9d7c5d Mon Sep 17 00:00:00 2001
+From: Ronnie <soueitetsu@yahoo.co.jp>
+Date: Tue, 1 Sep 2026 10:06:02 +0900
+Subject: [PATCH 1/4] feat(publication): support v1.2 consumer contract
+
+---
+ scripts/consume_publication_package.py        |  6 +--
+ .../tests/test_consume_publication_package.py | 27 +++++++++--
+ .../test_validate_publication_package.py      | 45 +++++++++++++++++++
+ scripts/validate_publication_package.py       | 11 +++--
+ 4 files changed, 79 insertions(+), 10 deletions(-)
+
+diff --git a/scripts/consume_publication_package.py b/scripts/consume_publication_package.py
+index b721bbc..4fb1a54 100644
+--- a/scripts/consume_publication_package.py
++++ b/scripts/consume_publication_package.py
+@@ -48,8 +48,8 @@ def run_validator(validator: Path, contract: Path, schema: Path, content_root: P
+ 
+ def import_command(package: dict[str, Any], workflow: Path, mode: str, allow_write: bool) -> list[str]:
+     version = package.get("version")
+-    if version != "1.1":
+-        raise SystemExit("controlled import requires website-publication-package version 1.1")
++    if version not in {"1.1", "1.2"}:
++        raise SystemExit("controlled import requires website-publication-package version 1.1 or 1.2")
+ 
+     metadata = package.get("metadata")
+     if not isinstance(metadata, dict):
+@@ -100,7 +100,7 @@ def import_command(package: dict[str, Any], workflow: Path, mode: str, allow_wri
+ 
+ def main() -> int:
+     parser = argparse.ArgumentParser(
+-        description="Validate website-publication-package/v1.1 before entering the existing website import flow."
++        description="Validate website-publication-package/v1.1 or v1.2 before entering the existing website import flow."
+     )
+     parser.add_argument("--contract", required=True, type=Path)
+     parser.add_argument("--schema", required=True, type=Path)
+diff --git a/scripts/tests/test_consume_publication_package.py b/scripts/tests/test_consume_publication_package.py
+index 51232f9..249ffff 100644
+--- a/scripts/tests/test_consume_publication_package.py
++++ b/scripts/tests/test_consume_publication_package.py
+@@ -21,7 +21,7 @@ class ConsumePublicationPackageTest(unittest.TestCase):
+     def sha(path: Path) -> str:
+         return hashlib.sha256(path.read_bytes()).hexdigest()
+ 
+-    def fixture(self, root: Path) -> Path:
++    def fixture(self, root: Path, version: str = "1.1", fidelity_status: str = "independently_verified") -> Path:
+         pre = root / "pre.md"
+         zh = root / "zh.txt"
+         en = root / "en.txt"
+@@ -29,12 +29,12 @@ class ConsumePublicationPackageTest(unittest.TestCase):
+             path.write_text(text, encoding="utf-8")
+         package = {
+             "interface": "website-publication-package",
+-            "version": "1.1",
++            "version": version,
+             "content_type": "sermon",
+             "prepublish": {"path": str(pre), "sha256": self.sha(pre)},
+             "official_chinese": {"path": str(zh), "sha256": self.sha(zh)},
+             "english_source": {"path": str(en), "sha256": self.sha(en)},
+-            "fidelity_status": "independently_verified",
++            "fidelity_status": fidelity_status,
+             "metadata": {
+                 "slug": "sample",
+                 "publish_date": "2026-07-20",
+@@ -150,6 +150,27 @@ class ConsumePublicationPackageTest(unittest.TestCase):
+             self.assertIn("--tags", args)
+             self.assertIn("顺服,律法,恩典", args)
+ 
++    def test_v12_max_audit_can_enter_controlled_dry_run(self) -> None:
++        with tempfile.TemporaryDirectory() as tmp:
++            root = Path(tmp)
++            contract = self.fixture(root, version="1.2", fidelity_status="pass_by_max_audit_policy")
++            old_schema = self.schema
++            output = root / "args.json"
++            workflow = root / "workflow.py"
++            workflow.write_text(
++                "import json,sys\nfrom pathlib import Path\n"
++                f"Path({str(output)!r}).write_text(json.dumps(sys.argv[1:]), encoding='utf-8')\n",
++                encoding="utf-8",
++            )
++            try:
++                self.schema = self.workspace / "workspace-control/schemas/website-publication-package-v1.2.schema.json"
++                result = self.invoke(contract, root, "dry-run", workflow)
++                self.assertEqual(result.returncode, 0, result.stderr)
++                args = json.loads(output.read_text(encoding="utf-8"))
++                self.assertIn("--dry-run", args)
++            finally:
++                self.schema = old_schema
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/scripts/tests/test_validate_publication_package.py b/scripts/tests/test_validate_publication_package.py
+index a887ff7..9367038 100644
+--- a/scripts/tests/test_validate_publication_package.py
++++ b/scripts/tests/test_validate_publication_package.py
+@@ -140,6 +140,51 @@ class ValidatePublicationPackageTest(unittest.TestCase):
+             finally:
+                 self.schema = schema
+ 
++    def test_fidelity_status_is_version_bound_for_v11_and_v12(self) -> None:
++        with tempfile.TemporaryDirectory() as tmp:
++            root = Path(tmp)
++            contract, package = self._fixture(root)
++            package["version"] = "1.1"
++            package["prepublish"]["sha256"] = self._sha(Path(package["prepublish"]["path"]))
++            package["fidelity_status"] = "pass_by_max_audit_policy"
++            contract.write_text(json.dumps(package), encoding="utf-8")
++            old_schema = self.schema
++            try:
++                self.schema = self.workspace / "workspace-control/schemas/website-publication-package-v1.1.schema.json"
++                result = self._run(contract, root)
++                self.assertEqual(result.returncode, 1)
++                self.assertIn("invalid fidelity_status", result.stdout)
++
++                package["version"] = "1.2"
++                contract.write_text(json.dumps(package), encoding="utf-8")
++                self.schema = self.workspace / "workspace-control/schemas/website-publication-package-v1.2.schema.json"
++                result = self._run(contract, root)
++                self.assertEqual(result.returncode, 0, result.stdout)
++
++                package["fidelity_status"] = "unknown_status"
++                contract.write_text(json.dumps(package), encoding="utf-8")
++                result = self._run(contract, root)
++                self.assertEqual(result.returncode, 1)
++                self.assertIn("invalid fidelity_status", result.stdout)
++            finally:
++                self.schema = old_schema
++
++    def test_schema_version_mismatch_fails_closed(self) -> None:
++        with tempfile.TemporaryDirectory() as tmp:
++            root = Path(tmp)
++            contract, package = self._fixture(root)
++            package["version"] = "1.2"
++            package["prepublish"]["sha256"] = self._sha(Path(package["prepublish"]["path"]))
++            contract.write_text(json.dumps(package), encoding="utf-8")
++            old_schema = self.schema
++            try:
++                self.schema = self.workspace / "workspace-control/schemas/website-publication-package-v1.1.schema.json"
++                result = self._run(contract, root)
++                self.assertEqual(result.returncode, 1)
++                self.assertIn("invalid version", result.stdout)
++            finally:
++                self.schema = old_schema
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/scripts/validate_publication_package.py b/scripts/validate_publication_package.py
+index 15f2fc9..e528283 100644
+--- a/scripts/validate_publication_package.py
++++ b/scripts/validate_publication_package.py
+@@ -85,7 +85,7 @@ def main() -> int:
+ 
+     checks["interface_and_version_valid"] = (
+         package.get("interface") == "website-publication-package"
+-        and package.get("version") in {"1.0", "1.1"}
++        and package.get("version") in {"1.0", "1.1", "1.2"}
+     )
+     if not checks["interface_and_version_valid"]:
+         errors.append("interface/version mismatch")
+@@ -141,18 +141,21 @@ def main() -> int:
+             checks["prepublish_sha_current"] = sha256(resolved) == expected_sha
+             if not checks["prepublish_sha_current"]:
+                 errors.append(f"sha mismatch: prepublish: {path}")
+-        elif package.get("version") == "1.1":
++        elif package.get("version") in {"1.1", "1.2"}:
+             checks["prepublish_sha_required"] = False
+-            errors.append("website-publication-package/v1.1 requires prepublish.sha256")
++            errors.append(f"website-publication-package/v{package.get('version')} requires prepublish.sha256")
+         else:
+             checks["prepublish_sha_not_available"] = True
+ 
+     fidelity = package.get("fidelity_status")
+-    checks["fidelity_status_accepted"] = fidelity in {
++    accepted_fidelity_statuses = {
+         "not_required",
+         "independently_verified",
+         "authorized_exception",
+     }
++    if package.get("version") == "1.2":
++        accepted_fidelity_statuses.add("pass_by_max_audit_policy")
++    checks["fidelity_status_accepted"] = fidelity in accepted_fidelity_statuses
+     if not checks["fidelity_status_accepted"]:
+         errors.append(f"invalid fidelity_status: {fidelity!r}")
+ 
+-- 
+2.50.1 (Apple Git-155)
+
+
+From c32367092c94d89e951177de68865907652355d8 Mon Sep 17 00:00:00 2001
+From: Ronnie <soueitetsu@yahoo.co.jp>
+Date: Tue, 1 Sep 2026 10:09:17 +0900
+Subject: [PATCH 2/4] feat(publication): add fixed P3 dry-run surface
+
+---
+ scripts/run_fixed_publication_dry_run.py      | 279 ++++++++++++++++++
+ .../test_run_fixed_publication_dry_run.py     | 167 +++++++++++
+ .../test_validate_publication_package.py      |  69 +++++
+ .../tests/test_write_publication_result.py    |   2 +-
+ scripts/validate_publication_package.py       |  69 +++--
+ scripts/write_publication_result.py           |   7 +-
+ 6 files changed, 571 insertions(+), 22 deletions(-)
+ create mode 100644 scripts/run_fixed_publication_dry_run.py
+ create mode 100644 scripts/tests/test_run_fixed_publication_dry_run.py
+
+diff --git a/scripts/run_fixed_publication_dry_run.py b/scripts/run_fixed_publication_dry_run.py
+new file mode 100644
+index 0000000..a0129c2
+--- /dev/null
++++ b/scripts/run_fixed_publication_dry_run.py
+@@ -0,0 +1,279 @@
++#!/usr/bin/env python3
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import os
++import re
++import subprocess
++import sys
++import tempfile
++from datetime import datetime, timezone
++from pathlib import Path
++from typing import Any
++
++PROJECT_ROOT = Path(__file__).resolve().parents[1]
++WORKSPACE_ROOT = PROJECT_ROOT.parent
++SCHEMA = WORKSPACE_ROOT / "workspace-control/schemas/website-publication-package-v1.2.schema.json"
++CONSUMER = PROJECT_ROOT / "scripts/consume_publication_package.py"
++RESULT_WRITER = PROJECT_ROOT / "scripts/write_publication_result.py"
++OUTPUT_ROOT = PROJECT_ROOT / "logs/website-publication-dry-run"
++OPERATION_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
++
++
++def sha256(path: Path) -> str:
++    digest = hashlib.sha256()
++    with path.open("rb") as handle:
++        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
++            digest.update(chunk)
++    return digest.hexdigest()
++
++
++def atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
++    path.parent.mkdir(parents=True, exist_ok=True)
++    fd, temp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
++    temp = Path(temp_name)
++    try:
++        with os.fdopen(fd, "w", encoding="utf-8") as handle:
++            json.dump(payload, handle, ensure_ascii=False, indent=2)
++            handle.write("\n")
++            handle.flush()
++            os.fsync(handle.fileno())
++        os.replace(temp, path)
++    except Exception:
++        temp.unlink(missing_ok=True)
++        raise
++
++
++def load_json(path: Path) -> dict[str, Any]:
++    value = json.loads(path.read_text(encoding="utf-8-sig"))
++    if not isinstance(value, dict):
++        raise ValueError(f"expected JSON object: {path}")
++    return value
++
++
++def within(path: Path, root: Path) -> bool:
++    try:
++        path.resolve(strict=False).relative_to(root.resolve(strict=False))
++        return True
++    except ValueError:
++        return False
++
++
++def workspace_reference(path: Path, workspace_root: Path) -> str:
++    return str(path.resolve(strict=False).relative_to(workspace_root.resolve(strict=False)))
++
++
++def bounded_text(value: str, limit: int = 16000) -> str:
++    if len(value) <= limit:
++        return value
++    return value[:limit] + "\n...[truncated]"
++
++
++def execute_fixed_dry_run(
++    *,
++    contract: Path,
++    content_root: Path,
++    operation_id: str,
++    workspace_root: Path = WORKSPACE_ROOT,
++    output_root: Path = OUTPUT_ROOT,
++    schema: Path = SCHEMA,
++    consumer_script: Path = CONSUMER,
++    result_writer_script: Path = RESULT_WRITER,
++    workflow_script: Path | None = None,
++) -> tuple[int, dict[str, Any]]:
++    if not OPERATION_ID_RE.fullmatch(operation_id):
++        return 2, {"status": "failed", "error_stage": "operation_id", "error": "invalid operation_id"}
++
++    workspace_root = workspace_root.resolve(strict=True)
++    contract = contract.resolve(strict=True)
++    content_root = content_root.resolve(strict=True)
++    schema = schema.resolve(strict=True)
++    consumer_script = consumer_script.resolve(strict=True)
++    result_writer_script = result_writer_script.resolve(strict=True)
++
++    if not contract.is_file() or not within(contract, workspace_root):
++        return 2, {"status": "failed", "error_stage": "contract_path", "error": "contract must be a file within RonnieCross"}
++    if not content_root.is_dir() or not within(content_root, workspace_root):
++        return 2, {"status": "failed", "error_stage": "content_root", "error": "content_root must be a directory within RonnieCross"}
++    expected_schema = (workspace_root / "workspace-control/schemas/website-publication-package-v1.2.schema.json").resolve(strict=True)
++    if schema != expected_schema:
++        return 2, {"status": "failed", "error_stage": "schema_binding", "error": "schema binding mismatch"}
++
++    try:
++        package = load_json(contract)
++    except (OSError, json.JSONDecodeError, ValueError) as exc:
++        return 2, {"status": "failed", "error_stage": "contract_load", "error": str(exc)}
++
++    if package.get("interface") != "website-publication-package" or package.get("version") != "1.2":
++        return 2, {"status": "failed", "error_stage": "contract_identity", "error": "fixed surface requires website-publication-package/v1.2"}
++
++    metadata = package.get("metadata")
++    slug = metadata.get("slug") if isinstance(metadata, dict) else None
++    if not isinstance(slug, str) or not slug.strip() or "/" in slug or "\\" in slug or slug in {".", ".."}:
++        return 2, {"status": "failed", "error_stage": "slug", "error": "invalid metadata.slug for fixed result mapping"}
++
++    operation_dir = output_root / operation_id
++    try:
++        operation_dir.mkdir(parents=True, exist_ok=False)
++    except FileExistsError:
++        return 2, {"status": "failed", "error_stage": "operation_id_reuse", "error": "operation_id already exists"}
++
++    plan_path = operation_dir / "controlled-consumption-plan.json"
++    evidence_path = operation_dir / "dry-run-evidence.json"
++    result_path = operation_dir / "publication-result.json"
++    source_contract_ref = workspace_reference(contract, workspace_root)
++    evidence_ref = workspace_reference(evidence_path, workspace_root)
++    result_ref = workspace_reference(result_path, workspace_root)
++
++    command = [
++        sys.executable, str(consumer_script),
++        "--contract", str(contract),
++        "--schema", str(schema),
++        "--content-root", str(content_root),
++        "--mode", "dry-run",
++        "--plan-output", str(plan_path),
++    ]
++    if workflow_script is not None:
++        command.extend(["--workflow-script", str(workflow_script.resolve(strict=True))])
++
++    consumer_result = subprocess.run(command, cwd=PROJECT_ROOT, text=True, capture_output=True, check=False)
++    plan: dict[str, Any] | None = None
++    if plan_path.is_file():
++        try:
++            plan = load_json(plan_path)
++        except (OSError, json.JSONDecodeError, ValueError):
++            plan = None
++
++    evidence: dict[str, Any] = {
++        "interface": "website-owner-fixed-dry-run-evidence",
++        "version": "1.0",
++        "operation_id": operation_id,
++        "surface": "website-publication-package/v1.2 -> Website Owner dry-run -> website-publication-result/v1.1",
++        "source_contract": source_contract_ref,
++        "source_contract_sha256": sha256(contract),
++        "schema": workspace_reference(schema, workspace_root),
++        "schema_sha256": sha256(schema),
++        "consumer": workspace_reference(consumer_script, workspace_root),
++        "consumer_sha256": sha256(consumer_script),
++        "result_writer": workspace_reference(result_writer_script, workspace_root),
++        "result_writer_sha256": sha256(result_writer_script),
++        "mode": "dry-run",
++        "read_only_business_flow": True,
++        "production_side_effects": [],
++        "consumer_returncode": consumer_result.returncode,
++        "consumer_plan": plan,
++        "consumer_stdout": bounded_text(consumer_result.stdout),
++        "consumer_stderr": bounded_text(consumer_result.stderr),
++        "generated_at": datetime.now(timezone.utc).isoformat(),
++    }
++
++    if consumer_result.returncode != 0 or not isinstance(plan, dict) or plan.get("validation_passed") is not True or plan.get("read_only") is not True:
++        evidence["status"] = "failed"
++        evidence["error_stage"] = "website_dry_run"
++        atomic_write_json(evidence_path, evidence)
++        return 3, {
++            "status": "failed", "error_stage": "website_dry_run", "operation_id": operation_id,
++            "evidence_path": evidence_ref, "evidence_sha256": sha256(evidence_path),
++            "result_path": None, "side_effects": [],
++        }
++
++    evidence["status"] = "dry_run_passed"
++    evidence["error_stage"] = None
++    atomic_write_json(evidence_path, evidence)
++    evidence_sha = sha256(evidence_path)
++
++    expected_post_path = f"src/content/posts/{slug}.md"
++    writer_command = [
++        sys.executable, str(result_writer_script),
++        "--contract-version", "1.1",
++        "--status", "dry_run_passed",
++        "--slug", slug,
++        "--post-path", expected_post_path,
++        "--push-status", "not_run",
++        "--deployment-status", "not_run",
++        "--notification-status", "not_run",
++        "--source-contract", source_contract_ref,
++        "--acceptance-evidence-id", operation_id,
++        "--acceptance-evidence-path", evidence_ref,
++        "--acceptance-evidence-sha256", evidence_sha,
++        "--output", str(result_path),
++    ]
++    writer_result = subprocess.run(writer_command, cwd=PROJECT_ROOT, text=True, capture_output=True, check=False)
++    if writer_result.returncode != 0 or not result_path.is_file():
++        return 4, {
++            "status": "failed", "error_stage": "result_write", "operation_id": operation_id,
++            "evidence_path": evidence_ref, "evidence_sha256": evidence_sha,
++            "result_path": None, "side_effects": [], "writer_stderr": bounded_text(writer_result.stderr),
++        }
++
++    try:
++        result_payload = load_json(result_path)
++    except (OSError, json.JSONDecodeError, ValueError) as exc:
++        result_path.unlink(missing_ok=True)
++        return 5, {
++            "status": "failed", "error_stage": "result_verification", "operation_id": operation_id,
++            "evidence_path": evidence_ref, "evidence_sha256": evidence_sha,
++            "result_path": None, "side_effects": [], "error": str(exc),
++        }
++
++    result_evidence = result_payload.get("evidence")
++    result_valid = (
++        result_payload.get("interface") == "website-publication-result"
++        and result_payload.get("version") == "1.1"
++        and result_payload.get("status") == "dry_run_passed"
++        and result_payload.get("build", {}).get("status") == "not_run"
++        and result_payload.get("push_status") == "not_run"
++        and result_payload.get("deployment_status") == "not_run"
++        and result_payload.get("notification_status") == "not_run"
++        and isinstance(result_evidence, dict)
++        and result_evidence.get("source_contract") == source_contract_ref
++        and result_evidence.get("acceptance_evidence_id") == operation_id
++        and result_evidence.get("acceptance_evidence_path") == evidence_ref
++        and result_evidence.get("acceptance_evidence_sha256") == evidence_sha
++    )
++    if not result_valid:
++        result_path.unlink(missing_ok=True)
++        return 5, {
++            "status": "failed", "error_stage": "result_verification", "operation_id": operation_id,
++            "evidence_path": evidence_ref, "evidence_sha256": evidence_sha,
++            "result_path": None, "side_effects": [], "error": "result mapping verification failed",
++        }
++
++    return 0, {
++        "surface": "website-publication-package/v1.2 -> Website Owner dry-run -> website-publication-result/v1.1",
++        "status": "dry_run_passed",
++        "operation_id": operation_id,
++        "source_contract": source_contract_ref,
++        "source_contract_sha256": sha256(contract),
++        "evidence_path": evidence_ref,
++        "evidence_sha256": evidence_sha,
++        "result_path": result_ref,
++        "result_sha256": sha256(result_path),
++        "side_effects": [],
++    }
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser(description="Fixed Website Owner dry-run surface for website-publication-package/v1.2.")
++    parser.add_argument("--contract", required=True, type=Path)
++    parser.add_argument("--content-root", required=True, type=Path)
++    parser.add_argument("--operation-id", required=True)
++    args = parser.parse_args()
++
++    try:
++        returncode, receipt = execute_fixed_dry_run(
++            contract=args.contract,
++            content_root=args.content_root,
++            operation_id=args.operation_id,
++        )
++    except (OSError, ValueError) as exc:
++        returncode = 2
++        receipt = {"status": "failed", "error_stage": "preflight", "error": str(exc), "side_effects": []}
++    print(json.dumps(receipt, ensure_ascii=False, indent=2))
++    return returncode
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/scripts/tests/test_run_fixed_publication_dry_run.py b/scripts/tests/test_run_fixed_publication_dry_run.py
+new file mode 100644
+index 0000000..f2c56d3
+--- /dev/null
++++ b/scripts/tests/test_run_fixed_publication_dry_run.py
+@@ -0,0 +1,167 @@
++from __future__ import annotations
++
++import hashlib
++import importlib.util
++import json
++import tempfile
++import unittest
++from pathlib import Path
++
++PROJECT = Path(__file__).resolve().parents[2]
++WORKSPACE = PROJECT.parent
++SCRIPT = PROJECT / "scripts/run_fixed_publication_dry_run.py"
++SPEC = importlib.util.spec_from_file_location("run_fixed_publication_dry_run", SCRIPT)
++assert SPEC is not None and SPEC.loader is not None
++MODULE = importlib.util.module_from_spec(SPEC)
++SPEC.loader.exec_module(MODULE)
++
++
++class FixedPublicationDryRunTest(unittest.TestCase):
++    @staticmethod
++    def sha(path: Path) -> str:
++        return hashlib.sha256(path.read_bytes()).hexdigest()
++
++    def fixture(self, root: Path, version: str = "1.2") -> Path:
++        pre = root / "pre.md"
++        zh = root / "zh.txt"
++        en = root / "en.txt"
++        pre.write_text("pre", encoding="utf-8")
++        zh.write_text("zh", encoding="utf-8")
++        en.write_text("en", encoding="utf-8")
++        package = {
++            "interface": "website-publication-package",
++            "version": version,
++            "content_type": "sermon",
++            "prepublish": {"path": str(pre), "sha256": self.sha(pre)},
++            "official_chinese": {"path": str(zh), "sha256": self.sha(zh)},
++            "english_source": {"path": str(en), "sha256": self.sha(en)},
++            "fidelity_status": "pass_by_max_audit_policy" if version == "1.2" else "independently_verified",
++            "metadata": {
++                "slug": "fixed-surface-sample",
++                "publish_date": "2026-09-01",
++                "batch_id": "fixed-surface-test",
++                "content_type": "sermon",
++                "website_source": "data/raw/教会讲道/fixed-surface-sample",
++            },
++            "notification_policy": "suppress",
++            "archive_status": "archived",
++        }
++        contract = root / "contract.json"
++        contract.write_text(json.dumps(package, ensure_ascii=False), encoding="utf-8")
++        return contract
++
++    def workflow(self, root: Path, returncode: int = 0) -> tuple[Path, Path]:
++        marker = root / "workflow-args.json"
++        workflow = root / "workflow.py"
++        workflow.write_text(
++            "import json,sys\nfrom pathlib import Path\n"
++            f"Path({str(marker)!r}).write_text(json.dumps(sys.argv[1:], ensure_ascii=False), encoding='utf-8')\n"
++            f"raise SystemExit({returncode})\n",
++            encoding="utf-8",
++        )
++        return workflow, marker
++
++    def invoke(self, root: Path, contract: Path, workflow: Path, operation_id: str):
++        return MODULE.execute_fixed_dry_run(
++            contract=contract,
++            content_root=root,
++            operation_id=operation_id,
++            output_root=root / "fixed-output",
++            workflow_script=workflow,
++        )
++
++    def test_valid_v12_produces_v11_dry_run_result_and_exact_mapping(self) -> None:
++        with tempfile.TemporaryDirectory(dir=PROJECT / "tmp") as tmp:
++            root = Path(tmp)
++            contract = self.fixture(root)
++            workflow, marker = self.workflow(root)
++            code, receipt = self.invoke(root, contract, workflow, "success-1")
++            self.assertEqual(code, 0, receipt)
++            self.assertEqual(receipt["status"], "dry_run_passed")
++            self.assertEqual(receipt["side_effects"], [])
++            args = json.loads(marker.read_text(encoding="utf-8"))
++            self.assertIn("--dry-run", args)
++
++            result_path = WORKSPACE / receipt["result_path"]
++            evidence_path = WORKSPACE / receipt["evidence_path"]
++            result = json.loads(result_path.read_text(encoding="utf-8"))
++            self.assertEqual(result["interface"], "website-publication-result")
++            self.assertEqual(result["version"], "1.1")
++            self.assertEqual(result["status"], "dry_run_passed")
++            self.assertEqual(result["build"]["status"], "not_run")
++            self.assertEqual(result["push_status"], "not_run")
++            self.assertEqual(result["deployment_status"], "not_run")
++            self.assertEqual(result["notification_status"], "not_run")
++            self.assertEqual(result["evidence"]["source_contract"], receipt["source_contract"])
++            self.assertEqual(result["evidence"]["acceptance_evidence_id"], "success-1")
++            self.assertEqual(result["evidence"]["acceptance_evidence_path"], receipt["evidence_path"])
++            self.assertEqual(result["evidence"]["acceptance_evidence_sha256"], self.sha(evidence_path))
++            self.assertEqual(result["evidence"]["final_status_authority"], "个人网页项目 fixed dry-run evidence")
++
++    def test_invalid_contract_fails_closed_before_workflow_and_writes_no_result(self) -> None:
++        with tempfile.TemporaryDirectory(dir=PROJECT / "tmp") as tmp:
++            root = Path(tmp)
++            contract = self.fixture(root)
++            package = json.loads(contract.read_text(encoding="utf-8"))
++            package["prepublish"]["sha256"] = "0" * 64
++            contract.write_text(json.dumps(package, ensure_ascii=False), encoding="utf-8")
++            workflow, marker = self.workflow(root)
++            code, receipt = self.invoke(root, contract, workflow, "invalid-1")
++            self.assertEqual(code, 3)
++            self.assertFalse(marker.exists())
++            self.assertIsNone(receipt["result_path"])
++            self.assertEqual(receipt["side_effects"], [])
++
++    def test_invalid_publish_date_schema_fails_closed_before_workflow_and_result(self) -> None:
++        with tempfile.TemporaryDirectory(dir=PROJECT / "tmp") as tmp:
++            root = Path(tmp)
++            contract = self.fixture(root)
++            package = json.loads(contract.read_text(encoding="utf-8"))
++            package["metadata"]["publish_date"] = "NOT-A-DATE"
++            contract.write_text(json.dumps(package, ensure_ascii=False), encoding="utf-8")
++            workflow, marker = self.workflow(root)
++            code, receipt = self.invoke(root, contract, workflow, "invalid-date-1")
++            self.assertEqual(code, 3)
++            self.assertFalse(marker.exists())
++            self.assertIsNone(receipt["result_path"])
++            self.assertEqual(receipt["side_effects"], [])
++            result_path = root / "fixed-output" / "invalid-date-1" / "publication-result.json"
++            self.assertFalse(result_path.exists())
++
++    def test_workflow_failure_fails_closed_and_writes_no_result(self) -> None:
++        with tempfile.TemporaryDirectory(dir=PROJECT / "tmp") as tmp:
++            root = Path(tmp)
++            contract = self.fixture(root)
++            workflow, marker = self.workflow(root, returncode=7)
++            code, receipt = self.invoke(root, contract, workflow, "workflow-fail-1")
++            self.assertEqual(code, 3)
++            self.assertTrue(marker.exists())
++            args = json.loads(marker.read_text(encoding="utf-8"))
++            self.assertIn("--dry-run", args)
++            self.assertIsNone(receipt["result_path"])
++            self.assertEqual(receipt["side_effects"], [])
++
++    def test_fixed_surface_rejects_v11_without_breaking_existing_consumer_compatibility(self) -> None:
++        with tempfile.TemporaryDirectory(dir=PROJECT / "tmp") as tmp:
++            root = Path(tmp)
++            contract = self.fixture(root, version="1.1")
++            workflow, marker = self.workflow(root)
++            code, receipt = self.invoke(root, contract, workflow, "v11-rejected-1")
++            self.assertEqual(code, 2)
++            self.assertEqual(receipt["error_stage"], "contract_identity")
++            self.assertFalse(marker.exists())
++
++    def test_operation_id_is_single_use(self) -> None:
++        with tempfile.TemporaryDirectory(dir=PROJECT / "tmp") as tmp:
++            root = Path(tmp)
++            contract = self.fixture(root)
++            workflow, _ = self.workflow(root)
++            code, _ = self.invoke(root, contract, workflow, "single-use-1")
++            self.assertEqual(code, 0)
++            code, receipt = self.invoke(root, contract, workflow, "single-use-1")
++            self.assertEqual(code, 2)
++            self.assertEqual(receipt["error_stage"], "operation_id_reuse")
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/scripts/tests/test_validate_publication_package.py b/scripts/tests/test_validate_publication_package.py
+index 9367038..5cddf99 100644
+--- a/scripts/tests/test_validate_publication_package.py
++++ b/scripts/tests/test_validate_publication_package.py
+@@ -169,6 +169,75 @@ class ValidatePublicationPackageTest(unittest.TestCase):
+             finally:
+                 self.schema = old_schema
+ 
++    def test_v12_rejects_nested_publish_date_pattern(self) -> None:
++        with tempfile.TemporaryDirectory() as tmp:
++            root = Path(tmp)
++            contract, package = self._fixture(root)
++            package["version"] = "1.2"
++            package["prepublish"]["sha256"] = self._sha(Path(package["prepublish"]["path"]))
++            package["metadata"]["publish_date"] = "NOT-A-DATE"
++            contract.write_text(json.dumps(package), encoding="utf-8")
++            old_schema = self.schema
++            try:
++                self.schema = self.workspace / "workspace-control/schemas/website-publication-package-v1.2.schema.json"
++                result = self._run(contract, root)
++                self.assertEqual(result.returncode, 1)
++                self.assertIn("invalid metadata.publish_date", result.stdout)
++                self.assertIn("does not match pattern", result.stdout)
++            finally:
++                self.schema = old_schema
++
++    def test_v12_rejects_nested_wrong_type(self) -> None:
++        with tempfile.TemporaryDirectory() as tmp:
++            root = Path(tmp)
++            contract, package = self._fixture(root)
++            package["version"] = "1.2"
++            package["prepublish"]["sha256"] = self._sha(Path(package["prepublish"]["path"]))
++            package["metadata"]["publish_date"] = 123
++            contract.write_text(json.dumps(package), encoding="utf-8")
++            old_schema = self.schema
++            try:
++                self.schema = self.workspace / "workspace-control/schemas/website-publication-package-v1.2.schema.json"
++                result = self._run(contract, root)
++                self.assertEqual(result.returncode, 1)
++                self.assertIn("invalid metadata.publish_date: expected string", result.stdout)
++            finally:
++                self.schema = old_schema
++
++    def test_v12_rejects_nested_enum(self) -> None:
++        with tempfile.TemporaryDirectory() as tmp:
++            root = Path(tmp)
++            contract, package = self._fixture(root)
++            package["version"] = "1.2"
++            package["prepublish"]["sha256"] = self._sha(Path(package["prepublish"]["path"]))
++            package["metadata"]["content_type"] = "invalid"
++            contract.write_text(json.dumps(package), encoding="utf-8")
++            old_schema = self.schema
++            try:
++                self.schema = self.workspace / "workspace-control/schemas/website-publication-package-v1.2.schema.json"
++                result = self._run(contract, root)
++                self.assertEqual(result.returncode, 1)
++                self.assertIn("invalid metadata.content_type", result.stdout)
++            finally:
++                self.schema = old_schema
++
++    def test_v12_rejects_nested_sha_pattern(self) -> None:
++        with tempfile.TemporaryDirectory() as tmp:
++            root = Path(tmp)
++            contract, package = self._fixture(root)
++            package["version"] = "1.2"
++            package["prepublish"]["sha256"] = "not-a-sha"
++            contract.write_text(json.dumps(package), encoding="utf-8")
++            old_schema = self.schema
++            try:
++                self.schema = self.workspace / "workspace-control/schemas/website-publication-package-v1.2.schema.json"
++                result = self._run(contract, root)
++                self.assertEqual(result.returncode, 1)
++                self.assertIn("invalid prepublish.sha256", result.stdout)
++                self.assertIn("does not match pattern", result.stdout)
++            finally:
++                self.schema = old_schema
++
+     def test_schema_version_mismatch_fails_closed(self) -> None:
+         with tempfile.TemporaryDirectory() as tmp:
+             root = Path(tmp)
+diff --git a/scripts/tests/test_write_publication_result.py b/scripts/tests/test_write_publication_result.py
+index 41490ab..62c9b24 100644
+--- a/scripts/tests/test_write_publication_result.py
++++ b/scripts/tests/test_write_publication_result.py
+@@ -52,7 +52,7 @@ class WritePublicationResultTest(unittest.TestCase):
+             self.assertEqual(payload["evidence"]["source_contract"], "contract.json")
+             self.assertEqual(payload["evidence"]["acceptance_evidence_id"], "ev-1")
+             self.assertEqual(payload["evidence"]["acceptance_evidence_sha256"], "a" * 64)
+-            self.assertIn("evidence", payload["evidence"]["final_status_authority"])
++            self.assertEqual(payload["evidence"]["final_status_authority"], "个人网页项目 fixed dry-run evidence")
+             self.assertFalse(any(path.suffix == ".tmp" for path in Path(tmp).iterdir()))
+ 
+ 
+diff --git a/scripts/validate_publication_package.py b/scripts/validate_publication_package.py
+index e528283..e34b420 100644
+--- a/scripts/validate_publication_package.py
++++ b/scripts/validate_publication_package.py
+@@ -4,6 +4,7 @@ from __future__ import annotations
+ import argparse
+ import hashlib
+ import json
++import re
+ import sys
+ from pathlib import Path
+ from typing import Any
+@@ -35,28 +36,56 @@ def is_within(path: Path, root: Path) -> bool:
+         return False
+ 
+ 
++def _matches_type(value: Any, expected_type: str) -> bool:
++    if expected_type == "object":
++        return isinstance(value, dict)
++    if expected_type == "string":
++        return isinstance(value, str)
++    if expected_type == "array":
++        return isinstance(value, list)
++    if expected_type == "boolean":
++        return isinstance(value, bool)
++    if expected_type == "integer":
++        return isinstance(value, int) and not isinstance(value, bool)
++    if expected_type == "number":
++        return isinstance(value, (int, float)) and not isinstance(value, bool)
++    if expected_type == "null":
++        return value is None
++    return True
++
++
++def _validate_schema_node(value: Any, definition: dict[str, Any], path: str, errors: list[str]) -> None:
++    if "const" in definition and value != definition["const"]:
++        errors.append(f"invalid {path}: expected {definition['const']!r}")
++
++    if "enum" in definition and value not in definition["enum"]:
++        errors.append(f"invalid {path}: {value!r}")
++
++    expected_type = definition.get("type")
++    if isinstance(expected_type, str) and not _matches_type(value, expected_type):
++        errors.append(f"invalid {path}: expected {expected_type}")
++        return
++
++    pattern = definition.get("pattern")
++    if isinstance(pattern, str) and isinstance(value, str) and re.search(pattern, value) is None:
++        errors.append(f"invalid {path}: does not match pattern {pattern!r}")
++
++    if isinstance(value, dict):
++        for required_key in definition.get("required", []):
++            if required_key not in value:
++                errors.append(f"missing required field: {path}.{required_key}")
++        properties = definition.get("properties", {})
++        if isinstance(properties, dict):
++            for key, nested_definition in properties.items():
++                if key in value and isinstance(nested_definition, dict):
++                    nested_path = f"{path}.{key}" if path else key
++                    _validate_schema_node(value[key], nested_definition, nested_path, errors)
++
++
+ def validate_schema_shape(package: dict[str, Any], schema: dict[str, Any]) -> list[str]:
+     errors: list[str] = []
+-    for key in schema.get("required", []):
+-        if key not in package:
+-            errors.append(f"missing required field: {key}")
+-
+-    properties = schema.get("properties", {})
+-    for key, definition in properties.items():
+-        if key not in package:
+-            continue
+-        value = package[key]
+-        if "const" in definition and value != definition["const"]:
+-            errors.append(f"invalid {key}: expected {definition['const']!r}")
+-        if "enum" in definition and value not in definition["enum"]:
+-            errors.append(f"invalid {key}: {value!r}")
+-        expected_type = definition.get("type")
+-        if expected_type == "object" and not isinstance(value, dict):
+-            errors.append(f"invalid {key}: expected object")
+-        for nested in definition.get("required", []):
+-            if isinstance(value, dict) and nested not in value:
+-                errors.append(f"missing required field: {key}.{nested}")
+-    return errors
++    _validate_schema_node(package, schema, "", errors)
++    return [error.replace("field: .", "field: ").replace("invalid .", "invalid ") for error in errors]
+ 
+ 
+ def main() -> int:
+diff --git a/scripts/write_publication_result.py b/scripts/write_publication_result.py
+index f1a048e..9527baf 100644
+--- a/scripts/write_publication_result.py
++++ b/scripts/write_publication_result.py
+@@ -71,6 +71,11 @@ def main() -> int:
+             "notification_status": args.notification_status,
+         }
+     else:
++        final_status_authority = (
++            "个人网页项目 fixed dry-run evidence"
++            if args.status == "dry_run_passed"
++            else "workspace-control publication-acceptance-evidence/v1 bundle"
++        )
+         payload = {
+             "interface": "website-publication-result",
+             "version": "1.1",
+@@ -99,7 +104,7 @@ def main() -> int:
+                 "acceptance_evidence_id": args.acceptance_evidence_id,
+                 "acceptance_evidence_path": args.acceptance_evidence_path,
+                 "acceptance_evidence_sha256": args.acceptance_evidence_sha256,
+-                "final_status_authority": "workspace-control publication-acceptance-evidence/v1 bundle",
++                "final_status_authority": final_status_authority,
+                 "error_stage": args.error_stage,
+             },
+         }
+-- 
+2.50.1 (Apple Git-155)
+
+
+From 47f9f9ae7adcf2a06dd0d150352dc789c63ccb96 Mon Sep 17 00:00:00 2001
+From: Ronnie <soueitetsu@yahoo.co.jp>
+Date: Tue, 1 Sep 2026 10:42:12 +0900
+Subject: [PATCH 3/4] docs(governance): align website sermon boundary with v1.2
+
+---
+ AGENTS.md                                     |  10 +-
+ CONTENT_WORKFLOW.md                           |  53 ++-------
+ docs/content-publishing-error-prevention.md   |  26 ++---
+ ...21\345\270\203\346\265\201\347\250\213.md" |  56 +++-------
+ skills/article-workflow.md                    |  21 ++--
+ .../NEXT_HANDOFF.md                           |  33 ++++++
+ .../RESULT.md                                 |  49 +++++++++
+ .../VERIFICATION.md                           |  44 ++++++++
+ .../task.md                                   | 102 ++++++++++++++++++
+ .../NEXT_HANDOFF.md                           |  19 ++++
+ .../RESULT.md                                 |  40 +++++++
+ .../VERIFICATION.md                           |  44 ++++++++
+ .../task.md                                   |  55 ++++++++++
+ 13 files changed, 431 insertions(+), 121 deletions(-)
+ create mode 100644 tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/NEXT_HANDOFF.md
+ create mode 100644 tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/RESULT.md
+ create mode 100644 tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/VERIFICATION.md
+ create mode 100644 tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/task.md
+ create mode 100644 tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/NEXT_HANDOFF.md
+ create mode 100644 tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/RESULT.md
+ create mode 100644 tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/VERIFICATION.md
+ create mode 100644 tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/task.md
+
+diff --git a/AGENTS.md b/AGENTS.md
+index d6353fa..c3703e5 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -43,15 +43,15 @@
+ 
+ ## 全账号通用工作原则
+ 
+-### 讲道整理跨项目同步硬规则
++### 讲道 Owner → 网站 consumer 边界
+ 
+-讲道整理项目与个人网页项目共同维护讲道发布流程。以后只要新增或修改讲道整理、讲道翻译、讲道发布、NAS 归档、发布日期、元数据、发布前 MD、文章导出、processed/posts 质量门禁相关规则，都必须同步检查两个项目的对应文档。
++讲道 fidelity、Full Sermon Mode、E1、经文/ending 完整性、审核/修复轮次、Attempt 3 final repair 与 max-audit release semantics 只由 `讲道整理` Owner 的 current canonical authority 定义。网站不得复制、重新定义或自行判定这些业务规则。当前 canonical reference：`../讲道整理/docs/end-to-end-content-publishing-workflow.md §4.4.1/§4.4.2/§4.4.3`、`../讲道整理/docs/translation-fidelity-quality-control.md`、`../讲道整理/docs/sermon-independent-audit-orchestration.md`。
+ 
+-本项目侧至少检查：AGENTS.md、CONTENT_WORKFLOW.md、docs/统一内容整理与发布流程.md、docs/content-publishing-error-prevention.md、skills/article-workflow.md。若只更新了其中一个项目，最终汇报必须明确说明另一个项目未同步及原因。
++网站通过已登记、`contract_stable / default write` 的 `website-publication-package/v1.2` 消费讲道 Owner 已成立的正式稿 identity/SHA、publication-facing fidelity status/evidence 与发布元数据；v1.1 继续作为 `contract_stable / non_default / compatibility-preserved` 保留，用于历史、已生成、在途 package 与显式兼容。网站继续拥有并执行自己的 raw/processed/posts、display/metadata/scripture rendering、import fail-closed、build、Git、deploy、SEO、notification 与线上发布事实；这些网站职责不得反向推给讲道 Owner。
+ 
+-讲道翻译还必须遵守“完整讲章模式（Full Sermon Mode）”：原文已有经文出处时，中文翻译要保留经文章节；中文直接引用经文时，默认使用《和合本》；中文正文中的经文引用统一使用 TTS 友好的受控书卷全名 + `章/节/到` 形式，例如 `罗马书 1:15-18` 显示为 `罗马书1章15节到18节`，书卷名/简称映射来自 CUVMPS Rv2 Project Bible 66 卷受控表，frontmatter/SEO/scripture metadata 可继续保留紧凑机器格式。面向读者的直接经文正文不显示逐节数字节号：连续两节及以上经文只保留完整出处范围和连续经文文字，不在每节前重复 `15 / 16 / 17` 等节号；单节正文也不重复节号。Project Bible 仍按逐节记录核验，讲员解释中自然出现的“第5节”等语义性节号不得删除；必须保留讲员结束语（如“让我们祷告”）、讲道后的应用/反思/小组讨论（包括 Discussion、WAKACHIAI、Reflection Questions 等）、祝祷、荣耀颂（Doxology）及结束经文。逐句完整只约束信息不得遗漏，不要求照搬英文句法、标点、OCR 换行或生硬表达；标题、小标题、编号列表、经文、引文、对话和讨论问题必须按中文阅读习惯分行分段。仅可删除 `[SLIDE]`、`NOTE`、Speaker Notes、页码、OCR 噪音和完全重复标题等无关标记；`JP`、`EN`、`CN` 等必须先做现场语境判断。每篇讲道定稿前必须强制通过中文可读性、现场语境、硬事实、经文和结尾检查，无法确认的缩写或角色含义标记为 `needs_confirmation`，不得擅自定稿。后续尚未重译讲道必须先在“讲道整理”项目完成全文逐段v2独立只读审计，并达到E1证据等级；构建、三处一致、SHA或JSON计数合法不能替代翻译忠实度证明。翻译、修复和独立审计必须由不同会话完成。
++以后讲道 Owner 规则变化时，不再双边复制 sermon 业务规则正文；网站只需检查上述 canonical reference 与 current default `website-publication-package/v1.2`（以及需要时的 v1.1 compatibility）consumer/contract compatibility，并仅在网站自己的消费、显示或发布 Gate 需要调整时修改网站文档/实现。
+ 
+-已发布讲道的批量复核必须使用正文修正模式：逐篇对照英文原稿，只修改正文和必要分段；锁定 slug、标题、日期、articleId、作者、分类、经文和 source；禁止触发邮件、补发、订阅通知或 `workflow_dispatch`。frontmatter 只允许按 GEO 规则补正 2-6 个精准 tags，优先包含圣经书卷与核心主题，不得堆砌关键词。
++已发布讲道的批量复核属于网站正文修正流程时，仍须锁定 slug、标题、日期、articleId、作者、分类、经文和 source，禁止误触发邮件、补发、订阅通知或 `workflow_dispatch`；frontmatter 的 GEO/tag 规则继续由网站 Owner 维护。
+ 
+ 1. 不要依赖账号自身的聊天记忆；先读取仓库文档。
+ 2. 修改前先确认 `STATUS.md` 和 `docs/tasks/current.md`。
+diff --git a/CONTENT_WORKFLOW.md b/CONTENT_WORKFLOW.md
+index 31f23cf..2ccdebe 100644
+--- a/CONTENT_WORKFLOW.md
++++ b/CONTENT_WORKFLOW.md
+@@ -44,55 +44,20 @@
+ 5. `skills/article-workflow.md`。
+ 6. 过去聊天记录或旧草稿。
+ 
+-## 翻译原则
++## 讲道 Owner 输入与网站消费 Gate
+ 
+-翻译任务必须忠实原文，尤其是讲道 PDF、讲章、双语稿、英文资料、日文资料。
++讲道翻译、Full Sermon Mode、E1、经文/ending fidelity、审核/修复轮次、Attempt 3 final repair 和 max-audit release semantics 不由网站项目定义。当前 sermon canonical authority 统一引用：`../讲道整理/docs/end-to-end-content-publishing-workflow.md §4.4.1/§4.4.2/§4.4.3`、`../讲道整理/docs/translation-fidelity-quality-control.md`、`../讲道整理/docs/sermon-independent-audit-orchestration.md`。
+ 
+-要求：
++网站默认通过 `website-publication-package/v1.2` 接收讲道 Owner 已成立的正式中文稿/英文源 identity 与 SHA、publication-facing fidelity status/evidence、发布前 Markdown 和发布元数据；v1.1 继续用于历史、已生成、在途 package 与显式兼容。不得用 build、mirror、SHA、JSON 计数或网站自身判断替代 sermon fidelity approval。
+ 
+-- 逐句完整翻译，不能用摘要代替翻译；讲道默认采用“完整讲章模式（Full Sermon Mode）”。
+-- 保留论点、例子、经文、引用、过渡句、重复强调和结论。
+-- 完整讲章模式必须保留讲员结束语（如“让我们祷告”）、讲道后的应用/反思/小组讨论（包括 Discussion、WAKACHIAI、Reflection Questions 等）、祝祷、荣耀颂及结束经文。固定显示：`WAKACHIAI` → “小组讨论”，`Doxology` → “荣耀颂”，`Benediction` → “祝祷”；不得把 Doxology 与 Benediction 混译。
+-- 可以调整中文语序，但不能删减信息，也不能因网站发布而只保留讲道正文主体。“逐句完整”约束的是信息不能遗漏，不要求照搬英文句法、标点、OCR 换行或生硬表达。
+-- 标题、小标题、编号列表、经文、引文、对话和讨论问题必须按中文阅读习惯分行分段，不能因为源稿排版、OCR 或网站导入规范化把多项内容挤在同一行。网站导入器必须保留 `1. / 2. / 3.` 等有序列表为独立 Markdown list item；规范化后若仍出现同一行多个编号项，应 fail-closed。
+-- 仅可删除与讲章内容无关的内部制作标记和噪音，例如 `[SLIDE]`、`NOTE`、Speaker Notes、页码、OCR 噪音和完全重复标题。`JP`、`EN`、`CN` 等缩写必须先做现场语境判断，不得直接当作可删除标记。
+-- 不添加原文没有的解释、应用或神学判断。
+-- 原文已经写明引用经文出处时，中文翻译必须自然保留并译出对应经文章节，不得省略；例如原文写 Galatians 2:14，中文正文应保留并规范为“加拉太书2章14节”。
+-- 中文正文中直接引用圣经经文时，默认全部使用《和合本》译文；经文出处与范围必须保留，但面向读者的经文正文不显示逐节数字节号。连续两节及以上经文只保留连续经文文字，不在每节前重复 `15 / 16 / 17` 等节号；单节正文也不重复节号。Project Bible 仍按逐节记录校验，讲员解释中自然出现的“第5节”等语义性节号不得删除。如需解释英文词语、原文词义或其他译本差异，可在和合本经文之外另加说明，但不得用其他中文译本替代正文经文。
+-- 为兼容自动有声阅读，网站正文中的经文引用统一显示为受控书卷全名 + `章/节/到` 的完整口语形式，例如 `罗马书 1:15-18` → `罗马书1章15节到18节`。书卷名/简称映射来自 CUVMPS Rv2 Project Bible 66 卷受控表；网站 frontmatter、SEO 和 `scripture` metadata 继续允许紧凑 `书卷 章:节` 机器格式。导入器必须自动规范化可安全识别的引用，并对残留英文书卷引用、不连续 compact 引用 fail-closed。
+-- 如果源资料有多语言版本，先确认以哪一种语言为翻译源。
++网站自己的消费与显示 Gate 继续生效：
+ 
+-### 翻译后自我审查与修正
++- 导入时核对 package、正式稿 identity/SHA、metadata 与目标路径，异常时 fail-closed。
++- 正文 Markdown 的标题、小标题、编号列表、引文、对话、祷告、讨论问题等必须保持可读层级；网站导入器继续负责自身 Markdown/rendering 规范。
++- 网站正文经文显示继续执行受控书卷全名 + `章/节/到` 的 TTS-friendly rendering；frontmatter、SEO 和 `scripture` metadata 继续允许紧凑机器格式。该项是网站 display/import 责任，不构成网站对 sermon scripture fidelity 的重新判断。
++- raw/processed/posts、metadata、slug/articleId、build、Git、deploy、SEO、notification 与线上发布事实继续归网站 Owner。
+ 
+-每篇讲道完成中文翻译后，必须按英文原稿顺序逐段自我审查，并在发现遗漏或摘要化时先修正，再进入 processed/posts：
+-
+-1. 检查每个论点、例子、经文、引用、过渡句、反问、现场互动、重复强调、应用和结论是否都有中文对应。
+-2. 检查完整引用的经文是否被完整翻译，而不是改成摘要。
+-3. 特别检查讲章末尾的祷告邀请、小组讨论、反思问题、祝祷、荣耀颂和结束经文。
+-4. 检查人物姓名、引用归属、例证对话和细节是否完整保留。
+-5. 修正后再从中文稿反向核对英文原稿，确认没有遗漏，也没有新增原文不存在的解释。
+-6. 必须生成或更新翻译审计记录；只有结论为“无遗漏、无摘要化、无错译、无与讲道内容有关的未确认缺口”时，才允许进入独立只读审计。
+-7. 后续尚未重译讲道必须在“讲道整理”项目完成全文逐段v2独立审计，并达到E1证据等级后，网站项目才允许接收和发布。构建通过、三处正文一致、文件存在、SHA一致或JSON计数合法，只能证明技术流程成功，不能替代翻译忠实度证明。
+-8. 翻译、修复和独立审计必须分离；修复后的文章必须由新的独立只读会话从英文原稿和当前中文稿重新复审，PASS后才能同步raw、processed、post和NAS。
+-
+-### 中文可读性检查（强制质量门）
+-
+-完整性审查后必须进行中文可读性检查。允许在信息完全保留的前提下调整语序、断句、标点和段落；禁止删减、摘要化或改变原意。
+-
+-- 标题、小标题和编号列表必须各自独立成行。
+-- 经文、引文、对话、祷告、讨论问题和荣耀颂应按内容层级合理分段。
+-- 不得机械照搬英文句法、标点或 OCR 换行。
+-- 优化后必须再次核对英文原稿，确认没有因润色造成信息损失。
+-
+-### 现场语境检查（强制质量门）
+-
+-定稿前必须检查依赖双语聚会、教会现场或内部缩写才能正确理解的内容：
+-
+-- `JP`、`EN`、`CN` 等是否表示日语、英语、中文，而不是人名。
+-- `Pastor`、`Leader`、`MC`、`Translator` 等是否表示职分或流程角色。
+-- 是否存在双语读经、翻译切换、敬拜流程、投影片提示或内部简称。
+-- 例如 `Genesis 4:1-8 (JP for sake of time)` 应结合双语聚会语境译为“因为时间关系，这段经文只用日语来读”，不得译成“请 JP 来读”。
+-- 无法确认真实含义时，必须标记 `needs_confirmation`，不得擅自定稿。
++若讲道 Owner 的 fidelity 规则发生变化，网站不复制新的规则正文；只检查 canonical reference 与 current default `website-publication-package/v1.2`（以及需要时的 v1.1 compatibility）consumer/contract compatibility，并在确有网站侧兼容需求时调整消费或显示 Gate。
+ 
+ ### 已发布讲道正文修正模式
+ 
+diff --git a/docs/content-publishing-error-prevention.md b/docs/content-publishing-error-prevention.md
+index f17f612..5927783 100644
+--- a/docs/content-publishing-error-prevention.md
++++ b/docs/content-publishing-error-prevention.md
+@@ -24,22 +24,10 @@
+ 
+ 整改：
+ 
+-- 翻译任务中，`docs/content-style.md` 的 Translation Fidelity 优先于润色和公众号化表达。
+-- 逐句按原意翻译，保留论点、例子、经文、引用、转折、语气和结论。
+-- 讲道默认采用“完整讲章模式（Full Sermon Mode）”，必须保留讲员结束语（如“让我们祷告”）、讲道后的应用/反思/小组讨论（包括 Discussion、WAKACHIAI、Reflection Questions 等）、祝祷、荣耀颂（Doxology）及结束经文。
+-- 中文正文经文引用必须在发布前统一为受控书卷全名 + `章/节/到` 的 TTS 友好形式；导入器对可安全识别的 compact 引用自动规范化，对残留英文书卷引用、不连续 compact 引用 fail-closed。frontmatter/SEO/scripture metadata 不受此显示规则影响。
+-- 可以调整中文语序，但不能删减信息或新增原文没有的应用，也不能因网站发布而只保留讲道正文主体。“逐句完整”不等于照搬英文句法、标点或 OCR 换行。
+-- 标题、小标题、编号列表、经文、引文、对话和讨论问题必须按中文阅读习惯分行分段；三个提纲或多个问题挤在同一行属于可读性检查失败。
+-- 仅可删除与讲章内容无关的内部制作标记和噪音，例如 `[SLIDE]`、`NOTE`、Speaker Notes、页码、OCR 噪音和完全重复标题。`JP`、`EN`、`CN` 等缩写必须先做现场语境判断。
+-- 完成后检查中文 TXT 是否是完整讲道译稿，而不是摘要、提纲或灵修改写。
+-- 原文已经写明引用经文出处时，中文翻译必须自然保留并译出对应经文章节，不得省略；例如原文写 Galatians 2:14，中文正文应保留并规范为“加拉太书2章14节”。
+-- 中文正文中直接引用圣经经文时，默认全部使用《和合本》译文；经文出处与范围必须保留，但读者可见的经文正文不得显示逐节数字节号。连续两节及以上引用去掉每节正文前的数字节号，单节正文也不重复节号；不得因此删减或摘要经文。Project Bible/CUVMPS Rv2 仍按逐节数据核验，讲员解释中自然出现的“第5节”等语义性节号不得删除。如需解释英文词语、原文词义或其他译本差异，可在和合本经文之外另加说明，但不得用其他中文译本替代正文经文。
+-- 翻译完成后必须按英文原稿顺序逐段自审，不能只检查字数、关键词或首尾。
+-- 自审必须覆盖经文、引用来源、例证对话、现场互动、过渡、反问、重复强调、结束语、小组讨论、祝祷、荣耀颂和结束经文。
+-- 发现跳段、摘要化或信息压缩后必须先修正，再进行第二次反向核对；审计结果不是“无遗漏、无摘要化、无未确认缺口”时不得发布。
+-- 自审必须单独通过中文可读性检查：语序自然、段落清楚、标题和编号列表独立成行，不能把忠实翻译误解为生硬直译。
+-- 自审必须单独通过现场语境检查：判断 `JP`、`EN`、`CN`、`MC`、`Translator` 等缩写或角色的真实含义。例如 `JP for sake of time` 在双语读经语境中表示“因为时间关系，只用日语来读”，不是“请 JP 来读”。
+-- 语境无法确定时标记 `needs_confirmation`，不得用猜测完成定稿。
++- sermon fidelity 的业务真值不再由本网站文档定义。Full Sermon Mode、E1、经文/ending fidelity、审核/修复轮次、Attempt 3 final repair 与 max-audit release semantics 一律引用 `../../讲道整理/docs/end-to-end-content-publishing-workflow.md §4.4.1/§4.4.2/§4.4.3`、`../../讲道整理/docs/translation-fidelity-quality-control.md`、`../../讲道整理/docs/sermon-independent-audit-orchestration.md`。
++- 网站默认接受 `website-publication-package/v1.2` 交付的讲道 Owner 已成立正式稿 identity/SHA、publication-facing fidelity status/evidence 与发布元数据；v1.1 继续用于历史、已生成、在途 package 与显式兼容。不得用网站 build、mirror、SHA 或 JSON 检查替代 fidelity approval。
++- 网站继续负责自身的 Markdown/rendering 可读性、正文经文 TTS-friendly display normalization、frontmatter/SEO/scripture metadata 机器格式、import fail-closed、raw/processed/posts 一致性以及后续 build/deploy/SEO/Git/notification Gate。
++- 如果 package、identity/SHA、metadata 或网站显示/导入 Gate 不满足要求，网站应 fail-closed；但不得因此自行发明或重判 sermon fidelity verdict。
+ 
+ ## 3. 跨项目文档同步防漏规则
+ 
+@@ -47,9 +35,9 @@
+ 
+ 整改：
+ 
+-- 涉及讲道整理、讲道翻译、讲道发布、NAS 归档、日期、元数据、发布前 MD、导出或质量门禁的规则变更，都要同步检查讲道整理项目和个人网页项目。
+-- 如果暂时只能更新一个项目，最终汇报必须明确写出另一个项目未同步，并列为后续任务。
+-- 新开对话或切换新账号时，处理讲道整理相关任务必须先读 AGENTS.md、CONTENT_WORKFLOW.md、docs/统一内容整理与发布流程.md、docs/content-publishing-error-prevention.md 和 skills/article-workflow.md。
++- 讲道 Owner 的 fidelity 规则变化时，不再要求两个项目同步复制相同业务规则正文。网站侧只检查 sermon canonical reference 与 current default `website-publication-package/v1.2`（以及需要时的 v1.1 compatibility）consumer/contract compatibility。
++- 只有网站自己的消费、display/metadata、import、raw/processed/posts、build、Git、deploy、SEO、notification Gate 受影响时，才更新对应网站文档或实现；讲道 fidelity truth 始终回到讲道 Owner canonical authority fresh-read。
++- 新开对话或切换新账号处理讲道发布时，网站应先读本项目 `AGENTS.md`、`CONTENT_WORKFLOW.md` 与相关发布文档，并按其中 canonical reference fresh-read 讲道 Owner authority；不得把网站旧规则副本当作 sermon truth。
+ 
+ ## 4. 摘要 description 容易截断
+ 
+diff --git "a/docs/\347\273\237\344\270\200\345\206\205\345\256\271\346\225\264\347\220\206\344\270\216\345\217\221\345\270\203\346\265\201\347\250\213.md" "b/docs/\347\273\237\344\270\200\345\206\205\345\256\271\346\225\264\347\220\206\344\270\216\345\217\221\345\270\203\346\265\201\347\250\213.md"
+index ea0d209..acd1362 100644
+--- "a/docs/\347\273\237\344\270\200\345\206\205\345\256\271\346\225\264\347\220\206\344\270\216\345\217\221\345\270\203\346\265\201\347\250\213.md"
++++ "b/docs/\347\273\237\344\270\200\345\206\205\345\256\271\346\225\264\347\220\206\344\270\216\345\217\221\345\270\203\346\265\201\347\250\213.md"
+@@ -38,57 +38,35 @@ python3 -m pip install -r requirements.txt
+ - `分享`、`灵命成长`、`讲道`、`教会讲道`、`文章`、`查经`、`生命反思`、`信仰`、`基督教` 一律拒绝。
+ - category、内容类型和 author/speaker 不自动生成标签；教会讲道不再写入旧式默认标签。
+ - 无足够精准规则结果时必须补充 `--tags`，不得 fallback。标签超过 6 个时也停止，不静默截断。
+-- 本规则只约束网站内部新写入；不修改 `website-publication-package/v1.1` 的兼容可选 tags 合同，也不触发历史文章迁移。
++- 本规则只约束网站内部新写入；`website-publication-package/v1.2` 继续沿用既有兼容可选 tags 合同，v1.1 compatibility 也不改变；本 adoption 不触发历史文章或历史 package 迁移。
+ 
+-## 翻译原则
++## 讲道 Owner 输入与网站发布消费
+ 
+-凡遇到需要翻译的资料，尤其是讲道 PDF、讲章、双语稿、英文资料或其他外文原文，必须以原文为准逐句完整翻译，不得用概括、摘要、意译式改写来代替翻译。
++讲道翻译、Full Sermon Mode、E1、经文/ending fidelity、审核/修复轮次、Attempt 3 final repair 与 max-audit release semantics 由 `讲道整理` Owner 单独维护。网站 current authority 不再复制这些业务规则正文。当前 canonical reference：`../../讲道整理/docs/end-to-end-content-publishing-workflow.md §4.4.1/§4.4.2/§4.4.3`、`../../讲道整理/docs/translation-fidelity-quality-control.md`、`../../讲道整理/docs/sermon-independent-audit-orchestration.md`。
+ 
+-执行时必须保留原文的完整信息量，包括论点、例子、经文、引用、过渡句、重复强调、语气和结论。可以为了中文通顺调整语序，但不得删减内容、合并段落造成信息丢失，也不得自行补充原文没有的意思。
++网站默认通过已登记的 `website-publication-package/v1.2` 消费讲道 Owner 已成立的正式中文稿/英文源 identity 与 SHA、publication-facing fidelity status/evidence、发布前 Markdown 和发布元数据；v1.1 继续用于历史、已生成、在途 package 与显式兼容。网站不得把自己的构建、正文一致性、SHA、JSON、display 或 import 结果解释成新的 sermon fidelity verdict。
+ 
+-如果提取稿含多语言版本，应优先确认用户指定的翻译源；未指定时，先说明将依据哪一种语言版本翻译。机器提取稿只能作为底稿，发布前必须逐段核对，确保中文稿忠实覆盖原文。
++网站侧仍负责并保持以下 Gate：
+ 
+-新增翻译硬性规则：
++- publication package 的消费、identity/SHA/metadata/目标路径检查与 fail-closed；
++- raw/processed/posts 的网站副本与 locked identity；
++- Markdown 段落/标题/列表等显示结构；
++- 正文经文的 TTS-friendly rendering，以及 frontmatter/SEO/scripture metadata 的网站机器格式；
++- slug/articleId、description/tags、build、Git、deploy、SEO、notification 与线上验证。
+ 
+-- 讲道默认采用“完整讲章模式（Full Sermon Mode）”，不得因网站发布而删减原讲章。
+-- 必须保留讲员结束语（如“让我们祷告”）、讲道后的应用/反思/小组讨论（包括 Discussion、WAKACHIAI、Reflection Questions 等）、祝祷、荣耀颂（Doxology）及结束经文。
+-- 中文正文经文引用统一采用受控书卷全名 + `章/节/到` 的 TTS 友好形式；书卷映射来自 CUVMPS Rv2 Project Bible 66 卷表。frontmatter/SEO/scripture metadata 保留紧凑机器格式；正文导入后不得残留 `书卷 章:节`、英文书卷引用或未处理的不连续 compact 引用。
+-- “逐句完整”只表示信息不得遗漏，不要求照搬英文句法、标点、OCR 换行或生硬表达；标题、小标题、编号列表、经文、引文、对话和讨论问题必须按中文阅读习惯分行分段。
+-- 仅可删除与讲章内容无关的内部制作标记和噪音，例如 `[SLIDE]`、`NOTE`、Speaker Notes、页码、OCR 噪音和完全重复标题；不得把完整讲章整理成摘要或只保留正文主体。`JP`、`EN`、`CN` 等缩写必须先做现场语境判断，不得直接删除或按人名照抄。
+-- 原文已经写明引用经文出处时，中文翻译必须自然保留并译出对应经文章节，不得省略；例如原文写 Galatians 2:14，中文正文应保留并规范为“加拉太书2章14节”。
+-- 中文正文中直接引用圣经经文时，默认全部使用《和合本》译文；经文出处与完整范围必须保留，但面向读者的直接经文正文不显示逐节数字节号。连续两节及以上只保留连续经文文字，不在每节前重复 `15 / 16 / 17` 等节号；单节正文也不重复节号。Project Bible / CUVMPS Rv2 仍按逐节记录核验，讲员解释中自然出现的“第5节”等语义性节号不得删除。如需解释英文词语、原文词义或其他译本差异，可在和合本经文之外另加说明，但不得用其他中文译本替代正文经文。
++以后讲道 Owner 规则变化时，只检查 canonical reference 与 current default `website-publication-package/v1.2`（以及需要时的 v1.1 compatibility）consumer/contract compatibility；不再在两个项目同步复制 sermon fidelity 规则正文。
+ 
+-翻译完成后的自我审查与修正也是强制质量门：
++## 剩余46篇重译项目的网站消费与闭环边界
+ 
+-1. 按英文原稿顺序逐段核对中文稿，确认论点、例子、经文、引用、过渡、反问、现场互动、重复强调、应用和结论全部覆盖。
+-2. 重点检查完整经文是否完整翻译，以及讲章末尾的祷告邀请、小组讨论、反思问题、祝祷、荣耀颂和结束经文是否保留。
+-3. 检查人物姓名、引用归属、例证对话和细节，防止为追求简洁而删减。
+-4. 发现摘要化、跳段或信息压缩后必须修正，并再次从中文稿反向核对英文原稿。
+-5. 必须留下翻译审计记录；只有审查结论为“无遗漏、无摘要化、无未确认缺口”时，才可进入网站发布。
++“剩余46篇讲章全文重译项目”的 A/B/C fidelity 流程、E1/独立审核/修复/重新审核/sermon terminal semantics 只由讲道 Owner current authority 定义；网站不复制或重述这些业务规则。该专项 Owner authority 为：
+ 
+-中文可读性检查与现场语境检查也是强制质量门：
+-
+-1. 标题、小标题、编号列表必须各自独立成行；经文、引文、对话、祷告、讨论问题和荣耀颂应按中文阅读习惯合理分段。
+-2. 可以在信息完全保留的前提下调整语序、断句、标点和段落，使中文自然流畅；不得机械照搬英文句法或 OCR 换行。
+-3. 必须判断 `JP`、`EN`、`CN`、`MC`、`Translator` 等在双语聚会或教会现场中的真实含义。
+-4. 例如 `Genesis 4:1-8 (JP for sake of time)` 应结合语境译为“因为时间关系，这段经文只用日语来读”，不能译为“请 JP 来读”。
+-5. 语境无法确定时必须标记 `needs_confirmation`，不得擅自定稿。
+-6. 可读性优化和语境修正后，必须再次反向核对英文原稿，确认没有信息损失或新增原意。
+-
+-## 剩余46篇重译项目四阶段门禁
+-
+-剩余46篇已发布讲章采用固定A/B/C/D流水线：
+-
+-1. A阶段由主控会话完成Gate 1、全文重译、硬事实核对和内部反向核对，状态只到`pending_independent_audit`；
+-2. B阶段必须由全新的独立会话执行全文逐段v2 E1证据审计，新会话只负责审计；
+-3. B阶段发现真实问题时，主控会话进入C阶段修复并交另一个新会话重新全文审计；全部PASS时C自动跳过；
+-4. D阶段仅在整批全部`independently_verified`后执行网站raw、processed、post正文同步、构建验证、NAS最终中文稿覆盖、Git提交、push、Cloudflare Pages部署确认和公开URL指纹验证；只有这些步骤全部完成后，状态才可标记为`batch_closed`。D阶段不得停留在本地同步或NAS覆盖。正文修订必须保留slug及全部frontmatter，不新增post文件，不触发邮件提醒、补发通知或`workflow_dispatch`。
++`讲道整理/docs/剩余46篇四阶段批次流水线与会话职责规范.md`
+ 
+-批次固定为9批：前8批各5篇，第9批处理最后剩余6篇。所有阶段任务提示词、流程判断和后续规划均由持续主控会话负责，独立新会话不得承担发布、修复或下一批规划。
++同时仍应按本文件前文的 sermon canonical reference fresh-read `讲道整理/docs/end-to-end-content-publishing-workflow.md §4.4.1/§4.4.2/§4.4.3` 及其 fidelity authority。网站对 adoption 后的新产物默认接收 `website-publication-package/v1.2`；adoption 前已生成/冻结/在途与历史 v1.1 package 继续按原 identity 消费，不迁移、不改写。
+ 
+-本规则在讲道整理项目中的权威文档为：
++网站侧保留的职责包括：raw/processed/post 正文同步与 locked identity、frontmatter/slug/articleId 等网站元数据保持、网站构建与质量检查、Git 提交/push、Cloudflare Pages 部署确认、公开 URL 指纹验证，以及网站自己的 notification policy Gate。正文修订不得新增 post 文件或误触发邮件提醒、补发通知、订阅通知或 `workflow_dispatch`。
+ 
+-`讲道整理/docs/剩余46篇四阶段批次流水线与会话职责规范.md`
++讲道 Owner 的专项流程或 fidelity 规则后续变化时，网站只检查 canonical reference 与 current default `website-publication-package/v1.2`（以及需要时的 v1.1 compatibility）consumer/contract compatibility；不在本文件重新维护 A/B/C 阶段规则正文。
+ 
+ ## 已发布讲道正文修正与 GEO 标签补正
+ 
+diff --git a/skills/article-workflow.md b/skills/article-workflow.md
+index 42165e3..dfa5cfd 100644
+--- a/skills/article-workflow.md
++++ b/skills/article-workflow.md
+@@ -19,20 +19,13 @@ Before doing any content task, read these files in this repository:
+ - `docs/content-style.md`
+ - `docs/content-publishing-error-prevention.md`
+ 
+-## Sermon Translation Rules
+-
+-- Translate sermon source material faithfully and completely; do not summarize in place of translation. Sermons use Full Sermon Mode by default.
+-- 完整讲章模式必须保留讲员结束语（如“让我们祷告”）、讲道后的应用/反思/小组讨论（包括 Discussion、WAKACHIAI、Reflection Questions 等）、祝祷、荣耀颂（Doxology）及结束经文；不得因网站发布而删减。
+-- 中文正文经文引用统一使用受控书卷全名 + `章/节/到` 的 TTS 友好形式，例如 `罗马书 1:15-18` → `罗马书1章15节到18节`；网站导入器必须做 deterministic normalization/gate，frontmatter/SEO/scripture metadata 保留机器格式。
+-- “逐句完整”约束的是信息不能遗漏，不要求照搬英文句法、标点、OCR 换行或生硬表达。标题、小标题、编号列表、经文、引文、对话和讨论问题必须按中文阅读习惯分行分段。
+-- 仅可删除与讲章内容无关的内部制作标记和噪音，例如 `[SLIDE]`、`NOTE`、Speaker Notes、页码、OCR 噪音和完全重复标题。`JP`、`EN`、`CN` 等缩写必须先做现场语境判断。
+-- 原文已经写明引用经文出处时，中文翻译必须自然保留并译出对应经文章节，不得省略；例如原文写 Galatians 2:14，中文正文应保留并规范为“加拉太书2章14节”。
+-- 中文正文中直接引用圣经经文时，默认全部使用《和合本》译文；经文出处与完整范围必须保留，但面向读者的直接经文正文不显示逐节数字节号。连续两节及以上只保留连续经文文字，不在每节前重复 `15 / 16 / 17` 等节号；单节正文也不重复节号。Project Bible / CUVMPS Rv2 仍按逐节记录核验，讲员解释中自然出现的“第5节”等语义性节号不得删除。如需解释英文词语、原文词义或其他译本差异，可在和合本经文之外另加说明，但不得用其他中文译本替代正文经文。
+-- 翻译完成后必须按英文原稿顺序逐段自我审查，并强制通过中文可读性检查和现场语境检查。检查经文、引用、例子、现场互动、结束语、小组讨论、祝祷、荣耀颂和结束经文是否全部覆盖；检查 `JP`、`EN`、`CN`、`MC`、`Translator` 等的真实含义；发现摘要化、跳段、生硬直译或语境误判必须修正并再次反向核对。
+-- 例如 `Genesis 4:1-8 (JP for sake of time)` 在双语聚会语境中应译为“因为时间关系，这段经文只用日语来读”，不能译成“请 JP 来读”；无法确定时标记 `needs_confirmation`。
+-- 只有翻译审计结论为“无遗漏、无摘要化、无未确认缺口”时，才允许进入 processed/posts 和正式发布。
+-- When sermon workflow rules change, update both the sermon workflow project and this website project, or explicitly report the unsynced side.
+-- 涉及讲道整理项目的规则变更时，必须同步检查个人网页项目对应文档；如果未同步，最终汇报必须明确说明。
++## Sermon Owner Reference And Website Consumption
++
++- Sermon fidelity truth is owned by `讲道整理`, not by this website skill. Full Sermon Mode, E1, scripture/ending fidelity, audit/repair rounds, Attempt 3 final repair, and max-audit release semantics must be fresh-read from `../../讲道整理/docs/end-to-end-content-publishing-workflow.md §4.4.1/§4.4.2/§4.4.3`, `../../讲道整理/docs/translation-fidelity-quality-control.md`, and `../../讲道整理/docs/sermon-independent-audit-orchestration.md`.
++- The website consumes new sermon Owner facts through the current default `website-publication-package/v1.2`: official Chinese/English identity and SHA, publication-facing fidelity status/evidence, prepublish Markdown, and publication metadata. `website-publication-package/v1.1` remains contract-stable compatibility for historical, already-generated, in-flight, and explicitly versioned packages. Do not re-evaluate sermon fidelity inside the website workflow.
++- Website-owned checks remain local: package/identity/metadata validation, raw/processed/posts consistency, Markdown/rendering, TTS-friendly scripture display, frontmatter/SEO metadata, slug/articleId, build, Git, deploy, SEO, notification, and online verification.
++- A website build, mirror check, SHA match, JSON validity, or display check is not a sermon fidelity verdict.
++- When sermon Owner rules change, do not copy the new business rules here. Re-check the canonical reference and current default `website-publication-package/v1.2` compatibility, plus v1.1 compatibility when historical or explicitly versioned packages are involved, then update only website-owned consumer/display/publishing rules if required.
+ 
+ ## Source Of Truth
+ 
+diff --git a/tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/NEXT_HANDOFF.md b/tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/NEXT_HANDOFF.md
+new file mode 100644
+index 0000000..d15a497
+--- /dev/null
++++ b/tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/NEXT_HANDOFF.md
+@@ -0,0 +1,33 @@
++# NEXT_HANDOFF｜F-P0-004 网站 Owner sermon authority reference 最小整改
++
++请分发给：**执行者**
++
++状态：`PASS_CANDIDATE / RETURN_TO_SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL`
++
++执行任务：
++
++`个人网页项目/tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/task.md`
++
++## 启动条件
++
++先 fresh-read 并确认下列讲道 Owner 任务已经形成可消费的正式结果：
++
++`讲道整理/tasks/current/20260827-skillfactory-f004-sermon-canonical-consumer-reference-remediation/task.md`
++
++若上游没有 `PASS_CANDIDATE` 或等价的“current authority 已充分”结论，网站任务不得执行，不得自行发明 sermon canonical reference。
++
++## 开始前
++
++fresh-read RonnieCross root governance、`个人网页项目/AGENTS.md`、`STATUS.md`、`docs/tasks/current.md`、task 中列出的 current content workflow docs，以及 `workspace-control/PROJECT_REGISTRY.json`、`DATA_OWNERSHIP.md`、`INTERFACE_REGISTRY.md`。
++
++## 本轮只做什么
++
++只把网站 current-effective 的 sermon-owned hard-rule copies 收敛为讲道 Owner canonical reference + 网站自己的消费/显示/发布 Gate。保留网站自己的 build/deploy/SEO/Git/notification 等规则。
++
++不得修改讲道 Owner，不得改 schema/validator/文章正文，不得 build、commit、push、deploy、notify 或进入其他 finding。
++
++## 停止与交回
++
++达到 `PASS_CANDIDATE`、`NO_ACTION_REQUIRED_CURRENT_WEBSITE_AUTHORITY_ALREADY_SEPARATED`、`FAIL`、`BLOCKED_UPSTREAM_SERMON_REFERENCE_NOT_READY` 或 `BLOCKED_CURRENT_TRUTH_MOVED` 后立即停止，正式交回：
++
++`SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL`
+diff --git a/tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/RESULT.md b/tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/RESULT.md
+new file mode 100644
+index 0000000..d555d59
+--- /dev/null
++++ b/tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/RESULT.md
+@@ -0,0 +1,49 @@
++# RESULT｜F-P0-004 网站 Owner sermon authority reference 最小整改
++
++状态：`PASS_CANDIDATE / RETURN_TO_SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL`
++
++角色：`SKILLFACTORY_F004_WEBSITE_SERMON_AUTHORITY_REFERENCE_REMEDIATION_EXECUTOR`
++
++正式候选裁决：
++
++`PASS_CANDIDATE / F004W-01..F004W-07 = 7/7 PASS candidate`
++
++## 执行结果
++
++1. `F004W-01 PASS`：已 fresh-read RonnieCross root governance、网站 `AGENTS.md / STATUS.md / docs/tasks/current.md`、本 task/handoff、讲道 Owner F004 上游 `RESULT.md`，并确认上游已形成 `PASS_CANDIDATE / F004S-01..F004S-06=6/6`。sermon canonical reference 可机械定位，current truth 未移动。
++2. `F004W-02 PASS`：对 task 点名的 5 份 current-effective 网站文档做定向 inventory，确认它们确实仍复制 Full Sermon Mode、E1、经文/ending、翻译自审/独立审核等 sermon-owned 规则正文；历史 archive 未修改。
++3. `F004W-03 PASS`：已将上述 current-effective rule copies 收敛为讲道 Owner canonical reference，不再由网站自行维护 Full Sermon Mode/E1/fidelity/repair/max-audit 等第二 authority。
++4. `F004W-04 PASS`：5 份网站文档现统一引用讲道 Owner canonical authority：`讲道整理/docs/end-to-end-content-publishing-workflow.md §4.4.1/§4.4.2/§4.4.3`、`讲道整理/docs/translation-fidelity-quality-control.md`、`讲道整理/docs/sermon-independent-audit-orchestration.md`，并统一复用现有 `website-publication-package/v1.1` 作为 Owner→consumer boundary；没有复制新的完整 sermon 业务规则。
++5. `F004W-05 PASS`：保留网站自己的 package/identity/metadata validation、raw/processed/posts、locked identity、Markdown/rendering、TTS-friendly scripture display、frontmatter/SEO metadata、slug/articleId、build、Git、deploy、SEO、notification 与线上验证职责。
++6. `F004W-06 PASS`：旧“两个项目同步复制规则正文”语义已收敛为：讲道 Owner 规则变化时，网站只检查 canonical reference 与 `website-publication-package/v1.1` consumer/contract compatibility；仅在网站侧兼容需求实际变化时修改 consumer/display/publishing Gate。
++7. `F004W-07 PASS`：没有修改 schema/validator/runtime/正式文章正文，没有修改讲道 Owner，没有运行生产，也没有处理无关 finding。
++
++## 目标价值与边界
++
++`GOAL_ALIGNED / NO_SCOPE_DRIFT / NO_OVERBUILDING / OWNER_BOUNDARY_PASS / PASS_MINIMAL_AND_ALIGNED`
++
++本轮只修 authority placement/reference。现有 `website-publication-package/v1.1` 已足够，没有新增 schema、validator、service、database、watcher 或其他重复实现。
++
++## Exact website authority files changed
++
++- `个人网页项目/AGENTS.md`
++- `个人网页项目/CONTENT_WORKFLOW.md`
++- `个人网页项目/docs/统一内容整理与发布流程.md`
++- `个人网页项目/docs/content-publishing-error-prevention.md`
++- `个人网页项目/skills/article-workflow.md`
++
++本 task 目录同时写入/更新：
++
++- `RESULT.md`
++- `VERIFICATION.md`
++- `NEXT_HANDOFF.md`
++
++讲道 Owner writes=0；`website-publication-package/v1.1` schema/interface writes=0；网站 implementation/tests/article body writes=0；SkillFactory writes=0。
++
++## 副作用确认
++
++联合独立审核=0；reviewer/model/provider/Hermes/Qwen/n8n/runtime/production 调用=0；build/commit/push/Cloudflare/email/NAS/真实发布=0；F-P0-005/Owner amendment adoption/L4/P2/Skill build-release=0。
++
++立即停止并交回：
++
++`SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL`
+diff --git a/tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/VERIFICATION.md b/tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/VERIFICATION.md
+new file mode 100644
+index 0000000..6d30818
+--- /dev/null
++++ b/tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/VERIFICATION.md
+@@ -0,0 +1,44 @@
++# VERIFICATION｜F-P0-004 网站 Owner sermon authority reference 最小整改
++
++## Upstream / authority
++
++- 讲道 Owner F004 上游：`PASS_CANDIDATE / F004S-01..F004S-06 = 6/6`。
++- sermon canonical reference：`讲道整理/docs/end-to-end-content-publishing-workflow.md §4.4.1/§4.4.2/§4.4.3`、`讲道整理/docs/translation-fidelity-quality-control.md`、`讲道整理/docs/sermon-independent-audit-orchestration.md`。
++- Owner→consumer interface：既有 `website-publication-package/v1.1`，未修改 schema/interface。
++
++## Current-effective inventory / remediation
++
++定向检查并修订：
++
++1. `个人网页项目/AGENTS.md`
++2. `个人网页项目/CONTENT_WORKFLOW.md`
++3. `个人网页项目/docs/统一内容整理与发布流程.md`
++4. `个人网页项目/docs/content-publishing-error-prevention.md`
++5. `个人网页项目/skills/article-workflow.md`
++
++修订后定向 residual search 对上述 5 文件检查：`Full Sermon Mode / 完整讲章模式 / 全文逐段v2 / 达到E1 / E1证据 / 翻译、修复和独立审计 / 祝祷、荣耀颂 / needs_confirmation / 双边同步规则`，结果 `0 matches`。
++
++这不表示网站不再处理经文或显示结构；网站保留的是自身 display/import/rendering/metadata 技术 Gate，而非 sermon scripture fidelity 业务判定。
++
++## Website-owned responsibilities preserved
++
++- `website-publication-package/v1.1` consumption
++- package / identity / SHA / metadata / target-path validation
++- raw / processed / posts consistency and locked identity
++- Markdown/rendering and TTS-friendly scripture display
++- frontmatter / SEO / scripture metadata machine format
++- slug / articleId / description / tags
++- build / Git / deploy / SEO / notification / online verification
++
++## Scope verification
++
++- 讲道整理修改：0
++- publication schema/interface 修改：0
++- validator/schema/service/database/watcher 新建：0
++- website implementation/tests/article body 修改：0
++- 联合独立审核：0
++- reviewer/model/provider/n8n/runtime/production：0
++- build/commit/push/deploy/email/NAS/真实发布：0
++- F-P0-005 / Owner amendment adoption / L4 / P2 / Skill build-release：0
++
++结论：`F004W-01..F004W-07 = 7/7 PASS candidate`。
+diff --git a/tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/task.md b/tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/task.md
+new file mode 100644
+index 0000000..46fae5c
+--- /dev/null
++++ b/tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/task.md
+@@ -0,0 +1,102 @@
++# task｜F-P0-004 网站 Owner sermon authority reference 最小整改
++
++状态：`ESTABLISHED / WAITING_FOR_SERMON_OWNER_RESULT / NOT_EXECUTED`
++
++角色：`SKILLFACTORY_F004_WEBSITE_SERMON_AUTHORITY_REFERENCE_REMEDIATION_EXECUTOR`
++
++交回：`SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL`
++
++## 最初需求与目标
++
++个人网页项目必须继续拥有网站正式文章、display/metadata、raw/processed/posts、build、Git、deploy、SEO、notification 等网站 truth；但不得把 `讲道整理` Owner 的 Full Sermon Mode、E1、fidelity、scripture/ending、repair/max-audit 等业务规则正文维护成网站自己的第二 authority。
++
++F-P0-004 的网站侧目标是：把 current-effective 的 sermon-owned rule copies 收敛为 **Owner canonical reference + website-owned consumption/display Gate**，让新会话只从讲道 Owner 获取 sermon fidelity truth，同时保留网站真正需要的发布消费与显示规则。
++
++## 启动前置条件
++
++本任务现在只建立，**不得立即执行**。
++
++必须先由下列讲道 Owner 任务形成正式终态，并由本执行者 fresh-read 其 actual result/current authority：
++
++`讲道整理/tasks/current/20260827-skillfactory-f004-sermon-canonical-consumer-reference-remediation/task.md`
++
++若 sermon Owner `FAIL`、`BLOCKED_CURRENT_TRUTH_MOVED`，或没有形成可机械定位的 canonical consumer reference，本任务必须 `BLOCKED_UPSTREAM_SERMON_REFERENCE_NOT_READY`，不得自行替 sermon Owner 发明 reference。
++
++## 当前已知 fresh truth
++
++任务建立时，网站 current-effective 文档仍直接复制 sermon-owned hard rules，至少包括：
++
++- `个人网页项目/AGENTS.md`；
++- `个人网页项目/CONTENT_WORKFLOW.md`；
++- `个人网页项目/docs/统一内容整理与发布流程.md`；
++- `个人网页项目/docs/content-publishing-error-prevention.md`；
++- `个人网页项目/skills/article-workflow.md`。
++
++这些文档当前直接出现 Full Sermon Mode、忠实翻译、E1/独立审核、scripture/CUV/TTS、ending、repair/audit separation 等规则正文；同时 `AGENTS.md` 又明确网站不得吸收 sermon fidelity 业务逻辑，形成 current authority placement 冲突。
++
++`workspace-control/PROJECT_REGISTRY.json`、`DATA_OWNERSHIP.md` 和 `INTERFACE_REGISTRY.md` 已明确：fidelity final approval 归 `讲道整理`，网站消费 `website-publication-package/v1.1`，网站拥有后续正式文章和技术发布事实。
++
++以上只是建立任务时的定位信息。执行者必须 fresh-read current files，若现场已变化，以 current authority 为准。
++
++## 本轮唯一目标
++
++在不改变网站发布功能和不重写 sermon 业务规则的前提下：
++
++1. 将网站 current-effective 文档中的 sermon-owned 规则正文替换/收敛为对讲道 Owner canonical consumer reference 的明确引用；
++2. 保留网站自己的 consumer Gate：只接收通过正式 `website-publication-package/v1.1` 提供的官方稿、identity/SHA、允许的 fidelity terminal/evidence 和发布元数据；
++3. 保留网站自己的 display/metadata/scripture rendering/import fail-closed/build/deploy/SEO/Git/notification 等职责；
++4. 明确网站不重新判定 Full Sermon Mode、E1、repair/max-audit、fidelity release semantics；
++5. 把“两个项目同步复制业务规则”改成“Owner 规则变化时检查 consumer reference/contract 兼容性”，避免 future copy drift。
++
++## 最小必要 write-set 上限
++
++只有 fresh-read 确认仍为 current-effective duplicate 的文件才允许修改：
++
++- `个人网页项目/AGENTS.md`
++- `个人网页项目/CONTENT_WORKFLOW.md`
++- `个人网页项目/docs/统一内容整理与发布流程.md`
++- `个人网页项目/docs/content-publishing-error-prevention.md`
++- `个人网页项目/skills/article-workflow.md`
++- 本任务自己的 result / verification / files-changed / progress / NEXT_HANDOFF
++
++不得为了“统一风格”顺带清理历史 archive、旧任务记录或无关 content docs。
++
++## 固定整改分母
++
++- `F004W-01`：fresh-read root + website current authority + sermon upstream result；确认 canonical reference 有效且 current truth 未移动。
++- `F004W-02`：对 current-effective website rule copies 做完整定向 inventory；历史 archive 只记录不追溯改写。
++- `F004W-03`：移除/收敛 website 对 Full Sermon Mode/E1/fidelity/repair/max-audit 等 sermon-owned规则正文的第二 authority 表达。
++- `F004W-04`：网站文档统一指向 sermon Owner canonical consumer reference 和既有 `website-publication-package/v1.1`；不复制新的完整业务规则。
++- `F004W-05`：保留 website-owned display/metadata/import/build/deploy/SEO/Git/notification 与 locked identity 等规则，不把网站职责推回 sermon。
++- `F004W-06`：将旧“跨项目规则双边同步复制”语义收敛为 Owner change 后检查 consumer reference/contract compatibility，不建立双 truth。
++- `F004W-07`：不修改 schema/validator/runtime/业务正文，不运行生产，不处理无关 finding。
++
++## 明确非目标
++
++不得：
++
++- 修改 `讲道整理` 文件；
++- 新建或升级 publication schema/interface；
++- 重写网站 validator 或新增 sermon fidelity validator；
++- 修改正式文章正文、raw/processed/posts；
++- build、commit、push、Cloudflare、邮件、NAS 或真实发布；
++- 处理 F-P0-005、Owner amendment adoption、L4、P2、Skill build/release；
++- 清理历史 task/archive。
++
++## 过度建设检查
++
++`PASS_MINIMAL_AND_ALIGNED`
++
++现有 `website-publication-package/v1.1` 已能承载 Owner→consumer handoff；本轮只修正 current authority placement/reference，不需要新增接口或实现。
++
++## 完成与停止状态
++
++允许终态：
++
++- `PASS_CANDIDATE / F004W-01..F004W-07 = 7/7`
++- `NO_ACTION_REQUIRED_CURRENT_WEBSITE_AUTHORITY_ALREADY_SEPARATED`
++- `FAIL`
++- `BLOCKED_UPSTREAM_SERMON_REFERENCE_NOT_READY`
++- `BLOCKED_CURRENT_TRUTH_MOVED`
++
++到达任一终态后立即停止，不得自行执行独立审核或进入下一 finding；把结果正式交回 `SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL`。
+diff --git a/tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/NEXT_HANDOFF.md b/tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/NEXT_HANDOFF.md
+new file mode 100644
+index 0000000..7e47420
+--- /dev/null
++++ b/tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/NEXT_HANDOFF.md
+@@ -0,0 +1,19 @@
++# NEXT_HANDOFF｜F-F004IA-001 定向整改
++
++请分发给：**执行者**
++
++状态：`PASS_CANDIDATE / RETURN_TO_SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL`
++
++执行：
++
++`个人网页项目/tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/task.md`
++
++本轮只修首轮独立审核唯一 blocker：`docs/统一内容整理与发布流程.md:59-72` 的 current sermon fidelity workflow rule copy。必须 fresh-read task 点名 authority，不接受聊天摘要或首轮 executor PASS candidate 作为事实。
++
++固定分母：`F004R-01..F004R-06 = 6/6`。
++
++不得修改讲道 Owner、schema/runtime/历史 archive；不得执行独立复审；不得进入其他 finding 或生产动作。
++
++达到 PASS_CANDIDATE、FAIL 或 BLOCKED 后立即停止并交回：
++
++`SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL`
+diff --git a/tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/RESULT.md b/tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/RESULT.md
+new file mode 100644
+index 0000000..513aaa7
+--- /dev/null
++++ b/tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/RESULT.md
+@@ -0,0 +1,40 @@
++# RESULT｜F-F004IA-001 定向整改
++
++状态：`PASS_CANDIDATE / RETURN_TO_SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL`
++
++角色：`SKILLFACTORY_F004IA001_WEBSITE_RESIDUAL_RULE_COPY_TARGETED_REMEDIATION_EXECUTOR`
++
++正式候选裁决：
++
++`PASS_CANDIDATE / F004R-01..F004R-06 = 6/6 PASS candidate`
++
++## 执行结果
++
++1. `F004R-01 PASS`：已 fresh-read RonnieCross root governance、网站 current authority、F004 两侧 executor result、首轮 independent audit `RESULT.md / AUDIT_EVIDENCE.md / NEXT_HANDOFF.md`，以及讲道 Owner 的 `讲道整理/docs/剩余46篇四阶段批次流水线与会话职责规范.md`。current truth 未移动；首轮独立审核唯一 blocker 仍精确为 `F-F004IA-001`。
++2. `F004R-02 PASS`：业务 authority write-set 只限 `个人网页项目/docs/统一内容整理与发布流程.md` 中该 finding 定位段落；另仅写入本 task-local RESULT/VERIFICATION/NEXT_HANDOFF。没有顺手清理其他历史或无关表述。
++3. `F004R-03 PASS`：已将原“剩余46篇重译项目四阶段门禁”中直接定义 A/B/C 的全文逐段 v2 E1 审计、finding 后修复/重新审核、terminal 等 sermon-owned workflow 正文，收敛为讲道 Owner canonical reference，不再形成网站第二 authority。
++4. `F004R-04 PASS`：保留网站真正拥有的闭环职责：raw/processed/post 同步与 locked identity、frontmatter/slug/articleId、网站构建和质量检查、Git 提交/push、Cloudflare Pages 部署确认、公开 URL 指纹验证与 notification policy Gate。
++5. `F004R-05 PASS`：讲道 Owner writes=0；`website-publication-package/v1.1` schema/interface writes=0；validator/runtime/article body writes=0；build/reviewer/model/provider/n8n/production=0；历史 archive writes=0；未进入其他 finding。
++6. `F004R-06 PASS`：已保留首轮独立审核 `FAIL / 7/8 PASS` chronology；本轮仅形成 remediation `PASS_CANDIDATE`，没有执行独立复审，也没有宣布 F004 closure。
++
++## 目标价值与边界
++
++`GOAL_ALIGNED / NO_SCOPE_DRIFT / NO_OVERBUILDING / OWNER_BOUNDARY_PASS / PASS_MINIMAL_AND_ALIGNED`
++
++本 finding 是 current-effective authority placement 问题，最小单段修订即可关闭候选整改；没有新增 schema、validator、service、database、watcher 或新流程。
++
++## Exact files changed
++
++业务 authority：
++
++- `个人网页项目/docs/统一内容整理与发布流程.md`
++
++本 task-local evidence：
++
++- `个人网页项目/tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/RESULT.md`
++- `个人网页项目/tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/VERIFICATION.md`
++- `个人网页项目/tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/NEXT_HANDOFF.md`
++
++立即停止并交回：
++
++`SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL`
+diff --git a/tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/VERIFICATION.md b/tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/VERIFICATION.md
+new file mode 100644
+index 0000000..8b48464
+--- /dev/null
++++ b/tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/VERIFICATION.md
+@@ -0,0 +1,44 @@
++# VERIFICATION｜F-F004IA-001 定向整改
++
++## Fresh authority
++
++- 首轮独立审核正式结果：`FAIL / F004IA-01..F004IA-08 = 7/8 PASS`。
++- 唯一 blocker：`F-F004IA-001 / CURRENT_WEBSITE_DOC_RETAINS_SERMON_FIDELITY_RULE_COPY`。
++- blocker 定位：`个人网页项目/docs/统一内容整理与发布流程.md` 原“剩余46篇重译项目四阶段门禁”。
++- 讲道专项 Owner authority：`讲道整理/docs/剩余46篇四阶段批次流水线与会话职责规范.md`。
++- sermon canonical reference 继续为 `讲道整理/docs/end-to-end-content-publishing-workflow.md §4.4.1/§4.4.2/§4.4.3` 及其 fidelity authority。
++
++## Targeted remediation verification
++
++原段落中以下网站侧 sermon-owned workflow 正文已移除并改为 Owner reference：
++
++- `全文逐段v2 E1证据审计`
++- `pending_independent_audit`
++- B 阶段 finding 后 C 阶段修复
++- 另一个独立会话重新全文审计
++- 网站自行维护 A/B/C sermon terminal 流程正文
++
++定向 residual search 在 `个人网页项目/docs/统一内容整理与发布流程.md` 对上述旧句型返回 `0 matches`。
++
++网站职责仍明确保留：
++
++- `website-publication-package/v1.1` consumer boundary
++- raw / processed / post 同步与 locked identity
++- frontmatter / slug / articleId 等网站元数据
++- 网站构建与质量检查
++- Git commit / push
++- Cloudflare Pages deployment verification
++- public URL fingerprint verification
++- notification policy Gate
++
++## Scope
++
++- 业务 authority 修改：仅 `个人网页项目/docs/统一内容整理与发布流程.md` 的唯一 finding 段落
++- 讲道 Owner 修改：0
++- 历史 archive 修改：0
++- schema/interface/validator/runtime/article body 修改：0
++- build/reviewer/model/provider/n8n/production：0
++- 独立复审：0
++- F004 closure 宣布：0
++
++结论：`F004R-01..F004R-06 = 6/6 PASS candidate`。
+diff --git a/tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/task.md b/tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/task.md
+new file mode 100644
+index 0000000..e4d30a1
+--- /dev/null
++++ b/tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/task.md
+@@ -0,0 +1,55 @@
++# task｜F-F004IA-001 网站 current 文档残留 sermon fidelity rule copy 定向整改
++
++状态：`ACTIVE / READY_FOR_EXECUTOR / NOT_EXECUTED`
++
++角色：`SKILLFACTORY_F004IA001_WEBSITE_RESIDUAL_RULE_COPY_TARGETED_REMEDIATION_EXECUTOR`
++
++交回：`SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL`
++
++## 背景
++
++F-P0-004 首轮联合独立审核正式结果为：
++
++`FAIL / F004IA-01..F004IA-08 = 7/8 PASS`
++
++唯一 blocker：
++
++`F-F004IA-001 / CURRENT_WEBSITE_DOC_RETAINS_SERMON_FIDELITY_RULE_COPY`
++
++位置：`个人网页项目/docs/统一内容整理与发布流程.md:59-72`。
++
++独立审核确认新的 Owner/consumer 边界总体正确，但该 current-effective 段落仍直接维护“全文逐段 v2 E1 审计 → finding 后修复/重新全文审计 → independently_verified 后发布”的 sermon-owned workflow 正文，与同文件前文“不再复制 sermon fidelity 规则正文”冲突。
++
++## 目标价值 Gate
++
++`CONTINUE_BUSINESS_NECESSARY`
++
++这是正常维护者会直接读到的 current-effective authority placement 问题，不是只有恶意篡改才成立。整改只需收敛一个已定位段落，不需要 schema、validator、runtime、service/database/watcher 或新流程。
++
++## 本轮唯一目标
++
++只定向修复 `个人网页项目/docs/统一内容整理与发布流程.md` 中“剩余46篇重译项目四阶段门禁”残留的 sermon-owned fidelity workflow copy：
++
++- 网站不得继续正文定义 E1/独立审核/修复/重新审核/sermon terminal semantics；
++- 应改为引用 `讲道整理` Owner 的 current canonical authority / 该 46 篇 Owner authority；
++- 网站只保留自己真正拥有的 D 阶段 consumer/publishing responsibilities，例如 raw/processed/posts、frontmatter/slug identity、build/Git/deploy/notification/线上验证等；
++- 不得改变历史 archive，不得追溯改写首轮独立审核 FAIL。
++
++## 固定执行分母
++
++`F004R-01..F004R-06 = 6/6`
++
++1. `F004R-01` fresh-read RonnieCross root governance、网站 current authority、F004 两侧 executor result、首轮 independent audit RESULT/AUDIT_EVIDENCE/NEXT_HANDOFF，以及讲道 Owner 对应 46 篇 current authority。
++2. `F004R-02` 确认 write-set 只限本 finding 必需的网站 current authority 与本 task-local result/evidence/handoff；不得顺手 cleanup 其他历史表述。
++3. `F004R-03` 将 `docs/统一内容整理与发布流程.md:59-72` 的 sermon-owned E1/audit/repair/re-audit/terminal rule body 收敛为 Owner canonical reference，不再形成第二 authority。
++4. `F004R-04` 保留网站真正拥有的 consumer/display/publishing/identity/build/Git/deploy/notification/online verification Gate，不把网站职责误删或推给讲道 Owner。
++5. `F004R-05` 不修改讲道 Owner、`website-publication-package/v1.1` schema/interface、validator/runtime/article body，不运行 build/reviewer/model/provider/n8n/production，不进入其他 finding。
++6. `F004R-06` 形成 `PASS_CANDIDATE`、`FAIL` 或 `BLOCKED_CURRENT_TRUTH_MOVED` 的正式 RESULT/VERIFICATION/NEXT_HANDOFF；保留首轮 7/8 FAIL 历史，不自行执行独立复审或宣布 F004 closure。
++
++## 禁止范围
++
++不得修改讲道 Owner；不得新建 schema/validator/service/database/watcher；不得修改历史 archive；不得 build、commit、push、deploy、notify、NAS；不得进入 F-P0-005、Owner amendment adoption、L4、P2、Skill build/release。
++
++## 停止
++
++达到 `PASS_CANDIDATE / F004R-01..F004R-06=6/6`、`FAIL` 或 `BLOCKED_CURRENT_TRUTH_MOVED` 后立即停止并交回 `SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL`。
+\ No newline at end of file
+-- 
+2.50.1 (Apple Git-155)
+
+
+From 0b7e6bca0fdf27cb8bbae97965496cbfbba935c1 Mon Sep 17 00:00:00 2001
+From: Ronnie <soueitetsu@yahoo.co.jp>
+Date: Tue, 1 Sep 2026 10:43:26 +0900
+Subject: [PATCH 4/4] docs(status): record current router and v1.2 lifecycle
+
+---
+ STATUS.md                                     |  10 +-
+ docs/tasks/current.md                         |  32 +--
+ .../NEXT_HANDOFF.md                           |  38 +++
+ .../RESULT.md                                 |  42 +++
+ .../VERIFICATION.md                           |  37 +++
+ .../task.md                                   | 124 +++++++++
+ .../NEXT_HANDOFF.md                           |  57 ++++
+ .../RESULT.md                                 | 141 ++++++++++
+ .../VERIFICATION.md                           | 255 ++++++++++++++++++
+ .../task.md                                   |  94 +++++++
+ 10 files changed, 800 insertions(+), 30 deletions(-)
+ create mode 100644 tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/NEXT_HANDOFF.md
+ create mode 100644 tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/RESULT.md
+ create mode 100644 tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/VERIFICATION.md
+ create mode 100644 tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/task.md
+ create mode 100644 tasks/sidecar/20260901-project-standard-v1-website-current-router-independent-closure-review/NEXT_HANDOFF.md
+ create mode 100644 tasks/sidecar/20260901-project-standard-v1-website-current-router-independent-closure-review/RESULT.md
+ create mode 100644 tasks/sidecar/20260901-project-standard-v1-website-current-router-independent-closure-review/VERIFICATION.md
+ create mode 100644 tasks/sidecar/20260901-project-standard-v1-website-current-router-independent-closure-review/task.md
+
+diff --git a/STATUS.md b/STATUS.md
+index d59c653..c79711f 100644
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -1,13 +1,15 @@
+ # 个人网页项目状态
+ 
+-最后更新：2026-08-29 +09:00
++最后更新：2026-08-28 +09:00
+ 
+ ## 当前状态
+ 
++- 2026-08-30 `website-publication-package/v1.2` 已进入 lifecycle/default-write adoption write-set successor candidate：当前 candidate truth=`contract_stable / default write`，validator/controlled consumer 按现有 version-bound 实现消费 v1.1/v1.2；v1.1 保留为 `contract_stable / non_default / compatibility-preserved`，并继续拒绝 max-audit literal。网站未复制或解释讲道 max-audit 业务语义；publish 仍需既有显式授权。该状态待独立 lifecycle adoption audit。
+ - 项目：使用 Astro 构建的中文文章网站，部署目标为 Cloudflare Pages。
+ - 当前分支：`main`。
+ - 当前任务入口：`docs/tasks/current.md`。
+-- 当前活动任务：《How Can David》首次发布已经完成；随后通用 translation fidelity 补审 Attempt 1 发现 7 个 blocking，经一次定向 repair 后 Attempt 2 达到 30/30 complete、blocking=0，最终 `independently_verified`。网站正在执行已发布正文修正，只同步 records 8 / 9 / 14 / 15 / 25 / 26 / 27 的 7 处修改，原 articleId/slug/title/date/publishedAt/category/scripture/author/tags 全部锁定不变。当前本地 mirror / Knowledge / Tag / Astro build 均 PASS；待本次 correction commit/push、Cloudflare 自动部署与线上正文验证。首次发布内容提交 `e678e246863a968746a7b1558a113f6d9e836b64`、闭环提交 `7aac906f163eb0065c3eb5fa6ebc84a5f40d0f52` 与历史邮件 run `33231300691` 保持原 chronology，不重发首次发布邮件。
++- 当前有效业务/生产事实：《希伯来书 11:23-29｜摩西的信心之旅》已完成网站 commit/push、Cloudflare 部署与自动邮件通知；正式 `website-publication-result/v1.1` 记录 commit=`a72f499f67be090dc407f0185b8f9946bee80ea4`、`push_status=pushed`、`deployment_status=deployed`、`notification_status=sent`。该文章不再存在待执行的 commit/push/deploy/notify 动作。
++- current-over-history precedence：正常 cold-start 以本文件顶部 current truth、`docs/tasks/current.md` 顶部 current-effective 区及 fresh formal task/evidence 为准；下方历史 chronology 中旧 `ACTIVE/PENDING` 只代表原执行 epoch，不得据此恢复已完成的生产动作。若没有新的正式网站业务任务，不为了填充 current 状态伪造 ACTIVE production task。
+ 
+ ## 统一 Tag Pipeline 建设（2026-08-02）
+ 
+@@ -76,8 +78,8 @@
+ ## 当前发布与接口边界
+ 
+ - 正式内容位于 `src/content/posts/`，网站 raw 与 processed 镜像分别位于 `data/raw/` 和 `data/processed/`。
+-- 网站拥有 `website-publication-package/v1.1` 的消费和 `website-publication-result/v1.1` 的生成职责。
+-- v1.1 接口状态为 `contract_stable`，不等于自动发布，也不等于 `production_acceptance_passed`。
++- 网站拥有 current default `website-publication-package/v1.2` 的消费、v1.1 compatibility 消费，以及 `website-publication-result/v1.1` 的生成职责。
++- v1.2 当前 adoption candidate=`contract_stable / default write`；v1.1=`contract_stable / non_default / compatibility-preserved`。这些接口状态不等于自动发布，也不等于 `production_acceptance_passed`。
+ - 网站写入、构建、push、Cloudflare 部署和邮件发送必须按任务授权和发布流程执行。
+ - 已发布讲道正文修正不得改变 slug、articleId、日期、作者、分类、经文等锁定身份字段，除非任务明确授权。
+ 
+diff --git a/docs/tasks/current.md b/docs/tasks/current.md
+index 95404ef..1fc8e46 100644
+--- a/docs/tasks/current.md
++++ b/docs/tasks/current.md
+@@ -1,38 +1,18 @@
+ # 当前任务
+ 
+-## 当前任务状态（2026-08-29，《How Can David》翻译忠实度补审后已发布正文修正）
++## Current-effective override（2026-08-28）
+ 
+-状态：`LOCAL_CORRECTION_PASS_PENDING_COMMIT_PUSH_DEPLOY_VERIFY`
++当前没有待执行的摩西文章生产动作。《希伯来书 11:23-29｜摩西的信心之旅》正式 `website-publication-result/v1.1` 已记录 commit=`a72f499f67be090dc407f0185b8f9946bee80ea4`、`push_status=pushed`、`deployment_status=deployed`、`notification_status=sent`。因此下方 2026-08-23 条目中的 `LOCAL_PUBLICATION_PASS_PENDING_GIT_PUSH_DEPLOY_NOTIFY_VERIFY` 与“下一步仅剩 commit/push/deploy/notify”只保留为原执行 epoch 的历史 chronology，已被本 override superseded，不得重新执行。
+ 
+-讲道整理 Owner 已对当前英文源与中文候选完成通用 translation fidelity 补审：Attempt 1 为 30/30 reviewed、blocking=7；仅修复 records 8 / 9 / 14 / 15 / 25 / 26 / 27；Attempt 2 为 30/30 complete、blocking=0，最终 `release_disposition=independently_verified`。当前正式中文 candidate SHA-256=`98c9562a5e2478997d5566121e01d70450489c2ca4988f9ec6f2adb7295990eb`。
++正常 cold-start 时，以 `STATUS.md` 顶部 current truth、本区以及 fresh formal task/evidence 为 current authority；历史条目的 `ACTIVE/PENDING` 不覆盖 current-effective truth。没有新的正式网站业务任务时，不为了维持“当前任务”形式而伪造 ACTIVE production task。
+ 
+-本轮只同步上述 7 处修正到既有 raw / processed / post 正文，articleId、slug、title、description、date、publishedAt、category、scripture、author、tags 均保持不变。使用独立干净 worktree `个人网页项目-david-fidelity-correction-20260829`；远端同步 PASS。邮件 workflow 仅对 Git 新增文章使用 `--diff-filter=A` 取 slug，因此本次修改既有 post 不会触发首次发布邮件，notification 保持 suppress。
++## 历史任务状态（2026-08-23，《希伯来书 11:23-29｜摩西的信心之旅》讲道整理发布）
+ 
+-本地验证：raw 与 independently verified candidate SHA 完全一致；content mirror 584 项 0 errors；Knowledge Layer 292 篇 0 errors / 0 warnings；Tag Pipeline 27/27 PASS；`npm run build -- --force` PASS，334 pages built。首次 build 因新 worktree 缺本地 `node_modules/astro` 失败，随后仅复用正式网站工作树已有 `node_modules` 作为本地依赖，不修改 package/lock，重跑 PASS。
+-
+-下一步仅允许提交本次正文修正与必要状态文档，push 到 main，等待 Cloudflare Pages 自动部署并验证 `/deployment.json` 与正式文章 7 处正文指纹；不得手动触发邮件 workflow。
+-
+----
+-
+-## 当前任务状态（2026-08-29，《大卫是一个有罪的人，为什么仍被称为“合神心意的人”？》分享文章整理发布）
+-
+-状态：`COMPLETE_COMMITTED_PUSHED_DEPLOYED_NOTIFIED`
+-
+-已从 `NAS/分享收件` 通过 manifest-only intake 接收英文 PDF `How Can David.pdf`，source SHA-256=`2f7beb46cc37ddccb465d5167ea268490070e92e0db96d32c15aece6178ac651`；4/4 页均完成英文源抽取与人工内容核对。中文稿按原文完整保留大卫生平、拔示巴与乌利亚、悔改、赦免、诗篇和结论，没有摘要化。原文将孩子患病死亡叙事误标为 `1 Samuel 12:15-19`，已用受控 Project Bible/CUV 核对并在中文整理稿订正为 `撒母耳记下 12:15-19`；英文正式源保留原错误作为来源证据。
+-
+-网站原正式 worktree 存在与本篇无关的 F004 / Project Standard 未提交治理改动，因此按 `docs/branch-workflow.md` 新建独立发布 worktree，未触碰原改动；`npm run sync` PASS。`website-publication-package/v1.1` plan PASS。首轮无主经文 apply 只生成 processed、未生成 post，`Missing scripture=1`，未误判为发布成功。重新依据题目“合神心意的人”、原文明确提及《使徒行传》及受控 CUV，网站编辑性主经文重判为 `使徒行传 13:22`；v2 dry-run / publish 均 PASS，`Missing scripture=0`。正式 slug=`2026-08-29-david-man-after-gods-own-heart`，articleId=`post-8e46079a73cab736`，publishedAt=`2026-08-29T12:20:31+09:00`，分类=`灵命成长`，作者=`Ronnie`，精准标签=`使徒行传、大卫、悔改、赦免、恩典、信靠神`。
+-
+-本地验证：292 篇文章 0 缺 articleId；mirror 584 项 0 errors；Knowledge Layer 292 篇 0 errors / 0 warnings；Tag Pipeline fixtures 27/27 PASS；`npm run build` PASS，334 pages built，新文章路由已生成。分享文章 NAS 讲道归档不适用，`archive_status=not_applicable`。内容提交 `e678e246863a968746a7b1558a113f6d9e836b64` 已成功 push 到 `origin/main`；Cloudflare `/deployment.json` 确认同一提交，`builtAt=2026-08-29T03:25:34.378Z`。正式 URL HTTP 200，标题、`使徒行传 13:22` 与正文关键句三项线上指纹 PASS。GitHub Actions `Email published posts` run `33231300691` 完成且 conclusion=`success`：`postCount=1`、`recipientCount=2`、`successCount=2`、`failedCount=0`。
+-
+----
+-
+-## 当前任务状态（2026-08-23，《希伯来书 11:23-29｜摩西的信心之旅》讲道整理发布）
+-
+-状态：`LOCAL_PUBLICATION_PASS_PENDING_GIT_PUSH_DEPLOY_NOTIFY_VERIFY`
++历史状态：`LOCAL_PUBLICATION_PASS_PENDING_GIT_PUSH_DEPLOY_NOTIFY_VERIFY`（已被 2026-08-28 current-effective override superseded）
+ 
+ 已从讲道整理受控流程接收通过独立 E1 忠实度审核的英文源与中文定稿。网站 `npm run sync` PASS；raw/source 单篇目录按可解析的 `希伯来书11:23-29` 命名，只新增原始 PDF、英文源和中文原稿。首次 dry-run 因中文 raw 文件名使用“11章23-29节”被解析为仅第11章而 fail-closed，随后仅将网站 raw 副本文件名改为 `希伯来书11:23-29` 格式，内容 SHA 不变；第二次 dry-run PASS。正式单篇 publish 完成，slug=`2026-08-23-希伯来书-11-23-29｜摩西的信心之旅`，articleId=`post-669ae7b367ddb8ce`，正文结尾展示术语按现行规则规范为“小组讨论 / 荣耀颂”。NAS 受保护归档已只新增 3 文件，共 778765 bytes。
+ 
+-本地验证：291 篇文章 0 缺 articleId；mirror 582 项 0 errors；Knowledge Layer 291 篇 0 errors / 0 warnings；`npm run build -- --force` PASS，333 pages built；`git diff --check` PASS。下一步仅剩网站内容 commit/push、Cloudflare 自动部署身份与正式 URL 验证、自动邮件 workflow 验证。
++当时本地验证：291 篇文章 0 缺 articleId；mirror 582 项 0 errors；Knowledge Layer 291 篇 0 errors / 0 warnings；`npm run build -- --force` PASS，333 pages built；`git diff --check` PASS。当时记录的后续 commit/push、Cloudflare 部署与邮件通知现均已完成，见顶部 current-effective override。
+ 
+ ## 当前任务状态（2026-08-16，《希伯来书 11:22｜像约瑟一样的信心》讲道整理发布）
+ 
+diff --git a/tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/NEXT_HANDOFF.md b/tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/NEXT_HANDOFF.md
+new file mode 100644
+index 0000000..96c9a48
+--- /dev/null
++++ b/tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/NEXT_HANDOFF.md
+@@ -0,0 +1,38 @@
++# NEXT HANDOFF｜网站 current router 最小适配
++
++## 交回
++
++`PROJECT_STANDARD_EXISTING_PROJECT_ADOPTION_MASTER_CONTROL`
++
++## 正式工作区
++
++`/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目`
++
++## 当前任务结果
++
++`PASS_CANDIDATE / WCRA-01..WCRA-07 = 7/7 PASS candidate`
++
++## 大白话结果
++
++网站原有 `STATUS.md + docs/tasks/current.md` split router 保留不动。本轮只修复摩西文章已经完成 push/deploy/notification、但两个 current 入口仍写成 pending 的漂移。
++
++现在正常 cold-start 会先看到：摩西文章 production action 已完成；旧 pending 只保留为原执行 epoch 历史，不得重新执行；没有新的正式网站业务任务时，也不伪造 ACTIVE production task。
++
++## 本轮实际修改
++
++业务/current authority：
++
++- `STATUS.md`
++- `docs/tasks/current.md`
++
++任务证据：
++
++- `RESULT.md`
++- `VERIFICATION.md`
++- 本 `NEXT_HANDOFF.md`
++
++## 边界
++
++未修改网站代码/文章/讲道 Owner/F004 authority/publication contract/root router/Frozen Project Standard v1；未运行 build/test/Git/Cloudflare/邮件/通知/生产。
++
++请 Program Master fresh-review 后决定 closure；本执行者不自行进入下一项目或下一整改。
+diff --git a/tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/RESULT.md b/tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/RESULT.md
+new file mode 100644
+index 0000000..d0fed40
+--- /dev/null
++++ b/tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/RESULT.md
+@@ -0,0 +1,42 @@
++# RESULT｜Project Standard v1｜网站 current router 最小适配
++
++状态：`PASS_CANDIDATE / RETURN_TO_PROJECT_STANDARD_EXISTING_PROJECT_ADOPTION_MASTER_CONTROL`
++
++角色：`PROJECT_STANDARD_V1_WEBSITE_CURRENT_ROUTER_MINIMAL_ADAPTATION_EXECUTOR`
++
++正式候选裁决：
++
++`PASS_CANDIDATE / WCRA-01..WCRA-07 = 7/7 PASS candidate`
++
++## 执行结果
++
++1. `WCRA-01 PASS`：已 fresh-read task 点名 authority/evidence。正式 `website-publication-result/v1.1` 仍记录《希伯来书 11:23-29｜摩西的信心之旅》commit=`a72f499f67be090dc407f0185b8f9946bee80ea4`、`push_status=pushed`、`deployment_status=deployed`、`notification_status=sent`；未发现比本任务更晚、与该事实冲突的网站业务/生产 task。
++2. `WCRA-02 PASS`：已最小修正 `STATUS.md` 顶部 current 区，明确摩西文章生产动作已经完成，并增加 current-over-history precedence；旧 pending chronology 不得恢复已完成动作。
++3. `WCRA-03 PASS`：已最小修正 `docs/tasks/current.md` 顶部 current-effective 区，以 override 明确 2026-08-23 旧 pending 状态已 superseded；原条目保留为历史 chronology，没有批量改写后部历史。
++4. `WCRA-04 PASS`：继续保留 `STATUS.md + docs/tasks/current.md` split-router；未改名、未合并、未搬迁目录、未建立新 schema/registry/service。
++5. `WCRA-05 PASS`：未修改讲道 Owner、`website-publication-package/v1.1`、F004 sermon canonical-reference authority、网站代码、文章、runtime 或 production。
++6. `WCRA-06 PASS`：两个 current 入口现在一致表达摩西文章已完成 push/deploy/notification；旧 `ACTIVE/PENDING` 只代表原执行 epoch，不能覆盖顶部 current-effective truth。
++7. `WCRA-07 PASS`：已形成本 task-local `RESULT.md / VERIFICATION.md / NEXT_HANDOFF.md`，并确认 `GOAL_ALIGNED / NO_SCOPE_DRIFT / NO_OVERBUILDING / OWNER_BOUNDARY_PASS / MINIMAL_REUSE_PASS`。
++
++## Exact files changed
++
++业务/current authority：
++
++- `STATUS.md`
++- `docs/tasks/current.md`
++
++本 task-local evidence：
++
++- `tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/RESULT.md`
++- `tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/VERIFICATION.md`
++- `tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/NEXT_HANDOFF.md`
++
++## 边界与副作用
++
++`GOAL_ALIGNED / NO_SCOPE_DRIFT / NO_OVERBUILDING / OWNER_BOUNDARY_PASS / MINIMAL_REUSE_PASS`
++
++本轮仅做可逆静态 documentation/control-plane 适配。未运行 build/test/npm sync/Git commit/push/rebase/Cloudflare/email/notification/NAS/生产；未修改 Frozen Project Standard v1、RonnieCross root router、讲道 Owner、F004 authority、schema、validator、源码或文章正文。
++
++立即停止并交回：
++
++`PROJECT_STANDARD_EXISTING_PROJECT_ADOPTION_MASTER_CONTROL`
+diff --git a/tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/VERIFICATION.md b/tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/VERIFICATION.md
+new file mode 100644
+index 0000000..fa8ac63
+--- /dev/null
++++ b/tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/VERIFICATION.md
+@@ -0,0 +1,37 @@
++# VERIFICATION｜Project Standard v1｜网站 current router 最小适配
++
++结论：`PASS_CANDIDATE / WCRA-01..WCRA-07 = 7/7`
++
++## Fresh evidence
++
++- RonnieCross root `workspace-control/CURRENT.md` 当前仍把网站 cold-start locator 固定为 `AGENTS.md → STATUS.md → docs/tasks/current.md`，并明确 Owner current authority 高于 root/history chronology。
++- 讲道 Owner publication result：`status=deployed`、`push_status=pushed`、`deployment_status=deployed`、`notification_status=sent`、commit=`a72f499f67be090dc407f0185b8f9946bee80ea4`。
++- `tasks/current/` 未出现比本任务更晚、与摩西文章 production truth 冲突的网站业务/生产 task。
++- F004 当前 authority reference 整改及 targeted independent re-audit 保持通过事实；本轮未改动其 authority。
++
++## Static verification
++
++- `STATUS.md` 顶部 current 区明确摩西文章生产动作已完成，并写明 current-over-history precedence。
++- `docs/tasks/current.md` 顶部新增 current-effective override；2026-08-23 旧 pending 条目保留为历史且显式 superseded。
++- 两个入口对当前 production truth 无直接冲突。
++- split router 仍为 `STATUS.md + docs/tasks/current.md`，没有引入第三个 current registry、schema、service 或 watcher。
++- 没有新的正式网站业务任务时，两个入口均明确不得伪造 ACTIVE production task。
++
++## Scope verification
++
++本轮业务/current authority write-set 精确为：
++
++- `STATUS.md`
++- `docs/tasks/current.md`
++
++task-local evidence write-set 精确为：
++
++- `tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/RESULT.md`
++- `tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/VERIFICATION.md`
++- `tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/NEXT_HANDOFF.md`
++
++未运行 build/test/npm sync/Git/Cloudflare/email/notification/production；未修改网站源码、文章、讲道 Owner、publication contract、RonnieCross root router 或 Frozen Project Standard v1。
++
++最终自验证：
++
++`GOAL_ALIGNED / NO_SCOPE_DRIFT / NO_OVERBUILDING / OWNER_BOUNDARY_PASS / MINIMAL_REUSE_PASS`
+diff --git a/tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/task.md b/tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/task.md
+new file mode 100644
+index 0000000..72f39c2
+--- /dev/null
++++ b/tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/task.md
+@@ -0,0 +1,124 @@
++# 2026-08-28｜Project Standard v1｜网站 current router 最小适配
++
++状态：`ACTIVE / DOCUMENTATION_CONTROL_PLANE_ONLY`
++
++角色：`PROJECT_STANDARD_V1_WEBSITE_CURRENT_ROUTER_MINIMAL_ADAPTATION_EXECUTOR`
++
++上游总控：`PROJECT_STANDARD_EXISTING_PROJECT_ADOPTION_MASTER_CONTROL`
++
++正式工作区：`/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目`
++
++## 一、任务来源与 Value Gate
++
++Project Standard Existing Project Adoption Program 已对网站 current authority 做 fresh Gate。
++
++Wave 4 曾把网站 `STATUS.md + docs/tasks/current.md` 的 split current-router 判为合法 `PROJECT_SPECIFIC_EXCEPTION / MIGRATION_DELTA`，当时仅属 non-blocking hardening，不授权整改。
++
++2026-08-28 fresh-read 后出现了新的 current truth：
++
++- RonnieCross root `workspace-control/CURRENT.md` 已正式把网站 Owner cold-start locator 固定为 `AGENTS.md → STATUS.md → docs/tasks/current.md`；
++- 网站 `STATUS.md` 与 `docs/tasks/current.md` 仍把《希伯来书 11:23-29｜摩西的信心之旅》写成 `LOCAL_PUBLICATION_PASS_PENDING_GIT_PUSH_DEPLOY_NOTIFY_VERIFY` / 等待 commit、push、deploy、notification；
++- 但讲道 Owner 正式 `website-publication-result/v1.1` 已记录该文章 `status=deployed`、`push_status=pushed`、`deployment_status=deployed`、`notification_status=sent`，commit=`a72f499f67be090dc407f0185b8f9946bee80ea4`；
++- 网站当前 Git 分支显示与 `origin/main` 同步，当前未提交变化集中在既有 F004 governance 文档，不存在该文章待提交内容。
++
++因此正常可信 cold-start 可能被两个 Owner current 入口误导去重复执行已经完成的生产动作。Value Gate 正式裁决：
++
++`ADAPT_MINIMAL_ACTION / BUSINESS_MATERIAL_CURRENT_ROUTER_STALENESS`
++
++本任务只关闭这一 exact current-router stale truth，不重构 split router。
++
++## 二、开始前必须 fresh-read
++
++至少读取：
++
++1. `AGENTS.md`
++2. `STATUS.md`
++3. `docs/tasks/current.md`
++4. `../workspace-control/CURRENT.md`
++5. `../讲道整理/发布记录/publication-results/20260823-sermon-hebrews-11-23-29-moses.json`
++6. `tasks/current/20260827-skillfactory-f004-website-sermon-authority-reference-remediation/RESULT.md`
++7. `tasks/current/20260827-skillfactory-f004ia001-residual-sermon-rule-copy-targeted-remediation/RESULT.md`
++8. `../workspace-control/tasks/current/20260827-skillfactory-f004ia001-targeted-independent-reaudit/RESULT.md`
++9. 本 `task.md`
++10. 同目录 `NEXT_HANDOFF.md`
++
++如果 fresh evidence 显示网站已经有比本任务冻结事实更晚的 current business/production task，立即 `BLOCKED_CURRENT_TRUTH_MOVED`，不得覆盖新 truth。
++
++## 三、唯一目标
++
++保留网站现有合法 split router：
++
++`STATUS.md + docs/tasks/current.md`
++
++只做最小文档/control-plane 适配，使正常 cold-start 能机械得到：
++
++1. 摩西文章的 push/deploy/notification 已完成，不再是待执行 production action；
++2. `STATUS.md` 与 `docs/tasks/current.md` 对该 current truth 不冲突；
++3. 两个入口明确 current-over-history precedence，旧任务 chronology 可保留但不得冒充 current；
++4. 没有新的正式网站业务任务时，不得为了“需要一个 current task”伪造 ACTIVE production task；
++5. F004 sermon Owner-boundary governance history继续保留，不把 Project Standard 变成网站业务 authority。
++
++## 四、固定完成分母｜WCRA-01..WCRA-07
++
++只有 `WCRA-01..WCRA-07 = 7/7 PASS candidate` 才可交回。
++
++1. `WCRA-01`：fresh-read 上述 authority/evidence，确认摩西 publication result 的 production truth 仍为 `pushed/deployed/notification sent`，且未出现更晚冲突的 current website business task。
++2. `WCRA-02`：最小修正 `STATUS.md` 顶部 current 区，移除/降级“摩西仍待 commit/push/deploy/notify”的 current claim；明确 current business/production action 以 fresh formal task/evidence 为准，历史 pending 叙述不得重新执行。
++3. `WCRA-03`：最小修正 `docs/tasks/current.md` 顶部 current-effective 区，使摩西条目反映已完成 production truth，或以短 current override 明确其旧 pending 状态已 superseded；不得批量重写后部长 history。
++4. `WCRA-04`：保留 `STATUS.md + docs/tasks/current.md` split-router，不强制改名、合并成单文件、搬迁目录或建立新 schema/registry/service。
++5. `WCRA-05`：保持网站 Owner 边界与 F004 已通过的 sermon canonical-reference 机制不变；不得修改讲道 Owner、publication contract、网站代码/内容/runtime/production。
++6. `WCRA-06`：验证两个 current 入口在 cold-start 语义上无直接冲突，旧 `ACTIVE/PENDING` chronology 不会覆盖顶部 current-effective truth；记录 exact files changed。
++7. `WCRA-07`：形成 `RESULT.md`、`VERIFICATION.md`、`NEXT_HANDOFF.md`，并确认 `GOAL_ALIGNED / NO_SCOPE_DRIFT / NO_OVERBUILDING / OWNER_BOUNDARY_PASS / MINIMAL_REUSE_PASS`。
++
++## 五、最小允许写面
++
++业务/current authority 默认只允许：
++
++- `STATUS.md`
++- `docs/tasks/current.md`
++
++任务证据只允许：
++
++- `tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/RESULT.md`
++- `tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/VERIFICATION.md`
++- `tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/NEXT_HANDOFF.md`
++
++除非 fresh-read 发现直接冲突且无法在上述两入口内解决，否则不得扩大写面；如需扩大，必须 `BLOCKED` 交回总控，不得自行扩展。
++
++## 六、明确禁止
++
++- 不修改 Frozen Project Standard v1；
++- 不修改 RonnieCross root current router；
++- 不修改讲道 Owner；
++- 不修改 F004 已形成的 sermon Owner/consumer authority 内容；
++- 不修改网站源码、文章正文、raw/processed/posts、schema、validator、publication contract；
++- 不运行 build、test、npm sync、Git commit/push/rebase、Cloudflare、邮件、notification、生产发布；
++- 不重新发送摩西文章通知；
++- 不批量压缩/迁移 `docs/tasks/current.md` 历史；
++- 不统一目录、Git、schema、toolchain；
++- 不新建 watcher/daemon/database/registry/service；
++- 不启动 Project Standard v2；
++- 不顺带处理其他 stale 文档或 finding。
++
++## 七、验证等级
++
++本任务属于 authority/current-router 的可逆静态文档变更，采用：
++
++`Class B / Frozen Evidence + Master Review`
++
++执行者完成自验证后停止交回 Program Master。当前不机械建立独立审核；Program Master fresh-review 后再决定 closure。
++
++## 八、停止条件
++
++达到任一状态立即停止：
++
++- `PASS_CANDIDATE / WCRA-01..WCRA-07 = 7/7`
++- `FAIL`
++- `BLOCKED_CURRENT_TRUTH_MOVED`
++- `BLOCKED_SCOPE_EXPANSION_REQUIRED`
++
++完成后只交回：
++
++`PROJECT_STANDARD_EXISTING_PROJECT_ADOPTION_MASTER_CONTROL`
++
++不得自行进入下一项目或启动其他整改。
+diff --git a/tasks/sidecar/20260901-project-standard-v1-website-current-router-independent-closure-review/NEXT_HANDOFF.md b/tasks/sidecar/20260901-project-standard-v1-website-current-router-independent-closure-review/NEXT_HANDOFF.md
+new file mode 100644
+index 0000000..8f8b2b3
+--- /dev/null
++++ b/tasks/sidecar/20260901-project-standard-v1-website-current-router-independent-closure-review/NEXT_HANDOFF.md
+@@ -0,0 +1,57 @@
++# NEXT_HANDOFF｜Project Standard v1 Website current-router independent closure review
++
++日期：2026-09-01
++
++## 正式终态
++
++`PASS / PROJECT_STANDARD_V1_WEBSITE_CURRENT_ROUTER_INDEPENDENTLY_VERIFIED / WCRAIA-01..WCRAIA-08=8/8 / RETURN_TO_SKILL_FACTORY_MASTER`
++
++固定分母：
++
++`WCRAIA-01..WCRAIA-08 = 8/8 PASS`
++
++## 独立审核结论
++
++2026-08-28 Website Project Standard v1 current-router minimal adaptation 已完成完全独立、严格只读 closure review。
++
++独立确认：
++
++- Moses 2026-08-23 首次发布正式 result=`pushed / deployed / notification sent`，旧 commit/push/deploy/notify pending 不得恢复；
++- `STATUS.md` 顶部 current truth 正确；
++- `docs/tasks/current.md` 顶部 current-effective override 与 STATUS 一致；
++- 历史 pending chronology 保留但明确 superseded；
++- split router 仍为 `STATUS.md + docs/tasks/current.md`，没有第二套 registry/schema/service/router；
++- 原 adaptation 没有修改 Website publication business rules、讲道 Owner、RonnieAutomation、F004 canonical-reference mechanism、runtime 或 production；
++- 原 adaptation 保持 minimal / goal-aligned，无 scope drift、overbuilding 或 Owner 越界；
++- 更晚的 2026-08-30 v1.2 adoption candidate 与 2026-08-31 H8 production chronology 均没有恢复 Moses 旧 pending，也没有使该 adaptation 失效。
++
++独立 disposition：
++
++`INDEPENDENT_REVIEW_LAYER_COMPLETE / SUFFICIENT_FOR_MASTER_CLOSURE_REVIEW`
++
++## 交回
++
++现在明确交回：
++
++`SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL / 全盘总控者`
++
++总控下一步只需要 fresh-review 本 sidecar：
++
++- `RESULT.md`
++- `VERIFICATION.md`
++- 本 `NEXT_HANDOFF.md`
++
++然后决定并形成正式 **master closure identity**。
++
++只有 master closure identity 成立后，Website Git separate commit planner 才应重新 fresh-review其 `WGSCP-07`，并决定 Project Standard current-router commit candidate 是否进入 commit authorization decision。
++
++## 重要边界
++
++本独立 PASS 不等于：
++
++- SkillFactory master closure 本身；
++- Git commit authorization；
++- Git push authorization；
++- 自动把 Git planner 的 WGSCP-07 改写为 PASS。
++
++本审核无整改；除本 sidecar task 目录 `RESULT.md / VERIFICATION.md / NEXT_HANDOFF.md` 外 writes=`0`，无 production side effect。
+diff --git a/tasks/sidecar/20260901-project-standard-v1-website-current-router-independent-closure-review/RESULT.md b/tasks/sidecar/20260901-project-standard-v1-website-current-router-independent-closure-review/RESULT.md
+new file mode 100644
+index 0000000..e7c7380
+--- /dev/null
++++ b/tasks/sidecar/20260901-project-standard-v1-website-current-router-independent-closure-review/RESULT.md
+@@ -0,0 +1,141 @@
++# RESULT｜Project Standard v1 Website current-router independent closure review
++
++日期：2026-09-01
++
++角色：`PROJECT_STANDARD_V1_WEBSITE_CURRENT_ROUTER_INDEPENDENT_CLOSURE_REVIEWER`
++
++## 正式终态
++
++`PASS / PROJECT_STANDARD_V1_WEBSITE_CURRENT_ROUTER_INDEPENDENTLY_VERIFIED / WCRAIA-01..WCRAIA-08=8/8 / RETURN_TO_SKILL_FACTORY_MASTER`
++
++本轮为完全独立、严格只读 closure review。原 executor 的 `PASS_CANDIDATE / WCRA-01..WCRA-07=7/7`、当前 router 已被使用、Git planner 的判断与聊天摘要均未作为最终真值。
++
++## 固定审核分母
++
++| Gate | 结果 | 独立结论 |
++|---|---|---|
++| `WCRAIA-01` | PASS | 正式 `website-publication-result/v1.1` 直接记录摩西文章 commit=`a72f499f67be090dc407f0185b8f9946bee80ea4`、`push_status=pushed`、`deployment_status=deployed`、`notification_status=sent`。只读 Git ancestry probe 进一步确认该 commit 是当前本地已知 `origin/main=15a99304d878608213c88dfd00783dba169c0a49` 的祖先。不存在仍应执行的 2026-08-23 旧 commit/push/deploy/notify pending action。 |
++| `WCRAIA-02` | PASS | `STATUS.md` 顶部 current truth 明确摩西首次发布生产动作已经完成，并明确 current-over-history precedence；没有把旧 pending 恢复为 current action。 |
++| `WCRAIA-03` | PASS | `docs/tasks/current.md` 顶部 `Current-effective override（2026-08-28）` 与 STATUS 一致；2026-08-23 pending 条目保留 chronology，但被显式标记 superseded，不得重新执行。 |
++| `WCRAIA-04` | PASS | Website current routing 仍由既有 `STATUS.md + docs/tasks/current.md` split router 承担。独立搜索未发现本 adaptation 新建第二套 current registry/schema/service/router；原 task-local 文件只保存任务与证据。 |
++| `WCRAIA-05` | PASS | 独立检查当前 exact diff 与 task-local write-set 后，没有证据显示 2026-08-28 adaptation 修改 Website publication business rules、讲道 Owner、RonnieAutomation、F004 canonical-reference mechanism、runtime 或 production。`STATUS.md` 当前另有 2026-08-30 v1.2 lifecycle/default-write adoption 文字，这是更晚、独立 chronology，不属于本 adaptation。 |
++| `WCRAIA-06` | PASS | 原 adaptation 的业务 write surface 精确收敛于 `STATUS.md` 与 `docs/tasks/current.md` 的 current-truth/precedence 修正；未重构 split router，未批量重写历史，目标直接对应 stale-current-truth 问题。裁决：`GOAL_ALIGNED / NO_SCOPE_DRIFT / NO_OVERBUILDING / OWNER_BOUNDARY_PASS / MINIMAL_REUSE_PASS`。 |
++| `WCRAIA-07` | PASS | 更晚 authority 未使 2026-08-28 adaptation 失效。2026-08-30 v1.2 adoption candidate只改变 publication-package lifecycle/default-write candidate truth，不恢复摩西旧 pending；2026-08-31 H8 历史经文整改是独立生产 chronology，exact H8 push 已完成且 `EMAIL=0`，其 `LIVE_VERIFY_DEFERRED` 是另一个后续 verification 事项，不等于恢复 2026-08-23 首次发布的 commit/push/deploy/notify pending。Root `workspace-control/CURRENT.md` 仍明确 Website Owner current authority precedence。 |
++| `WCRAIA-08` | PASS | 本独立审核已形成 `RESULT.md / VERIFICATION.md / NEXT_HANDOFF.md`。现有证据足以交由 `SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL / 全盘总控者` fresh-review 并形成正式 master closure identity。 |
++
++固定结果：`WCRAIA-01..WCRAIA-08 = 8/8 PASS`。
++
++## 独立关键事实
++
++### Moses production truth
++
++正式结果文件：
++
++`../讲道整理/发布记录/publication-results/20260823-sermon-hebrews-11-23-29-moses.json`
++
++直接事实：
++
++- interface=`website-publication-result`
++- version=`1.1`
++- status=`deployed`
++- commit=`a72f499f67be090dc407f0185b8f9946bee80ea4`
++- push_status=`pushed`
++- deployment_status=`deployed`
++- notification_status=`sent`
++- producer=`个人网页项目/scripts/write_publication_result.py`
++
++只读 Git probe：
++
++- `git merge-base --is-ancestor a72f499f67be090dc407f0185b8f9946bee80ea4 origin/main` → exit `0`
++- `git rev-parse origin/main` → `15a99304d878608213c88dfd00783dba169c0a49`
++
++因此原 2026-08-23 pending 不能再被视为 current executable action。
++
++### Later H8 does not reopen the old pending
++
++更晚 H8 正式结果为：
++
++`PASS_H8_PRODUCTION_PUSH_COMPLETE_LIVE_VERIFY_DEFERRED`
++
++其 exact production facts 包括：
++
++- H8 commit=`15a99304d878608213c88dfd00783dba169c0a49`
++- remote main after push=`15a99304d878608213c88dfd00783dba169c0a49`
++- push=`true`
++- email_send_count=`0`
++- Cloudflare exact-SHA check 已进入 Immediate Post-Push Gate，final live acceptance intentionally deferred
++
++这是一条独立的历史经文整改 publication chronology。它没有重新产生摩西首次发布应执行的 commit/push/deploy/notify；后续 live verification deferred 也不等价于旧 pending 被恢复。
++
++## Current-router correctness
++
++当前 Website `STATUS.md` 顶部明确：
++
++- 摩西首次发布已完成 commit/push/deploy/notification；
++- 该旧 production action 不再 pending；
++- current truth 优先于历史 `ACTIVE/PENDING` chronology。
++
++当前 `docs/tasks/current.md` 顶部明确：
++
++- 2026-08-23 摩西 pending 状态已被 2026-08-28 override superseded；
++- 历史条目继续保留；
++- cold-start 不得从历史条目恢复已完成动作。
++
++RonnieCross root `workspace-control/CURRENT.md` 仍固定 Website locator 为：
++
++`AGENTS.md → STATUS.md → docs/tasks/current.md`
++
++并明确 Owner current authority 高于 root/history chronology。因此两个 Website current entry 与 root routing precedence 仍一致。
++
++## Scope / overbuilding / Owner boundary
++
++本次审核未执行整改。
++
++独立检查未发现原 2026-08-28 adaptation 存在：
++
++- scope drift
++- overbuilding
++- Owner 越界
++- 第二套 router/registry/schema/service
++- Website publication business-rule 重定义
++- 对 RonnieAutomation / SkillFactory / 讲道 Owner / F004 authority 的修改
++- runtime / production 修改
++
++原 adaptation 仍属于最小 documentation/control-plane correction。
++
++## Closure identity disposition
++
++本独立审核已经补齐 Git planner 所缺的 **independent review layer**。
++
++裁决：
++
++`INDEPENDENT_REVIEW_LAYER_COMPLETE / SUFFICIENT_FOR_MASTER_CLOSURE_REVIEW`
++
++但本 PASS **不是**：
++
++- Git commit authorization；
++- Git push authorization；
++- 自动把 Git planner 的 WGSCP-07 改成 PASS；
++- SkillFactory master closure 本身。
++
++下一步必须由：
++
++`SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL / 全盘总控者`
++
++fresh-review 本独立结果并形成正式 master closure identity。形成 master closure 后，Website Git planner 才可重新 fresh-review其 WGSCP-07。
++
++## Side effects
++
++除本 sidecar task 目录允许的：
++
++- `RESULT.md`
++- `VERIFICATION.md`
++- `NEXT_HANDOFF.md`
++
++之外，本审核 writes=`0`。
++
++未执行 build/publish/deploy/Cloudflare/email/NAS/model/n8n runtime/production，也未执行任何被 task 禁止的 Git mutation。
++
++达到终态，立即停止并交回：
++
++`SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL / 全盘总控者`
+diff --git a/tasks/sidecar/20260901-project-standard-v1-website-current-router-independent-closure-review/VERIFICATION.md b/tasks/sidecar/20260901-project-standard-v1-website-current-router-independent-closure-review/VERIFICATION.md
+new file mode 100644
+index 0000000..b5efc2e
+--- /dev/null
++++ b/tasks/sidecar/20260901-project-standard-v1-website-current-router-independent-closure-review/VERIFICATION.md
+@@ -0,0 +1,255 @@
++# VERIFICATION｜Project Standard v1 Website current-router independent closure review
++
++日期：2026-09-01
++
++正式终态：
++
++`PASS / PROJECT_STANDARD_V1_WEBSITE_CURRENT_ROUTER_INDEPENDENTLY_VERIFIED / WCRAIA-01..WCRAIA-08=8/8 / RETURN_TO_SKILL_FACTORY_MASTER`
++
++## 1. Fresh-read authority
++
++已独立 fresh-read：
++
++- RonnieCross root `AGENTS.md`
++- `workspace-control/CURRENT.md`
++- `workspace-control/STATUS.md`
++- Website `AGENTS.md`
++- Website `STATUS.md`
++- Website `docs/tasks/current.md`
++- 原 executor `task.md / RESULT.md / VERIFICATION.md / NEXT_HANDOFF.md`
++- Website Git separate commit planner `RESULT.md / VERIFICATION.md / COMMIT_PLAN.md / NEXT_HANDOFF.md`
++- Moses 正式 `website-publication-result/v1.1`
++- 仅为 WCRAIA-07 冲突检查而读取的更晚 H8 production RESULT
++
++关键当前 SHA-256：
++
++- root `workspace-control/CURRENT.md`=`9b4eaa5e366c2acc76ea99a1b284f5f3cacbfad7ec22de3afdb06c16c58c456a`
++- root `workspace-control/STATUS.md`=`aa1813a1eefd7e1981a36ee6db1cc5bb847427358f4e74551c520dc7c8d00a11`
++- Website `AGENTS.md`=`9c9749585efe751f5fb7d95e3d000edceb5628ad69273d977b0f6b30124f796c`
++- Website `STATUS.md`=`81994050156dbc57fc73e37a5e3f34836d52df1cf8afa239c61bedd2baada873`
++- Website `docs/tasks/current.md`=`73668d0a360eabccdca637b683c99d004ee1583a8653cd8c808ed0aebedcef34`
++- Moses publication result=`ad735c4f51a2ebbe41539e7f655096eac06f92a073cbd51048d01dfde7458f3c`
++- original executor task=`d1a38f7a8d36c7008356c61dab4e5175378b4e0c568c03f6da4f3fe7a5b10641`
++- original executor RESULT=`117186c7604a241b3c8d4263a95ab5ca31f6f8e0d424bf2279a9d412612aa50c`
++- original executor VERIFICATION=`ffd6c66795d8e3e7303efd4b9751c1e1c2ee596464c8bd7890523c383b26f68c`
++- original executor NEXT_HANDOFF=`a2d4a3a99b94c972d742a8afe5093909c2ddb5a1f493d725cd9081a4a7f7fad4`
++- Git planner RESULT=`6affebbab2d511c68b216fba4f89d66eabb4bf798a14c363081196d0ed086d12`
++- Git planner VERIFICATION=`c4e2b906a9ac56671153aa8d875b902f7ad72a5962f25888d70f3659bb7583ec`
++- Git planner COMMIT_PLAN=`3a5456616c56a8f0c9fa500fb5deed4feaad29e0c8274207d423c9efbc66636b`
++- Git planner NEXT_HANDOFF=`b65b07bdca436c2149054d7cb64a31dc27a5810e1a518e59848fe7624191e452`
++
++## 2. WCRAIA-01 — Moses production completion truth
++
++PASS。
++
++正式 publication result 直接给出：
++
++- `status=deployed`
++- `commit_hash=a72f499f67be090dc407f0185b8f9946bee80ea4`
++- `push_status=pushed`
++- `deployment_status=deployed`
++- `notification_status=sent`
++- result producer=`个人网页项目/scripts/write_publication_result.py`
++
++额外只读 Git probe：
++
++`git merge-base --is-ancestor a72f499f67be090dc407f0185b8f9946bee80ea4 origin/main`
++
++结果：exit=`0`。
++
++`git rev-parse origin/main`
++
++结果：
++
++`15a99304d878608213c88dfd00783dba169c0a49`
++
++因此 current locally-known remote history 包含原 Moses publication commit。2026-08-23 的旧 commit/push/deploy/notify pending action 已完成，不得恢复。
++
++## 3. WCRAIA-02 — STATUS current truth
++
++PASS。
++
++`STATUS.md` 顶部 current 区直接写明：
++
++- Moses 已完成网站 commit/push、Cloudflare 部署和自动邮件通知；
++- formal result 为 pushed/deployed/sent；
++- “该文章不再存在待执行的 commit/push/deploy/notify 动作”；
++- current-over-history precedence 明确阻止历史 `ACTIVE/PENDING` 恢复已完成动作。
++
++未发现 STATUS 顶部将旧 pending 重新表述为 current action。
++
++## 4. WCRAIA-03 — docs/tasks/current current-effective override
++
++PASS。
++
++`docs/tasks/current.md` 顶部：
++
++- 存在唯一 `Current-effective override（2026-08-28）`；
++- 与 STATUS 使用相同 Moses commit/result truth；
++- 2026-08-23 原 pending 明确标记为 historical + superseded；
++- 原 chronology 正文保留，且后续句子明确“当时记录的后续 commit/push、Cloudflare 部署与邮件通知现均已完成”。
++
++独立搜索 `LOCAL_PUBLICATION_PASS_PENDING_GIT_PUSH_DEPLOY_NOTIFY_VERIFY` 只发现：
++
++1. 顶部 override 对其做 superseded 说明；
++2. Moses 历史状态自身；
++3. 另一篇 2026-08-11 VBS 的独立历史条目；
++4. 原 adaptation task 对 stale truth 的历史描述。
++
++这些记录都不能覆盖顶部 current-effective truth。
++
++## 5. WCRAIA-04 — split router / no second router
++
++PASS。
++
++Root `workspace-control/CURRENT.md` 仍固定 Website current locator：
++
++`AGENTS.md → STATUS.md → docs/tasks/current.md`
++
++Website 内独立搜索：
++
++- `current-over-history precedence` 的 current effective implementation 只在 `STATUS.md`；
++- `Current-effective override` 只在 `docs/tasks/current.md`；
++- `CURRENT_ROUTER` 命中仅为本审计/原 adaptation 的角色与状态文档，不存在额外可执行 router artifact。
++
++未发现本 adaptation 新建 registry/schema/service/watcher/daemon/第二套路由。
++
++## 6. WCRAIA-05 — protected boundaries
++
++PASS。
++
++Path-scoped `show_changes` 独立确认：
++
++### `STATUS.md`
++
++相对当前 Git base，current-router adaptation 相关 hunk 只包括：
++
++- stale Moses current activity → completed production truth；
++- 新增 current-over-history precedence。
++
++该文件同时存在更晚 2026-08-30 v1.2 lifecycle/default-write adoption 文字和 publication boundary 更新；这是独立、更晚 chronology，不属于 2026-08-28 adaptation。
++
++### `docs/tasks/current.md`
++
++相对当前 Git base，修改精确表现为：
++
++- 新增 2026-08-28 current-effective override；
++- 将 Moses 2026-08-23 条目标为 historical/superseded；
++- 把“下一步仅剩 commit/push/deploy/notify”改为“现均已完成”。
++
++原 adaptation task directory 当前只包含：
++
++- `task.md`
++- `RESULT.md`
++- `VERIFICATION.md`
++- `NEXT_HANDOFF.md`
++
++没有 implementation/test/content/runtime 文件进入该 task-local set。
++
++未发现原 adaptation 修改 Website publication business rules、RonnieAutomation、讲道 Owner、F004 canonical-reference mechanism、runtime 或 production。
++
++## 7. WCRAIA-06 — minimality / goal alignment
++
++PASS。
++
++原问题是 exact stale current truth：正式生产已经结束，但两个 Website cold-start 入口仍声称 Moses 等待生产动作。
++
++当前修改只在既有两个 split-router 文件中：
++
++- 修正 current truth；
++- 增加 current-over-history precedence；
++- 保留历史 chronology。
++
++没有 router 重构、目录迁移、统一 schema、第二套 registry/service 或跨 Owner 吸收。
++
++独立裁决：
++
++`GOAL_ALIGNED / NO_SCOPE_DRIFT / NO_OVERBUILDING / OWNER_BOUNDARY_PASS / MINIMAL_REUSE_PASS`
++
++## 8. WCRAIA-07 — later authority conflict check
++
++PASS。
++
++### 2026-08-30 v1.2 lifecycle/default-write adoption
++
++更晚 current authority把 `website-publication-package/v1.2` 标为 lifecycle/default-write adoption candidate；该变化只涉及 package version/lifecycle/default-write truth，并继续要求显式 publish authorization。没有把 Moses 2026-08-23 old pending 恢复。
++
++### 2026-08-31 H8 historical scripture remediation
++
++为避免把更晚生产事实遗漏，本审核只做冲突所需的最小读取。H8 formal RESULT：
++
++`PASS_H8_PRODUCTION_PUSH_COMPLETE_LIVE_VERIFY_DEFERRED`
++
++直接事实：
++
++- exact H8 commit=`15a99304d878608213c88dfd00783dba169c0a49`
++- push=`true`
++- remote main after push=`15a99304d878608213c88dfd00783dba169c0a49`
++- `email_send_count=0`
++- Cloudflare exact-SHA Immediate Post-Push Gate had no immediate failure
++- final live acceptance deferred to future preflight
++
++H8 是历史文章经文整改的另一条 chronology，不是 2026-08-23 Moses 首次发布的旧 pending continuation。其 deferred item 是后续 live verification，不是恢复 Moses 的旧 commit/push/deploy/notify action。
++
++因此没有 current authority conflict。
++
++## 9. WCRAIA-08 — independent evidence / master closure readiness
++
++PASS。
++
++本 sidecar 已形成：
++
++- `RESULT.md`
++- `VERIFICATION.md`
++- `NEXT_HANDOFF.md`
++
++独立 closure disposition：
++
++`INDEPENDENT_REVIEW_LAYER_COMPLETE / SUFFICIENT_FOR_MASTER_CLOSURE_REVIEW`
++
++这足以让 `SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL / 全盘总控者` fresh-review 后形成正式 master closure identity。
++
++但必须继续保持边界：
++
++- independent PASS ≠ master closure；
++- independent PASS ≠ Git commit authorization；
++- independent PASS ≠ push authorization；
++- Git planner WGSCP-07 必须在 master closure identity 形成后重新 fresh-review，不得由本审核直接改写。
++
++## 10. Fixed denominator
++
++- WCRAIA-01 PASS
++- WCRAIA-02 PASS
++- WCRAIA-03 PASS
++- WCRAIA-04 PASS
++- WCRAIA-05 PASS
++- WCRAIA-06 PASS
++- WCRAIA-07 PASS
++- WCRAIA-08 PASS
++
++固定结果：
++
++`WCRAIA-01..WCRAIA-08 = 8/8 PASS`
++
++正式终态：
++
++`PASS / PROJECT_STANDARD_V1_WEBSITE_CURRENT_ROUTER_INDEPENDENTLY_VERIFIED / WCRAIA-01..WCRAIA-08=8/8 / RETURN_TO_SKILL_FACTORY_MASTER`
++
++## 11. Read-only / side-effect verification
++
++本审核未执行：
++
++- Git add/commit/push/fetch/pull/rebase/merge/stash/reset/restore/checkout/clean
++- build
++- publish
++- deploy
++- Cloudflare mutation
++- email
++- NAS
++- model
++- n8n runtime
++- production
++
++唯一 Git commands 是 task 边界允许的只读 ancestry/ref probes；没有改变 Git refs、index、worktree 或 remote。
++
++除本 sidecar task 目录的 `RESULT.md / VERIFICATION.md / NEXT_HANDOFF.md` 外，本审核 writes=`0`。
+diff --git a/tasks/sidecar/20260901-project-standard-v1-website-current-router-independent-closure-review/task.md b/tasks/sidecar/20260901-project-standard-v1-website-current-router-independent-closure-review/task.md
+new file mode 100644
+index 0000000..bc677e6
+--- /dev/null
++++ b/tasks/sidecar/20260901-project-standard-v1-website-current-router-independent-closure-review/task.md
+@@ -0,0 +1,94 @@
++# Project Standard v1 Website current-router｜Independent closure review
++
++日期：2026-09-01
++
++状态：`READY_FOR_INDEPENDENT_READ_ONLY_CLOSURE_REVIEW / SIDECAR / NO_CURRENT_TASK_OVERWRITE`
++
++## 角色
++
++你是：`PROJECT_STANDARD_V1_WEBSITE_CURRENT_ROUTER_INDEPENDENT_CLOSURE_REVIEWER`
++
++本轮只补齐 Project Standard v1 Website current-router minimal adaptation 缺失的独立闭环证据，不做整改、不重做 Project Standard、不修改 current router。
++
++上游 executor candidate：
++
++`PASS_CANDIDATE / WCRA-01..WCRA-07 = 7/7`
++
++当前 Git commit planner 因缺正式 review/master closure identity 停止于：
++
++`BLOCKED / CLOSURE_IDENTITY_NOT_SUFFICIENT_FOR_COMMIT_PLANNING`
++
++## 必须 fresh-read
++
++1. RonnieCross root `AGENTS.md`
++2. `workspace-control/CURRENT.md`
++3. `workspace-control/STATUS.md`
++4. Website `AGENTS.md`
++5. Website `STATUS.md`
++6. Website `docs/tasks/current.md`
++7. 原 executor task：`tasks/current/20260828-project-standard-v1-website-current-router-minimal-adaptation/task.md`
++8. 原 executor `RESULT.md`
++9. 原 executor `VERIFICATION.md`
++10. 原 executor `NEXT_HANDOFF.md`
++11. 当前 Website Git separate commit planner 的 `RESULT.md / VERIFICATION.md / COMMIT_PLAN.md / NEXT_HANDOFF.md`，只为理解为何缺 closure identity
++12. 与 Moses publication completion truth 直接相关的正式 Website publication-result/current evidence
++
++不得把 executor 7/7、当前 STATUS 已在使用这些规则、聊天摘要或 Git planner 判断当作最终真值。
++
++## 唯一审核目标
++
++独立重新判断原 current-router minimal adaptation 是否可以正式 closure。
++
++审核只覆盖原任务的两个业务/current-authority write paths：
++
++- `STATUS.md`
++- `docs/tasks/current.md`
++
++以及其 task-local evidence。
++
++不得扩大到网站代码、内容、publication contract、F004、P3、历史文章整改或其他 Project Standard 项目。
++
++## 固定独立审核分母
++
++`WCRAIA-01..WCRAIA-08 = 8/8`
++
++1. `WCRAIA-01`：独立确认 Moses production current truth 已完成 push/deploy/notification，不存在仍应执行的旧 pending action。
++2. `WCRAIA-02`：确认 `STATUS.md` 顶部 current truth 没有把历史 pending 重新表述为 current action。
++3. `WCRAIA-03`：确认 `docs/tasks/current.md` 顶部 current-effective override 与 STATUS 一致，旧 chronology 保留但不会覆盖 current truth。
++4. `WCRAIA-04`：确认 split router `STATUS.md + docs/tasks/current.md` 保留，没有额外创建第二套 registry/schema/service/router。
++5. `WCRAIA-05`：确认未修改 Website publication business rules、RonnieAutomation、讲道 Owner、F004 canonical-reference mechanism、runtime 或 production。
++6. `WCRAIA-06`：确认原修改最小、goal-aligned，无 scope drift / overbuilding / Owner 越界。
++7. `WCRAIA-07`：确认当前更晚 authority 没有使该 2026-08-28 current-router adaptation 失效或产生冲突；如有冲突必须 FAIL/BLOCKED。
++8. `WCRAIA-08`：形成独立 RESULT/VERIFICATION/NEXT_HANDOFF，并给出是否足以由 master 形成正式 closure identity 的裁决。
++
++## 严格只读
++
++本轮不得修改：
++
++- `STATUS.md`
++- `docs/tasks/current.md`
++- 原 executor task/result/verification/handoff
++- Git planner 产物
++- 网站代码/tests/content/raw/processed/posts
++- RonnieAutomation / SkillFactory / 讲道整理
++
++不得执行 Git add/commit/push/fetch/pull/rebase/merge/stash/reset/restore/checkout/clean。
++不得 build、publish、deploy、Cloudflare、email、NAS、模型、n8n runtime 或 production。
++
++只允许在本 task 目录写入：
++
++- `RESULT.md`
++- `VERIFICATION.md`
++- `NEXT_HANDOFF.md`
++
++## 终态
++
++只能是：
++
++- `PASS / PROJECT_STANDARD_V1_WEBSITE_CURRENT_ROUTER_INDEPENDENTLY_VERIFIED / WCRAIA-01..WCRAIA-08=8/8 / RETURN_TO_SKILL_FACTORY_MASTER`
++- `FAIL / PROJECT_STANDARD_V1_WEBSITE_CURRENT_ROUTER_INDEPENDENT_REVIEW_FAILED`
++- `BLOCKED / CURRENT_AUTHORITY_AMBIGUITY_PREVENTS_CLOSURE`
++
++达到任一终态立即停止。
++
++PASS 也不等于 Git commit 授权；PASS 只补齐独立审核层，之后仍需由 `SKILL_FACTORY_CROSS_PROJECT_MASTER_CONTROL / 全盘总控者` fresh-review 并形成 master closure identity。
+-- 
+2.50.1 (Apple Git-155)
+

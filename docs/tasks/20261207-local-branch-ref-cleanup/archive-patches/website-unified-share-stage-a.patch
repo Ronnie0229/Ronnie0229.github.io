@@ -1,0 +1,126 @@
+From ab1c7d9208f0fc4ee00e83578f19f3a4de4e85ad Mon Sep 17 00:00:00 2001
+From: Ronnie <soueitetsu@yahoo.co.jp>
+Date: Fri, 20 Nov 2026 17:41:30 +0900
+Subject: [PATCH] docs: record Stage F release and deployment block
+
+---
+ STATUS.md                                     |  4 +-
+ docs/tasks/current.md                         |  4 +-
+ .../STAGE_F_RELEASE_REPORT.md                 | 57 +++++++++++++++++++
+ .../TASK_INDEX.md                             |  2 +-
+ 4 files changed, 62 insertions(+), 5 deletions(-)
+ create mode 100644 tasks/current/20261115-unified-share-sermon-publication-governance/STAGE_F_RELEASE_REPORT.md
+
+diff --git a/STATUS.md b/STATUS.md
+index 94b3112..1e83c69 100644
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -1,12 +1,12 @@
+ # 个人网页项目状态
+ 
+-## 2026-11-20 — 分享与讲道统一发布治理（Stage A/B PASS；Stage C/D/E/F Master accepted PASS_WITH_FINDINGS；Stage F production release in progress）
++## 2026-11-20 — 分享与讲道统一发布治理（Stage A/B PASS；Stage C/D/E/F Master accepted PASS_WITH_FINDINGS；repository release merged；production cutover BLOCKED）
+ 
+ - Stage F 已获 Owner 于 2026-11-20 明确授权，并由 Master 于 2026-11-20 接受 `PASS_WITH_FINDINGS`。冻结计划 Revision 01 SHA-256=`46fb82aabb7f2e248b946e010d757e1b5bfc01aa42338af4d751c9e4bf4e9b3f`；固定分母 F-01..F-11 未调整。F-01..F-07、F-09..F-11 PASS；F-08 PASS_WITH_FINDINGS，唯一非阻断 finding 为部分 Workflow→Importer 测试使用 mocked subprocess dispatch。独立报告 `tasks/current/20261115-unified-share-sermon-publication-governance/independent-audit/STAGE_F_AUDIT_REPORT.md` SHA-256=`27700237647643af609c5c3102ed13a6422cc9453997cbb577ea3c0f325bebe41`。
+ - Stage F implementation report SHA-256=`3e6a8c5e838dfd66ae1eb47768e4860e7c4cbb202accf8adb571d507ee9cf5dd`；独立审核请求 SHA-256=`fb838b25812c3a9fd6d6c424f8ef53b3b6fceb3f7dfcd5c356b517cc6413ead0`；独立审核报告 SHA-256=`27700237647643af609c5c3102ed13a6422cc9453997cbb577ea3c0f325bebe41`。
+ - Producer construction worktree 的 `generate_prepublish_md.py` 与 `build_website_publication_package.py` 新内容默认已改为 v1.3，显式 v1.2 legacy compatibility 保留。Website construction worktree v1.3 写入授权已从 consumer 传递并在 workflow、Share importer、Sermon importer 各层独立强制；Sermon direct importer 额外复核 package/schema、source folder、speaker/date/category、presentation artifact。
+ - 最新验证：Website Python `305/305`；Stage F focused `94/94`；Sermon Python `60/60`；Sermon producer focused `28/28`；Website Node `21/21`；Tag fixtures `27/27`；Python compile、CLI help、`git diff --check` PASS。
+-- Stage F 实施及独立审核已完成并由 Master 接受；当前进入冻结计划第 9 步的 bounded repository release / production capability cutover。此阶段仅部署 v1.3 能力，不发布真实文章，不执行 NAS/email/notification。任何 Git commit/push 与部署严格限制在 Stage F bounded write-set；canonical 既有 dirty 文件不得混入。
++- Stage F bounded repository release 已完成：Website PR #3 merge commit=`79e5be408b1830d14afe555dbef852a3828e3e8a`；Sermon PR #3 merge commit=`ab88dc629bd3391507f10a5e3c8b3be85018c0fa`。Website local build 353 pages PASS。Release report `tasks/current/20261115-unified-share-sermon-publication-governance/STAGE_F_RELEASE_REPORT.md` SHA-256=`784eed5aa9678d0069d6864403deae80e4d1bd10d9402ea5753493255cdb334d`。但 Cloudflare live `/deployment.json` 仍报告旧 commit `09ce7eb588a21745d0286d3eec6a890c16a26aea`；当前无 Wrangler / Cloudflare API token / account ID / Cloudflare plugin 可触发部署，故 production capability cutover 明确保持 BLOCKED / NOT DEPLOYED。不得宣称线上已启用 v1.3。canonical local worktrees 的既有 dirty 文件未触碰；未导入真实文章、未访问 NAS、未执行 TTS/email/notification。
+ 
+ - Stage B Remediation 01 独立复审 PASS 已由 Master 接受；正式报告 SHA-256=`9a4616989cd8cbdd390158dca14b40cd27f6ccff885a4b0c164604c0bbaed0ea`。Stage B 首轮 FAIL 与 Stage A chronology 保持原样。
+ - Stage C 首轮独立审核正式 FAIL：F-01（P1）直接 Share importer 可绕过 package 并写入；F-02（P2）底层 workflow 未绑定调用者 source/metadata。原报告 SHA-256=`967cc403d54d27efedc02dc8b50870aedcb5ec1a597178ff4fd77ac2e41e8d47`。
+diff --git a/docs/tasks/current.md b/docs/tasks/current.md
+index a204580..983f02a 100644
+--- a/docs/tasks/current.md
++++ b/docs/tasks/current.md
+@@ -1,8 +1,8 @@
+ # 当前任务
+ 
+-## 2026-11-20｜分享与讲道统一发布治理（Stage A/B PASS；Stage C/D/E/F Master accepted PASS_WITH_FINDINGS；Stage F production release in progress）
++## 2026-11-20｜分享与讲道统一发布治理（Stage A/B PASS；Stage C/D/E/F Master accepted PASS_WITH_FINDINGS；repository release merged；production cutover BLOCKED）
+ 
+-- Stage F：Owner 明确授权；Master 于 2026-11-20 接受 `PASS_WITH_FINDINGS`。固定分母 F-01..F-11 未变；F-08 的 mocked subprocess dispatch limitation 作为非阻断 finding 保留。独立报告 SHA-256 `27700237647643af609c5c3102ed13a6422cc9453997cbb577ea3c0f325bebe41`。Website Python 305/305、focused 94/94；Sermon Python 60/60、producer focused 28/28；Node 21/21、Tag 27/27；compile/help/diff-check PASS。现进入冻结计划第 9 步 bounded repository release / production capability cutover；不发布真实文章，不执行 NAS/email/notification。
++- Stage F：Owner 授权后 Master 接受 `PASS_WITH_FINDINGS`。固定分母 F-01..F-11 不变；F-08 mocked subprocess dispatch limitation 保留为非阻断 finding。独立报告 SHA-256 `27700237647643af609c5c3102ed13a6422cc9453997cbb577ea3c0f325bebe41`。Website PR #3 已 merge，commit `79e5be408b1830d14afe555dbef852a3828e3e8a`；Sermon PR #3 已 merge，commit `ab88dc629bd3391507f10a5e3c8b3be85018c0fa`。Website build 353 pages PASS；Sermon Python 60/60、producer focused 28/28 PASS。Release report `tasks/current/20261115-unified-share-sermon-publication-governance/STAGE_F_RELEASE_REPORT.md` SHA-256=`784eed5aa9678d0069d6864403deae80e4d1bd10d9402ea5753493255cdb334d`。Cloudflare live deployment identity 仍为旧 commit `09ce7eb588a21745d0286d3eec6a890c16a26aea`；无 Wrangler、Cloudflare token/account ID 或 Cloudflare plugin 可触发部署，production cutover 因此 BLOCKED / NOT DEPLOYED。未发布真实文章、未访问 NAS、未执行 email/notification。
+ - Stage F implementation report SHA-256=`3e6a8c5e838dfd66ae1eb47768e4860e7c4cbb202accf8adb571d507ee9cf5dd`；audit request SHA-256=`fb838b25812c3a9fd6d6c424f8ef53b3b6fceb3f7dfcd5c356b517cc6413ead0`；Auditor report SHA-256=`27700237647643af609c5c3102ed13a6422cc9453997cbb577ea3c0f325bebe41`。
+ 
+ - Stage B Remediation 01 独立复审 PASS 已由 Master 接受；正式报告 SHA-256=`9a4616989cd8cbdd390158dca14b40cd27f6ccff885a4b0c164604c0bbaed0ea`。Stage B 首轮 FAIL 与 Stage A chronology 均保留。
+diff --git a/tasks/current/20261115-unified-share-sermon-publication-governance/STAGE_F_RELEASE_REPORT.md b/tasks/current/20261115-unified-share-sermon-publication-governance/STAGE_F_RELEASE_REPORT.md
+new file mode 100644
+index 0000000..6e459b5
+--- /dev/null
++++ b/tasks/current/20261115-unified-share-sermon-publication-governance/STAGE_F_RELEASE_REPORT.md
+@@ -0,0 +1,57 @@
++# Stage F Bounded Repository Release / Production Cutover Report
++
++Date: 2026-11-20
++Authority: Owner's explicit Stage F authorization; Master acceptance PASS_WITH_FINDINGS.
++
++## 1. Acceptance
++
++- Fixed audit denominator F-01..F-11 unchanged.
++- Master accepted the Independent Auditor result as PASS_WITH_FINDINGS.
++- F-01..F-07 and F-09..F-11: PASS.
++- F-08: PASS_WITH_FINDINGS. Non-blocking limitation retained: selected Workflow→Importer subprocess dispatch tests use mocked subprocesses; this is not represented as a real production import.
++- Independent report SHA-256: `27700237647643af609c5c3102ed13a6422cc9453997cbb577ea3c0f325bebe41`.
++- Stage E E-AUDIT-01 remains preserved.
++
++## 2. Bounded repository release disposition
++
++### Website repository
++
++- Repository: `Ronnie0229/Ronnie0229.github.io`.
++- PR #3: https://github.com/Ronnie0229/Ronnie0229.github.io/pull/3
++- PR merged: yes.
++- Merge commit: `79e5be408b1830d14afe555dbef852a3828e3e8a`.
++- Remote `refs/heads/main` readback matched the merge commit.
++- Construction commit: `5f8ac4c62e64b1deb7504719a6206c780ff89d75`.
++- Local `npm run build`: PASS; 353 pages built.
++- Construction branch was committed and pushed; canonical local worktree's four pre-existing dirty files were not staged, modified, reset or included.
++
++### Sermon repository
++
++- Repository: `Ronnie0229/sermon-workflow`.
++- PR #3: https://github.com/Ronnie0229/sermon-workflow/pull/3
++- PR merged: yes.
++- Merge commit: `ab88dc629bd3391507f10a5e3c8b3be85018c0fa`.
++- Remote `refs/heads/master` readback matched the merge commit.
++- Release branch was created from `origin/master`, then only the producer v1.3 change was cherry-picked. Two pre-existing local-only canonical commits were not included.
++- Construction full Python suite: 60/60 PASS; py_compile, CLI help and scoped diff-check PASS. One historical trailing-whitespace line in Stage A Remediation 01 evidence was excluded from the scoped whitespace check and left unchanged.
++- Canonical Sermon local dirty files and historical content artifacts were not staged, modified, reset or included.
++
++## 3. Production deployment identity check
++
++- `https://ronniecross.com/`: HTTP 200.
++- `https://ronniecross.com/deployment.json` returned the old deployment identity:
++  - commit: `09ce7eb588a21745d0286d3eec6a890c16a26aea`
++  - builtAt: `2026-11-15T13:35:39.860Z`
++- The Website repository's remote `main` is now `79e5be408b1830d14afe555dbef852a3828e3e8a`. Therefore the live deployment identity does not match the released main commit.
++- The construction environment has no local Wrangler executable and no `CLOUDFLARE_API_TOKEN`, `CF_API_TOKEN`, or `CLOUDFLARE_ACCOUNT_ID` environment variable. Plugin discovery found no Cloudflare integration.
++- No Cloudflare deployment trigger could be executed or independently verified in this environment.
++
++## 4. Final disposition
++
++- Stage F implementation: **MASTER ACCEPTED · PASS_WITH_FINDINGS**.
++- Website and Sermon repository release: **MERGED**.
++- Production capability cutover: **BLOCKED / NOT DEPLOYED** pending an authorized Cloudflare Pages deployment path and live deployment identity matching the Website merge commit.
++- No real article import/publication; no NAS access; no TTS, email, notification, subscription action or GitHub workflow dispatch.
++- Canonical local worktrees were not synced or otherwise modified; their pre-existing dirty state is preserved.
++
++The production cutover must remain BLOCKED until `/deployment.json` reports the Website release commit (or a verified descendant containing it) and the required live checks pass.
+diff --git a/tasks/current/20261115-unified-share-sermon-publication-governance/TASK_INDEX.md b/tasks/current/20261115-unified-share-sermon-publication-governance/TASK_INDEX.md
+index b035d73..312a323 100644
+--- a/tasks/current/20261115-unified-share-sermon-publication-governance/TASK_INDEX.md
++++ b/tasks/current/20261115-unified-share-sermon-publication-governance/TASK_INDEX.md
+@@ -11,7 +11,7 @@ Root: /Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目-unified-publicat
+ - D07-F01-R01: closed; package-bound canonical source identity is independently verified at selector/workflow and importer entry.
+ - Non-blocking findings: path-based TOCTOU residual accepted only under the current trusted raw-intake threat model; reassess and require a separately authorized descriptor-based/no-follow design if untrusted concurrent writers are introduced. Sermon construction historical Remediation 01 SHA pointers remain a separate reconciliation item and were not changed here.
+ - Stage E: **ACCEPTED · PASS_WITH_FINDINGS** by Master on 2026-11-20. Frozen plan SHA-256 `172b33f4fdc514731ec45fcf8a2c5e63d3bf4307dd6901bfa505b48c6d3d5beb`; execution report SHA-256 `a9467b64570c1be2e5bab51f1bbed20782419db851d0cffdaf65ba635dc39ff9`; audit request SHA-256 `b78b25afa0b3febe691ab89a60b4628b3e6538e1a181a3e75beb1e1c8509679e`. Independent report: `independent-audit/STAGE_E_AUDIT_REPORT.md`, SHA-256 `6121e3b95145f93c79792a2f411fbc7d63b4f06ed8a4b3d589afea952b7131d3`. Fixed denominator E-01..E-09: E-01..E-08 PASS; E-09 PASS_WITH_FINDINGS. E-F01 CLOSED. Non-blocking E-AUDIT-01 records that the integrated synthetic E2E final workflow dispatch uses a stub, not the real importer; separate Website importer/workflow focused regression 44/44 covers direct import boundaries and dry-run/bypass behavior, satisfying frozen E-08 without misrepresenting execution. Initial E-F01 FAIL chronology remains preserved.
+-- Stage F: **MASTER ACCEPTED · PASS_WITH_FINDINGS · BOUNDED PRODUCTION RELEASE IN PROGRESS**. Independent report `independent-audit/STAGE_F_AUDIT_REPORT.md`, SHA-256 `27700237647643af609c5c3102ed13a6422cc9453997cbb577ea3c0f325bebe41`. F-01..F-07 and F-09..F-11 PASS; F-08 PASS_WITH_FINDINGS due disclosed mocked Workflow→Importer subprocess dispatch. Plan Revision 01 `STAGE_F_ACTIVATION_PLAN.md`, SHA-256 `46fb82aabb7f2e248b946e010d757e1b5bfc01aa42338af4d751c9e4bf4e9b3f`; fixed denominator F-01..F-11. Producer construction defaults are v1.3 with explicit v1.2 legacy compatibility. Consumer → workflow → Share/Sermon importer require propagated `--allow-write`; Sermon importer independently validates v1.3 package/source/metadata/artifact. Verification: Website Python 305/305, focused 94/94; Sermon Python 60/60, producer focused 28/28; Node 21/21; Tag 27/27; compile/help/diff-check PASS. Canonical production routes/defaults remain unchanged pending independent audit, Master acceptance and bounded release/deploy; no real article, NAS, notification, build, deploy or Git history operation.
++- Stage F: **MASTER ACCEPTED · PASS_WITH_FINDINGS · REPOSITORY RELEASE MERGED · PRODUCTION CUTOVER BLOCKED**. Independent report `independent-audit/STAGE_F_AUDIT_REPORT.md`, SHA-256 `27700237647643af609c5c3102ed13a6422cc9453997cbb577ea3c0f325bebe41`; release disposition `STAGE_F_RELEASE_REPORT.md`, SHA-256 `784eed5aa9678d0069d6864403deae80e4d1bd10d9402ea5753493255cdb334d`. Website PR #3 merged to `main` at `79e5be408b1830d14afe555dbef852a3828e3e8a`; Sermon PR #3 merged to `master` at `ab88dc629bd3391507f10a5e3c8b3be85018c0fa`. Both remote refs were read back and matched. Local Website build passed (353 pages). Live `ronniecross.com/deployment.json` still reports old commit `09ce7eb588a21745d0286d3eec6a890c16a26aea`; no Cloudflare deployment trigger was available (no Wrangler, Cloudflare token/account ID, or Cloudflare plugin). Therefore production capability cutover remains BLOCKED / NOT DEPLOYED; do not claim production activation until live deployment identity matches Website release commit and checks pass. No real article, NAS, TTS, email or notification.
+ 
+ - Stage C: **ACCEPTED · PASS_WITH_FINDINGS**
+ - Acceptance basis: Independent Re-Audit 04 report.
+-- 
+2.50.1 (Apple Git-155)
+

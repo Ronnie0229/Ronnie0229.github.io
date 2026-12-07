@@ -1,5 +1,13 @@
 # 个人网页项目状态
 
+## 2026-12-07｜本地历史分支引用清理
+
+- Website local branch refs：15 条已退休；仅保留活动 Read-Aloud branch `task/article-read-aloud-new-post-automation-20261011`。
+- 4 个 superseded branch 的 7 个 unique commits 已归档为完整 patch files；patch SHA-256 见 `docs/tasks/20261207-local-branch-ref-cleanup/PATCH_ARCHIVE_MANIFEST.md`。
+- Phase 0 intake/handoff 已由 Master 接受，repository closure closed；Read-Aloud 后续建设仍为活动、未达到 unattended production readiness。
+- Canonical `main` / `origin/main` 仍为 `09ca9d64843fe3453e4750b77f8a991988df8ba6`；remote refs 未变。
+- 本次不 commit/push；Owner task 文档和 patch archives 待独立 Git closure。
+
 ## 2026-12-07｜发布流程前置预检加固与文档收口
 
 - 将 2026-12-06 讲道发布 Attempt 05–08 的失败原因固化为下一篇 Share / Sermon 的强制前置预检，规则见 `docs/content-publishing-error-prevention.md` §21。
