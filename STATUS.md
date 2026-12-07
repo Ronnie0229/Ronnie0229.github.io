@@ -5,8 +5,8 @@
 - Website local branch refs：15 条已退休；仅保留活动 Read-Aloud branch `task/article-read-aloud-new-post-automation-20261011`。
 - 4 个 superseded branch 的 7 个 unique commits 已归档为完整 patch files；patch SHA-256 见 `docs/tasks/20261207-local-branch-ref-cleanup/PATCH_ARCHIVE_MANIFEST.md`。
 - Phase 0 intake/handoff 已由 Master 接受，repository closure closed；Read-Aloud 后续建设仍为活动、未达到 unattended production readiness。
-- Canonical `main` / `origin/main` 仍为 `09ca9d64843fe3453e4750b77f8a991988df8ba6`；remote refs 未变。
-- 本次不 commit/push；Owner task 文档和 patch archives 待独立 Git closure。
+- 清理前 canonical `main` 为 `09ca9d64843fe3453e4750b77f8a991988df8ba6`；本任务 commit `7c7fc61e1a26766d594a04c908abbbcdbea5077a` 已推送，`origin/main` SHA 匹配；remote non-main refs 未变。
+- 本任务精确文档 write-set 已 commit/push；初始 commit `7c7fc61e1a26766d594a04c908abbbcdbea5077a` 已核验，Git receipt follow-up 同样纳入推送。
 
 ## 2026-12-07｜发布流程前置预检加固与文档收口
 

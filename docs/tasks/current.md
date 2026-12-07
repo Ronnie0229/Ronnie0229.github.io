@@ -4,7 +4,7 @@
 - Website 15 条非主 local refs 已退休；唯一保留的非主 ref 是活动 Read-Aloud worktree 分支 `task/article-read-aloud-new-post-automation-20261011`。
 - 7 个 superseded unique commits 已归档为 4 个可恢复 patch，SHA-256 见 `docs/tasks/20261207-local-branch-ref-cleanup/PATCH_ARCHIVE_MANIFEST.md`。
 - Phase 0 已由 Master 接受 handoff 并关闭 repository closure；后续 Read-Aloud initiative 仍在活动 worktree，不视为完成。
-- 远端 refs 未删除；canonical main HEAD 与 origin/main 未变；未 commit/push。
+- 远端 refs 未删除；本任务文档已 commit/push，remote non-main refs 未变；Git receipt follow-up 亦已纳入主线推送。
 - 任务结果：`docs/tasks/20261207-local-branch-ref-cleanup/RESULT.md`。
 
 ## 2026-12-07｜历史分支引用清理（本地 ref deletion）
