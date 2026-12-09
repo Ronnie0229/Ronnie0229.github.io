@@ -1,5 +1,13 @@
 # 个人网页项目状态
 
+## 2026-12-08｜CodexPro 通用工程方法指南引用（ADDED）
+
+- 已在 `AGENTS.md` 的 ProjectStandard 只读引用区后新增“共享工程方法规范引用”，稳定定位 ProjectStandard 发布的 `standards/codexpro/ENGINEERING_METHODS_GUIDE.md`。
+- 状态：`REFERENCE_AVAILABLE / PROJECT_ADOPTION_NOT_YET_ASSESSED`。本次只建立引用，不代表工程方法全面采纳；采纳、调整、暂缓或不适用仍由 Website Master 按本项目 Authority 决定。
+- 兼容性：本地 Authority、执行协议、任务合同和 Owner 决策优先；引用不授权变更角色、工作流、工具、权限或当前任务。既有职责分离和安全要求保持不变。
+- 本次仅修改治理/状态文档；未改业务代码、文章、package、runtime、部署、通知或 NAS；未触碰活动 Read-Aloud worktree；未执行 stage、commit 或 push。
+- 验证：已对共享指南路径及 ProjectStandard 当前发布状态进行只读核验；已完成本地声明写入后的文件读回与内容核对。无需 build 或业务测试。
+
 ## 2026-12-07｜本地历史分支引用清理
 
 - Website local branch refs：15 条已退休；仅保留活动 Read-Aloud branch `task/article-read-aloud-new-post-automation-20261011`。

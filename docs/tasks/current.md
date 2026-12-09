@@ -1,5 +1,14 @@
 # 当前任务
 
+## 2026-12-08｜跨项目 CodexPro 通用工程方法指南引用适配（ADDED）
+
+- 已在 `AGENTS.md` 的 ProjectStandard governance locator 区域后加入统一中文引用声明，引用路径为 `/Volumes/DevSSD/RonnieWork/ProjectStandard/standards/codexpro/ENGINEERING_METHODS_GUIDE.md`。
+- 处理结果：`ADDED`；声明包含 authority precedence、non-adoption、Owner decision 与 no-authorization 边界。
+- ProjectStandard 当前状态确认该指南为 `RELEASED / ADVISORY_ONLY`，不触发 source adoption；本项目状态保持 `REFERENCE_AVAILABLE / PROJECT_ADOPTION_NOT_YET_ASSESSED`。
+- 已完成 `AGENTS.md` 写入后读回核验。无需 build 或业务测试。
+- 本次只建立引用；未采纳指南方法、未改变本地职责分离/安全/审核/测试/发布/生产要求，未触碰活动 Read-Aloud worktree；未执行 stage、commit 或 push。
+- 交回本项目 Master 做最终确认及后续项目级 adoption 决策。
+
 ## 2026-12-07｜本地历史分支引用清理（PASS）
 - Website 15 条非主 local refs 已退休；唯一保留的非主 ref 是活动 Read-Aloud worktree 分支 `task/article-read-aloud-new-post-automation-20261011`。
 - 7 个 superseded unique commits 已归档为 4 个可恢复 patch，SHA-256 见 `docs/tasks/20261207-local-branch-ref-cleanup/PATCH_ARCHIVE_MANIFEST.md`。

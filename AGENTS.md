@@ -35,6 +35,22 @@ Website future governance cold-start 必须能够稳定定位 current Project St
 - 发现新的 current Standard 或 maintenance delta 只形成 awareness，不自动产生 adoption、remediation、requalification 或 audit；future ACTIVE/in-flight task 继续按其冻结 authority/task/handoff 执行，在自然安全边界后再由 Website own current authority fresh Gate。
 - Website 启用 current Project Standard 的 `Shared Knowledge Collaboration` Optional Module，并沿用上述 stable locator，不复制模块正文；Website own authority/current truth 始终优先，shared knowledge / OB 仅作 advisory，lookup/reference 不等于 adoption。meaningful closure 后按该模块做 non-blocking Feedback Check（允许 `NO_UPDATE_REQUIRED`）；普通 cross-owner write 仍需 separate current authorization；已按本文件 Publication Fast Lane 绑定的 exact-object bounded publication authorization 除外。本声明不改变 Website 的 business/content/Git/deploy/production authority。
 
+## 共享工程方法规范引用
+
+本项目可以引用 ProjectStandard 发布的《CodexPro 通用工程方法规范》：
+
+`/Volumes/DevSSD/RonnieWork/ProjectStandard/standards/codexpro/ENGINEERING_METHODS_GUIDE.md`
+
+本规范是跨项目工程方法参考，不替代本项目的 AGENTS.md、当前 Authority、执行协议、任务合同或 Owner 决策。
+
+如本规范与本项目当前有效 Authority 或执行协议发生冲突，以本项目自身的有效 Authority 和执行协议为准。
+
+引用本规范不代表本项目已经采纳其中所有方法。是否采纳、调整、暂缓或不适用，由本项目 Master 在本项目 Authority 下决定。
+
+引用本规范不自动授权变更角色结构、工作流、工具、权限或当前任务。
+
+当前状态：`REFERENCE_AVAILABLE / PROJECT_ADOPTION_NOT_YET_ASSESSED`
+
 ### Cross-project mutation / repository binding
 
 - lawful cross-project `READ_ONLY` 保持允许；任何 cross-project mutation 在发生前，必须由 Website/source-local current authority fresh、exact 地绑定 `target root + task/role + bounded write-set + operation class`。默认/最近 workspace、最近聊天或 Project 上下文、历史授权、旧 handoff、ProjectStandard release/proposal 都不能代替本次 mutation authority。
