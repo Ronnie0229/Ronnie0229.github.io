@@ -1,0 +1,38 @@
+{
+  "interface": "website-publication-package-controlled-consumption",
+  "version": "1.0",
+  "contract_version": "1.3",
+  "mode": "plan",
+  "validation_passed": true,
+  "read_only": true,
+  "command": null,
+  "slug": "2026-12-09-旧约中的报血仇者如何与基督相连？",
+  "notification_policy": "normal_first_publish",
+  "archive_status": "not_applicable",
+  "validator_report": {
+    "interface": "website-publication-package-consumer-validation",
+    "version": "1.0",
+    "contract_version": "1.3",
+    "contract": "data/publication-packages/20261209-share-avenger-of-blood-connects-to-christ/website-publication-package.v1.3.json",
+    "consumer": "个人网页项目",
+    "read_only": true,
+    "pass": true,
+    "checks": {
+      "schema_valid": true,
+      "five_identity_paths_distinct": true,
+      "translation_fidelity_pair_valid": true,
+      "archive_semantics_valid": true,
+      "owner_gate_binding_present": true,
+      "owner_gate_binding_valid": true
+    },
+    "errors": [],
+    "normalized": {
+      "slug": "2026-12-09-旧约中的报血仇者如何与基督相连？",
+      "content_type": "share",
+      "profile": "share_article",
+      "notification_policy": "normal_first_publish",
+      "archive_status": "not_applicable"
+    }
+  },
+  "prepublication_structure_gate": null
+}

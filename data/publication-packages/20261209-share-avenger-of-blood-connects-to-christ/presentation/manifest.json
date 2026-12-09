@@ -1,0 +1,41 @@
+{
+  "interface": "content-presentation",
+  "version": "1.0",
+  "content_type": "share",
+  "profile": "share_article",
+  "candidate": {
+    "path": "data/publication-packages/20261209-share-avenger-of-blood-connects-to-christ/official-chinese.txt",
+    "sha256": "e0fa8d9c6adf52561c2ecdc0490173621d692ea9adb38074dc0d92354c9e52c4"
+  },
+  "artifact": {
+    "path": "data/publication-packages/20261209-share-avenger-of-blood-connects-to-christ/presentation/article.presentation.md",
+    "sha256": "aecae5452ace17031f5b24ed72e01096c2d78020e355af0f4047131852579ed4"
+  },
+  "record_identity": {
+    "record_count": 7,
+    "record_ids": [
+      "r-001",
+      "r-002",
+      "r-003",
+      "r-004",
+      "r-005",
+      "r-006",
+      "r-007"
+    ],
+    "record_order_sha256": "c8b03aa823780030385257b8a81daec91f1b1037112aea2628fc46157fc57af6",
+    "pair_set_sha256": "876cf24409191fd74edcabb1da066a4bdfadf42b5428035649ab3a8faceab7df"
+  },
+  "presentation_status": "mechanically_verified",
+  "text_identity_status": "exact_record_order_preserved",
+  "allowed_transformations": [
+    "blank_line_boundaries",
+    "h2_h3_headings"
+  ],
+  "validator": {
+    "name": "content-presentation-validator",
+    "version": "1.0.0",
+    "executed_at": "2026-12-10T01:22:00+09:00",
+    "report_path": "data/publication-packages/20261209-share-avenger-of-blood-connects-to-christ/presentation/report.json",
+    "report_sha256": "daa5a09a8703f5332f8960a43a483084b3937dda8251ea9abe64252fb5103ee2"
+  }
+}

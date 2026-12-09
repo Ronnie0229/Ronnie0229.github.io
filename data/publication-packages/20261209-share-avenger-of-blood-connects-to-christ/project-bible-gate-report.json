@@ -1,0 +1,292 @@
+{
+  "schema_version": "project-bible-scripture-gate/v1",
+  "task_id": "20261209-share-avenger-of-blood-connects-to-christ",
+  "candidate_path": "tasks/current/20261209-share-avenger-of-blood-connects-to-christ/translation/candidate.zh.txt",
+  "candidate_sha256": "e0fa8d9c6adf52561c2ecdc0490173621d692ea9adb38074dc0d92354c9e52c4",
+  "project_bible": {
+    "version": "CUVMPS Rv2",
+    "verses_path": "../本地讲章翻译增强项目/03_bible/project_bible/project_cuvmps_verses.tsv",
+    "verses_sha256": "d710080ba0fa7ef1390d0065455ba0ac62aca8d7f664ad65fca6b550238738d0",
+    "books_sha256": "3708dbb2618f6d33494b66ead83dd97f5c778ce8ccc945827da0c1feeec1f66e",
+    "validation_report_sha256": "6d4192441f61ea8657987bdd46d866398229e4bce23705e48be86e0ed6ff48fe",
+    "validation_status": "pass",
+    "validation_generated_at_utc": "2026-11-15T07:55:58.959505+00:00"
+  },
+  "checks": {
+    "validation_status_pass": true,
+    "verses_sha_matches_validation": true,
+    "books_sha_matches_validation": true,
+    "controlled_book_count_66": true,
+    "verse_record_count_31020": true,
+    "all_references_resolved": true,
+    "all_direct_excerpts_match": true,
+    "all_checks_pass": true
+  },
+  "reference_count": 16,
+  "reference_checks": [
+    {
+      "ref": "NUM.35:19",
+      "book": "NUM",
+      "chapter": 35,
+      "kind": "direct_excerpt",
+      "context": "民数记35章19节",
+      "book_found": true,
+      "controlled_book_name": "民数记",
+      "chapter_found": true,
+      "verses_found": true
+    },
+    {
+      "ref": "NUM.35:16,17,18,19,20,21",
+      "book": "NUM",
+      "chapter": 35,
+      "kind": "direct_excerpt",
+      "context": "民数记35章16节到21节",
+      "book_found": true,
+      "controlled_book_name": "民数记",
+      "chapter_found": true,
+      "verses_found": true
+    },
+    {
+      "ref": "NUM.35:25",
+      "book": "NUM",
+      "chapter": 35,
+      "kind": "direct_excerpt",
+      "context": "民数记35章25节",
+      "book_found": true,
+      "controlled_book_name": "民数记",
+      "chapter_found": true,
+      "verses_found": true
+    },
+    {
+      "ref": "NUM.35:26,27",
+      "book": "NUM",
+      "chapter": 35,
+      "kind": "commentary_quotation",
+      "context": "民数记35章26节到27节",
+      "book_found": true,
+      "controlled_book_name": "民数记",
+      "chapter_found": true,
+      "verses_found": true
+    },
+    {
+      "ref": "1KI.2:28,29,30,31,32,33,34",
+      "book": "1KI",
+      "chapter": 2,
+      "kind": "source_reference_correction",
+      "context": "列王纪上2章28节到34节",
+      "book_found": true,
+      "controlled_book_name": "列王纪上",
+      "chapter_found": true,
+      "verses_found": true
+    },
+    {
+      "ref": "MAT.19:8",
+      "book": "MAT",
+      "chapter": 19,
+      "kind": "reference",
+      "context": "马太福音19章8节",
+      "book_found": true,
+      "controlled_book_name": "马太福音",
+      "chapter_found": true,
+      "verses_found": true
+    },
+    {
+      "ref": "JOS.21",
+      "book": "JOS",
+      "chapter": 21,
+      "kind": "chapter_allusion",
+      "context": "约书亚记第21章",
+      "book_found": true,
+      "controlled_book_name": "约书亚记",
+      "chapter_found": true,
+      "verses_found": null
+    },
+    {
+      "ref": "PSA.23:1,2",
+      "book": "PSA",
+      "chapter": 23,
+      "kind": "scriptural_allusion",
+      "context": "诗篇23篇1节到2节",
+      "book_found": true,
+      "controlled_book_name": "诗篇",
+      "chapter_found": true,
+      "verses_found": true
+    },
+    {
+      "ref": "EXO.20:13",
+      "book": "EXO",
+      "chapter": 20,
+      "kind": "lexical_reference",
+      "context": "出埃及记20章13节",
+      "book_found": true,
+      "controlled_book_name": "出埃及记",
+      "chapter_found": true,
+      "verses_found": true
+    },
+    {
+      "ref": "DEU.18",
+      "book": "DEU",
+      "chapter": 18,
+      "kind": "chapter_reference",
+      "context": "申命记18章",
+      "book_found": true,
+      "controlled_book_name": "申命记",
+      "chapter_found": true,
+      "verses_found": null
+    },
+    {
+      "ref": "MRK.9:43,44,45,46,47",
+      "book": "MRK",
+      "chapter": 9,
+      "kind": "direct_excerpt",
+      "context": "马可福音9章43节到47节",
+      "book_found": true,
+      "controlled_book_name": "马可福音",
+      "chapter_found": true,
+      "verses_found": true
+    },
+    {
+      "ref": "ROM.12:19",
+      "book": "ROM",
+      "chapter": 12,
+      "kind": "direct_excerpt",
+      "context": "罗马书12章19节",
+      "book_found": true,
+      "controlled_book_name": "罗马书",
+      "chapter_found": true,
+      "verses_found": true
+    },
+    {
+      "ref": "DEU.32:43",
+      "book": "DEU",
+      "chapter": 32,
+      "kind": "direct_excerpt",
+      "context": "申命记32章43节",
+      "book_found": true,
+      "controlled_book_name": "申命记",
+      "chapter_found": true,
+      "verses_found": true
+    },
+    {
+      "ref": "GEN.3:21",
+      "book": "GEN",
+      "chapter": 3,
+      "kind": "reference",
+      "context": "创世记3章21节",
+      "book_found": true,
+      "controlled_book_name": "创世记",
+      "chapter_found": true,
+      "verses_found": true
+    },
+    {
+      "ref": "ISA.1:18",
+      "book": "ISA",
+      "chapter": 1,
+      "kind": "direct_excerpt",
+      "context": "以赛亚书1章18节",
+      "book_found": true,
+      "controlled_book_name": "以赛亚书",
+      "chapter_found": true,
+      "verses_found": true
+    },
+    {
+      "ref": "RUT.1",
+      "book": "RUT",
+      "chapter": 1,
+      "kind": "book_allusion",
+      "context": "路得记",
+      "book_found": true,
+      "controlled_book_name": "路得记",
+      "chapter_found": true,
+      "verses_found": null
+    }
+  ],
+  "direct_excerpt_count": 9,
+  "quote_checks": [
+    {
+      "osis_id": "NUM.35.19",
+      "excerpt": "报血仇的必亲自杀那故杀人的，一遇见就杀他。",
+      "candidate_context": "民数记35章19节",
+      "verse_found": true,
+      "candidate_contains_excerpt": true,
+      "exact_substring_of_cuvmps_verse": true
+    },
+    {
+      "osis_id": "NUM.35.16",
+      "excerpt": "他就是故杀人的，故杀人的必被治死",
+      "candidate_context": "民数记35章16节",
+      "verse_found": true,
+      "candidate_contains_excerpt": true,
+      "exact_substring_of_cuvmps_verse": true
+    },
+    {
+      "osis_id": "NUM.35.20-21",
+      "excerpt": "人若因怨恨把人推倒，或是埋伏往人身上扔物，以至于死，或是因仇恨用手打人，以至于死，那打人的必被治死。他是故杀人的，报血仇的一遇见就杀他。",
+      "candidate_context": "民数记35章20节到21节",
+      "verse_found": true,
+      "candidate_contains_excerpt": true,
+      "exact_substring_of_cuvmps_verse": true
+    },
+    {
+      "osis_id": "NUM.35.25",
+      "excerpt": "救这误杀人的脱离报血仇人的手",
+      "candidate_context": "民数记35章25节",
+      "verse_found": true,
+      "candidate_contains_excerpt": true,
+      "exact_substring_of_cuvmps_verse": true
+    },
+    {
+      "osis_id": "MRK.9.43-44",
+      "excerpt": "倘若你一只手叫你跌倒，就把它砍下来！你缺了肢体进入永生，强如有两只手落到地狱，入那不灭的火里去。",
+      "candidate_context": "马可福音9章43节到44节",
+      "verse_found": true,
+      "candidate_contains_excerpt": true,
+      "exact_substring_of_cuvmps_verse": true
+    },
+    {
+      "osis_id": "ROM.12.19",
+      "excerpt": "不要自己申冤，宁可让步，听凭主怒",
+      "candidate_context": "罗马书12章19节",
+      "verse_found": true,
+      "candidate_contains_excerpt": true,
+      "exact_substring_of_cuvmps_verse": true
+    },
+    {
+      "osis_id": "ROM.12.19",
+      "excerpt": "主说：申冤在我，我必报应",
+      "candidate_context": "罗马书12章19节",
+      "verse_found": true,
+      "candidate_contains_excerpt": true,
+      "exact_substring_of_cuvmps_verse": true
+    },
+    {
+      "osis_id": "DEU.32.43",
+      "excerpt": "你们外邦人，当与主的百姓一同欢呼！因他要申他仆人流血的冤，报应他的敌人；洁净他的地，救赎他的百姓。",
+      "candidate_context": "申命记32章43节",
+      "verse_found": true,
+      "candidate_contains_excerpt": true,
+      "exact_substring_of_cuvmps_verse": true
+    },
+    {
+      "osis_id": "ISA.1.18",
+      "excerpt": "变成雪白",
+      "candidate_context": "以赛亚书1章18节",
+      "verse_found": true,
+      "candidate_contains_excerpt": true,
+      "exact_substring_of_cuvmps_verse": true
+    }
+  ],
+  "failed_references": [],
+  "failed_quotes": [],
+  "modifications_required": false,
+  "candidate_modified": false,
+  "source_corrections": [
+    {
+      "source": "Kings 2:28-34",
+      "candidate": "列王纪上2章28节到34节",
+      "kind": "source_reference_correction",
+      "reason": "Source omits the ordinal 1; Chinese follows the described passage and records the correction separately."
+    }
+  ],
+  "result": "PASS"
+}

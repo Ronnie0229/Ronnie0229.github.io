@@ -1,0 +1,42 @@
+{
+  "schema_version": "share-intake-closure/v1",
+  "batch_id": "20261209-share-avenger-of-blood-connects-to-christ",
+  "status": "PASS_WITH_PROCESS_RECOVERY",
+  "source_identity": {
+    "filename": "How Does the Old Testament Avenger of Blood Connect to Christ.pdf",
+    "sha256": "ea68efccdc8d7833889d003e9e6487eab1d5e8a7bed9923e2463d87ef088df88",
+    "bytes": 38284
+  },
+  "manifest": {
+    "path": "发布记录/operation-manifests/20261209-share-avenger-of-blood-connects-to-christ.manifest.json",
+    "sha256": "5db00c2ced3c0095189efd8c3c56682a8c9d79b92f616da1f4b07ebf26c8ba58"
+  },
+  "paths": {
+    "website_raw": {
+      "path": "../个人网页项目/data/raw/分享/How Does the Old Testament Avenger of Blood Connect to Christ.pdf",
+      "exists": true,
+      "sha256": "ea68efccdc8d7833889d003e9e6487eab1d5e8a7bed9923e2463d87ef088df88"
+    },
+    "sermon_raw": {
+      "path": "原始资料/share/20261209-share-avenger-of-blood-connects-to-christ/How Does the Old Testament Avenger of Blood Connect to Christ.pdf",
+      "exists": true,
+      "sha256": "ea68efccdc8d7833889d003e9e6487eab1d5e8a7bed9923e2463d87ef088df88"
+    },
+    "append_only_snapshot": {
+      "path": "发布记录/snapshots/20261209-share-avenger-of-blood-connects-to-christ/526e5910b9c877d1d58f6bd410f1b10bc992096c33ca000f5d4b83273ceca75e.ea68efccdc8d7833889d003e9e6487eab1d5e8a7bed9923e2463d87ef088df88.How Does the Old Testament Avenger of Blood Connect to Christ.pdf",
+      "exists": true,
+      "sha256": "ea68efccdc8d7833889d003e9e6487eab1d5e8a7bed9923e2463d87ef088df88"
+    },
+    "share_inbox": {
+      "path": "../NAS/分享收件/How Does the Old Testament Avenger of Blood Connect to Christ.pdf",
+      "exists": false
+    }
+  },
+  "process_recovery": {
+    "initial_website_ingest_preceded_manifest": true,
+    "byte_identical_copy_restored_to_inbox": true,
+    "manifest_pipeline_applied_to_restored_copy": true,
+    "original_sha_preserved": true,
+    "note": "The original intake object had already been moved into Website raw by the initial ingest command. A byte-identical copy was restored to the intake path, then the manifest pipeline performed the canonical manifest-controlled move into Sermon raw and created the append-only snapshot. This recovery is recorded rather than represented as an uninterrupted original-object move."
+  }
+}

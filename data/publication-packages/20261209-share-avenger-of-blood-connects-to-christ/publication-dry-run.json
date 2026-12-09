@@ -1,0 +1,91 @@
+{
+  "interface": "website-publication-package-controlled-consumption",
+  "version": "1.0",
+  "contract_version": "1.3",
+  "mode": "dry-run",
+  "validation_passed": true,
+  "read_only": true,
+  "command": [
+    "/usr/local/bin/python3",
+    "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/scripts/content_workflow.py",
+    "publish",
+    "share",
+    "--presentation-file",
+    "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261209-share-avenger-of-blood-connects-to-christ/presentation/article.presentation.md",
+    "--publication-package",
+    "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261209-share-avenger-of-blood-connects-to-christ/website-publication-package.v1.3.json",
+    "--content-root",
+    "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目",
+    "--source-file",
+    "How Does the Old Testament Avenger of Blood Connect to Christ.english-source.txt",
+    "--title",
+    "旧约中的报血仇者如何与基督相连？",
+    "--description",
+    "本文从民数记中的报血仇者与逃城制度出发，梳理故意杀人与误杀的区别、押尼珥与约押的历史案例，并进一步探讨报血仇、基督的救赎以及耶稣作为终极逃城的意义。",
+    "--scripture",
+    "民数记35:19",
+    "--slug",
+    "2026-12-09-旧约中的报血仇者如何与基督相连？",
+    "--author",
+    "Candice Lucey",
+    "--publish-date",
+    "2026-12-09",
+    "--tags",
+    "报血仇,逃城,民数记,基督的救赎",
+    "--dry-run"
+  ],
+  "slug": "2026-12-09-旧约中的报血仇者如何与基督相连？",
+  "notification_policy": "normal_first_publish",
+  "archive_status": "not_applicable",
+  "validator_report": {
+    "interface": "website-publication-package-consumer-validation",
+    "version": "1.0",
+    "contract_version": "1.3",
+    "contract": "data/publication-packages/20261209-share-avenger-of-blood-connects-to-christ/website-publication-package.v1.3.json",
+    "consumer": "个人网页项目",
+    "read_only": true,
+    "pass": true,
+    "checks": {
+      "schema_valid": true,
+      "five_identity_paths_distinct": true,
+      "translation_fidelity_pair_valid": true,
+      "archive_semantics_valid": true,
+      "owner_gate_binding_present": true,
+      "owner_gate_binding_valid": true
+    },
+    "errors": [],
+    "normalized": {
+      "slug": "2026-12-09-旧约中的报血仇者如何与基督相连？",
+      "content_type": "share",
+      "profile": "share_article",
+      "notification_policy": "normal_first_publish",
+      "archive_status": "not_applicable"
+    }
+  },
+  "prepublication_structure_gate": {
+    "gate": "content-publication-presentation-structure/v1",
+    "profile": "share_article",
+    "candidate_id": "20261209-share-avenger-of-blood-connects-to-christ",
+    "status": "CONTENT_PRESENTATION_STRUCTURE_PASS",
+    "completion_ceiling": "publication_structure_ready",
+    "source": {
+      "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261209-share-avenger-of-blood-connects-to-christ/presentation/article.presentation.md",
+      "sha256": "aecae5452ace17031f5b24ed72e01096c2d78020e355af0f4047131852579ed4"
+    },
+    "rendered_html": {
+      "engine": "@astrojs/markdown-remark/createMarkdownProcessor",
+      "sha256": "a6051750b6796edc2b96f476310e7dbffc3be43298b60ddebdd89cce41f49aa7"
+    },
+    "metrics": {
+      "source_heading_count": 6,
+      "rendered_heading_count": 6,
+      "source_list_item_count": 0,
+      "rendered_list_item_count": 0,
+      "source_blockquote_count": 0,
+      "rendered_blockquote_count": 0,
+      "rendered_paragraph_count": 25,
+      "rendered_text_chars": 3829
+    },
+    "failures": []
+  }
+}

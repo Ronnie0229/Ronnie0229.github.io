@@ -1,0 +1,74 @@
+{
+  "interface": "website-publication-package",
+  "version": "1.3",
+  "content_type": "share",
+  "prepublish": {
+    "path": "data/publication-packages/20261209-share-avenger-of-blood-connects-to-christ/2026-12-09-旧约中的报血仇者如何与基督相连？.md",
+    "sha256": "1267ec8d789f545c6c788722b5072d45a086b37c245bfd4b90228013bd18bf02"
+  },
+  "official_chinese": {
+    "path": "data/publication-packages/20261209-share-avenger-of-blood-connects-to-christ/official-chinese.txt",
+    "sha256": "e0fa8d9c6adf52561c2ecdc0490173621d692ea9adb38074dc0d92354c9e52c4"
+  },
+  "english_source": {
+    "path": "data/publication-packages/20261209-share-avenger-of-blood-connects-to-christ/english-source.txt",
+    "sha256": "229f74d716e88937918e9c0b6c588f3931c76b3e194db5cbf80c5dedac6f268e"
+  },
+  "fidelity_status": "independently_verified",
+  "metadata": {
+    "slug": "2026-12-09-旧约中的报血仇者如何与基督相连？",
+    "publish_date": "2026-12-09",
+    "batch_id": "20261209-share-avenger-of-blood-connects-to-christ",
+    "content_type": "share",
+    "category": "灵命成长",
+    "author": "Candice Lucey",
+    "source_language": "en",
+    "owner_gate_binding_version": "1.0"
+  },
+  "notification_policy": "normal_first_publish",
+  "archive_status": "not_applicable",
+  "translation_status": "translated",
+  "presentation": {
+    "manifest": "data/publication-packages/20261209-share-avenger-of-blood-connects-to-christ/presentation/manifest.json",
+    "artifact": "data/publication-packages/20261209-share-avenger-of-blood-connects-to-christ/presentation/article.presentation.md",
+    "manifest_sha256": "bc5131395eb3e519002150538aef2f32ae3c54cc3a9eeab6601ae91925a80537",
+    "content_type": "share",
+    "profile": "share_article",
+    "presentation_status": "mechanically_verified",
+    "text_identity_status": "exact_record_order_preserved",
+    "candidate_sha256": "e0fa8d9c6adf52561c2ecdc0490173621d692ea9adb38074dc0d92354c9e52c4",
+    "artifact_sha256": "aecae5452ace17031f5b24ed72e01096c2d78020e355af0f4047131852579ed4",
+    "record_identity": {
+      "record_count": 7,
+      "record_order_sha256": "c8b03aa823780030385257b8a81daec91f1b1037112aea2628fc46157fc57af6",
+      "pair_set_sha256": "876cf24409191fd74edcabb1da066a4bdfadf42b5428035649ab3a8faceab7df"
+    }
+  },
+  "owner_gate_attestations": {
+    "interface": "ronniecross-owner-gate-attestations",
+    "version": "1.0",
+    "subject": {
+      "content_type": "share",
+      "source_language": "en",
+      "translation_status": "translated",
+      "candidate_sha256": "e0fa8d9c6adf52561c2ecdc0490173621d692ea9adb38074dc0d92354c9e52c4",
+      "prepublish_sha256": "1267ec8d789f545c6c788722b5072d45a086b37c245bfd4b90228013bd18bf02",
+      "package_payload_sha256": "27875899adaa8d7c20783ecdc7a5a8bcb96c231368d8a981f3cd0b84260412dd"
+    },
+    "gates": {
+      "intake_move": {
+        "status": "PASS",
+        "evidence_sha256": "558c7a2e17298f9f725902db1384f4179d9abda053043c67bc97570d20bc5678",
+        "manifest_sha256": "5db00c2ced3c0095189efd8c3c56682a8c9d79b92f616da1f4b07ebf26c8ba58"
+      },
+      "translation_fidelity": {
+        "status": "PASS",
+        "evidence_sha256": "daa5a09a8703f5332f8960a43a483084b3937dda8251ea9abe64252fb5103ee2",
+        "candidate_sha256": "e0fa8d9c6adf52561c2ecdc0490173621d692ea9adb38074dc0d92354c9e52c4",
+        "source_sha256": "229f74d716e88937918e9c0b6c588f3931c76b3e194db5cbf80c5dedac6f268e",
+        "paired_package_sha256": "46d0c9f536fdb0446e874c885db355010185cfb9fc66d1422b762115922982b7",
+        "fidelity_status": "independently_verified"
+      }
+    }
+  }
+}
