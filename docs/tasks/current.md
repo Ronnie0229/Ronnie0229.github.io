@@ -7,7 +7,10 @@
 - 文章 slug：`2026-12-13-马太福音-7-24-27｜圣诞信息-人生的锚`。
 - 本地生产构建 PASS（`npm run build` exit 0）；新文章页面、RSS、Sitemap 和搜索索引已生成。
 - 构建后再次尝试 `npm run sync`，因当前发布变更尚未提交而按保护机制停止（exit 2），未覆盖本地发布内容；首次 sync 已在正式导入前完成。
-- 当前部署和通知仍待 Git push 后由 Cloudflare Pages 与既有通知 workflow 完成；不得把本地 build PASS 误记为线上发布 PASS。
+- 线上验收 PASS：`/deployment.json` commit=`c5d0431a7a0d694527d74ed925c902917302c148`；正式文章 URL 返回 200，标题、讲员 Matt Murton、开场正文指纹及耶稣基督正文指纹均命中；RSS 与 Sitemap 均返回 200。
+- 首次发布邮件通知 PASS：GitHub Actions run `49049838778` success；1 篇文章、2 位收件人、2 success、0 failures。
+- 部署传播等待约 4 分钟后完成；期间未重复 push 或触发额外 deployment。首次线上验收脚本因本机 Python CA 证书失败，随后使用 curl 对正式域名完成等价正文与 HTTP 验收；第一次测试的原始 slug（含竖线）返回 404，已确认 Astro 实际路由 slug 会移除竖线，并按构建输出验证规范 URL。
+- 任务最终状态：`PUBLISHED_AND_ONLINE_VERIFIED / PASS`。
 
 ## 2026-12-08｜跨项目 CodexPro 通用工程方法指南引用适配（ADDED）
 
