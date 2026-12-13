@@ -1,0 +1,27 @@
+{
+  "schema_version": "sermon-source-coverage-scripture-mappings/v1",
+  "source_pdf_sha256": "4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56",
+  "source_extraction_sha256": "7da7f031441e93df561c69e4066b327f2a8e27ec3493117464e00e380aeec36f",
+  "source_record_count": 178,
+  "source_inventory_sha256": "bdcf8e1ac67853656efb3e2014e72e3c92003303a584398a6df4dfb0cb899a11",
+  "candidate_sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c",
+  "scripture_gate_sha256": "a056eb47a02a5b3dd18f0074f7cf610d0708bc0e0199d0db715f7100662ea00b",
+  "mappings": [
+    {
+      "occurrence_id": "O01",
+      "source_record_ids": [
+        "SRC-146"
+      ],
+      "reason": "Source record contains a direct partial quotation of Matthew 11:28; the candidate replaces the paraphrased quotation with the exact complete CUVMPS Rv2 verse.",
+      "evidence": "PDF page 4; source inventory SRC-146; exact candidate quotation is bound to O01 and the frozen candidate SHA."
+    },
+    {
+      "occurrence_id": "O02",
+      "source_record_ids": [
+        "SRC-169"
+      ],
+      "reason": "Source record contains a direct partial quotation of Luke 15:10; the candidate replaces the paraphrased quotation with the exact complete CUVMPS Rv2 verse.",
+      "evidence": "PDF page 5; source inventory SRC-169; exact candidate quotation is bound to O02 and the frozen candidate SHA."
+    }
+  ]
+}

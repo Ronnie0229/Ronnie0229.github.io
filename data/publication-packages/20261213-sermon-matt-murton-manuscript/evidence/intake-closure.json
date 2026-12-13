@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261213-sermon-matt-murton-manuscript",
+  "manifest_sha256": "96379ed575ed4f24d0a4d662f952c1dbfb9e67aaa9c25099a6b5ce0903a2284e",
+  "pass": true,
+  "errors": [],
+  "items": [
+    {
+      "manifest_index": 0,
+      "item_id": "3537e58f6faecbbef2996ca26acae075bcf2e1d23bd7a2e7624a333e671c0cd3",
+      "source": "/Volumes/DevSSD/RonnieWork/RonnieCross/NAS/讲道收件/Matt Murton Manuscript - Google Docs.pdf",
+      "source_exists": false,
+      "destination": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/原始资料/sermon/20261213-sermon-matt-murton-manuscript/Matt Murton Manuscript - Google Docs.pdf",
+      "destination_exists": true,
+      "destination_sha256": "4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56",
+      "snapshot": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261213-sermon-matt-murton-manuscript/intake/snapshots/3537e58f6faecbbef2996ca26acae075bcf2e1d23bd7a2e7624a333e671c0cd3.4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56.Matt Murton Manuscript - Google Docs.pdf",
+      "snapshot_sha256": "4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56",
+      "expected_sha256": "4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56",
+      "state_status": "moved",
+      "pass": true
+    }
+  ]
+}

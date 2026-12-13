@@ -1,0 +1,10 @@
+{
+  "schema_version": "sermon-candidate-lock/v1",
+  "candidate_path": "tasks/current/20261213-sermon-matt-murton-manuscript/candidate/20261213_圣诞信息-人生的锚_Matt_Murton_中文.txt",
+  "official_chinese_path": "中文原稿/20261213_圣诞信息-人生的锚_Matt_Murton_中文.txt",
+  "candidate_sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c",
+  "official_chinese_sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c",
+  "bytes": 13984,
+  "source_pdf_sha256": "4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56",
+  "frozen": true
+}

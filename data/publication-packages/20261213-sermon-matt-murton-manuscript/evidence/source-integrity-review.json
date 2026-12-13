@@ -1,0 +1,12 @@
+{
+  "contract": "pdf-source-integrity/v1",
+  "source_pdf_sha256": "4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56",
+  "decision": "PASS",
+  "visual_inspection_completed": true,
+  "reviewer": "GPT-6 MASTER_CONTROL",
+  "reviewed_at": "2026-12-13T09:25:00+09:00",
+  "pages_reviewed": [
+    6
+  ],
+  "notes": "PDF 第6页已按原始 PDF 渲染为 1192x1686 PNG 并直接检查；页面为完整空白页，无图像正文、文字、脚注或其它可见内容。第1-5页均有可提取中文文本（1774/2079/2235/1695/920 字符）；第6页为无内容的尾随空白页，不构成抽取遗漏。视觉检查记录绑定当前 PDF SHA。"
+}

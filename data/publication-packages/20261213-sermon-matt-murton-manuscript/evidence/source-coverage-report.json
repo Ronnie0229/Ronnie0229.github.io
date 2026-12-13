@@ -1,0 +1,2223 @@
+{
+  "schema_version": "sermon-source-coverage/v1",
+  "status": "PASS",
+  "verifier": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/scripts/verify_sermon_source_coverage.py",
+    "sha256": "23734ad5141565469b7024741835ae36db268a5073e8c28e69c9d6f4ee21f26e"
+  },
+  "source_pdf": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/原始资料/sermon/20261213-sermon-matt-murton-manuscript/Matt Murton Manuscript - Google Docs.pdf",
+    "sha256": "4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56",
+    "bytes": 929764
+  },
+  "source_extraction": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261213-sermon-matt-murton-manuscript/source/source-extraction.txt",
+    "sha256": "7da7f031441e93df561c69e4066b327f2a8e27ec3493117464e00e380aeec36f",
+    "bytes": 13506
+  },
+  "source_inventory": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261213-sermon-matt-murton-manuscript/source-coverage/attempt-06/source-inventory.json",
+    "sha256": "40f152a495cf5255487c3236132f40cb377b889d929dfd2b14a7cfa83a98500a",
+    "inventory_sha256": "bdcf8e1ac67853656efb3e2014e72e3c92003303a584398a6df4dfb0cb899a11",
+    "record_count": 178
+  },
+  "candidate": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261213-sermon-matt-murton-manuscript/candidate/20261213_圣诞信息-人生的锚_Matt_Murton_中文.txt",
+    "sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c",
+    "bytes": 13984
+  },
+  "scripture_gate": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261213-sermon-matt-murton-manuscript/scripture-bible-gate.json",
+    "sha256": "a056eb47a02a5b3dd18f0074f7cf610d0708bc0e0199d0db715f7100662ea00b",
+    "direct_quote_count": 2,
+    "quote_checks": {
+      "O01": {
+        "candidate_offset": 3248,
+        "quote_sha256": "bc33c0ee64d6ae7613e1aeee2efce1015757ccf1dbc5428ead0fb1fb6d234d2d"
+      },
+      "O02": {
+        "candidate_offset": 3779,
+        "quote_sha256": "710a37f7a908f5b7ec0b90f1c363fa3d822e0af742f5ab06bee50bd628094752"
+      }
+    }
+  },
+  "scripture_mappings": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261213-sermon-matt-murton-manuscript/scripture-mappings.json",
+    "sha256": "008a98da63b01bfac1ed5c73accb229d3dbcbd495a82dc570cc5b0fe66ffd5fd",
+    "mapped_source_record_count": 2,
+    "mapped_occurrence_count": 2
+  },
+  "transformations": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/讲道整理/tasks/current/20261213-sermon-matt-murton-manuscript/source-transformations.json",
+    "sha256": "c6bec9ec03c0ea93228c6c7e3a3bab08703c6aee3071d9a2cfd8f29e323600b9"
+  },
+  "source_record_count": 178,
+  "exact_record_count": 173,
+  "transformed_record_count": 3,
+  "scripture_mapped_record_count": 2,
+  "unaccounted_record_count": 0,
+  "unused_transformation_count": 0,
+  "order_deviation_count": 0,
+  "accounted_record_count": 178,
+  "exact_records": [
+    {
+      "source_record_id": "SRC-001",
+      "page": 1,
+      "source_text": "1987年，那时我6岁。",
+      "source_normalized_sha256": "0c13f0b9f2bc9f3b0b666ca3643ca24dec8567454d248ace7617f0abb1e2d146",
+      "candidate_offset": 2
+    },
+    {
+      "source_record_id": "SRC-002",
+      "page": 1,
+      "source_text": "那一年发生了两件事，深深影响了我的一生。",
+      "source_normalized_sha256": "3c80496cf9236ebe8599446381ae33f4d970bdbb44daddc504e8b8c722196573",
+      "candidate_offset": 12
+    },
+    {
+      "source_record_id": "SRC-003",
+      "page": 1,
+      "source_text": "第一件事，我开始打棒球。",
+      "source_normalized_sha256": "c53ce0932e0228923b0ce7fb280bfbc82b602a7187667bd4a3d5d9f2cbc46b32",
+      "candidate_offset": 30
+    },
+    {
+      "source_record_id": "SRC-004",
+      "page": 1,
+      "source_text": "第二件事，是我的生命中被放下了一枚锚。",
+      "source_normalized_sha256": "64c1dd1289203334cfdf77394910cfd77a979cb54f511a9c467c587287893393",
+      "candidate_offset": 40
+    },
+    {
+      "source_record_id": "SRC-005",
+      "page": 1,
+      "source_text": "这枚锚一直支撑着我，过去如此，现在如此，将来也会如此。",
+      "source_normalized_sha256": "85222285480f3ab8c2693beecfe22ce7eb4fe880a426022ea4d253ef4d921cd3",
+      "candidate_offset": 57
+    },
+    {
+      "source_record_id": "SRC-006",
+      "page": 1,
+      "source_text": "无论人生经历高低起伏，还是面对风暴，它都托住我。",
+      "source_normalized_sha256": "3f90fa86d951228e3f3f972d89cdf7d8afbcb3fb44c6c830088b7005ccdbc300",
+      "candidate_offset": 80
+    },
+    {
+      "source_record_id": "SRC-007",
+      "page": 1,
+      "source_text": "今天，我想和大家分享这枚锚，以及圣诞节真正意义中所蕴含的盼望。",
+      "source_normalized_sha256": "c18c8b7955c2abb16381b39ac3ce4c0ece89e4e846329f4ba28fd9d54acdf599",
+      "candidate_offset": 101
+    },
+    {
+      "source_record_id": "SRC-008",
+      "page": 1,
+      "source_text": "我非常感恩今天能够来到这里。",
+      "source_normalized_sha256": "66fc5555cf1b128ea0a2b78e3fc71734a4f0f369b33e1063da28890843e62b23",
+      "candidate_offset": 129
+    },
+    {
+      "source_record_id": "SRC-009",
+      "page": 1,
+      "source_text": "你们每一位的到来，都是一份礼物。",
+      "source_normalized_sha256": "4866c4a6a693298ceb113226db7d06957b34539e335c998eb3650f4c1d06286b",
+      "candidate_offset": 142
+    },
+    {
+      "source_record_id": "SRC-010",
+      "page": 1,
+      "source_text": "感谢 Patrick 牧师和 Cross Community Church 邀请我们，也感谢敬拜团队。",
+      "source_normalized_sha256": "7ca7c5426d1cba3fedbbeecf5d934dff5ab0fa96dddcff9b24ce7b71099c5f5a",
+      "candidate_offset": 156
+    },
+    {
+      "source_record_id": "SRC-011",
+      "page": 1,
+      "source_text": "日本在我们家人的生命中占有特别的地位。",
+      "source_normalized_sha256": "c700ffef5933bbde1fce76e58d8a899ea95d196db32dc67067dde255cb02bbcb",
+      "candidate_offset": 199
+    },
+    {
+      "source_record_id": "SRC-012",
+      "page": 1,
+      "source_text": "备注：家庭照片",
+      "source_normalized_sha256": "724b0e95a580e872497bfb45f59a560a01ecc94bc79151ed69370b47376083df",
+      "candidate_offset": 217
+    },
+    {
+      "source_record_id": "SRC-013",
+      "page": 1,
+      "source_text": "我和妻子 Stefani，以及我们的五个孩子，都非常感恩这个国家、这里的文化，尤其是这里的人们，因为你们对我们的生命产生了如此深远而独特的影响。",
+      "source_normalized_sha256": "9832962b10cfad2767d8161981b2c66c96def78b50366ef876b1808cfe5bcc95",
+      "candidate_offset": 223
+    },
+    {
+      "source_record_id": "SRC-014",
+      "page": 1,
+      "source_text": "我们全家都很希望能够一起来到这里，不过这次只有我七年级的儿子 Daniel 能够同行。",
+      "source_normalized_sha256": "809f51aae3b8858fbfaf8d9f526542bce76e105f827fc7ad41eeee5769e1c4e4",
+      "candidate_offset": 288
+    },
+    {
+      "source_record_id": "SRC-015",
+      "page": 1,
+      "source_text": "对我们来说，这里有许多美好的回忆，而曾经效力于阪神老虎队，是我们人生中最美好的经历之一。",
+      "source_normalized_sha256": "fd5d603df5d703b632ecb0d352f4495215807fe77ae8e990acd5c178ba2162ed",
+      "candidate_offset": 329
+    },
+    {
+      "source_record_id": "SRC-016",
+      "page": 1,
+      "source_text": "最近，我和朋友们聊起阪神。",
+      "source_normalized_sha256": "3c2d1119df9da455ebaf1fe786b78130caad1ce616bd3d47b085a96ec15e76c1",
+      "candidate_offset": 369
+    },
+    {
+      "source_record_id": "SRC-017",
+      "page": 1,
+      "source_text": "他们问我： 「你知道 『阪神』 这个名字是什么意思吗？",
+      "source_normalized_sha256": "ed01f4caa2f2d61eb84101ffe4a5aaba166c28218947fea4028812890024af65",
+      "candidate_offset": 380
+    },
+    {
+      "source_record_id": "SRC-018",
+      "page": 1,
+      "source_text": "对我来说，阪神一直就是我效力过的球队、百货公司、运输公司，或者出租车公司。",
+      "source_normalized_sha256": "d69ebeace9bef56cc41f7dd8f8009c1e25292063fe4e3bb34876112b2a75dada",
+      "candidate_offset": 399
+    },
+    {
+      "source_record_id": "SRC-019",
+      "page": 1,
+      "source_text": "朋友们说： 「看看它的地理位置，再看看这两个汉字。",
+      "source_normalized_sha256": "594a8057d135e03b7f20e8db319705e8c64d639a311f4d3f54678223777886e4",
+      "candidate_offset": 431
+    },
+    {
+      "source_record_id": "SRC-020",
+      "page": 1,
+      "source_text": "你知道吗？",
+      "source_normalized_sha256": "39b4d254b443f8bee1b234539e3ef1988e4691296676daab3709acd349e0e611",
+      "candidate_offset": 451
+    },
+    {
+      "source_record_id": "SRC-021",
+      "page": 1,
+      "source_text": "「阪」 来自大阪，是表示山坡的汉字。",
+      "source_normalized_sha256": "03986f2b16b60629fe8bad5a41a9f1a4efd841ffff37f381bee4ed815e63a06c",
+      "candidate_offset": 455
+    },
+    {
+      "source_record_id": "SRC-022",
+      "page": 1,
+      "source_text": "「神」 来自神户，是表示神的汉字。",
+      "source_normalized_sha256": "6407ccebf7e046d7804ac0a4ea7cce6fb561e76f6f383bfdd420aacc7a94cb3e",
+      "candidate_offset": 468
+    },
+    {
+      "source_record_id": "SRC-023",
+      "page": 1,
+      "source_text": "所以，从地名来说，它指的是大阪和神户；",
+      "source_normalized_sha256": "66a490be8765aa653b9b17d99bdbd517f43ace7c7445891aaceccf592850c641",
+      "candidate_offset": 480
+    },
+    {
+      "source_record_id": "SRC-024",
+      "page": 1,
+      "source_text": "但从字面上来看，也可以理解为 「山坡上的神」。",
+      "source_normalized_sha256": "7efabe0cad4b367d7ca550a3c80325d5ad062b2f4075ea69a35617b561112950",
+      "candidate_offset": 496
+    },
+    {
+      "source_record_id": "SRC-025",
+      "page": 1,
+      "source_text": "不过，我刚才提到的、我生命中的那枚锚，并不是那座山坡本身。",
+      "source_normalized_sha256": "b4b40b4200993b86fd79642aa05456c1d7ed80d868f657fb3c7866693a3a41f0",
+      "candidate_offset": 514
+    },
+    {
+      "source_record_id": "SRC-026",
+      "page": 1,
+      "source_text": "而是创造天地的神在一座山上所成就的事。",
+      "source_normalized_sha256": "28ce6a4595486a62883f7c5ac885442dde1864497e176b236de5296fde5c7ec1",
+      "candidate_offset": 539
+    },
+    {
+      "source_record_id": "SRC-027",
+      "page": 1,
+      "source_text": "这一切始于圣诞节真正的意义。",
+      "source_normalized_sha256": "775956326f8e4bd22b3881d86731014de57c365886d8081909e06b249d0d02b9",
+      "candidate_offset": 557
+    },
+    {
+      "source_record_id": "SRC-028",
+      "page": 1,
+      "source_text": "当我选择接受关于神是谁，以及祂为我们成就了什么的真理时，那枚锚就被放在了我的生命中。",
+      "source_normalized_sha256": "d69e38c9f60dce2baecc8b98f89c1fbc22ef75ccd98ee2d65d0ffb6059c4dd1b",
+      "candidate_offset": 570
+    },
+    {
+      "source_record_id": "SRC-029",
+      "page": 1,
+      "source_text": "风暴不会建立你的根基，风暴只会显明你的根基。",
+      "source_normalized_sha256": "3fda12b23b3dcdad8cf7cfa796523cb689bb44075efc87f1f9ec978a4f1a8d7e",
+      "candidate_offset": 609
+    },
+    {
+      "source_record_id": "SRC-030",
+      "page": 1,
+      "source_text": "当人生的风暴来临时，究竟是什么在支撑着你？",
+      "source_normalized_sha256": "19ee84757f5b792c44bbb9eb8c3a95f08caada54dd44dd0ba91e430070687c99",
+      "candidate_offset": 629
+    },
+    {
+      "source_record_id": "SRC-031",
+      "page": 1,
+      "source_text": "2010年2月1日，日本冲绳。",
+      "source_normalized_sha256": "8c9d7d0cb78664eaa3f0e10b4bf2f4766e75a167ad050218756c71ce92dbc1b8",
+      "candidate_offset": 650
+    },
+    {
+      "source_record_id": "SRC-032",
+      "page": 1,
+      "source_text": "那是春训的第一天。",
+      "source_normalized_sha256": "b5b8f2091de869166d36d8e50eb5845de1c0936ed496c7a096b11f5f00aafaa5",
+      "candidate_offset": 663
+    },
+    {
+      "source_record_id": "SRC-033",
+      "page": 1,
+      "source_text": "我几乎没有睡觉，身体也还没有适应时差。",
+      "source_normalized_sha256": "2da45ff730c75bd976797d1a7d1a4bf3a4f5e0124fffd5646cfa560c9f4e4872",
+      "candidate_offset": 671
+    },
+    {
+      "source_record_id": "SRC-034",
+      "page": 1,
+      "source_text": "我心中充满了肾上腺素，因为这是我第一次有机会在日本的土地上展现自己的实力。",
+      "source_normalized_sha256": "249c700667e9871a8aadee369f1ad424057b24a6f5eb52ccb061962d0f8130e1",
+      "candidate_offset": 688
+    },
+    {
+      "source_record_id": "SRC-035",
+      "page": 1,
+      "source_text": "为了这一刻，我已经准备了好几个月，甚至好几年。",
+      "source_normalized_sha256": "97218477fddc5be2c905069caad254df31f42cfb6b2d4e64e8ba967682239e9a",
+      "candidate_offset": 723
+    },
+    {
+      "source_record_id": "SRC-036",
+      "page": 1,
+      "source_text": "我经历了疼痛、汗水，有时在事情不顺利、没有按照预期发展时，甚至真的流下了眼泪。",
+      "source_normalized_sha256": "b87be729b22721636003532de24feb74d9790d9122f835f589fe029b8c20ca70",
+      "candidate_offset": 743
+    },
+    {
+      "source_record_id": "SRC-037",
+      "page": 1,
+      "source_text": "我绝不会轻易退缩。",
+      "source_normalized_sha256": "621e0e5b0f0b8bf2330b4b5ee180898054d95c65c5ab49a85315810d52098877",
+      "candidate_offset": 777
+    },
+    {
+      "source_record_id": "SRC-038",
+      "page": 1,
+      "source_text": "我想向自己、向美国的球队、向阪神老虎队以及他们的球迷证明自己的实力。",
+      "source_normalized_sha256": "42910a742af8104a9a69e3ecab23e68076eb690d56902b50c7eed063d273f60a",
+      "candidate_offset": 785
+    },
+    {
+      "source_record_id": "SRC-039",
+      "page": 2,
+      "source_text": "我们练习了好几个小时，午餐休息之后，下午很早就又回到训练场。",
+      "source_normalized_sha256": "30e452c08aa16cd82493010084640cf121101088a6b2c6f2c0078cbc35a7f9de",
+      "candidate_offset": 816
+    },
+    {
+      "source_record_id": "SRC-040",
+      "page": 2,
+      "source_text": "我们只有一个目标：赢球。",
+      "source_normalized_sha256": "5d43364288a58f48a3734d4fef560417d30397e44d14487a6567a4b39c425534",
+      "candidate_offset": 843
+    },
+    {
+      "source_record_id": "SRC-041",
+      "page": 2,
+      "source_text": "随后，热身赛开始了，风暴也随之而来。",
+      "source_normalized_sha256": "04432ed459a66e05181caab36612a8938ac28b8e2160510a125dde8e972c79b0",
+      "candidate_offset": 853
+    },
+    {
+      "source_record_id": "SRC-042",
+      "page": 2,
+      "source_text": "春训初期，我的表现并不理想。",
+      "source_normalized_sha256": "89951cac5dd94be28f1240d5919a2d80a8f4ce3ca7a5d7e65b05377335f1a0e3",
+      "candidate_offset": 868
+    },
+    {
+      "source_record_id": "SRC-043",
+      "page": 2,
+      "source_text": "对我来说，最大的挑战是叉指变速球 （Forkball）。",
+      "source_normalized_sha256": "8da5ee8f55fe1f07463b57fc171dac557fb67470a9fed3245c201f42a3f07aa2",
+      "candidate_offset": 880
+    },
+    {
+      "source_record_id": "SRC-044",
+      "page": 2,
+      "source_text": "媒体甚至说，我不过是另一个注定会失败的外国球员。",
+      "source_normalized_sha256": "0f2bbc061ed9eacb018e3ab192544ea922224e1c429f6b3f288c59facdb3c339",
+      "candidate_offset": 903
+    },
+    {
+      "source_record_id": "SRC-045",
+      "page": 2,
+      "source_text": "一个新的国家，一支新的球队，而我却陷入了挣扎。",
+      "source_normalized_sha256": "85fb47827fa82e1d1d75b434dd8a7b85b927b977f881500b015cfabba59bfa47",
+      "candidate_offset": 925
+    },
+    {
+      "source_record_id": "SRC-046",
+      "page": 2,
+      "source_text": "如果我的人生根基建立在自己的表现上，那么我早就崩溃了。",
+      "source_normalized_sha256": "d057f4bd9e150d98cf09caaa3971f8689746373eda9f2013dfbf23796950cf16",
+      "candidate_offset": 945
+    },
+    {
+      "source_record_id": "SRC-047",
+      "page": 2,
+      "source_text": "风暴会临到每一个人：工作、学校、人际关系、家庭、健康，以及未来。",
+      "source_normalized_sha256": "5afea871b5945d6707de7f653736b84180f96c9cdadc39d78b0cf5515ceb9a8a",
+      "candidate_offset": 972
+    },
+    {
+      "source_record_id": "SRC-048",
+      "page": 2,
+      "source_text": "我们很多人把人生建立在那些会改变的事物上，例如成功、成就、别人的认可、金钱，以及别人对我们的看法。",
+      "source_normalized_sha256": "a04a355869411781051557788ddb046d37904ac2b42e173ee6dd5fc431523181",
+      "candidate_offset": 997
+    },
+    {
+      "source_record_id": "SRC-049",
+      "page": 2,
+      "source_text": "这些事情本身并没有错，但当风暴来临时，它们无法支撑我们。",
+      "source_normalized_sha256": "748e75d4bc25a6b57c360c804617bae544234111fb1b0736b431d8ac03ee99bb",
+      "candidate_offset": 1040
+    },
+    {
+      "source_record_id": "SRC-050",
+      "page": 2,
+      "source_text": "人生中的风暴是无法避免的。",
+      "source_normalized_sha256": "e1e3b06eb388dedd2052596ba7ffc43da169ccd8c46f6f25db23e4c50e106f11",
+      "candidate_offset": 1065
+    },
+    {
+      "source_record_id": "SRC-051",
+      "page": 2,
+      "source_text": "要让锚发挥它应有的作用，就必须在风暴来临之前把它固定好。",
+      "source_normalized_sha256": "f77641eae05774d1ebbece2054f817decf42e36a0bce7edb0aa24eeb5360b1bf",
+      "candidate_offset": 1077
+    },
+    {
+      "source_record_id": "SRC-052",
+      "page": 2,
+      "source_text": "在建造房屋或建筑物之前，必须先打好地基。",
+      "source_normalized_sha256": "058eeeec4767081517f86396ba3e6a622e44605f5dd46aeb5d7e75a3e2dd35df",
+      "candidate_offset": 1103
+    },
+    {
+      "source_record_id": "SRC-053",
+      "page": 2,
+      "source_text": "建筑物必须牢牢固定在一个能够承受未来各种环境和压力的基础上。",
+      "source_normalized_sha256": "3ddf72356373639dc555617cd9488ec8768bee125cf4c2f7822151e694346678",
+      "candidate_offset": 1121
+    },
+    {
+      "source_record_id": "SRC-054",
+      "page": 2,
+      "source_text": "备注：如果时间不足，首先删去地震的故事 （加上翻译约3-4分钟）。",
+      "source_normalized_sha256": "389be685dd839b289d954fec9bcbc1cc992b58deccf25dfc5105e543a2fe9e1e",
+      "candidate_offset": 1150
+    },
+    {
+      "source_record_id": "SRC-055",
+      "page": 2,
+      "source_text": "如果保留这个故事，横滨在2011年3月11日也强烈感受到那场地震，因此这里的许多人应该也对那一天有自己的记忆。",
+      "source_normalized_sha256": "d0a1dbeebdca53a5204abc252d052878c0855dbc314a94ebdf3c8a1284602f6c",
+      "candidate_offset": 1176
+    },
+    {
+      "source_record_id": "SRC-056",
+      "page": 2,
+      "source_text": "2011年3月11日。",
+      "source_normalized_sha256": "8556c5e581a451599a5837d18bef8c627c0b2c2e2184d21c1148e9f4fdfcbdcc",
+      "candidate_offset": 1187
+    },
+    {
+      "source_record_id": "SRC-057",
+      "page": 2,
+      "source_text": "我刚从甲子园回到家，当时我们住在六甲人工岛一栋大楼的19楼。",
+      "source_normalized_sha256": "9b80c2b084b4caa3cc54b249ab30a485c56f3c8453b91f72a3607cf7f30125e9",
+      "candidate_offset": 1238
+    },
+    {
+      "source_record_id": "SRC-058",
+      "page": 2,
+      "source_text": "大楼开始摇晃。",
+      "source_normalized_sha256": "7a448aac01344ac4816cfdd5488543cdddd05e6e16d5669e62a541bb8baf47b9",
+      "candidate_offset": 1266
+    },
+    {
+      "source_record_id": "SRC-059",
+      "page": 2,
+      "source_text": "我们非常害怕，整栋楼发出吱吱嘎嘎的声音，甚至有东西碎裂的声音。",
+      "source_normalized_sha256": "5070f5b5063a4ef1c40aadacdad0c19e1b43fa189ffeb865dd98a9c85bf53bb1",
+      "candidate_offset": 1272
+    },
+    {
+      "source_record_id": "SRC-060",
+      "page": 2,
+      "source_text": "我们下楼后，才知道地震发生在东北地区。",
+      "source_normalized_sha256": "4505f81b9012f2dccb46b8181099bb9066215a40bab8d3064da3b57664123c5c",
+      "candidate_offset": 1300
+    },
+    {
+      "source_record_id": "SRC-061",
+      "page": 2,
+      "source_text": "我立刻开始担心那里的居民。",
+      "source_normalized_sha256": "166aafd076dc8a0bf3bd5e060fa74a6cfef2739fa40dc2edb583cd2f62eab3be",
+      "candidate_offset": 1317
+    },
+    {
+      "source_record_id": "SRC-062",
+      "page": 2,
+      "source_text": "对于住在19楼的我们来说，我非常感谢日本的工程技术。",
+      "source_normalized_sha256": "fd13499910dfd4956a7c3ac29ba413d0892b68120ee178374cfb289076bce2f6",
+      "candidate_offset": 1329
+    },
+    {
+      "source_record_id": "SRC-063",
+      "page": 2,
+      "source_text": "我了解到，建筑设计师在大楼底部安装了大型弹簧，以便在地震发生时缓冲震动。",
+      "source_normalized_sha256": "bd4c98d538791d2c2ee5f76767ce790604089ee60efb9af76e3e641e864b7eae",
+      "candidate_offset": 1353
+    },
+    {
+      "source_record_id": "SRC-064",
+      "page": 2,
+      "source_text": "墙壁内部还使用了轻质的支撑杆，使建筑物具有一定的弹性，能够随着地震摇晃，而不是直接倒塌。",
+      "source_normalized_sha256": "fcd543c5dbb8bc7740a500b28776208e342a1f6bc7c010d519f3130def5a29d2",
+      "candidate_offset": 1386
+    },
+    {
+      "source_record_id": "SRC-065",
+      "page": 2,
+      "source_text": "这样的建筑绝不是偶然出现的。",
+      "source_normalized_sha256": "d31359bc45407f88bb22915543b9433a67d9a0ab2a2aaf57a036e3e5d984eb1d",
+      "candidate_offset": 1426
+    },
+    {
+      "source_record_id": "SRC-066",
+      "page": 2,
+      "source_text": "一定有人设计了它。",
+      "source_normalized_sha256": "2e12e8f574950b8bc3477d00495dd5830ae0ac653d55de366481628ac0f4bd8c",
+      "candidate_offset": 1439
+    },
+    {
+      "source_record_id": "SRC-067",
+      "page": 2,
+      "source_text": "工程师制定了一套明确的设计方案，使建筑物即使面对最大的压力，也能够存留下来。",
+      "source_normalized_sha256": "06196ffc7e79c08769af95dea4ad7ec7c6c14c27666bac72a8274340ab746aa0",
+      "candidate_offset": 1447
+    },
+    {
+      "source_record_id": "SRC-068",
+      "page": 2,
+      "source_text": "时间允许时可以补充：设计者的例子 （曾在茨城使用）。",
+      "source_normalized_sha256": "3b14c0edde25098c9b3709b9cfda037268a93243fb4451a8edbcd30003bcddb5",
+      "candidate_offset": 1482
+    },
+    {
+      "source_record_id": "SRC-069",
+      "page": 2,
+      "source_text": "精工手表的简短故事。",
+      "source_normalized_sha256": "5a82f74ae2fbd7f7e7d6426f72c8792feaa229660bf42508e5afa37113d2682a",
+      "candidate_offset": 1503
+    },
+    {
+      "source_record_id": "SRC-070",
+      "page": 2,
+      "source_text": "把手表的所有零件放进一个袋子里摇晃，绝不可能因此得到一只完整的手表。",
+      "source_normalized_sha256": "21fb67fb8b1ffffa53a08f7d7569604d8c6177afa4df1586c51045840d9f6c1f",
+      "candidate_offset": 1512
+    },
+    {
+      "source_record_id": "SRC-071",
+      "page": 2,
+      "source_text": "一定有人设计了它。",
+      "source_normalized_sha256": "2e12e8f574950b8bc3477d00495dd5830ae0ac653d55de366481628ac0f4bd8c",
+      "candidate_offset": 1544
+    },
+    {
+      "source_record_id": "SRC-073",
+      "page": 2,
+      "source_text": "一个人把房子建在磐石上，另一个人把房子建在沙土上。",
+      "source_normalized_sha256": "af4e930fc8a3844b2b3775a7e227f491ecdd12eb2042b8dbea662ab4b492b84f",
+      "candidate_offset": 1593
+    },
+    {
+      "source_record_id": "SRC-074",
+      "page": 2,
+      "source_text": "同样的雨水、同样的洪水、同样的风，临到了这两栋房子。",
+      "source_normalized_sha256": "a6b2314c3397fe4242b70423d8c113d312b35d955e3ef2dcc1498079cc2f2f82",
+      "candidate_offset": 1616
+    },
+    {
+      "source_record_id": "SRC-075",
+      "page": 2,
+      "source_text": "建在磐石上的房子经受住了风暴，而建在沙土上的房子却倒塌了。",
+      "source_normalized_sha256": "6336a0c7941e2337ad37f186d3553a4054b173a765ecc95f42c2acd1c39546cf",
+      "candidate_offset": 1638
+    },
+    {
+      "source_record_id": "SRC-076",
+      "page": 2,
+      "source_text": "两者的区别不在于风暴，而在于根基。",
+      "source_normalized_sha256": "3211b8638d953167acbcf2e9225106ee8b702b25e56bcd59a2a5893a6b2b0cd9",
+      "candidate_offset": 1665
+    },
+    {
+      "source_record_id": "SRC-077",
+      "page": 2,
+      "source_text": "你也可以把人生的锚固定在一个真正能够支撑你度过人生起伏的根基上。",
+      "source_normalized_sha256": "2b8eaeddaeeb496276f1ffdeac7808134f6006035b293c2f76dee9b9b2348755",
+      "candidate_offset": 1680
+    },
+    {
+      "source_record_id": "SRC-078",
+      "page": 2,
+      "source_text": "而这个根基，就在圣诞节真正的意义之中。",
+      "source_normalized_sha256": "ef24a152c8d5ff6d99f3dcdfec2734aa3871ad27b3b881b4194f3950236c7101",
+      "candidate_offset": 1711
+    },
+    {
+      "source_record_id": "SRC-079",
+      "page": 2,
+      "source_text": "圣诞节是一年中我最喜欢的节日之一。",
+      "source_normalized_sha256": "852f156fa17797ac49263d2b3af15d3e55aa25a65ee43cf47329b53b441a9188",
+      "candidate_offset": 1733
+    },
+    {
+      "source_record_id": "SRC-080",
+      "page": 2,
+      "source_text": "神差遣祂的儿子来到这个世界。",
+      "source_normalized_sha256": "6b2b691befc621c9b068156ed65434ba9602c2e40728bd80f3e49ec377ac818c",
+      "candidate_offset": 1749
+    },
+    {
+      "source_record_id": "SRC-081",
+      "page": 2,
+      "source_text": "「以马内利」，意思就是 「神与我们同在」。",
+      "source_normalized_sha256": "fac7ed7085bfadac86036621b00ca67b95b7935321c62d62405dbb6f925ae467",
+      "candidate_offset": 1762
+    },
+    {
+      "source_record_id": "SRC-083",
+      "page": 3,
+      "source_text": "耶稣作为一个婴孩，降生在伯利恒。",
+      "source_normalized_sha256": "b2b6a9f14f2e4db9d3b1a1db84a6194a75a6ccfa0734c64a7fbdfa5588cf2694",
+      "candidate_offset": 1789
+    },
+    {
+      "source_record_id": "SRC-084",
+      "page": 3,
+      "source_text": "这一切背后都有一个明确的计划和目的。",
+      "source_normalized_sha256": "9e3fb4878a953ccb281ca819694b98164c144a746d0dd1a927f6f4f766de68f3",
+      "candidate_offset": 1803
+    },
+    {
+      "source_record_id": "SRC-085",
+      "page": 3,
+      "source_text": "起初，神创造了一个完美的世界，并且创造我们，使我们能够与祂建立关系。",
+      "source_normalized_sha256": "096df741743b046272327064e2c2b8c34660c7b1501ef85ffc18728ee5a7c64a",
+      "candidate_offset": 1820
+    },
+    {
+      "source_record_id": "SRC-086",
+      "page": 3,
+      "source_text": "但是，我们选择走自己的路，而不是走神的道路。",
+      "source_normalized_sha256": "80544e5bb77d55b0b1227e365ecada39405df87568c2bf1772f7e4ac4ec68f4e",
+      "candidate_offset": 1850
+    },
+    {
+      "source_record_id": "SRC-087",
+      "page": 3,
+      "source_text": "圣经称这为罪。",
+      "source_normalized_sha256": "fa820f6fd4ab2ff38c0903e4ce90311de113cdcc4804e631c82a39452e180abe",
+      "candidate_offset": 1869
+    },
+    {
+      "source_record_id": "SRC-088",
+      "page": 3,
+      "source_text": "罪意味着我们无法活出完全的生命，因为我们不承认那位创造我们的神。",
+      "source_normalized_sha256": "ad733937a24677ed265755d8a012e3450a1db9671c00f4d11217911fa000c243",
+      "candidate_offset": 1875
+    },
+    {
+      "source_record_id": "SRC-089",
+      "page": 3,
+      "source_text": "这就是为什么我们生活在一个破碎的世界里：破碎的关系、恐惧、疾病和死亡。",
+      "source_normalized_sha256": "76760647243dcfb8b4b91eab5bbe9526d3e6a99ce29bba5c30e39c6a6f43c15d",
+      "candidate_offset": 1905
+    },
+    {
+      "source_record_id": "SRC-090",
+      "page": 3,
+      "source_text": "我们没有承认自己是谁，也没有承认自己需要一位比我们更伟大的存在，反而选择把人生建立在自己身上，建立在自己的能力和成就之上。",
+      "source_normalized_sha256": "d2f99f5571b9593391575f6b38c08a51a8b1673b66bad8e3ec248841b44331e8",
+      "candidate_offset": 1936
+    },
+    {
+      "source_record_id": "SRC-091",
+      "page": 3,
+      "source_text": "这就像把房子建在沙土上。",
+      "source_normalized_sha256": "58d5ccbc2d2f5e5f850cac9292d3527633d82e7347fc4ae4064ebf48878c1e5f",
+      "candidate_offset": 1993
+    },
+    {
+      "source_record_id": "SRC-092",
+      "page": 3,
+      "source_text": "单靠我们自己，永远无法跨越我们这些不完全、有罪的人与完全、圣洁的神之间的鸿沟。",
+      "source_normalized_sha256": "25ccae2d3c2e281bc394e767c463c95966a2228196d35b6242e1fd1c2c722973",
+      "candidate_offset": 2004
+    },
+    {
+      "source_record_id": "SRC-093",
+      "page": 3,
+      "source_text": "但是，神如此爱我们，祂不愿意让我们继续停留在这样的光景中。",
+      "source_normalized_sha256": "e67604906a64d6e3f43d90fdeca96ee348da4a9750a67ea782f13991dec28978",
+      "candidate_offset": 2039
+    },
+    {
+      "source_record_id": "SRC-094",
+      "page": 3,
+      "source_text": "这才是圣诞节最根本的原因：宇宙的创造主亲自来到我们中间，而且祂知道，有一天自己将成为那位",
+      "source_normalized_sha256": "ea4c2246890031195164fdbfbe9cdca85e8358d56d4f794e620bd19db43868d3",
+      "candidate_offset": 2068
+    },
+    {
+      "source_record_id": "SRC-095",
+      "page": 3,
+      "source_text": "「山上的神」。",
+      "source_normalized_sha256": "3e32bc7ebbee082d3e82538c9b9f14f12a376b237a59efb2c3aa0901130417a4",
+      "candidate_offset": 2109
+    },
+    {
+      "source_record_id": "SRC-096",
+      "page": 3,
+      "source_text": "那座布满岩石的山丘叫作各各他，当时位于耶路撒冷城外。",
+      "source_normalized_sha256": "09f0b4087e25252fde43f34d681a3f0c266ead89ddf38eb1bc8033f55573276b",
+      "candidate_offset": 2113
+    },
+    {
+      "source_record_id": "SRC-097",
+      "page": 3,
+      "source_text": "通过耶稣的死亡、埋葬和复活，神为我们提供了一个根基，一枚可以让我们建立人生的锚。",
+      "source_normalized_sha256": "85d3f612095169c3a5bbbd7943242ac228a35c2f3845b3c536938afe62d85735",
+      "candidate_offset": 2137
+    },
+    {
+      "source_record_id": "SRC-098",
+      "page": 3,
+      "source_text": "祂所做的一切都是为了我们。",
+      "source_normalized_sha256": "62c9d32d285c6101f10e89b4e87ab281af5a017ba23a7be7834a1daa21ab51b9",
+      "candidate_offset": 2173
+    },
+    {
+      "source_record_id": "SRC-099",
+      "page": 3,
+      "source_text": "祂替我们付上了我们自己无法偿还的代价。",
+      "source_normalized_sha256": "41474e5d9c4e1639792e495fbfaddf6ab45340cf94b672520c8e6708b9c057b8",
+      "candidate_offset": 2185
+    },
+    {
+      "source_record_id": "SRC-100",
+      "page": 3,
+      "source_text": "我们要怎样才能与基督恢复正确的关系？",
+      "source_normalized_sha256": "3cc6f8bca9d7bf862537bac3537e49200a9f8e302b597cd449bd8e1b44346198",
+      "candidate_offset": 2203
+    },
+    {
+      "source_record_id": "SRC-101",
+      "page": 3,
+      "source_text": "答案是：相信。",
+      "source_normalized_sha256": "3f47c82b93491ed97d511c470c185f5db91eabf94e2364399efa285045328a1d",
+      "candidate_offset": 2220
+    },
+    {
+      "source_record_id": "SRC-103",
+      "page": 3,
+      "source_text": "相信意味着承认我们需要祂，并且信靠耶稣为我们而死，又从死里复活。",
+      "source_normalized_sha256": "0345b54ca50c76dfd1287a9e9b89901f9c48f87f036bc42648fe102428951f3d",
+      "candidate_offset": 2233
+    },
+    {
+      "source_record_id": "SRC-104",
+      "page": 3,
+      "source_text": "祂如此爱我们，甚至愿意为我们舍命。",
+      "source_normalized_sha256": "786622eeff4798bcbd7d08291cb9701da022993ad5918084ebf265356d52baa2",
+      "candidate_offset": 2262
+    },
+    {
+      "source_record_id": "SRC-105",
+      "page": 3,
+      "source_text": "我们真正应该珍爱、仰望的对象，并不是那座山丘本身，而是那位在山丘上为我们舍命的神。",
+      "source_normalized_sha256": "93cee59ca2228c5bc19ef3116c47bd6cd19f06fe0d8c1d98ce5bce3ad02af12d",
+      "candidate_offset": 2277
+    },
+    {
+      "source_record_id": "SRC-106",
+      "page": 3,
+      "source_text": "因为祂，我们才能面对人生的起伏，并最终与祂永远同在。",
+      "source_normalized_sha256": "e11a0ee2e8dcbed076e9f30fb3d829999324cfff29078c115ef65f0ce5f570a2",
+      "candidate_offset": 2314
+    },
+    {
+      "source_record_id": "SRC-107",
+      "page": 3,
+      "source_text": "可补充：付上代价的故事 （曾在茨城使用）。",
+      "source_normalized_sha256": "3a9cbd59b88984827601f5b19ea044ab6c3b186cf96075b9e69ab2380a11f0a4",
+      "candidate_offset": 2337
+    },
+    {
+      "source_record_id": "SRC-108",
+      "page": 3,
+      "source_text": "关于超速罚单和法官的故事。",
+      "source_normalized_sha256": "b65516b163a3449a442615397af66383de476f34c6db27e78d63f4005c26d9c2",
+      "candidate_offset": 2353
+    },
+    {
+      "source_record_id": "SRC-109",
+      "page": 3,
+      "source_text": "法官脱下法袍，亲自替女儿支付罚款。",
+      "source_normalized_sha256": "53f083ea7c535a76a65942cecf3c4b856be9b8eed81a2f8e991456841d17840d",
+      "candidate_offset": 2365
+    },
+    {
+      "source_record_id": "SRC-110",
+      "page": 3,
+      "source_text": "即使总时间只有40分钟，也建议保留。",
+      "source_normalized_sha256": "6ca833c755d0f4ffdd1f7e37529a889df707e949409fea8d0f40b66bff9185dc",
+      "candidate_offset": 2380
+    },
+    {
+      "source_record_id": "SRC-111",
+      "page": 3,
+      "source_text": "可补充：山丘的创造主 （曾在茨城使用）。",
+      "source_normalized_sha256": "fec4e3cbf7d400a49c17dd49abf863a67efb1d445f0e0cfd0edf285a6ee20a38",
+      "candidate_offset": 2396
+    },
+    {
+      "source_record_id": "SRC-112",
+      "page": 3,
+      "source_text": "对比阪神所代表的 「山坡上的神」 与创造这座山丘的神。",
+      "source_normalized_sha256": "5b16b3d6f21aacd280450f80e45554f825378e4bc72950dac49611453da014f4",
+      "candidate_offset": 2411
+    },
+    {
+      "source_record_id": "SRC-113",
+      "page": 3,
+      "source_text": "关于创造之美：当我们看到大自然时，心中会有所感受，并意识到那里一定有某种存在。",
+      "source_normalized_sha256": "5d2d430849fb8cce8426293bbab0ba7165b9baa86abea860ec5a1442c4f36313",
+      "candidate_offset": 2433
+    },
+    {
+      "source_record_id": "SRC-114",
+      "page": 3,
+      "source_text": "但那并不是什么小神，而是创造天地的真神。",
+      "source_normalized_sha256": "0baaa5f38340a30ccc0946297bb7da56c6eb2258213ee75f546727b28d534164",
+      "candidate_offset": 2468
+    },
+    {
+      "source_record_id": "SRC-115",
+      "page": 3,
+      "source_text": "目前，我担任费城费城人队的打击顾问，与许多渴望进入美国职业棒球大联盟的年轻打者一起工作。",
+      "source_normalized_sha256": "3981cd9280cc39ce490dbf374b6d88be9d5bd5758e2a8774ce98208553aa9644",
+      "candidate_offset": 2500
+    },
+    {
+      "source_record_id": "SRC-116",
+      "page": 3,
+      "source_text": "我帮助他们做的其中一件事，就是在挥棒动作中建立良好的基础。",
+      "source_normalized_sha256": "ede69a1900d14e0b71dfc44cecb0ed83aeee2f0fa7b70711403bb2f430c012ee",
+      "candidate_offset": 2541
+    },
+    {
+      "source_record_id": "SRC-117",
+      "page": 3,
+      "source_text": "我们经常谈到，拥有一个稳固的支点是多么重要。",
+      "source_normalized_sha256": "a77f55cb13031f5527901c58d820b5824e090e5c364ac3654037df05adc76a5d",
+      "candidate_offset": 2568
+    },
+    {
+      "source_record_id": "SRC-118",
+      "page": 3,
+      "source_text": "即使不知道下一球会是什么球种，也能够有效率、有成效地完成挥棒。",
+      "source_normalized_sha256": "38c376b04597ceb47f48ebbc163948dc1adca7de24b0462b62da702cb419919a",
+      "candidate_offset": 2588
+    },
+    {
+      "source_record_id": "SRC-119",
+      "page": 3,
+      "source_text": "如果他们没有建立好支点，没有稳固的基础，就会越来越难保持稳定和持续的表现。",
+      "source_normalized_sha256": "cececc1ecce05df366deb3199cf7f0c01bfde37e42c22ff7573bd2ab61de4835",
+      "candidate_offset": 2616
+    },
+    {
+      "source_record_id": "SRC-120",
+      "page": 3,
+      "source_text": "如果缺少这一点，他们就很难实现自己帮助球队获胜的目标。",
+      "source_normalized_sha256": "e7d3c2f90e6e615ef2e64bfc8c2735c963a0282ed47d2a7eb3ea478ce215279c",
+      "candidate_offset": 2650
+    },
+    {
+      "source_record_id": "SRC-121",
+      "page": 3,
+      "source_text": "那么，我们的人生究竟建立在什么之上？",
+      "source_normalized_sha256": "e5165ffbdd87b56e041ebbb7382b343f3485e41f6d2dd80eb08159b9f2b9fac8",
+      "candidate_offset": 2675
+    },
+    {
+      "source_record_id": "SRC-122",
+      "page": 3,
+      "source_text": "你愿意加入祂的队伍吗？",
+      "source_normalized_sha256": "82a9625034c0027cfdb42d8568ac252648a81418db446cee4d5b4a6c702c8e07",
+      "candidate_offset": 2691
+    },
+    {
+      "source_record_id": "SRC-123",
+      "page": 3,
+      "source_text": "事实上，我们每个人都正在作出选择。",
+      "source_normalized_sha256": "3a6959721a9e4182cc4ed905d19942ed8e56df93fe35729eeb8983051026041a",
+      "candidate_offset": 2701
+    },
+    {
+      "source_record_id": "SRC-124",
+      "page": 3,
+      "source_text": "我们不是选择接受关于祂是谁的真理，就是选择拒绝这真理。",
+      "source_normalized_sha256": "f29697888628ffc57e93eb254aa8b2d054969e0390e9b3c1e0176f4288151e5d",
+      "candidate_offset": 2716
+    },
+    {
+      "source_record_id": "SRC-125",
+      "page": 3,
+      "source_text": "我们可以加入祂的队伍，与祂一同工作；",
+      "source_normalized_sha256": "77ef9b0ac7408423b75c703e6ff6c14c654db4c69c1856f9b79576582f09217b",
+      "candidate_offset": 2741
+    },
+    {
+      "source_record_id": "SRC-126",
+      "page": 3,
+      "source_text": "也可以主动选择不跟随祂，甚至选择与祂对抗。",
+      "source_normalized_sha256": "32935c9468a0e4330ddf9547430c7ce3ce4ddfe3c3135eaeac6b8c4759d0e0d7",
+      "candidate_offset": 2757
+    },
+    {
+      "source_record_id": "SRC-127",
+      "page": 3,
+      "source_text": "时间允许时可以补充：钓鱼与船锚的故事 （曾在茨城使用）。",
+      "source_normalized_sha256": "460480acf390ae333cf17dfb8b2f0e0e64c0c41993f0665870adb44163b2a896",
+      "candidate_offset": 2776
+    },
+    {
+      "source_record_id": "SRC-128",
+      "page": 3,
+      "source_text": "锚能够防止船只漂走，使渔夫停留在正确的位置，完成自己的目的。",
+      "source_normalized_sha256": "89160030a324ecc8a9306f8df63e984f81e844fc63f072632e7608f9cad853b4",
+      "candidate_offset": 2799
+    },
+    {
+      "source_record_id": "SRC-129",
+      "page": 4,
+      "source_text": "圣诞节即将到来，人们会互相赠送礼物。",
+      "source_normalized_sha256": "f41494eb9b9884e6abb456cd03291e0a04833c07c7304b0ccc0246386988a1cd",
+      "candidate_offset": 2828
+    },
+    {
+      "source_record_id": "SRC-130",
+      "page": 4,
+      "source_text": "但是，圣诞节不仅仅是彼此交换礼物。",
+      "source_normalized_sha256": "0b3242d79119bc46c6b11b322dca364e7561ed6dceab18667a15931b7baca467",
+      "candidate_offset": 2844
+    },
+    {
+      "source_record_id": "SRC-131",
+      "page": 4,
+      "source_text": "圣诞节是庆祝人类历史上最伟大的一份礼物。",
+      "source_normalized_sha256": "f326dfb88de5bb9623351caa9973b57bc85a78d6407584a067b8193984475fbb",
+      "candidate_offset": 2859
+    },
+    {
+      "source_record_id": "SRC-132",
+      "page": 4,
+      "source_text": "如果我们相信祂，接受祂作我们的救主和主，我们就能得到完全的赦免，并与创造主神和好。",
+      "source_normalized_sha256": "75e97101f3de50e11bd231fbcdf20c85d0c0dabb266c5706aedd4720850e0573",
+      "candidate_offset": 2878
+    },
+    {
+      "source_record_id": "SRC-133",
+      "page": 4,
+      "source_text": "这就是为什么圣诞节是一个充满大喜乐的节日。",
+      "source_normalized_sha256": "3b8a031b983859c714a1ba71756f66c5a9a38724c658f9451530922c57ca60a6",
+      "candidate_offset": 2915
+    },
+    {
+      "source_record_id": "SRC-134",
+      "page": 4,
+      "source_text": "它庆祝神对我们的爱，以及祂赐下的白白恩典，要拯救所有相信祂的人。",
+      "source_normalized_sha256": "c36f9183773d047f40ca498a2bc1716b90e6e16ca4630f54439d0a676dfc3ccf",
+      "candidate_offset": 2935
+    },
+    {
+      "source_record_id": "SRC-135",
+      "page": 4,
+      "source_text": "在祂里面，我们今生可以拥有爱、盼望、喜乐和平安；",
+      "source_normalized_sha256": "61bd20ae1e68accc2318048396b2df2add2b145df5d6d3dcf7fc18acfbd147d1",
+      "candidate_offset": 2964
+    },
+    {
+      "source_record_id": "SRC-136",
+      "page": 4,
+      "source_text": "当我们离开这个世界之后，也能与祂一同享受永恒的生命。",
+      "source_normalized_sha256": "2380f9581d14e11a636d3c38208bca68f5f5ed69a4176424f9b5afa2b194ffc2",
+      "candidate_offset": 2984
+    },
+    {
+      "source_record_id": "SRC-137",
+      "page": 4,
+      "source_text": "让我们一起祷告。",
+      "source_normalized_sha256": "7e0ee2f3da65e79960fb11b76435aa5e5390d13d3502b2a9eb3c8c33f6c70e51",
+      "candidate_offset": 3008
+    },
+    {
+      "source_record_id": "SRC-138",
+      "page": 4,
+      "source_text": "天父，感谢你赐给我们今天这段相聚的时间。",
+      "source_normalized_sha256": "a8e883443892cc55b7284c8aa80327d0227cd4daf26408e1bb9bdbb668ec9330",
+      "candidate_offset": 3017
+    },
+    {
+      "source_record_id": "SRC-139",
+      "page": 4,
+      "source_text": "这是何等宝贵的礼物！",
+      "source_normalized_sha256": "af8fb8519c57ea9d0f1f667f2b6a4d2cfdf4f2796b6401e7cd280d58dd538edb",
+      "candidate_offset": 3035
+    },
+    {
+      "source_record_id": "SRC-140",
+      "page": 4,
+      "source_text": "更重要的是，感谢你赐下你的儿子，以及祂在十字架上为我们所成就的一切。",
+      "source_normalized_sha256": "c5c6922200104778ca00a4f2d94cafc84da65ea65e419c3317d1129a2116bcd2",
+      "candidate_offset": 3044
+    },
+    {
+      "source_record_id": "SRC-141",
+      "page": 4,
+      "source_text": "天父，我不知道今天坐在这里的每一个人正处于人生的什么阶段，但你知道。",
+      "source_normalized_sha256": "9529cebf888bbc576695b55eba42488ccbce30edb1240a314eb3e938375dfaca",
+      "candidate_offset": 3075
+    },
+    {
+      "source_record_id": "SRC-142",
+      "page": 4,
+      "source_text": "对一些人来说，也许你正在呼召他们归向你，就像你在我6岁时呼召我一样。",
+      "source_normalized_sha256": "0c2e76c2363a9750623af8c9d0a919bc486e64db94cac340897fa9b40f74acea",
+      "candidate_offset": 3106
+    },
+    {
+      "source_record_id": "SRC-143",
+      "page": 4,
+      "source_text": "对另一些人来说，也许他们已经认识你，而你正在邀请他们更加深深地扎根于关于你是谁的真理之中。",
+      "source_normalized_sha256": "4d3a7a3bf66814186347f90f5d75e9d8d5e1db347f0831903dadaf56526ee939",
+      "candidate_offset": 3137
+    },
+    {
+      "source_record_id": "SRC-144",
+      "page": 4,
+      "source_text": "无论我们今天带着怎样的光景来到这里，求你赐给我们勇气来回应你的呼召，让我们能够投靠宇宙创造主那充满慈爱的怀抱。",
+      "source_normalized_sha256": "3aa16a03e88c6938ccd7779db6c21247644da163cb51740eafd445fe19a0474c",
+      "candidate_offset": 3179
+    },
+    {
+      "source_record_id": "SRC-145",
+      "page": 4,
+      "source_text": "你正在呼召我们归向你。",
+      "source_normalized_sha256": "300e5be2026e96963d99dc8ba04b3039c04e1d866096eafbe91f9a27639b6e7a",
+      "candidate_offset": 3231
+    },
+    {
+      "source_record_id": "SRC-147",
+      "page": 4,
+      "source_text": "你会托住我们，带领我们走过人生的风浪。",
+      "source_normalized_sha256": "4774ede24e1ddf8b87e8476ce95267e5dd1fc1d10ea0d000e36f14615a4bb597",
+      "candidate_offset": 3281
+    },
+    {
+      "source_record_id": "SRC-148",
+      "page": 4,
+      "source_text": "如果我们愿意相信，当有一天离开这个世界时，我们就能永远住在你充满慈爱的同在中。",
+      "source_normalized_sha256": "7e08a905243ee6ee4be568fdfc911f66fbe62307e5bf2f375e01019a8b73ce4d",
+      "candidate_offset": 3298
+    },
+    {
+      "source_record_id": "SRC-149",
+      "page": 4,
+      "source_text": "我不禁想到，人际关系是一份多么宝贵的礼物。",
+      "source_normalized_sha256": "68f5d31c9a744e78d60229a2c58f00f048028f066c416cbe38b32292b1d43084",
+      "candidate_offset": 3334
+    },
+    {
+      "source_record_id": "SRC-150",
+      "page": 4,
+      "source_text": "对我们一家来说，来到日本的经历实在太奇妙了，但最重要的始终是人，是人与人之间的关系。",
+      "source_normalized_sha256": "35f8dd167a82550c2be0c99d53c998c96b58feaa8b740c6b2dac2c6525141e48",
+      "candidate_offset": 3353
+    },
+    {
+      "source_record_id": "SRC-151",
+      "page": 4,
+      "source_text": "奖项、胜利和别人的认可都会过去，但关系才是一切美好事物以及所有永恒之事的根基。",
+      "source_normalized_sha256": "5017a686e92bc7d3b552b041267345deedf78431b553baeed4e6a8ff37160cbd",
+      "candidate_offset": 3391
+    },
+    {
+      "source_record_id": "SRC-152",
+      "page": 4,
+      "source_text": "今天，你向我们提供了最美好的关系，那就是与创造主神建立关系。",
+      "source_normalized_sha256": "c5b5d1a51c97bc2f4f9352e2f09134b2a849087778a0c689b828a81209eb165f",
+      "candidate_offset": 3427
+    },
+    {
+      "source_record_id": "SRC-153",
+      "page": 4,
+      "source_text": "只要我们相信你为了我们所成就的救恩，就能拥有这份关系。",
+      "source_normalized_sha256": "a8e14a475fea5d96b4bdcdc73829c8c51c57c43c076683c324c48dca40f0a48c",
+      "candidate_offset": 3454
+    },
+    {
+      "source_record_id": "SRC-154",
+      "page": 4,
+      "source_text": "备注：此处转向会众。",
+      "source_normalized_sha256": "a5b06c6543208f1e89e9da74356a3a4203765afb8154b3a6ad7fc310e5b99819",
+      "candidate_offset": 3479
+    },
+    {
+      "source_record_id": "SRC-155",
+      "page": 4,
+      "source_text": "当主正在吸引你归向祂，如果你渴望拥有这样的根基，渴望拥有这样的锚，我邀请你在心里安静地跟着我一起祷告：",
+      "source_normalized_sha256": "35f9bafd216a7c1e3d5d4d76e7c88a3c9ab73fa281b5f47cd747fe7417b9b845",
+      "candidate_offset": 3487
+    },
+    {
+      "source_record_id": "SRC-156",
+      "page": 4,
+      "source_text": "「亲爱的神：",
+      "source_normalized_sha256": "869bbb0643133dc52d9dcea8115324bff04221938e4a7be562a8a40ec8537e44",
+      "candidate_offset": 3534
+    },
+    {
+      "source_record_id": "SRC-157",
+      "page": 4,
+      "source_text": "我相信你是创造天地的主，是独一的真神。",
+      "source_normalized_sha256": "0b92987a99af3f442074e185bdb0f8540d010ea5d8775faf7e8c591ed989724f",
+      "candidate_offset": 3538
+    },
+    {
+      "source_record_id": "SRC-158",
+      "page": 4,
+      "source_text": "我知道自己一直走在自己的道路上。",
+      "source_normalized_sha256": "7a282a19109a0c1086d34584a3eb893a04502d0f76dcb34f319a46613eb03926",
+      "candidate_offset": 3555
+    },
+    {
+      "source_record_id": "SRC-159",
+      "page": 4,
+      "source_text": "我为自己的罪感到懊悔。",
+      "source_normalized_sha256": "3abd91112ad9bb7887ff6950c62448e967a48910d2ecc8228feece5269875c63",
+      "candidate_offset": 3570
+    },
+    {
+      "source_record_id": "SRC-160",
+      "page": 4,
+      "source_text": "求你赦免我。",
+      "source_normalized_sha256": "0f31dcbee166de09124591c4afa87ea9646e8c6c9c370fae2b703650de5a62f7",
+      "candidate_offset": 3580
+    },
+    {
+      "source_record_id": "SRC-161",
+      "page": 4,
+      "source_text": "我相信耶稣为我死在十字架上，并且从死里复活。",
+      "source_normalized_sha256": "d972d1a290b20964f266297b0fa90199ea02c25407e4613ee785a4d9c7699a54",
+      "candidate_offset": 3585
+    },
+    {
+      "source_record_id": "SRC-162",
+      "page": 4,
+      "source_text": "耶稣，请进入我的生命。",
+      "source_normalized_sha256": "c1bb897567f9841978a4ec08113c126e4547e1035b1a19a1db7a1a5c72a4d1e9",
+      "candidate_offset": 3605
+    },
+    {
+      "source_record_id": "SRC-163",
+      "page": 4,
+      "source_text": "作我的救主和我的主。",
+      "source_normalized_sha256": "1efcc4464aa2c3adbe8cfe85f1d173a7c94b2c5ed4db8a2b06cdc9c5b13731d7",
+      "candidate_offset": 3614
+    },
+    {
+      "source_record_id": "SRC-164",
+      "page": 5,
+      "source_text": "作我的磐石，作我的锚。",
+      "source_normalized_sha256": "c28c8a351dce240004be799b8df5bb87d9e961fc51888b963b2f61725ac69e6b",
+      "candidate_offset": 3623
+    },
+    {
+      "source_record_id": "SRC-165",
+      "page": 5,
+      "source_text": "求你引导我，帮助我完成你创造我时所赋予我的使命。",
+      "source_normalized_sha256": "26e7aa68dfc67a9f5a890f5564a2eb86eaaef2c34f6edb38327ddbb7cd32b423",
+      "candidate_offset": 3632
+    },
+    {
+      "source_record_id": "SRC-166",
+      "page": 5,
+      "source_text": "如果今天这是你第一次作这样的祷告，请大家继续闭上眼睛，并邀请你举起手来，让我们知道你的回应。",
+      "source_normalized_sha256": "d0238b8a0dcb0657f75c0ac0e1f805d271d7695e36c24dba44fe90a7d6b01b2e",
+      "candidate_offset": 3654
+    },
+    {
+      "source_record_id": "SRC-167",
+      "page": 5,
+      "source_text": "这样我们就有机会与你一同欢喜，就像天上的众天使一样，也能够为你祷告、鼓励你。",
+      "source_normalized_sha256": "3cc2a6d45bfcd87ef30a29191a969bbdd5a33c7cb27272913889fa4b8094e638",
+      "candidate_offset": 3696
+    },
+    {
+      "source_record_id": "SRC-168",
+      "page": 5,
+      "source_text": "如果你没有举手，但已经作出接受基督的决定，请在聚会结束后与 Patrick 牧师联系。",
+      "source_normalized_sha256": "bb1303f1afc1bee48a0a5d93e8a50113ef4b5ca90551384a2cd9de05b1b26354",
+      "candidate_offset": 3730
+    },
+    {
+      "source_record_id": "SRC-170",
+      "page": 5,
+      "source_text": "今天，我们也为那些作出这个决定、成为基督里弟兄姊妹的人欢喜。",
+      "source_normalized_sha256": "fb76bcce97f44a9bf74d8a183a1ebe2b294021dde054014d7b63f3a74f373164",
+      "candidate_offset": 3815
+    },
+    {
+      "source_record_id": "SRC-171",
+      "page": 5,
+      "source_text": "天父，感谢你……阿们。",
+      "source_normalized_sha256": "91e24480bd6dfda8df6e78db46637789252e3ec35e271b2d1d168c0c7cfe0200",
+      "candidate_offset": 3842
+    },
+    {
+      "source_record_id": "SRC-172",
+      "page": 5,
+      "source_text": "备注：事先与 Patrick 牧师确认会众应该如何回应，以及后续跟进的安排。",
+      "source_normalized_sha256": "e730b48c9e98627080f9525b3627ecd471a0679034989f9d3f159f9c85c99578",
+      "candidate_offset": 3849
+    },
+    {
+      "source_record_id": "SRC-173",
+      "page": 5,
+      "source_text": "由于讲员会在聚会结束后立即离开，因此后续关怀需要由教会负责。",
+      "source_normalized_sha256": "27e8a9c55b9fe9efb1babb3cc8fa0e9b14135fa9b07aba587785f799eff3453f",
+      "candidate_offset": 3882
+    },
+    {
+      "source_record_id": "SRC-174",
+      "page": 5,
+      "source_text": "请扫描 Next Base Card 上的二维码，加入我们的 LINE 群组。",
+      "source_normalized_sha256": "4ef236f6b19e640c0edc332da5a48d51ae8645388f6aa318ac869975a1d57caf",
+      "candidate_offset": 3922
+    },
+    {
+      "source_record_id": "SRC-175",
+      "page": 5,
+      "source_text": "通过这个群组，我会发送一些自己的影片，每隔几天分享 《约翰福音》 中的章节，让我们可以一起阅读，也会邀请大家参加可以加入的圣经学习。",
+      "source_normalized_sha256": "ceb5c8695ee09cb99d57a055cc1f552b1490e05f4c935486b492f5aeb80af8be",
+      "candidate_offset": 3953
+    },
+    {
+      "source_record_id": "SRC-176",
+      "page": 5,
+      "source_text": "这张卡片可以带回家保留。",
+      "source_normalized_sha256": "783f72e14a5a84dfc5d417bcefadf908cf20aa59288398f4fcc853aadbf53a07",
+      "candidate_offset": 4010
+    },
+    {
+      "source_record_id": "SRC-177",
+      "page": 5,
+      "source_text": "我们也为每一位准备了一份圣诞礼物，里面有我的故事，以及其他你们所认识的运动员的故事。",
+      "source_normalized_sha256": "f3edfc94e25f331d1644f06a9ef90e8ea169b2c909607d246584b932848b070d",
+      "candidate_offset": 4021
+    },
+    {
+      "source_record_id": "SRC-178",
+      "page": 5,
+      "source_text": "备注：确认 Next Base Card 和礼物会在这里发放。",
+      "source_normalized_sha256": "0b95540359b3d8d08dcab8023ad2f68baec72b709d191845e8aca644d8bd6062",
+      "candidate_offset": 4060
+    }
+  ],
+  "transformed_records": [
+    {
+      "source_record_id": "SRC-072",
+      "page": 2,
+      "source_text": "当我们读圣经时，会发现耶稣讲过一个关于两个建造者的故事 （马太福音7:24-27）。",
+      "source_normalized_sha256": "2a05a4ec1ac8f04a0998a7028fa3dc3a3ec9babcca4f4b59e270b39a23ce451f",
+      "candidate_text": "当我们读圣经时，会发现耶稣讲过一个关于两个建造者的故事 （马太福音7章24节到27节）。",
+      "reason": "TTS scripture-reference display normalization only; the canonical book, chapter and verse range remain unchanged.",
+      "evidence": "PDF page 2; source inventory SRC-072; Matthew 7:24-27; only the citation display changed. Candidate SHA 6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c.",
+      "candidate_offset": 1554
+    },
+    {
+      "source_record_id": "SRC-082",
+      "page": 2,
+      "source_text": "路加福音2:11-14。",
+      "source_normalized_sha256": "f795532f4194329a5501ab58d1bb083cdf2cb8f6cc5514da5be49925569a4d74",
+      "candidate_text": "路加福音2章11节到14节。",
+      "reason": "TTS scripture-reference display normalization only; the canonical book, chapter and verse range remain unchanged.",
+      "evidence": "PDF page 2; source inventory SRC-082; Luke 2:11-14; only the citation display changed. Candidate SHA 6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c.",
+      "candidate_offset": 1776
+    },
+    {
+      "source_record_id": "SRC-102",
+      "page": 3,
+      "source_text": "（罗马书10:9）",
+      "source_normalized_sha256": "efc7fa71d52041bf087c51d7260fc34260e65977444e8980b750175c77355aed",
+      "candidate_text": "（罗马书10章9节）",
+      "reason": "TTS scripture-reference display normalization only; the canonical book, chapter and verse range remain unchanged.",
+      "evidence": "PDF page 3; source inventory SRC-102; Romans 10:9; only the citation display changed. Candidate SHA 6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c.",
+      "candidate_offset": 2225
+    }
+  ],
+  "scripture_mapped_records": [
+    {
+      "source_record_id": "SRC-146",
+      "page": 4,
+      "source_text": "你在圣经中邀请劳苦担重担的人到你这里来，你就使他们得安息 （马太福音11:28）。",
+      "occurrence_id": "O01",
+      "reason": "Source record contains a direct partial quotation of Matthew 11:28; the candidate replaces the paraphrased quotation with the exact complete CUVMPS Rv2 verse.",
+      "evidence": "PDF page 4; source inventory SRC-146; exact candidate quotation is bound to O01 and the frozen candidate SHA.",
+      "candidate_offset": 3248
+    },
+    {
+      "source_record_id": "SRC-169",
+      "page": 5,
+      "source_text": "天父，你在话语中告诉我们，一个罪人悔改，天上也会欢喜快乐 （路加福音15:10）。",
+      "occurrence_id": "O02",
+      "reason": "Source record contains a direct partial quotation of Luke 15:10; the candidate replaces the paraphrased quotation with the exact complete CUVMPS Rv2 verse.",
+      "evidence": "PDF page 5; source inventory SRC-169; exact candidate quotation is bound to O02 and the frozen candidate SHA.",
+      "candidate_offset": 3779
+    }
+  ],
+  "matched_positions": [
+    {
+      "source_record_id": "SRC-001",
+      "candidate_offset": 2,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-002",
+      "candidate_offset": 12,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-003",
+      "candidate_offset": 30,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-004",
+      "candidate_offset": 40,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-005",
+      "candidate_offset": 57,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-006",
+      "candidate_offset": 80,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-007",
+      "candidate_offset": 101,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-008",
+      "candidate_offset": 129,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-009",
+      "candidate_offset": 142,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-010",
+      "candidate_offset": 156,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-011",
+      "candidate_offset": 199,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-012",
+      "candidate_offset": 217,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-013",
+      "candidate_offset": 223,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-014",
+      "candidate_offset": 288,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-015",
+      "candidate_offset": 329,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-016",
+      "candidate_offset": 369,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-017",
+      "candidate_offset": 380,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-018",
+      "candidate_offset": 399,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-019",
+      "candidate_offset": 431,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-020",
+      "candidate_offset": 451,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-021",
+      "candidate_offset": 455,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-022",
+      "candidate_offset": 468,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-023",
+      "candidate_offset": 480,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-024",
+      "candidate_offset": 496,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-025",
+      "candidate_offset": 514,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-026",
+      "candidate_offset": 539,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-027",
+      "candidate_offset": 557,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-028",
+      "candidate_offset": 570,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-029",
+      "candidate_offset": 609,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-030",
+      "candidate_offset": 629,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-031",
+      "candidate_offset": 650,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-032",
+      "candidate_offset": 663,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-033",
+      "candidate_offset": 671,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-034",
+      "candidate_offset": 688,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-035",
+      "candidate_offset": 723,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-036",
+      "candidate_offset": 743,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-037",
+      "candidate_offset": 777,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-038",
+      "candidate_offset": 785,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-039",
+      "candidate_offset": 816,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-040",
+      "candidate_offset": 843,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-041",
+      "candidate_offset": 853,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-042",
+      "candidate_offset": 868,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-043",
+      "candidate_offset": 880,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-044",
+      "candidate_offset": 903,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-045",
+      "candidate_offset": 925,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-046",
+      "candidate_offset": 945,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-047",
+      "candidate_offset": 972,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-048",
+      "candidate_offset": 997,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-049",
+      "candidate_offset": 1040,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-050",
+      "candidate_offset": 1065,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-051",
+      "candidate_offset": 1077,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-052",
+      "candidate_offset": 1103,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-053",
+      "candidate_offset": 1121,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-054",
+      "candidate_offset": 1150,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-055",
+      "candidate_offset": 1176,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-056",
+      "candidate_offset": 1187,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-057",
+      "candidate_offset": 1238,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-058",
+      "candidate_offset": 1266,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-059",
+      "candidate_offset": 1272,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-060",
+      "candidate_offset": 1300,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-061",
+      "candidate_offset": 1317,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-062",
+      "candidate_offset": 1329,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-063",
+      "candidate_offset": 1353,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-064",
+      "candidate_offset": 1386,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-065",
+      "candidate_offset": 1426,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-066",
+      "candidate_offset": 1439,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-067",
+      "candidate_offset": 1447,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-068",
+      "candidate_offset": 1482,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-069",
+      "candidate_offset": 1503,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-070",
+      "candidate_offset": 1512,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-071",
+      "candidate_offset": 1544,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-072",
+      "candidate_offset": 1554,
+      "match_type": "transformation"
+    },
+    {
+      "source_record_id": "SRC-073",
+      "candidate_offset": 1593,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-074",
+      "candidate_offset": 1616,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-075",
+      "candidate_offset": 1638,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-076",
+      "candidate_offset": 1665,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-077",
+      "candidate_offset": 1680,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-078",
+      "candidate_offset": 1711,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-079",
+      "candidate_offset": 1733,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-080",
+      "candidate_offset": 1749,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-081",
+      "candidate_offset": 1762,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-082",
+      "candidate_offset": 1776,
+      "match_type": "transformation"
+    },
+    {
+      "source_record_id": "SRC-083",
+      "candidate_offset": 1789,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-084",
+      "candidate_offset": 1803,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-085",
+      "candidate_offset": 1820,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-086",
+      "candidate_offset": 1850,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-087",
+      "candidate_offset": 1869,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-088",
+      "candidate_offset": 1875,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-089",
+      "candidate_offset": 1905,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-090",
+      "candidate_offset": 1936,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-091",
+      "candidate_offset": 1993,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-092",
+      "candidate_offset": 2004,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-093",
+      "candidate_offset": 2039,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-094",
+      "candidate_offset": 2068,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-095",
+      "candidate_offset": 2109,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-096",
+      "candidate_offset": 2113,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-097",
+      "candidate_offset": 2137,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-098",
+      "candidate_offset": 2173,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-099",
+      "candidate_offset": 2185,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-100",
+      "candidate_offset": 2203,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-101",
+      "candidate_offset": 2220,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-102",
+      "candidate_offset": 2225,
+      "match_type": "transformation"
+    },
+    {
+      "source_record_id": "SRC-103",
+      "candidate_offset": 2233,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-104",
+      "candidate_offset": 2262,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-105",
+      "candidate_offset": 2277,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-106",
+      "candidate_offset": 2314,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-107",
+      "candidate_offset": 2337,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-108",
+      "candidate_offset": 2353,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-109",
+      "candidate_offset": 2365,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-110",
+      "candidate_offset": 2380,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-111",
+      "candidate_offset": 2396,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-112",
+      "candidate_offset": 2411,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-113",
+      "candidate_offset": 2433,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-114",
+      "candidate_offset": 2468,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-115",
+      "candidate_offset": 2500,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-116",
+      "candidate_offset": 2541,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-117",
+      "candidate_offset": 2568,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-118",
+      "candidate_offset": 2588,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-119",
+      "candidate_offset": 2616,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-120",
+      "candidate_offset": 2650,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-121",
+      "candidate_offset": 2675,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-122",
+      "candidate_offset": 2691,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-123",
+      "candidate_offset": 2701,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-124",
+      "candidate_offset": 2716,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-125",
+      "candidate_offset": 2741,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-126",
+      "candidate_offset": 2757,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-127",
+      "candidate_offset": 2776,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-128",
+      "candidate_offset": 2799,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-129",
+      "candidate_offset": 2828,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-130",
+      "candidate_offset": 2844,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-131",
+      "candidate_offset": 2859,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-132",
+      "candidate_offset": 2878,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-133",
+      "candidate_offset": 2915,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-134",
+      "candidate_offset": 2935,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-135",
+      "candidate_offset": 2964,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-136",
+      "candidate_offset": 2984,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-137",
+      "candidate_offset": 3008,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-138",
+      "candidate_offset": 3017,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-139",
+      "candidate_offset": 3035,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-140",
+      "candidate_offset": 3044,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-141",
+      "candidate_offset": 3075,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-142",
+      "candidate_offset": 3106,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-143",
+      "candidate_offset": 3137,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-144",
+      "candidate_offset": 3179,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-145",
+      "candidate_offset": 3231,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-146",
+      "candidate_offset": 3248,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-147",
+      "candidate_offset": 3281,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-148",
+      "candidate_offset": 3298,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-149",
+      "candidate_offset": 3334,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-150",
+      "candidate_offset": 3353,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-151",
+      "candidate_offset": 3391,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-152",
+      "candidate_offset": 3427,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-153",
+      "candidate_offset": 3454,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-154",
+      "candidate_offset": 3479,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-155",
+      "candidate_offset": 3487,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-156",
+      "candidate_offset": 3534,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-157",
+      "candidate_offset": 3538,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-158",
+      "candidate_offset": 3555,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-159",
+      "candidate_offset": 3570,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-160",
+      "candidate_offset": 3580,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-161",
+      "candidate_offset": 3585,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-162",
+      "candidate_offset": 3605,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-163",
+      "candidate_offset": 3614,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-164",
+      "candidate_offset": 3623,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-165",
+      "candidate_offset": 3632,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-166",
+      "candidate_offset": 3654,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-167",
+      "candidate_offset": 3696,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-168",
+      "candidate_offset": 3730,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-169",
+      "candidate_offset": 3779,
+      "match_type": "scripture"
+    },
+    {
+      "source_record_id": "SRC-170",
+      "candidate_offset": 3815,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-171",
+      "candidate_offset": 3842,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-172",
+      "candidate_offset": 3849,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-173",
+      "candidate_offset": 3882,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-174",
+      "candidate_offset": 3922,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-175",
+      "candidate_offset": 3953,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-176",
+      "candidate_offset": 4010,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-177",
+      "candidate_offset": 4021,
+      "match_type": "exact"
+    },
+    {
+      "source_record_id": "SRC-178",
+      "candidate_offset": 4060,
+      "match_type": "exact"
+    }
+  ],
+  "order_deviations": [],
+  "unaccounted_records": [],
+  "unused_transformations": [],
+  "coverage_contract": "Every non-empty source extraction record is inventoried. Every source record must be found in the candidate in source order, be mapped to an exact Project Bible occurrence bound to the candidate SHA, or have a source-normalized-SHA-bound explicit target, reason, and evidence. Every Project Bible occurrence must be mapped to one or more source records. Unaccounted records, stale mappings, unused transformations, or source-order deviations fail closed."
+}

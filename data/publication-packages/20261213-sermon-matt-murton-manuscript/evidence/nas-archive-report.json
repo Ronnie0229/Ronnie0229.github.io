@@ -1,0 +1,37 @@
+{
+  "schema_version": "sermon-nas-archive-report/v1",
+  "task_id": "20261213-sermon-matt-murton-manuscript",
+  "status": "PASS",
+  "append_only": true,
+  "overwrite_performed": false,
+  "archive_root_logical": "NAS/教会讲道归档",
+  "archive_path_logical": "NAS/教会讲道归档/20261213_圣诞信息-人生的锚_Matt_Murton",
+  "archive_path_resolved": "/Volumes/share/教会讲道/20261213_圣诞信息-人生的锚_Matt_Murton",
+  "archived_at": "2026-12-13T09:47:16+09:00",
+  "file_count": 2,
+  "total_bytes": 943748,
+  "files": [
+    {
+      "file": "20261213_圣诞信息-人生的锚_Matt_Murton_中文.txt",
+      "bytes": 13984,
+      "source_sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c",
+      "archive_sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c",
+      "match": true
+    },
+    {
+      "file": "Matt Murton Manuscript - Google Docs.pdf",
+      "bytes": 929764,
+      "source_sha256": "4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56",
+      "archive_sha256": "4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56",
+      "match": true
+    }
+  ],
+  "excluded_files": [
+    {
+      "file": "metadata.json",
+      "reason": "Website publication metadata only; excluded by allowed_sermon_archive_file and not a non-regenerable sermon source."
+    }
+  ],
+  "website_source_folder": "data/raw/教会讲道/20261213_圣诞信息-人生的锚_Matt Murton",
+  "website_folder_rename_reason": "Folder parser requires a single underscore delimiter before the multiword speaker; the Website source folder was renamed only, while all file bytes and the already-verified append-only NAS archive remain unchanged."
+}

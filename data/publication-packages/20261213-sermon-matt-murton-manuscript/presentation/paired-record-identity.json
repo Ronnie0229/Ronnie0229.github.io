@@ -1,0 +1,1079 @@
+{
+  "schema_version": "translation-paired-record-audit-package/v1",
+  "audit_id": "20261213-sermon-matt-murton-manuscript-presentation-identity-website-01",
+  "source": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261213-sermon-matt-murton-manuscript/presentation/identity-source.txt",
+    "sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c"
+  },
+  "candidate": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261213-sermon-matt-murton-manuscript/presentation/candidate.txt",
+    "sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c"
+  },
+  "record_count": 150,
+  "records": [
+    {
+      "record_id": 1,
+      "source_text": "## 开场",
+      "candidate_text": "## 开场",
+      "source_text_sha256": "b16b94c2862b30c10414b3fa76bc4fa9fff2b41049c691da718e49593bdc8157",
+      "candidate_text_sha256": "b16b94c2862b30c10414b3fa76bc4fa9fff2b41049c691da718e49593bdc8157"
+    },
+    {
+      "record_id": 2,
+      "source_text": "- 1987年，那时我6岁。那一年发生了两件事，深深影响了我的一生。",
+      "candidate_text": "- 1987年，那时我6岁。那一年发生了两件事，深深影响了我的一生。",
+      "source_text_sha256": "936f136c67b5b8b203f9328c6df0d56964c985d4689546ea06a6d5d8730d6167",
+      "candidate_text_sha256": "936f136c67b5b8b203f9328c6df0d56964c985d4689546ea06a6d5d8730d6167"
+    },
+    {
+      "record_id": 3,
+      "source_text": "- 第一件事，我开始打棒球。",
+      "candidate_text": "- 第一件事，我开始打棒球。",
+      "source_text_sha256": "c0b83b729a5f2f5e7e37bafa195167534b9d3029b1114016276ef2720d9e86c4",
+      "candidate_text_sha256": "c0b83b729a5f2f5e7e37bafa195167534b9d3029b1114016276ef2720d9e86c4"
+    },
+    {
+      "record_id": 4,
+      "source_text": "- 第二件事，是我的生命中被放下了一枚锚。",
+      "candidate_text": "- 第二件事，是我的生命中被放下了一枚锚。",
+      "source_text_sha256": "f33ed92b63678ba43443ad120b46d1815b66ef7a45540cd2d39cda94edf9b20b",
+      "candidate_text_sha256": "f33ed92b63678ba43443ad120b46d1815b66ef7a45540cd2d39cda94edf9b20b"
+    },
+    {
+      "record_id": 5,
+      "source_text": "- 这枚锚一直支撑着我，过去如此，现在如此，将来也会如此。无论人生经历高低起伏，还是面对风暴，它都托住我。",
+      "candidate_text": "- 这枚锚一直支撑着我，过去如此，现在如此，将来也会如此。无论人生经历高低起伏，还是面对风暴，它都托住我。",
+      "source_text_sha256": "86e161df342fc1707debba510282cd5c5a6deff65cd0ec7634f5cfeb2327113b",
+      "candidate_text_sha256": "86e161df342fc1707debba510282cd5c5a6deff65cd0ec7634f5cfeb2327113b"
+    },
+    {
+      "record_id": 6,
+      "source_text": "- 今天，我想和大家分享这枚锚，以及圣诞节真正意义中所蕴含的盼望。",
+      "candidate_text": "- 今天，我想和大家分享这枚锚，以及圣诞节真正意义中所蕴含的盼望。",
+      "source_text_sha256": "b57d3b7db0972d068390be350ea43dbae8e5bd703baccefb273856e987fb4b68",
+      "candidate_text_sha256": "b57d3b7db0972d068390be350ea43dbae8e5bd703baccefb273856e987fb4b68"
+    },
+    {
+      "record_id": 7,
+      "source_text": "- 我非常感恩今天能够来到这里。你们每一位的到来，都是一份礼物。",
+      "candidate_text": "- 我非常感恩今天能够来到这里。你们每一位的到来，都是一份礼物。",
+      "source_text_sha256": "41a9c988e50f120f9962f352a0cfeab935c14142feae18c6975e94f78cc20280",
+      "candidate_text_sha256": "41a9c988e50f120f9962f352a0cfeab935c14142feae18c6975e94f78cc20280"
+    },
+    {
+      "record_id": 8,
+      "source_text": "- 感谢 Patrick 牧师和 Cross Community Church 邀请我们，也感谢敬拜团队。",
+      "candidate_text": "- 感谢 Patrick 牧师和 Cross Community Church 邀请我们，也感谢敬拜团队。",
+      "source_text_sha256": "6598e08e29bcf4e2e6c4ecd83a9825916e0da240c6dc61f7dcf679ae5c673f75",
+      "candidate_text_sha256": "6598e08e29bcf4e2e6c4ecd83a9825916e0da240c6dc61f7dcf679ae5c673f75"
+    },
+    {
+      "record_id": 9,
+      "source_text": "- 日本在我们家人的生命中占有特别的地位。",
+      "candidate_text": "- 日本在我们家人的生命中占有特别的地位。",
+      "source_text_sha256": "cc8d6f4c45c536dcb7a3b053b79f0e124b20e4a03e31378f3c7583c48ff1bdd5",
+      "candidate_text_sha256": "cc8d6f4c45c536dcb7a3b053b79f0e124b20e4a03e31378f3c7583c48ff1bdd5"
+    },
+    {
+      "record_id": 10,
+      "source_text": "> 备注：家庭照片",
+      "candidate_text": "> 备注：家庭照片",
+      "source_text_sha256": "485d8d752e97272ee546286a61299a3a948ade6174a5c7d9148409e39ad84065",
+      "candidate_text_sha256": "485d8d752e97272ee546286a61299a3a948ade6174a5c7d9148409e39ad84065"
+    },
+    {
+      "record_id": 11,
+      "source_text": "- 我和妻子 Stefani，以及我们的五个孩子，都非常感恩这个国家、这里的文化，尤其是这里的人们，因为你们对我们的生命产生了如此深远而独特的影响。",
+      "candidate_text": "- 我和妻子 Stefani，以及我们的五个孩子，都非常感恩这个国家、这里的文化，尤其是这里的人们，因为你们对我们的生命产生了如此深远而独特的影响。",
+      "source_text_sha256": "df4536646319d5c8b0e3687d93760de56e4b66f4ba57ef1197b2a751244255e1",
+      "candidate_text_sha256": "df4536646319d5c8b0e3687d93760de56e4b66f4ba57ef1197b2a751244255e1"
+    },
+    {
+      "record_id": 12,
+      "source_text": "- 我们全家都很希望能够一起来到这里，不过这次只有我七年级的儿子 Daniel 能够同行。",
+      "candidate_text": "- 我们全家都很希望能够一起来到这里，不过这次只有我七年级的儿子 Daniel 能够同行。",
+      "source_text_sha256": "a37257136c17e9d16de32169510829b4d4c7818bc9d7103ca2e5ed33978ab38d",
+      "candidate_text_sha256": "a37257136c17e9d16de32169510829b4d4c7818bc9d7103ca2e5ed33978ab38d"
+    },
+    {
+      "record_id": 13,
+      "source_text": "## 过渡",
+      "candidate_text": "## 过渡",
+      "source_text_sha256": "81f68b947ee03f8496d2568a880b9567e5595848bcdc8c15242fac5897b035ff",
+      "candidate_text_sha256": "81f68b947ee03f8496d2568a880b9567e5595848bcdc8c15242fac5897b035ff"
+    },
+    {
+      "record_id": 14,
+      "source_text": "- 对我们来说，这里有许多美好的回忆，而曾经效力于阪神老虎队，是我们人生中最美好的经历之一。",
+      "candidate_text": "- 对我们来说，这里有许多美好的回忆，而曾经效力于阪神老虎队，是我们人生中最美好的经历之一。",
+      "source_text_sha256": "53af05f83404e87e904f49ce02adc994c9ed6c5c514df6628cebc0ec0c0d6d38",
+      "candidate_text_sha256": "53af05f83404e87e904f49ce02adc994c9ed6c5c514df6628cebc0ec0c0d6d38"
+    },
+    {
+      "record_id": 15,
+      "source_text": "- 最近，我和朋友们聊起阪神。",
+      "candidate_text": "- 最近，我和朋友们聊起阪神。",
+      "source_text_sha256": "be429ef984fda0df7bb618441a656b6dd1c18396d9b7cde249475d800756c2e7",
+      "candidate_text_sha256": "be429ef984fda0df7bb618441a656b6dd1c18396d9b7cde249475d800756c2e7"
+    },
+    {
+      "record_id": 16,
+      "source_text": "- 他们问我： 「你知道 『阪神』 这个名字是什么意思吗？」",
+      "candidate_text": "- 他们问我： 「你知道 『阪神』 这个名字是什么意思吗？」",
+      "source_text_sha256": "0eec60c1046d1651cbf16b1a075e7e1b4801d3ea693f8854dac801d713295e57",
+      "candidate_text_sha256": "0eec60c1046d1651cbf16b1a075e7e1b4801d3ea693f8854dac801d713295e57"
+    },
+    {
+      "record_id": 17,
+      "source_text": "- 对我来说，阪神一直就是我效力过的球队、百货公司、运输公司，或者出租车公司。",
+      "candidate_text": "- 对我来说，阪神一直就是我效力过的球队、百货公司、运输公司，或者出租车公司。",
+      "source_text_sha256": "9a3fc78d4b821bf5c1aafc1e583c206d1d6c55a9badfafbd32e2a57d5e14d0b6",
+      "candidate_text_sha256": "9a3fc78d4b821bf5c1aafc1e583c206d1d6c55a9badfafbd32e2a57d5e14d0b6"
+    },
+    {
+      "record_id": 18,
+      "source_text": "- 朋友们说： 「看看它的地理位置，再看看这两个汉字。」",
+      "candidate_text": "- 朋友们说： 「看看它的地理位置，再看看这两个汉字。」",
+      "source_text_sha256": "98bc2b8e8dd9a54c72233a6531156e5723218427901a556a71d6a08a4aa842a4",
+      "candidate_text_sha256": "98bc2b8e8dd9a54c72233a6531156e5723218427901a556a71d6a08a4aa842a4"
+    },
+    {
+      "record_id": 19,
+      "source_text": "- 你知道吗？",
+      "candidate_text": "- 你知道吗？",
+      "source_text_sha256": "82ee4f4a8912b6275ba24863e7180a84b0358ae08b76df67e79512a3ceea4dfe",
+      "candidate_text_sha256": "82ee4f4a8912b6275ba24863e7180a84b0358ae08b76df67e79512a3ceea4dfe"
+    },
+    {
+      "record_id": 20,
+      "source_text": "- 「阪」 来自大阪，是表示山坡的汉字。",
+      "candidate_text": "- 「阪」 来自大阪，是表示山坡的汉字。",
+      "source_text_sha256": "17b18be59f98e947a4a3609baf9a26415d558eac399a0756ab4dd7bef3298692",
+      "candidate_text_sha256": "17b18be59f98e947a4a3609baf9a26415d558eac399a0756ab4dd7bef3298692"
+    },
+    {
+      "record_id": 21,
+      "source_text": "- 「神」 来自神户，是表示神的汉字。",
+      "candidate_text": "- 「神」 来自神户，是表示神的汉字。",
+      "source_text_sha256": "b389fef60120e85a92f8baa4dc59ca2d82277a04fa9c94270ff0a474b8e851ab",
+      "candidate_text_sha256": "b389fef60120e85a92f8baa4dc59ca2d82277a04fa9c94270ff0a474b8e851ab"
+    },
+    {
+      "record_id": 22,
+      "source_text": "- 所以，从地名来说，它指的是大阪和神户；但从字面上来看，也可以理解为 「山坡上的神」。",
+      "candidate_text": "- 所以，从地名来说，它指的是大阪和神户；但从字面上来看，也可以理解为 「山坡上的神」。",
+      "source_text_sha256": "b8c05cea7e5f6eddb5901904180ffdd8c2711f445f3f7398fa0bb58bfbeed9f4",
+      "candidate_text_sha256": "b8c05cea7e5f6eddb5901904180ffdd8c2711f445f3f7398fa0bb58bfbeed9f4"
+    },
+    {
+      "record_id": 23,
+      "source_text": "- 不过，我刚才提到的、我生命中的那枚锚，并不是那座山坡本身。",
+      "candidate_text": "- 不过，我刚才提到的、我生命中的那枚锚，并不是那座山坡本身。",
+      "source_text_sha256": "ae9db2b727e4dc2974c966797e87c24ce4de823159d4ca764d90b3fdccdf4e44",
+      "candidate_text_sha256": "ae9db2b727e4dc2974c966797e87c24ce4de823159d4ca764d90b3fdccdf4e44"
+    },
+    {
+      "record_id": 24,
+      "source_text": "- 而是创造天地的神在一座山上所成就的事。",
+      "candidate_text": "- 而是创造天地的神在一座山上所成就的事。",
+      "source_text_sha256": "4b77c69812a280b25eae979ae5545df6655c9ca2cc932f84c1e1952f89f9b069",
+      "candidate_text_sha256": "4b77c69812a280b25eae979ae5545df6655c9ca2cc932f84c1e1952f89f9b069"
+    },
+    {
+      "record_id": 25,
+      "source_text": "- 这一切始于圣诞节真正的意义。当我选择接受关于神是谁，以及祂为我们成就了什么的真理时，那枚锚就被放在了我的生命中。",
+      "candidate_text": "- 这一切始于圣诞节真正的意义。当我选择接受关于神是谁，以及祂为我们成就了什么的真理时，那枚锚就被放在了我的生命中。",
+      "source_text_sha256": "78a313fa62b305f240b8ef7435693a03b4b49448e6b98d895c7d25cc47bddd8e",
+      "candidate_text_sha256": "78a313fa62b305f240b8ef7435693a03b4b49448e6b98d895c7d25cc47bddd8e"
+    },
+    {
+      "record_id": 26,
+      "source_text": "- 风暴不会建立你的根基，风暴只会显明你的根基。",
+      "candidate_text": "- 风暴不会建立你的根基，风暴只会显明你的根基。",
+      "source_text_sha256": "2818ee3c80b3f1b93ac9975cf4ee64135cbe36177c9ddca215311c7c6cadffa5",
+      "candidate_text_sha256": "2818ee3c80b3f1b93ac9975cf4ee64135cbe36177c9ddca215311c7c6cadffa5"
+    },
+    {
+      "record_id": 27,
+      "source_text": "- 当人生的风暴来临时，究竟是什么在支撑着你？",
+      "candidate_text": "- 当人生的风暴来临时，究竟是什么在支撑着你？",
+      "source_text_sha256": "e4e030d99c626b7d4634e9444e3156e5a49ec55e1db346ff5c39a5a0deb4e814",
+      "candidate_text_sha256": "e4e030d99c626b7d4634e9444e3156e5a49ec55e1db346ff5c39a5a0deb4e814"
+    },
+    {
+      "record_id": 28,
+      "source_text": "## 棒球",
+      "candidate_text": "## 棒球",
+      "source_text_sha256": "61d593d1b44886c4346c6b0cabe0fb9d4e1d1fde29522534559403321f318c06",
+      "candidate_text_sha256": "61d593d1b44886c4346c6b0cabe0fb9d4e1d1fde29522534559403321f318c06"
+    },
+    {
+      "record_id": 29,
+      "source_text": "- 2010年2月1日，日本冲绳。",
+      "candidate_text": "- 2010年2月1日，日本冲绳。",
+      "source_text_sha256": "31ad1ebb905ebe8085e49f1f111a0d6ee9e436701b57708a3ed5ffc3147b797c",
+      "candidate_text_sha256": "31ad1ebb905ebe8085e49f1f111a0d6ee9e436701b57708a3ed5ffc3147b797c"
+    },
+    {
+      "record_id": 30,
+      "source_text": "- 那是春训的第一天。",
+      "candidate_text": "- 那是春训的第一天。",
+      "source_text_sha256": "7c7ab383acbb2b41f81ab2cc327589e1922fa8507789ed6757a2cb0b0da97506",
+      "candidate_text_sha256": "7c7ab383acbb2b41f81ab2cc327589e1922fa8507789ed6757a2cb0b0da97506"
+    },
+    {
+      "record_id": 31,
+      "source_text": "- 我几乎没有睡觉，身体也还没有适应时差。",
+      "candidate_text": "- 我几乎没有睡觉，身体也还没有适应时差。",
+      "source_text_sha256": "3e8fa024332bcb789bfda5eed0e7c8e8bdd771e4471929eb8e3cc8cdbc1e4e28",
+      "candidate_text_sha256": "3e8fa024332bcb789bfda5eed0e7c8e8bdd771e4471929eb8e3cc8cdbc1e4e28"
+    },
+    {
+      "record_id": 32,
+      "source_text": "- 我心中充满了肾上腺素，因为这是我第一次有机会在日本的土地上展现自己的实力。",
+      "candidate_text": "- 我心中充满了肾上腺素，因为这是我第一次有机会在日本的土地上展现自己的实力。",
+      "source_text_sha256": "d21234a20902c3304bc2f1e427bd8067809d742a18f6e9b54d40707ba660d8ac",
+      "candidate_text_sha256": "d21234a20902c3304bc2f1e427bd8067809d742a18f6e9b54d40707ba660d8ac"
+    },
+    {
+      "record_id": 33,
+      "source_text": "- 为了这一刻，我已经准备了好几个月，甚至好几年。我经历了疼痛、汗水，有时在事情不顺利、没有按照预期发展时，甚至真的流下了眼泪。",
+      "candidate_text": "- 为了这一刻，我已经准备了好几个月，甚至好几年。我经历了疼痛、汗水，有时在事情不顺利、没有按照预期发展时，甚至真的流下了眼泪。",
+      "source_text_sha256": "08ddb1c8b2d28a6cbc466355de2fb169f0bb074a5cdb2b3ed16811254810802d",
+      "candidate_text_sha256": "08ddb1c8b2d28a6cbc466355de2fb169f0bb074a5cdb2b3ed16811254810802d"
+    },
+    {
+      "record_id": 34,
+      "source_text": "- 我绝不会轻易退缩。",
+      "candidate_text": "- 我绝不会轻易退缩。",
+      "source_text_sha256": "1cac49aef70faa6ab1a53d982246f549d400eb61b8d3f3339467a74ba3d4174f",
+      "candidate_text_sha256": "1cac49aef70faa6ab1a53d982246f549d400eb61b8d3f3339467a74ba3d4174f"
+    },
+    {
+      "record_id": 35,
+      "source_text": "- 我想向自己、向美国的球队、向阪神老虎队以及他们的球迷证明自己的实力。",
+      "candidate_text": "- 我想向自己、向美国的球队、向阪神老虎队以及他们的球迷证明自己的实力。",
+      "source_text_sha256": "021d6ef80a01992d370d11ad1334b754658a2e37c59e1b78dd678eb84ac99257",
+      "candidate_text_sha256": "021d6ef80a01992d370d11ad1334b754658a2e37c59e1b78dd678eb84ac99257"
+    },
+    {
+      "record_id": 36,
+      "source_text": "- 我们练习了好几个小时，午餐休息之后，下午很早就又回到训练场。",
+      "candidate_text": "- 我们练习了好几个小时，午餐休息之后，下午很早就又回到训练场。",
+      "source_text_sha256": "a5bab7a3381860e6fd23c35ca274986e5686e861b4779f60ceec213377c24526",
+      "candidate_text_sha256": "a5bab7a3381860e6fd23c35ca274986e5686e861b4779f60ceec213377c24526"
+    },
+    {
+      "record_id": 37,
+      "source_text": "- 我们只有一个目标：赢球。",
+      "candidate_text": "- 我们只有一个目标：赢球。",
+      "source_text_sha256": "7711e4e2aa3e6982bcb4525ed5c4859d6b1b4701c1ec4bb1afb8549968ec1fba",
+      "candidate_text_sha256": "7711e4e2aa3e6982bcb4525ed5c4859d6b1b4701c1ec4bb1afb8549968ec1fba"
+    },
+    {
+      "record_id": 38,
+      "source_text": "- 随后，热身赛开始了，风暴也随之而来。",
+      "candidate_text": "- 随后，热身赛开始了，风暴也随之而来。",
+      "source_text_sha256": "5e7c3ee0c384b9506c3efd994649f4d6ad9c78620a10740d5fada692c06251cc",
+      "candidate_text_sha256": "5e7c3ee0c384b9506c3efd994649f4d6ad9c78620a10740d5fada692c06251cc"
+    },
+    {
+      "record_id": 39,
+      "source_text": "- 春训初期，我的表现并不理想。",
+      "candidate_text": "- 春训初期，我的表现并不理想。",
+      "source_text_sha256": "da7e37546b24322c1c8583b248e01761c77f7b6b08abda7cc56be17e3cf97e07",
+      "candidate_text_sha256": "da7e37546b24322c1c8583b248e01761c77f7b6b08abda7cc56be17e3cf97e07"
+    },
+    {
+      "record_id": 40,
+      "source_text": "- 对我来说，最大的挑战是叉指变速球 （Forkball）。媒体甚至说，我不过是另一个注定会失败的外国球员。",
+      "candidate_text": "- 对我来说，最大的挑战是叉指变速球 （Forkball）。媒体甚至说，我不过是另一个注定会失败的外国球员。",
+      "source_text_sha256": "77e03f4bbc60a707a51ecfe60789e135091b7ea4d9c61638ea8231c82214ec57",
+      "candidate_text_sha256": "77e03f4bbc60a707a51ecfe60789e135091b7ea4d9c61638ea8231c82214ec57"
+    },
+    {
+      "record_id": 41,
+      "source_text": "- 一个新的国家，一支新的球队，而我却陷入了挣扎。",
+      "candidate_text": "- 一个新的国家，一支新的球队，而我却陷入了挣扎。",
+      "source_text_sha256": "e66bb5144a38b46b2c7252305f9023ea1ecf2de756633346853d9f30e47af688",
+      "candidate_text_sha256": "e66bb5144a38b46b2c7252305f9023ea1ecf2de756633346853d9f30e47af688"
+    },
+    {
+      "record_id": 42,
+      "source_text": "- 如果我的人生根基建立在自己的表现上，那么我早就崩溃了。",
+      "candidate_text": "- 如果我的人生根基建立在自己的表现上，那么我早就崩溃了。",
+      "source_text_sha256": "938b9bf47352cd1cf6a44bc48bd75f1019de0fac440b38986fd633f4216ada06",
+      "candidate_text_sha256": "938b9bf47352cd1cf6a44bc48bd75f1019de0fac440b38986fd633f4216ada06"
+    },
+    {
+      "record_id": 43,
+      "source_text": "## 人生",
+      "candidate_text": "## 人生",
+      "source_text_sha256": "a5e94184f3f982da018fbdf732aa01185b1e1b6699200910855e98ebaa9de688",
+      "candidate_text_sha256": "a5e94184f3f982da018fbdf732aa01185b1e1b6699200910855e98ebaa9de688"
+    },
+    {
+      "record_id": 44,
+      "source_text": "- 风暴会临到每一个人：工作、学校、人际关系、家庭、健康，以及未来。",
+      "candidate_text": "- 风暴会临到每一个人：工作、学校、人际关系、家庭、健康，以及未来。",
+      "source_text_sha256": "23552fd8a8ffcace93de8a1b699791892d8638fa4e311e74ada63c8010c1a5ad",
+      "candidate_text_sha256": "23552fd8a8ffcace93de8a1b699791892d8638fa4e311e74ada63c8010c1a5ad"
+    },
+    {
+      "record_id": 45,
+      "source_text": "- 我们很多人把人生建立在那些会改变的事物上，例如成功、成就、别人的认可、金钱，以及别人对我们的看法。",
+      "candidate_text": "- 我们很多人把人生建立在那些会改变的事物上，例如成功、成就、别人的认可、金钱，以及别人对我们的看法。",
+      "source_text_sha256": "b45e431d84116cdd0b98c155efc5361707328cd4fc03c1516191958a51c7bfa2",
+      "candidate_text_sha256": "b45e431d84116cdd0b98c155efc5361707328cd4fc03c1516191958a51c7bfa2"
+    },
+    {
+      "record_id": 46,
+      "source_text": "- 这些事情本身并没有错，但当风暴来临时，它们无法支撑我们。",
+      "candidate_text": "- 这些事情本身并没有错，但当风暴来临时，它们无法支撑我们。",
+      "source_text_sha256": "0b9106b7153b1d325c6c509d4e0279dd3cb7bf165d9623dee6ab3f285356a45b",
+      "candidate_text_sha256": "0b9106b7153b1d325c6c509d4e0279dd3cb7bf165d9623dee6ab3f285356a45b"
+    },
+    {
+      "record_id": 47,
+      "source_text": "- 人生中的风暴是无法避免的。",
+      "candidate_text": "- 人生中的风暴是无法避免的。",
+      "source_text_sha256": "4c103cb6ed7ae3dedd38eb9a49a6f6083965f9ccf1d3959bf2307e4965dced6f",
+      "candidate_text_sha256": "4c103cb6ed7ae3dedd38eb9a49a6f6083965f9ccf1d3959bf2307e4965dced6f"
+    },
+    {
+      "record_id": 48,
+      "source_text": "- 要让锚发挥它应有的作用，就必须在风暴来临之前把它固定好。",
+      "candidate_text": "- 要让锚发挥它应有的作用，就必须在风暴来临之前把它固定好。",
+      "source_text_sha256": "1fb265a4a8734634e4f3beb365fa8fdf6b70dd542b217f0dcb3004a65f579175",
+      "candidate_text_sha256": "1fb265a4a8734634e4f3beb365fa8fdf6b70dd542b217f0dcb3004a65f579175"
+    },
+    {
+      "record_id": 49,
+      "source_text": "- 在建造房屋或建筑物之前，必须先打好地基。建筑物必须牢牢固定在一个能够承受未来各种环境和压力的基础上。",
+      "candidate_text": "- 在建造房屋或建筑物之前，必须先打好地基。建筑物必须牢牢固定在一个能够承受未来各种环境和压力的基础上。",
+      "source_text_sha256": "07013e478050513ea53d23402f24cf63a4a5f04220f954c52e5d276bee3ed789",
+      "candidate_text_sha256": "07013e478050513ea53d23402f24cf63a4a5f04220f954c52e5d276bee3ed789"
+    },
+    {
+      "record_id": 50,
+      "source_text": "> 备注：如果时间不足，首先删去地震的故事 （加上翻译约3-4分钟）。如果保留这个故事，横滨在2011年3月11日也强烈感受到那场地震，因此这里的许多人应该也对那一天有自己的记忆。",
+      "candidate_text": "> 备注：如果时间不足，首先删去地震的故事 （加上翻译约3-4分钟）。如果保留这个故事，横滨在2011年3月11日也强烈感受到那场地震，因此这里的许多人应该也对那一天有自己的记忆。",
+      "source_text_sha256": "050c8043b22c63ffb5aed2386caf2ecb1523013756dcb2565fd6b74ee913cbed",
+      "candidate_text_sha256": "050c8043b22c63ffb5aed2386caf2ecb1523013756dcb2565fd6b74ee913cbed"
+    },
+    {
+      "record_id": 51,
+      "source_text": "- 2011年3月11日。我刚从甲子园回到家，当时我们住在六甲人工岛一栋大楼的19楼。",
+      "candidate_text": "- 2011年3月11日。我刚从甲子园回到家，当时我们住在六甲人工岛一栋大楼的19楼。",
+      "source_text_sha256": "ebbc0379a1a2c8319edddb8d2c6a4ae878810ddb05db2000ab1e401426c28dbe",
+      "candidate_text_sha256": "ebbc0379a1a2c8319edddb8d2c6a4ae878810ddb05db2000ab1e401426c28dbe"
+    },
+    {
+      "record_id": 52,
+      "source_text": "- 大楼开始摇晃。我们非常害怕，整栋楼发出吱吱嘎嘎的声音，甚至有东西碎裂的声音。",
+      "candidate_text": "- 大楼开始摇晃。我们非常害怕，整栋楼发出吱吱嘎嘎的声音，甚至有东西碎裂的声音。",
+      "source_text_sha256": "dee5af32bfe6997ad4bc7177d04340a1cdb23cff5159331f9983ca0d6ad503a1",
+      "candidate_text_sha256": "dee5af32bfe6997ad4bc7177d04340a1cdb23cff5159331f9983ca0d6ad503a1"
+    },
+    {
+      "record_id": 53,
+      "source_text": "- 我们下楼后，才知道地震发生在东北地区。我立刻开始担心那里的居民。",
+      "candidate_text": "- 我们下楼后，才知道地震发生在东北地区。我立刻开始担心那里的居民。",
+      "source_text_sha256": "6691c960060692995d701fb99a631b9d405f92133f36231011bf4084bc820eb5",
+      "candidate_text_sha256": "6691c960060692995d701fb99a631b9d405f92133f36231011bf4084bc820eb5"
+    },
+    {
+      "record_id": 54,
+      "source_text": "- 对于住在19楼的我们来说，我非常感谢日本的工程技术。",
+      "candidate_text": "- 对于住在19楼的我们来说，我非常感谢日本的工程技术。",
+      "source_text_sha256": "c363718206433cb5a82f5710f63b8661d985ac13d42239274746026ea4f90f7b",
+      "candidate_text_sha256": "c363718206433cb5a82f5710f63b8661d985ac13d42239274746026ea4f90f7b"
+    },
+    {
+      "record_id": 55,
+      "source_text": "- 我了解到，建筑设计师在大楼底部安装了大型弹簧，以便在地震发生时缓冲震动。",
+      "candidate_text": "- 我了解到，建筑设计师在大楼底部安装了大型弹簧，以便在地震发生时缓冲震动。",
+      "source_text_sha256": "39a657261b90b9e9601f168e0bf4a6cada94969588dbcd5e0b28c1f1db3f198e",
+      "candidate_text_sha256": "39a657261b90b9e9601f168e0bf4a6cada94969588dbcd5e0b28c1f1db3f198e"
+    },
+    {
+      "record_id": 56,
+      "source_text": "- 墙壁内部还使用了轻质的支撑杆，使建筑物具有一定的弹性，能够随着地震摇晃，而不是直接倒塌。",
+      "candidate_text": "- 墙壁内部还使用了轻质的支撑杆，使建筑物具有一定的弹性，能够随着地震摇晃，而不是直接倒塌。",
+      "source_text_sha256": "eacec07271ab1ac256da505cc518f413ee121fea16941a8a7c1df840474a9817",
+      "candidate_text_sha256": "eacec07271ab1ac256da505cc518f413ee121fea16941a8a7c1df840474a9817"
+    },
+    {
+      "record_id": 57,
+      "source_text": "- 这样的建筑绝不是偶然出现的。",
+      "candidate_text": "- 这样的建筑绝不是偶然出现的。",
+      "source_text_sha256": "64127cda1048555c1f7f1b51e6bfc9158453f2fbb7d88fd10cfe41095d3c47a7",
+      "candidate_text_sha256": "64127cda1048555c1f7f1b51e6bfc9158453f2fbb7d88fd10cfe41095d3c47a7"
+    },
+    {
+      "record_id": 58,
+      "source_text": "- 一定有人设计了它。",
+      "candidate_text": "- 一定有人设计了它。",
+      "source_text_sha256": "9114f5b5837c4a6b1ce8004f0838e9622b31ed85af03826f7aa854cd1cb42789",
+      "candidate_text_sha256": "9114f5b5837c4a6b1ce8004f0838e9622b31ed85af03826f7aa854cd1cb42789"
+    },
+    {
+      "record_id": 59,
+      "source_text": "- 工程师制定了一套明确的设计方案，使建筑物即使面对最大的压力，也能够存留下来。",
+      "candidate_text": "- 工程师制定了一套明确的设计方案，使建筑物即使面对最大的压力，也能够存留下来。",
+      "source_text_sha256": "0f8f72184c187ea702f9b05aad357ce5ba79aa2a6490f8d85e732808c36fa8ad",
+      "candidate_text_sha256": "0f8f72184c187ea702f9b05aad357ce5ba79aa2a6490f8d85e732808c36fa8ad"
+    },
+    {
+      "record_id": 60,
+      "source_text": "> 时间允许时可以补充：设计者的例子 （曾在茨城使用）。精工手表的简短故事。把手表的所有零件放进一个袋子里摇晃，绝不可能因此得到一只完整的手表。一定有人设计了它。",
+      "candidate_text": "> 时间允许时可以补充：设计者的例子 （曾在茨城使用）。精工手表的简短故事。把手表的所有零件放进一个袋子里摇晃，绝不可能因此得到一只完整的手表。一定有人设计了它。",
+      "source_text_sha256": "43f2efa9c9a4648659aea13fb477f96bbda4f15719da96f256f1af151afb7df3",
+      "candidate_text_sha256": "43f2efa9c9a4648659aea13fb477f96bbda4f15719da96f256f1af151afb7df3"
+    },
+    {
+      "record_id": 61,
+      "source_text": "## 信仰",
+      "candidate_text": "## 信仰",
+      "source_text_sha256": "d6be646f2e0623e43584acccd90cd06501f834dd02707030949a2c6733dedbc2",
+      "candidate_text_sha256": "d6be646f2e0623e43584acccd90cd06501f834dd02707030949a2c6733dedbc2"
+    },
+    {
+      "record_id": 62,
+      "source_text": "- 当我们读圣经时，会发现耶稣讲过一个关于两个建造者的故事 （马太福音7章24节到27节）。",
+      "candidate_text": "- 当我们读圣经时，会发现耶稣讲过一个关于两个建造者的故事 （马太福音7章24节到27节）。",
+      "source_text_sha256": "8672b39ca23040fc605796c4e85270a0aa3d7abb4509fef7f431141f5f4b16a4",
+      "candidate_text_sha256": "8672b39ca23040fc605796c4e85270a0aa3d7abb4509fef7f431141f5f4b16a4"
+    },
+    {
+      "record_id": 63,
+      "source_text": "- 一个人把房子建在磐石上，另一个人把房子建在沙土上。",
+      "candidate_text": "- 一个人把房子建在磐石上，另一个人把房子建在沙土上。",
+      "source_text_sha256": "54c089deb1afa026acae393a6cda0096f3336fa14e46e50c929217c9dfa6f246",
+      "candidate_text_sha256": "54c089deb1afa026acae393a6cda0096f3336fa14e46e50c929217c9dfa6f246"
+    },
+    {
+      "record_id": 64,
+      "source_text": "- 同样的雨水、同样的洪水、同样的风，临到了这两栋房子。",
+      "candidate_text": "- 同样的雨水、同样的洪水、同样的风，临到了这两栋房子。",
+      "source_text_sha256": "12240ce849606c6545f888cb257a4f503f1bd44427e07b2a782e183a3bba8e32",
+      "candidate_text_sha256": "12240ce849606c6545f888cb257a4f503f1bd44427e07b2a782e183a3bba8e32"
+    },
+    {
+      "record_id": 65,
+      "source_text": "- 建在磐石上的房子经受住了风暴，而建在沙土上的房子却倒塌了。",
+      "candidate_text": "- 建在磐石上的房子经受住了风暴，而建在沙土上的房子却倒塌了。",
+      "source_text_sha256": "8d1a3b9e7cbea41fc95c39c69190d6693ab3bfa48bda5373d5349c55cfe3088c",
+      "candidate_text_sha256": "8d1a3b9e7cbea41fc95c39c69190d6693ab3bfa48bda5373d5349c55cfe3088c"
+    },
+    {
+      "record_id": 66,
+      "source_text": "- 两者的区别不在于风暴，而在于根基。",
+      "candidate_text": "- 两者的区别不在于风暴，而在于根基。",
+      "source_text_sha256": "3065abcea84c3c4528c38d1fe1b7b5aca198383c1c95176ebc0f2ddbc086c444",
+      "candidate_text_sha256": "3065abcea84c3c4528c38d1fe1b7b5aca198383c1c95176ebc0f2ddbc086c444"
+    },
+    {
+      "record_id": 67,
+      "source_text": "- 你也可以把人生的锚固定在一个真正能够支撑你度过人生起伏的根基上。而这个根基，就在圣诞节真正的意义之中。",
+      "candidate_text": "- 你也可以把人生的锚固定在一个真正能够支撑你度过人生起伏的根基上。而这个根基，就在圣诞节真正的意义之中。",
+      "source_text_sha256": "a42e7939d6449ea3571b1a8859684fa3750f4372c362fbf43199b1112d5130e5",
+      "candidate_text_sha256": "a42e7939d6449ea3571b1a8859684fa3750f4372c362fbf43199b1112d5130e5"
+    },
+    {
+      "record_id": 68,
+      "source_text": "## 圣诞的故事",
+      "candidate_text": "## 圣诞的故事",
+      "source_text_sha256": "a76bdf4e5d5da78b4ffd226005ca2970fce1d3459ac6faeded992fa618ec560e",
+      "candidate_text_sha256": "a76bdf4e5d5da78b4ffd226005ca2970fce1d3459ac6faeded992fa618ec560e"
+    },
+    {
+      "record_id": 69,
+      "source_text": "- 圣诞节是一年中我最喜欢的节日之一。",
+      "candidate_text": "- 圣诞节是一年中我最喜欢的节日之一。",
+      "source_text_sha256": "b77d91f3ee8392b35b4127297cf6c14b17bb219db3a1c1f6ff3ab880685374ae",
+      "candidate_text_sha256": "b77d91f3ee8392b35b4127297cf6c14b17bb219db3a1c1f6ff3ab880685374ae"
+    },
+    {
+      "record_id": 70,
+      "source_text": "- 神差遣祂的儿子来到这个世界。 「以马内利」，意思就是 「神与我们同在」。",
+      "candidate_text": "- 神差遣祂的儿子来到这个世界。 「以马内利」，意思就是 「神与我们同在」。",
+      "source_text_sha256": "a0048b212246329cb6e94c88f60aa1817ea931bf716b86ac375eaf81d8e4bebd",
+      "candidate_text_sha256": "a0048b212246329cb6e94c88f60aa1817ea931bf716b86ac375eaf81d8e4bebd"
+    },
+    {
+      "record_id": 71,
+      "source_text": "- 路加福音2章11节到14节。",
+      "candidate_text": "- 路加福音2章11节到14节。",
+      "source_text_sha256": "df07e7d18d08c5e2882cdd3a72d00349a43d5e4f0902cb7822bec58f6c7ba0c0",
+      "candidate_text_sha256": "df07e7d18d08c5e2882cdd3a72d00349a43d5e4f0902cb7822bec58f6c7ba0c0"
+    },
+    {
+      "record_id": 72,
+      "source_text": "- 耶稣作为一个婴孩，降生在伯利恒。",
+      "candidate_text": "- 耶稣作为一个婴孩，降生在伯利恒。",
+      "source_text_sha256": "f49918dc32c6792f6b560b62a73a2e8ea61654dbb2374bcc82aa3b84fa2ca650",
+      "candidate_text_sha256": "f49918dc32c6792f6b560b62a73a2e8ea61654dbb2374bcc82aa3b84fa2ca650"
+    },
+    {
+      "record_id": 73,
+      "source_text": "- 这一切背后都有一个明确的计划和目的。",
+      "candidate_text": "- 这一切背后都有一个明确的计划和目的。",
+      "source_text_sha256": "bcd23bf3fdc246331774c7aaa4390548dc97b6d1b8e5c52a87ca9e3eb5b5f150",
+      "candidate_text_sha256": "bcd23bf3fdc246331774c7aaa4390548dc97b6d1b8e5c52a87ca9e3eb5b5f150"
+    },
+    {
+      "record_id": 74,
+      "source_text": "- 起初，神创造了一个完美的世界，并且创造我们，使我们能够与祂建立关系。",
+      "candidate_text": "- 起初，神创造了一个完美的世界，并且创造我们，使我们能够与祂建立关系。",
+      "source_text_sha256": "cc3c219d9b0dd6223d771f771a0c0a608a51c9e28c4c3e9f0cc40beb7d98027a",
+      "candidate_text_sha256": "cc3c219d9b0dd6223d771f771a0c0a608a51c9e28c4c3e9f0cc40beb7d98027a"
+    },
+    {
+      "record_id": 75,
+      "source_text": "- 但是，我们选择走自己的路，而不是走神的道路。圣经称这为罪。",
+      "candidate_text": "- 但是，我们选择走自己的路，而不是走神的道路。圣经称这为罪。",
+      "source_text_sha256": "076eb145a1a0bd11cc7ebed1d465c8ad2d7391a73f32c83a3701591fb179331a",
+      "candidate_text_sha256": "076eb145a1a0bd11cc7ebed1d465c8ad2d7391a73f32c83a3701591fb179331a"
+    },
+    {
+      "record_id": 76,
+      "source_text": "- 罪意味着我们无法活出完全的生命，因为我们不承认那位创造我们的神。",
+      "candidate_text": "- 罪意味着我们无法活出完全的生命，因为我们不承认那位创造我们的神。",
+      "source_text_sha256": "ee1989c13ba54d395f46bee767bd13083a69cc55da166eb7e2c9aef0c54636f1",
+      "candidate_text_sha256": "ee1989c13ba54d395f46bee767bd13083a69cc55da166eb7e2c9aef0c54636f1"
+    },
+    {
+      "record_id": 77,
+      "source_text": "- 这就是为什么我们生活在一个破碎的世界里：破碎的关系、恐惧、疾病和死亡。",
+      "candidate_text": "- 这就是为什么我们生活在一个破碎的世界里：破碎的关系、恐惧、疾病和死亡。",
+      "source_text_sha256": "707460b1a4d6259a6fd92dfa4d423be787640eccf81bdb5bcf7bb0d78862073e",
+      "candidate_text_sha256": "707460b1a4d6259a6fd92dfa4d423be787640eccf81bdb5bcf7bb0d78862073e"
+    },
+    {
+      "record_id": 78,
+      "source_text": "- 我们没有承认自己是谁，也没有承认自己需要一位比我们更伟大的存在，反而选择把人生建立在自己身上，建立在自己的能力和成就之上。",
+      "candidate_text": "- 我们没有承认自己是谁，也没有承认自己需要一位比我们更伟大的存在，反而选择把人生建立在自己身上，建立在自己的能力和成就之上。",
+      "source_text_sha256": "0c7cd8bb24b9ddc7b56398623148232cdeea732cde5986dea51e1c5b471eafce",
+      "candidate_text_sha256": "0c7cd8bb24b9ddc7b56398623148232cdeea732cde5986dea51e1c5b471eafce"
+    },
+    {
+      "record_id": 79,
+      "source_text": "- 这就像把房子建在沙土上。",
+      "candidate_text": "- 这就像把房子建在沙土上。",
+      "source_text_sha256": "6da3f6e853682e1cf0e78c865c9d4fc30c5cba3b5eceae2199a506fb786e8816",
+      "candidate_text_sha256": "6da3f6e853682e1cf0e78c865c9d4fc30c5cba3b5eceae2199a506fb786e8816"
+    },
+    {
+      "record_id": 80,
+      "source_text": "- 单靠我们自己，永远无法跨越我们这些不完全、有罪的人与完全、圣洁的神之间的鸿沟。",
+      "candidate_text": "- 单靠我们自己，永远无法跨越我们这些不完全、有罪的人与完全、圣洁的神之间的鸿沟。",
+      "source_text_sha256": "3008a4ba54ade6f07bf7e576d41a5b2e3afc4d110a098a07d54a55359f60c1c2",
+      "candidate_text_sha256": "3008a4ba54ade6f07bf7e576d41a5b2e3afc4d110a098a07d54a55359f60c1c2"
+    },
+    {
+      "record_id": 81,
+      "source_text": "- 但是，神如此爱我们，祂不愿意让我们继续停留在这样的光景中。",
+      "candidate_text": "- 但是，神如此爱我们，祂不愿意让我们继续停留在这样的光景中。",
+      "source_text_sha256": "954bef91eae27b55efbf8d4cd994f440e0310aa731cb45c8670d409c74dce1f6",
+      "candidate_text_sha256": "954bef91eae27b55efbf8d4cd994f440e0310aa731cb45c8670d409c74dce1f6"
+    },
+    {
+      "record_id": 82,
+      "source_text": "## 各各他",
+      "candidate_text": "## 各各他",
+      "source_text_sha256": "71f8c356637cc9d2c69bd5014ac1857eee77df8ba18ad8fbe9c92e818b555f7a",
+      "candidate_text_sha256": "71f8c356637cc9d2c69bd5014ac1857eee77df8ba18ad8fbe9c92e818b555f7a"
+    },
+    {
+      "record_id": 83,
+      "source_text": "- 这才是圣诞节最根本的原因：宇宙的创造主亲自来到我们中间，而且祂知道，有一天自己将成为那位",
+      "candidate_text": "- 这才是圣诞节最根本的原因：宇宙的创造主亲自来到我们中间，而且祂知道，有一天自己将成为那位",
+      "source_text_sha256": "07a30286d15a91b80e9004504d514bdf8bf8dea09b1270af8de48264e4bf398b",
+      "candidate_text_sha256": "07a30286d15a91b80e9004504d514bdf8bf8dea09b1270af8de48264e4bf398b"
+    },
+    {
+      "record_id": 84,
+      "source_text": "> 「山上的神」。",
+      "candidate_text": "> 「山上的神」。",
+      "source_text_sha256": "16141be4fafc3e2a37cbd407eb8265aeabeca63a62b65e368667f4087e556005",
+      "candidate_text_sha256": "16141be4fafc3e2a37cbd407eb8265aeabeca63a62b65e368667f4087e556005"
+    },
+    {
+      "record_id": 85,
+      "source_text": "- 那座布满岩石的山丘叫作各各他，当时位于耶路撒冷城外。",
+      "candidate_text": "- 那座布满岩石的山丘叫作各各他，当时位于耶路撒冷城外。",
+      "source_text_sha256": "6329ffe336ab0ef603fca53127e9807a59fc7758fb16000c2661c2de63d89d58",
+      "candidate_text_sha256": "6329ffe336ab0ef603fca53127e9807a59fc7758fb16000c2661c2de63d89d58"
+    },
+    {
+      "record_id": 86,
+      "source_text": "- 通过耶稣的死亡、埋葬和复活，神为我们提供了一个根基，一枚可以让我们建立人生的锚。",
+      "candidate_text": "- 通过耶稣的死亡、埋葬和复活，神为我们提供了一个根基，一枚可以让我们建立人生的锚。",
+      "source_text_sha256": "ce63e3e8565b65452ebccf0562043558e119dee346b0de98985d87326d632b30",
+      "candidate_text_sha256": "ce63e3e8565b65452ebccf0562043558e119dee346b0de98985d87326d632b30"
+    },
+    {
+      "record_id": 87,
+      "source_text": "- 祂所做的一切都是为了我们。",
+      "candidate_text": "- 祂所做的一切都是为了我们。",
+      "source_text_sha256": "dd62f048a49cd5518d17068f6f887592a0cf993b5f1dd05cbb1c3f382de2d5c8",
+      "candidate_text_sha256": "dd62f048a49cd5518d17068f6f887592a0cf993b5f1dd05cbb1c3f382de2d5c8"
+    },
+    {
+      "record_id": 88,
+      "source_text": "- 祂替我们付上了我们自己无法偿还的代价。",
+      "candidate_text": "- 祂替我们付上了我们自己无法偿还的代价。",
+      "source_text_sha256": "835230dea0d75a592dd72af3fb089ced177940002cc3bbbf9ec2a42913796c3f",
+      "candidate_text_sha256": "835230dea0d75a592dd72af3fb089ced177940002cc3bbbf9ec2a42913796c3f"
+    },
+    {
+      "record_id": 89,
+      "source_text": "- 我们要怎样才能与基督恢复正确的关系？答案是：相信。 （罗马书10章9节）",
+      "candidate_text": "- 我们要怎样才能与基督恢复正确的关系？答案是：相信。 （罗马书10章9节）",
+      "source_text_sha256": "63aed0c8a995c96fe445719b2d46821572438ea06d893f21c5ff37c3f495bfc1",
+      "candidate_text_sha256": "63aed0c8a995c96fe445719b2d46821572438ea06d893f21c5ff37c3f495bfc1"
+    },
+    {
+      "record_id": 90,
+      "source_text": "- 相信意味着承认我们需要祂，并且信靠耶稣为我们而死，又从死里复活。",
+      "candidate_text": "- 相信意味着承认我们需要祂，并且信靠耶稣为我们而死，又从死里复活。",
+      "source_text_sha256": "efd1f89b8608893a38a1533c1a1367496f41ba52128bdcc6468846ebad372741",
+      "candidate_text_sha256": "efd1f89b8608893a38a1533c1a1367496f41ba52128bdcc6468846ebad372741"
+    },
+    {
+      "record_id": 91,
+      "source_text": "- 祂如此爱我们，甚至愿意为我们舍命。",
+      "candidate_text": "- 祂如此爱我们，甚至愿意为我们舍命。",
+      "source_text_sha256": "05fb660b67b42600ca18a72fd22b9ee50ee8100a1f8ecfe7137f12ad26d79cee",
+      "candidate_text_sha256": "05fb660b67b42600ca18a72fd22b9ee50ee8100a1f8ecfe7137f12ad26d79cee"
+    },
+    {
+      "record_id": 92,
+      "source_text": "- 我们真正应该珍爱、仰望的对象，并不是那座山丘本身，而是那位在山丘上为我们舍命的神。因为祂，我们才能面对人生的起伏，并最终与祂永远同在。",
+      "candidate_text": "- 我们真正应该珍爱、仰望的对象，并不是那座山丘本身，而是那位在山丘上为我们舍命的神。因为祂，我们才能面对人生的起伏，并最终与祂永远同在。",
+      "source_text_sha256": "57edddf389bc1502714805796a3ac864e2efea4892ad96e4eb8d603a7520608d",
+      "candidate_text_sha256": "57edddf389bc1502714805796a3ac864e2efea4892ad96e4eb8d603a7520608d"
+    },
+    {
+      "record_id": 93,
+      "source_text": "> 可补充：付上代价的故事 （曾在茨城使用）。关于超速罚单和法官的故事。法官脱下法袍，亲自替女儿支付罚款。即使总时间只有40分钟，也建议保留。",
+      "candidate_text": "> 可补充：付上代价的故事 （曾在茨城使用）。关于超速罚单和法官的故事。法官脱下法袍，亲自替女儿支付罚款。即使总时间只有40分钟，也建议保留。",
+      "source_text_sha256": "279fc2fa9d56af93546bc885d6d102dcc6c24ae373d42edb71a3d61296028831",
+      "candidate_text_sha256": "279fc2fa9d56af93546bc885d6d102dcc6c24ae373d42edb71a3d61296028831"
+    },
+    {
+      "record_id": 94,
+      "source_text": "> 可补充：山丘的创造主 （曾在茨城使用）。对比阪神所代表的 「山坡上的神」 与创造这座山丘的神。",
+      "candidate_text": "> 可补充：山丘的创造主 （曾在茨城使用）。对比阪神所代表的 「山坡上的神」 与创造这座山丘的神。",
+      "source_text_sha256": "319d94bf4a20bd5f1dff114cf0304a4b119826c24bdde7abb5f45d3c86ef6d03",
+      "candidate_text_sha256": "319d94bf4a20bd5f1dff114cf0304a4b119826c24bdde7abb5f45d3c86ef6d03"
+    },
+    {
+      "record_id": 95,
+      "source_text": "> 关于创造之美：当我们看到大自然时，心中会有所感受，并意识到那里一定有某种存在。但那并不是什么小神，而是创造天地的真神。",
+      "candidate_text": "> 关于创造之美：当我们看到大自然时，心中会有所感受，并意识到那里一定有某种存在。但那并不是什么小神，而是创造天地的真神。",
+      "source_text_sha256": "5180a56a692ea84bbd1a365733f8f1fb9346270b825d64d6016a2a90bbdffd2d",
+      "candidate_text_sha256": "5180a56a692ea84bbd1a365733f8f1fb9346270b825d64d6016a2a90bbdffd2d"
+    },
+    {
+      "record_id": 96,
+      "source_text": "## 费城费城人队 （Phillies）",
+      "candidate_text": "## 费城费城人队 （Phillies）",
+      "source_text_sha256": "a7076ce321348859e6483440b1cd11bfbded28e19d76081d4f4c7086e6663f67",
+      "candidate_text_sha256": "a7076ce321348859e6483440b1cd11bfbded28e19d76081d4f4c7086e6663f67"
+    },
+    {
+      "record_id": 97,
+      "source_text": "- 目前，我担任费城费城人队的打击顾问，与许多渴望进入美国职业棒球大联盟的年轻打者一起工作。",
+      "candidate_text": "- 目前，我担任费城费城人队的打击顾问，与许多渴望进入美国职业棒球大联盟的年轻打者一起工作。",
+      "source_text_sha256": "963b71725f1bea6489880e6098084fcfa15f4091c6707d2c0e6c489304fdf8f5",
+      "candidate_text_sha256": "963b71725f1bea6489880e6098084fcfa15f4091c6707d2c0e6c489304fdf8f5"
+    },
+    {
+      "record_id": 98,
+      "source_text": "- 我帮助他们做的其中一件事，就是在挥棒动作中建立良好的基础。",
+      "candidate_text": "- 我帮助他们做的其中一件事，就是在挥棒动作中建立良好的基础。",
+      "source_text_sha256": "4adef746248ce37c7914c31a6d3d1a0efb3ba6ce1d7ba9ef5ad8634d3ebf7340",
+      "candidate_text_sha256": "4adef746248ce37c7914c31a6d3d1a0efb3ba6ce1d7ba9ef5ad8634d3ebf7340"
+    },
+    {
+      "record_id": 99,
+      "source_text": "- 我们经常谈到，拥有一个稳固的支点是多么重要。即使不知道下一球会是什么球种，也能够有效率、有成效地完成挥棒。",
+      "candidate_text": "- 我们经常谈到，拥有一个稳固的支点是多么重要。即使不知道下一球会是什么球种，也能够有效率、有成效地完成挥棒。",
+      "source_text_sha256": "845439cc61e3c2d708d06ae9fbc8c7a7cf8832062362be6b819dca37567e8041",
+      "candidate_text_sha256": "845439cc61e3c2d708d06ae9fbc8c7a7cf8832062362be6b819dca37567e8041"
+    },
+    {
+      "record_id": 100,
+      "source_text": "- 如果他们没有建立好支点，没有稳固的基础，就会越来越难保持稳定和持续的表现。",
+      "candidate_text": "- 如果他们没有建立好支点，没有稳固的基础，就会越来越难保持稳定和持续的表现。",
+      "source_text_sha256": "4f06ab6718aee116fdd693cba199b24c021464e3b1d2d7d7576f673e7c7a1cb3",
+      "candidate_text_sha256": "4f06ab6718aee116fdd693cba199b24c021464e3b1d2d7d7576f673e7c7a1cb3"
+    },
+    {
+      "record_id": 101,
+      "source_text": "- 如果缺少这一点，他们就很难实现自己帮助球队获胜的目标。",
+      "candidate_text": "- 如果缺少这一点，他们就很难实现自己帮助球队获胜的目标。",
+      "source_text_sha256": "16ab23e7a518e3fb777516fd6ea67df9992b7423952574087154f3470d2eb90c",
+      "candidate_text_sha256": "16ab23e7a518e3fb777516fd6ea67df9992b7423952574087154f3470d2eb90c"
+    },
+    {
+      "record_id": 102,
+      "source_text": "- 那么，我们的人生究竟建立在什么之上？",
+      "candidate_text": "- 那么，我们的人生究竟建立在什么之上？",
+      "source_text_sha256": "c850b68eb1a77c2c0752011afb3631a376f5573b315faec4dc962638ca188f50",
+      "candidate_text_sha256": "c850b68eb1a77c2c0752011afb3631a376f5573b315faec4dc962638ca188f50"
+    },
+    {
+      "record_id": 103,
+      "source_text": "- 你愿意加入祂的队伍吗？",
+      "candidate_text": "- 你愿意加入祂的队伍吗？",
+      "source_text_sha256": "8867913c4d355db1add20ab049d4830eb6d7ab60ab6762cc9d457900cebefcc8",
+      "candidate_text_sha256": "8867913c4d355db1add20ab049d4830eb6d7ab60ab6762cc9d457900cebefcc8"
+    },
+    {
+      "record_id": 104,
+      "source_text": "- 事实上，我们每个人都正在作出选择。",
+      "candidate_text": "- 事实上，我们每个人都正在作出选择。",
+      "source_text_sha256": "d559cc61f736cf538f70d6fd275b32c169350982bdf4f97d92137394482db0cc",
+      "candidate_text_sha256": "d559cc61f736cf538f70d6fd275b32c169350982bdf4f97d92137394482db0cc"
+    },
+    {
+      "record_id": 105,
+      "source_text": "- 我们不是选择接受关于祂是谁的真理，就是选择拒绝这真理。",
+      "candidate_text": "- 我们不是选择接受关于祂是谁的真理，就是选择拒绝这真理。",
+      "source_text_sha256": "e43229ee4e0293b7a38de4221ae1c382e2abfe560592c496876b6bd062b43394",
+      "candidate_text_sha256": "e43229ee4e0293b7a38de4221ae1c382e2abfe560592c496876b6bd062b43394"
+    },
+    {
+      "record_id": 106,
+      "source_text": "- 我们可以加入祂的队伍，与祂一同工作；也可以主动选择不跟随祂，甚至选择与祂对抗。",
+      "candidate_text": "- 我们可以加入祂的队伍，与祂一同工作；也可以主动选择不跟随祂，甚至选择与祂对抗。",
+      "source_text_sha256": "5b40a4e54e56af7a620a3a7b19aa2d73aaa89ee92167a2896edd434f3f4eedcb",
+      "candidate_text_sha256": "5b40a4e54e56af7a620a3a7b19aa2d73aaa89ee92167a2896edd434f3f4eedcb"
+    },
+    {
+      "record_id": 107,
+      "source_text": "> 时间允许时可以补充：钓鱼与船锚的故事 （曾在茨城使用）。锚能够防止船只漂走，使渔夫停留在正确的位置，完成自己的目的。",
+      "candidate_text": "> 时间允许时可以补充：钓鱼与船锚的故事 （曾在茨城使用）。锚能够防止船只漂走，使渔夫停留在正确的位置，完成自己的目的。",
+      "source_text_sha256": "b471d692e5d3b1d22eb593014bf483f25db6ffc61148bebc2193c26f8b40f033",
+      "candidate_text_sha256": "b471d692e5d3b1d22eb593014bf483f25db6ffc61148bebc2193c26f8b40f033"
+    },
+    {
+      "record_id": 108,
+      "source_text": "## 结束",
+      "candidate_text": "## 结束",
+      "source_text_sha256": "3761fd88e6b75d818da78286eedcb12b9cfb25c58574918b98558f54b0201b0a",
+      "candidate_text_sha256": "3761fd88e6b75d818da78286eedcb12b9cfb25c58574918b98558f54b0201b0a"
+    },
+    {
+      "record_id": 109,
+      "source_text": "- 圣诞节即将到来，人们会互相赠送礼物。",
+      "candidate_text": "- 圣诞节即将到来，人们会互相赠送礼物。",
+      "source_text_sha256": "46dac3465a01eeeff5bc28c0d0c73ca4495dbd24c27d3bd2de3584b698e47bd0",
+      "candidate_text_sha256": "46dac3465a01eeeff5bc28c0d0c73ca4495dbd24c27d3bd2de3584b698e47bd0"
+    },
+    {
+      "record_id": 110,
+      "source_text": "- 但是，圣诞节不仅仅是彼此交换礼物。",
+      "candidate_text": "- 但是，圣诞节不仅仅是彼此交换礼物。",
+      "source_text_sha256": "a1e76a4fea262d40bcb2e54a87eaa07ecbd625c066f81b9f32cd3aa04c8a3bd0",
+      "candidate_text_sha256": "a1e76a4fea262d40bcb2e54a87eaa07ecbd625c066f81b9f32cd3aa04c8a3bd0"
+    },
+    {
+      "record_id": 111,
+      "source_text": "- 圣诞节是庆祝人类历史上最伟大的一份礼物。",
+      "candidate_text": "- 圣诞节是庆祝人类历史上最伟大的一份礼物。",
+      "source_text_sha256": "9ab0025a534bf50bb9e40e0cbadde259f9217a6beb51b0be370a1f25fd0c26c8",
+      "candidate_text_sha256": "9ab0025a534bf50bb9e40e0cbadde259f9217a6beb51b0be370a1f25fd0c26c8"
+    },
+    {
+      "record_id": 112,
+      "source_text": "- 如果我们相信祂，接受祂作我们的救主和主，我们就能得到完全的赦免，并与创造主神和好。",
+      "candidate_text": "- 如果我们相信祂，接受祂作我们的救主和主，我们就能得到完全的赦免，并与创造主神和好。",
+      "source_text_sha256": "b687152725e0378184f9977c13249161c6e1e931ed58f22bd0b5e60a66978ade",
+      "candidate_text_sha256": "b687152725e0378184f9977c13249161c6e1e931ed58f22bd0b5e60a66978ade"
+    },
+    {
+      "record_id": 113,
+      "source_text": "- 这就是为什么圣诞节是一个充满大喜乐的节日。",
+      "candidate_text": "- 这就是为什么圣诞节是一个充满大喜乐的节日。",
+      "source_text_sha256": "705a30522975f7e2bcfeb5960e5a11cd5aa9b5189df7b87f2565e353f1c13dbd",
+      "candidate_text_sha256": "705a30522975f7e2bcfeb5960e5a11cd5aa9b5189df7b87f2565e353f1c13dbd"
+    },
+    {
+      "record_id": 114,
+      "source_text": "- 它庆祝神对我们的爱，以及祂赐下的白白恩典，要拯救所有相信祂的人。",
+      "candidate_text": "- 它庆祝神对我们的爱，以及祂赐下的白白恩典，要拯救所有相信祂的人。",
+      "source_text_sha256": "d09a83c6e858ba03fe393dd14942ce137daa71c918e5b6257c887f2373e0fcfb",
+      "candidate_text_sha256": "d09a83c6e858ba03fe393dd14942ce137daa71c918e5b6257c887f2373e0fcfb"
+    },
+    {
+      "record_id": 115,
+      "source_text": "- 在祂里面，我们今生可以拥有爱、盼望、喜乐和平安；当我们离开这个世界之后，也能与祂一同享受永恒的生命。",
+      "candidate_text": "- 在祂里面，我们今生可以拥有爱、盼望、喜乐和平安；当我们离开这个世界之后，也能与祂一同享受永恒的生命。",
+      "source_text_sha256": "944e7a797043f1cc36c5a00f1aaeecc0183222d742e58b3672771c64cc97dd5c",
+      "candidate_text_sha256": "944e7a797043f1cc36c5a00f1aaeecc0183222d742e58b3672771c64cc97dd5c"
+    },
+    {
+      "record_id": 116,
+      "source_text": "- 让我们一起祷告。",
+      "candidate_text": "- 让我们一起祷告。",
+      "source_text_sha256": "92be4c8d08f07d31c5458e78451c4ccbd9444816280f79956d0dbf5e27835f6c",
+      "candidate_text_sha256": "92be4c8d08f07d31c5458e78451c4ccbd9444816280f79956d0dbf5e27835f6c"
+    },
+    {
+      "record_id": 117,
+      "source_text": "## 祷告",
+      "candidate_text": "## 祷告",
+      "source_text_sha256": "2b757d23e49e71abdaea45a272c5090dceaec997c17c8f4f747a3fb8ca545835",
+      "candidate_text_sha256": "2b757d23e49e71abdaea45a272c5090dceaec997c17c8f4f747a3fb8ca545835"
+    },
+    {
+      "record_id": 118,
+      "source_text": "- 天父，感谢你赐给我们今天这段相聚的时间。这是何等宝贵的礼物！更重要的是，感谢你赐下你的儿子，以及祂在十字架上为我们所成就的一切。",
+      "candidate_text": "- 天父，感谢你赐给我们今天这段相聚的时间。这是何等宝贵的礼物！更重要的是，感谢你赐下你的儿子，以及祂在十字架上为我们所成就的一切。",
+      "source_text_sha256": "231b868b8e04ef35d3909e5faa18aa52085c11098224e3efe267edcff931f036",
+      "candidate_text_sha256": "231b868b8e04ef35d3909e5faa18aa52085c11098224e3efe267edcff931f036"
+    },
+    {
+      "record_id": 119,
+      "source_text": "- 天父，我不知道今天坐在这里的每一个人正处于人生的什么阶段，但你知道。",
+      "candidate_text": "- 天父，我不知道今天坐在这里的每一个人正处于人生的什么阶段，但你知道。",
+      "source_text_sha256": "9f477c2f65574c37f20aeb0e54da2efc5d42a212679c7d2c6b29ce76877ef956",
+      "candidate_text_sha256": "9f477c2f65574c37f20aeb0e54da2efc5d42a212679c7d2c6b29ce76877ef956"
+    },
+    {
+      "record_id": 120,
+      "source_text": "- 对一些人来说，也许你正在呼召他们归向你，就像你在我6岁时呼召我一样。",
+      "candidate_text": "- 对一些人来说，也许你正在呼召他们归向你，就像你在我6岁时呼召我一样。",
+      "source_text_sha256": "a95e3ba10f6ee17a8581308cf6f5862949182cdbe070f95b54023d425fed5acb",
+      "candidate_text_sha256": "a95e3ba10f6ee17a8581308cf6f5862949182cdbe070f95b54023d425fed5acb"
+    },
+    {
+      "record_id": 121,
+      "source_text": "- 对另一些人来说，也许他们已经认识你，而你正在邀请他们更加深深地扎根于关于你是谁的真理之中。",
+      "candidate_text": "- 对另一些人来说，也许他们已经认识你，而你正在邀请他们更加深深地扎根于关于你是谁的真理之中。",
+      "source_text_sha256": "6310f2b389c055e8d837fff866002286e52367b35dfdf52fd000aa36c8a3656b",
+      "candidate_text_sha256": "6310f2b389c055e8d837fff866002286e52367b35dfdf52fd000aa36c8a3656b"
+    },
+    {
+      "record_id": 122,
+      "source_text": "- 无论我们今天带着怎样的光景来到这里，求你赐给我们勇气来回应你的呼召，让我们能够投靠宇宙创造主那充满慈爱的怀抱。",
+      "candidate_text": "- 无论我们今天带着怎样的光景来到这里，求你赐给我们勇气来回应你的呼召，让我们能够投靠宇宙创造主那充满慈爱的怀抱。",
+      "source_text_sha256": "9b37d7d2e07c854bdc2b2666bca156170fc53d6f254e3a1a4bfc2fb1e7c059f6",
+      "candidate_text_sha256": "9b37d7d2e07c854bdc2b2666bca156170fc53d6f254e3a1a4bfc2fb1e7c059f6"
+    },
+    {
+      "record_id": 123,
+      "source_text": "- 你正在呼召我们归向你。你在圣经中邀请：「凡劳苦担重担的人，可以到我这里来，我就使你们得安息。」（马太福音11章28节）。你会托住我们，带领我们走过人生的风浪。如果我们愿意相信，当有一天离开这个世界时，我们就能永远住在你充满慈爱的同在中。",
+      "candidate_text": "- 你正在呼召我们归向你。你在圣经中邀请：「凡劳苦担重担的人，可以到我这里来，我就使你们得安息。」（马太福音11章28节）。你会托住我们，带领我们走过人生的风浪。如果我们愿意相信，当有一天离开这个世界时，我们就能永远住在你充满慈爱的同在中。",
+      "source_text_sha256": "631f7565576fd561a804fe4a3ca78af053def2a512fe255b26055c911eaf4e77",
+      "candidate_text_sha256": "631f7565576fd561a804fe4a3ca78af053def2a512fe255b26055c911eaf4e77"
+    },
+    {
+      "record_id": 124,
+      "source_text": "- 我不禁想到，人际关系是一份多么宝贵的礼物。对我们一家来说，来到日本的经历实在太奇妙了，但最重要的始终是人，是人与人之间的关系。奖项、胜利和别人的认可都会过去，但关系才是一切美好事物以及所有永恒之事的根基。",
+      "candidate_text": "- 我不禁想到，人际关系是一份多么宝贵的礼物。对我们一家来说，来到日本的经历实在太奇妙了，但最重要的始终是人，是人与人之间的关系。奖项、胜利和别人的认可都会过去，但关系才是一切美好事物以及所有永恒之事的根基。",
+      "source_text_sha256": "1f73891527b6e6f5a92de91f4c8b0f59097d28e914413e3f6c63ff7ab5d9be52",
+      "candidate_text_sha256": "1f73891527b6e6f5a92de91f4c8b0f59097d28e914413e3f6c63ff7ab5d9be52"
+    },
+    {
+      "record_id": 125,
+      "source_text": "- 今天，你向我们提供了最美好的关系，那就是与创造主神建立关系。只要我们相信你为了我们所成就的救恩，就能拥有这份关系。",
+      "candidate_text": "- 今天，你向我们提供了最美好的关系，那就是与创造主神建立关系。只要我们相信你为了我们所成就的救恩，就能拥有这份关系。",
+      "source_text_sha256": "064bd6f1fb2f17dfb41d3d1eb05acde7bcd22782073a3e79b29375e5223fc4fa",
+      "candidate_text_sha256": "064bd6f1fb2f17dfb41d3d1eb05acde7bcd22782073a3e79b29375e5223fc4fa"
+    },
+    {
+      "record_id": 126,
+      "source_text": "> 备注：此处转向会众。",
+      "candidate_text": "> 备注：此处转向会众。",
+      "source_text_sha256": "1aef3b2c8e9e066b0a6d8659867b800b968c04639d3ce699e9175c058c4179e5",
+      "candidate_text_sha256": "1aef3b2c8e9e066b0a6d8659867b800b968c04639d3ce699e9175c058c4179e5"
+    },
+    {
+      "record_id": 127,
+      "source_text": "- 当主正在吸引你归向祂，如果你渴望拥有这样的根基，渴望拥有这样的锚，我邀请你在心里安静地跟着我一起祷告：",
+      "candidate_text": "- 当主正在吸引你归向祂，如果你渴望拥有这样的根基，渴望拥有这样的锚，我邀请你在心里安静地跟着我一起祷告：",
+      "source_text_sha256": "c577342eb2d597231acc9bc1a6238fcf529232a5804a719648b20b97823ce369",
+      "candidate_text_sha256": "c577342eb2d597231acc9bc1a6238fcf529232a5804a719648b20b97823ce369"
+    },
+    {
+      "record_id": 128,
+      "source_text": "> 「亲爱的神：",
+      "candidate_text": "> 「亲爱的神：",
+      "source_text_sha256": "6f1f7c6e315310eb46258b9b5bc453327a7a5384761e7a295249acb23d019726",
+      "candidate_text_sha256": "6f1f7c6e315310eb46258b9b5bc453327a7a5384761e7a295249acb23d019726"
+    },
+    {
+      "record_id": 129,
+      "source_text": "> 我相信你是创造天地的主，是独一的真神。",
+      "candidate_text": "> 我相信你是创造天地的主，是独一的真神。",
+      "source_text_sha256": "241e4a122f1f1853f8977087c4a1d687f53f4c00ac100b0c8316a3b3d9be215e",
+      "candidate_text_sha256": "241e4a122f1f1853f8977087c4a1d687f53f4c00ac100b0c8316a3b3d9be215e"
+    },
+    {
+      "record_id": 130,
+      "source_text": "> 我知道自己一直走在自己的道路上。",
+      "candidate_text": "> 我知道自己一直走在自己的道路上。",
+      "source_text_sha256": "27f1ddca66ab39ba933d31a57cd28614d58e48e7a52cf3536cd88b7a5c06ee04",
+      "candidate_text_sha256": "27f1ddca66ab39ba933d31a57cd28614d58e48e7a52cf3536cd88b7a5c06ee04"
+    },
+    {
+      "record_id": 131,
+      "source_text": "> 我为自己的罪感到懊悔。",
+      "candidate_text": "> 我为自己的罪感到懊悔。",
+      "source_text_sha256": "4c6729472bac2d4819499ab157bfe1d40a40bc70e332ec66098368c4da64292d",
+      "candidate_text_sha256": "4c6729472bac2d4819499ab157bfe1d40a40bc70e332ec66098368c4da64292d"
+    },
+    {
+      "record_id": 132,
+      "source_text": "> 求你赦免我。",
+      "candidate_text": "> 求你赦免我。",
+      "source_text_sha256": "33121adfb119f7707645f105d010b03c4e46deba0d25239e31c5d9271ede8cfb",
+      "candidate_text_sha256": "33121adfb119f7707645f105d010b03c4e46deba0d25239e31c5d9271ede8cfb"
+    },
+    {
+      "record_id": 133,
+      "source_text": "> 我相信耶稣为我死在十字架上，并且从死里复活。",
+      "candidate_text": "> 我相信耶稣为我死在十字架上，并且从死里复活。",
+      "source_text_sha256": "f3f8ea131205651b1678e60516a26b147303fa9027fb17fceb00e62f6eb640ea",
+      "candidate_text_sha256": "f3f8ea131205651b1678e60516a26b147303fa9027fb17fceb00e62f6eb640ea"
+    },
+    {
+      "record_id": 134,
+      "source_text": "> 耶稣，请进入我的生命。",
+      "candidate_text": "> 耶稣，请进入我的生命。",
+      "source_text_sha256": "c8179099406bd0b4c5d765c216237b9c63b49ad1e004c71757ad0ee4fe2c9ec0",
+      "candidate_text_sha256": "c8179099406bd0b4c5d765c216237b9c63b49ad1e004c71757ad0ee4fe2c9ec0"
+    },
+    {
+      "record_id": 135,
+      "source_text": "> 作我的救主和我的主。",
+      "candidate_text": "> 作我的救主和我的主。",
+      "source_text_sha256": "79d533c092c2aed598b82696b39cc4f1a515897f79dc8fd077a7f68016f61aaf",
+      "candidate_text_sha256": "79d533c092c2aed598b82696b39cc4f1a515897f79dc8fd077a7f68016f61aaf"
+    },
+    {
+      "record_id": 136,
+      "source_text": "> 作我的磐石，作我的锚。",
+      "candidate_text": "> 作我的磐石，作我的锚。",
+      "source_text_sha256": "11b5ce896ce855566a7fd56283e8ab67041d5f9158d1ee8bd75784c7643adf45",
+      "candidate_text_sha256": "11b5ce896ce855566a7fd56283e8ab67041d5f9158d1ee8bd75784c7643adf45"
+    },
+    {
+      "record_id": 137,
+      "source_text": "> 求你引导我，帮助我完成你创造我时所赋予我的使命。」",
+      "candidate_text": "> 求你引导我，帮助我完成你创造我时所赋予我的使命。」",
+      "source_text_sha256": "b9948b5ae3e93408416408a343a3c0b9a42192493913d5cdce8df3f4ddb8d132",
+      "candidate_text_sha256": "b9948b5ae3e93408416408a343a3c0b9a42192493913d5cdce8df3f4ddb8d132"
+    },
+    {
+      "record_id": 138,
+      "source_text": "- 如果今天这是你第一次作这样的祷告，请大家继续闭上眼睛，并邀请你举起手来，让我们知道你的回应。",
+      "candidate_text": "- 如果今天这是你第一次作这样的祷告，请大家继续闭上眼睛，并邀请你举起手来，让我们知道你的回应。",
+      "source_text_sha256": "e3b8b3c7561cea74da834368e9ee2f3855781845fb6049569be7fbb5d273f6c6",
+      "candidate_text_sha256": "e3b8b3c7561cea74da834368e9ee2f3855781845fb6049569be7fbb5d273f6c6"
+    },
+    {
+      "record_id": 139,
+      "source_text": "- 这样我们就有机会与你一同欢喜，就像天上的众天使一样，也能够为你祷告、鼓励你。",
+      "candidate_text": "- 这样我们就有机会与你一同欢喜，就像天上的众天使一样，也能够为你祷告、鼓励你。",
+      "source_text_sha256": "6c669127b5a6b80f74248095a017e07cee2e8f5d31e50913e2231fe88df56e4f",
+      "candidate_text_sha256": "6c669127b5a6b80f74248095a017e07cee2e8f5d31e50913e2231fe88df56e4f"
+    },
+    {
+      "record_id": 140,
+      "source_text": "- 如果你没有举手，但已经作出接受基督的决定，请在聚会结束后与 Patrick 牧师联系。",
+      "candidate_text": "- 如果你没有举手，但已经作出接受基督的决定，请在聚会结束后与 Patrick 牧师联系。",
+      "source_text_sha256": "13cafd4b2cbb6015d8a51c0ca4ee5b071bb10da065f23e127c868979ebc28417",
+      "candidate_text_sha256": "13cafd4b2cbb6015d8a51c0ca4ee5b071bb10da065f23e127c868979ebc28417"
+    },
+    {
+      "record_id": 141,
+      "source_text": "- 天父，你在话语中告诉我们：「我告诉你们：一个罪人悔改，在神的使者面前也是这样为他欢喜。」（路加福音15章10节）。今天，我们也为那些作出这个决定、成为基督里弟兄姊妹的人欢喜。",
+      "candidate_text": "- 天父，你在话语中告诉我们：「我告诉你们：一个罪人悔改，在神的使者面前也是这样为他欢喜。」（路加福音15章10节）。今天，我们也为那些作出这个决定、成为基督里弟兄姊妹的人欢喜。",
+      "source_text_sha256": "d4f51711e2feca2e91f47a57b61aff49b17604eae490488a863a908401eb2cd5",
+      "candidate_text_sha256": "d4f51711e2feca2e91f47a57b61aff49b17604eae490488a863a908401eb2cd5"
+    },
+    {
+      "record_id": 142,
+      "source_text": "- 天父，感谢你……",
+      "candidate_text": "- 天父，感谢你……",
+      "source_text_sha256": "af26b6f64bc44afca81519ca1486358ffdfb7dd984c6d356c2f34510c4acac5e",
+      "candidate_text_sha256": "af26b6f64bc44afca81519ca1486358ffdfb7dd984c6d356c2f34510c4acac5e"
+    },
+    {
+      "record_id": 143,
+      "source_text": "- 阿们。",
+      "candidate_text": "- 阿们。",
+      "source_text_sha256": "bd03be21d1838538b81c4249509706a1db74d3da28214fd556d57f67fa35c375",
+      "candidate_text_sha256": "bd03be21d1838538b81c4249509706a1db74d3da28214fd556d57f67fa35c375"
+    },
+    {
+      "record_id": 144,
+      "source_text": "> 备注：事先与 Patrick 牧师确认会众应该如何回应，以及后续跟进的安排。由于讲员会在聚会结束后立即离开，因此后续关怀需要由教会负责。",
+      "candidate_text": "> 备注：事先与 Patrick 牧师确认会众应该如何回应，以及后续跟进的安排。由于讲员会在聚会结束后立即离开，因此后续关怀需要由教会负责。",
+      "source_text_sha256": "7eb93fe5bc8c36197e20f4847351293ba672eec961f9d165498689522b7317a8",
+      "candidate_text_sha256": "7eb93fe5bc8c36197e20f4847351293ba672eec961f9d165498689522b7317a8"
+    },
+    {
+      "record_id": 145,
+      "source_text": "## Next Base Card",
+      "candidate_text": "## Next Base Card",
+      "source_text_sha256": "b7d6cfa0af4ca2661e532b3cddf1a4ac896e82332665efa39118e73a8d4b20f7",
+      "candidate_text_sha256": "b7d6cfa0af4ca2661e532b3cddf1a4ac896e82332665efa39118e73a8d4b20f7"
+    },
+    {
+      "record_id": 146,
+      "source_text": "- 请扫描 Next Base Card 上的二维码，加入我们的 LINE 群组。",
+      "candidate_text": "- 请扫描 Next Base Card 上的二维码，加入我们的 LINE 群组。",
+      "source_text_sha256": "8ff947e2675c61d006330d0cd3751f30246dcadf809660012d8349504a9dde19",
+      "candidate_text_sha256": "8ff947e2675c61d006330d0cd3751f30246dcadf809660012d8349504a9dde19"
+    },
+    {
+      "record_id": 147,
+      "source_text": "- 通过这个群组，我会发送一些自己的影片，每隔几天分享 《约翰福音》 中的章节，让我们可以一起阅读，也会邀请大家参加可以加入的圣经学习。",
+      "candidate_text": "- 通过这个群组，我会发送一些自己的影片，每隔几天分享 《约翰福音》 中的章节，让我们可以一起阅读，也会邀请大家参加可以加入的圣经学习。",
+      "source_text_sha256": "75ee1f2f8debe9c2a14dd91727478327a78779f76f3babd75bdc6230eaf772e1",
+      "candidate_text_sha256": "75ee1f2f8debe9c2a14dd91727478327a78779f76f3babd75bdc6230eaf772e1"
+    },
+    {
+      "record_id": 148,
+      "source_text": "- 这张卡片可以带回家保留。",
+      "candidate_text": "- 这张卡片可以带回家保留。",
+      "source_text_sha256": "e3afe580084ec3598f4845c2093d0933c12dda511fc7b98e164844ffb1c92697",
+      "candidate_text_sha256": "e3afe580084ec3598f4845c2093d0933c12dda511fc7b98e164844ffb1c92697"
+    },
+    {
+      "record_id": 149,
+      "source_text": "- 我们也为每一位准备了一份圣诞礼物，里面有我的故事，以及其他你们所认识的运动员的故事。",
+      "candidate_text": "- 我们也为每一位准备了一份圣诞礼物，里面有我的故事，以及其他你们所认识的运动员的故事。",
+      "source_text_sha256": "a22101d3e61f8ec48067d02a161369c59c3eccb54deb655f01d2b7831a8068f2",
+      "candidate_text_sha256": "a22101d3e61f8ec48067d02a161369c59c3eccb54deb655f01d2b7831a8068f2"
+    },
+    {
+      "record_id": 150,
+      "source_text": "> 备注：确认 Next Base Card 和礼物会在这里发放。",
+      "candidate_text": "> 备注：确认 Next Base Card 和礼物会在这里发放。",
+      "source_text_sha256": "65ddd08f716075f289a3fc3054f267e3913532ef9aa31cbfca8e1405d73df3fc",
+      "candidate_text_sha256": "65ddd08f716075f289a3fc3054f267e3913532ef9aa31cbfca8e1405d73df3fc"
+    }
+  ],
+  "pair_set_sha256": "82100621d17ef42d27b6c907f93c2452f82e339dcfb0eea26f98c5ebedd7f554",
+  "provenance": {
+    "purpose": "content-presentation exact candidate record identity binding only",
+    "identity_only": true,
+    "translation_audit": false,
+    "source_language": "zh",
+    "candidate_language": "zh",
+    "translation_status": "not_translated",
+    "fidelity_status": "not_required",
+    "note": "Identity source is a byte-identical copy of the final Chinese candidate, used only to bind presentation record identity. It is not the original PDF and is not a translation-fidelity audit. PDF-to-candidate completeness is independently evidenced by source coverage.",
+    "source_coverage_report_sha256": "99241fb6b5c5119424942e3d8c2eb649f0c7192c831464ba2ff1cec8dff413e5",
+    "source_pdf_sha256": "4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56",
+    "candidate_sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c"
+  }
+}

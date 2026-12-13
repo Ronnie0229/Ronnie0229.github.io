@@ -1,0 +1,48 @@
+{
+  "schema_version": "sermon-scripture-reference-audit/v1",
+  "task_id": "20261213-sermon-matt-murton-manuscript",
+  "source_pdf_sha256": "4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56",
+  "candidate_sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c",
+  "project_bible_verses_sha256": "d710080ba0fa7ef1390d0065455ba0ac62aca8d7f664ad65fca6b550238738d0",
+  "references": [
+    {
+      "source_record_id": "SRC-072",
+      "reference": "马太福音7章24节到27节",
+      "kind": "narrative_paraphrase_and_reference",
+      "status": "reference_normalized; not represented as a direct quotation"
+    },
+    {
+      "source_record_id": "SRC-082",
+      "reference": "路加福音2章11节到14节",
+      "kind": "reference_only",
+      "status": "reference_normalized; passage not reproduced as a direct quotation"
+    },
+    {
+      "source_record_id": "SRC-102",
+      "reference": "罗马书10章9节",
+      "kind": "reference_only",
+      "status": "reference_normalized; passage not reproduced as a direct quotation"
+    },
+    {
+      "source_record_id": "SRC-146",
+      "reference": "马太福音11章28节",
+      "kind": "direct_partial_quote",
+      "status": "replaced_with_exact_CUVMPS_Rv2_verse",
+      "occurrence_id": "O01"
+    },
+    {
+      "source_record_id": "SRC-169",
+      "reference": "路加福音15章10节",
+      "kind": "direct_partial_quote",
+      "status": "replaced_with_exact_CUVMPS_Rv2_verse",
+      "occurrence_id": "O02"
+    }
+  ],
+  "allusion_notes": [
+    {
+      "term": "以马内利",
+      "reference_context": "以赛亚书7章14节／马太福音1章23节的圣诞主题用语",
+      "treatment": "保留讲员原有解释；未伪装为逐字经文引文。"
+    }
+  ]
+}

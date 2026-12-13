@@ -1,0 +1,79 @@
+{
+  "interface": "website-publication-package",
+  "version": "1.3",
+  "content_type": "sermon",
+  "prepublish": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261213-sermon-matt-murton-manuscript/prepublish.md",
+    "sha256": "f7d841917266ebac9fa4a0122985c985188f58ef8e8dac3afb96dda4f0c6cbcb"
+  },
+  "official_chinese": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/raw/教会讲道/20261213_圣诞信息-人生的锚_Matt_Murton/20261213_圣诞信息-人生的锚_Matt_Murton_中文.txt",
+    "sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c"
+  },
+  "english_source": {
+    "path": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/raw/教会讲道/20261213_圣诞信息-人生的锚_Matt_Murton/Matt Murton Manuscript - Google Docs.pdf",
+    "sha256": "4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56"
+  },
+  "fidelity_status": "not_required",
+  "metadata": {
+    "slug": "2026-12-13-圣诞信息-人生的锚",
+    "publish_date": "2026-12-13",
+    "batch_id": "20261213-sermon-matt-murton-manuscript",
+    "content_type": "sermon",
+    "category": "教会讲道",
+    "speaker": "Matt Murton",
+    "source_language": "zh",
+    "owner_gate_binding_version": "1.0"
+  },
+  "notification_policy": "normal_first_publish",
+  "archive_status": "archived",
+  "translation_status": "not_translated",
+  "presentation": {
+    "manifest": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261213-sermon-matt-murton-manuscript/presentation/content-presentation-manifest.json",
+    "artifact": "/Volumes/DevSSD/RonnieWork/RonnieCross/个人网页项目/data/publication-packages/20261213-sermon-matt-murton-manuscript/presentation/sermon-body.presentation.md",
+    "manifest_sha256": "0780d0699a193cd4b15a9ccc6909264825501c76a7de0f3178837b85c217be54",
+    "content_type": "sermon",
+    "profile": "sermon",
+    "presentation_status": "mechanically_verified",
+    "text_identity_status": "exact_record_order_preserved",
+    "candidate_sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c",
+    "artifact_sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c",
+    "record_identity": {
+      "record_count": 150,
+      "record_order_sha256": "0b9d0433c1ff7052670db0f25af673085f8a2de33b9d20294283041198a7eadb",
+      "pair_set_sha256": "82100621d17ef42d27b6c907f93c2452f82e339dcfb0eea26f98c5ebedd7f554"
+    }
+  },
+  "owner_gate_attestations": {
+    "interface": "ronniecross-owner-gate-attestations",
+    "version": "1.0",
+    "subject": {
+      "content_type": "sermon",
+      "source_language": "zh",
+      "translation_status": "not_translated",
+      "candidate_sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c",
+      "prepublish_sha256": "f7d841917266ebac9fa4a0122985c985188f58ef8e8dac3afb96dda4f0c6cbcb",
+      "package_payload_sha256": "6e571258602636573b62d8a3b60e0d7faebf7826b71308eb738f61798e037e07"
+    },
+    "gates": {
+      "intake_move": {
+        "status": "PASS",
+        "evidence_sha256": "476f53a7ee50323e1a8136c1fe33b9df5c7ca933e812b14e830cc20cdb363d1d",
+        "manifest_sha256": "96379ed575ed4f24d0a4d662f952c1dbfb9e67aaa9c25099a6b5ce0903a2284e"
+      },
+      "project_bible": {
+        "status": "PASS",
+        "evidence_sha256": "a056eb47a02a5b3dd18f0074f7cf610d0708bc0e0199d0db715f7100662ea00b",
+        "candidate_sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c",
+        "project_bible_sha256": "d710080ba0fa7ef1390d0065455ba0ac62aca8d7f664ad65fca6b550238738d0"
+      },
+      "source_coverage": {
+        "status": "PASS",
+        "evidence_sha256": "99241fb6b5c5119424942e3d8c2eb649f0c7192c831464ba2ff1cec8dff413e5",
+        "candidate_sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c",
+        "source_inventory_sha256": "bdcf8e1ac67853656efb3e2014e72e3c92003303a584398a6df4dfb0cb899a11",
+        "source_record_count": 178
+      }
+    }
+  }
+}

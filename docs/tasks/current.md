@@ -1,5 +1,14 @@
 # 当前任务
 
+## 2026-12-13｜Matt Murton《圣诞信息——人生的锚》首次发布
+
+- Sermon intake 已归档，Website publication package v1.3 校验 PASS；讲员 Matt Murton，发布日期 2026-12-13，经文马太福音 7:24-27。
+- 正式导入结果：`data/publication-packages/20261213-sermon-matt-murton-manuscript/website-publish-result.json`；展示结构门禁全部 PASS（11 个标题、137 段落、118 列表项、21 引文块）。
+- 文章 slug：`2026-12-13-马太福音-7-24-27｜圣诞信息-人生的锚`。
+- 本地生产构建 PASS（`npm run build` exit 0）；新文章页面、RSS、Sitemap 和搜索索引已生成。
+- 构建后再次尝试 `npm run sync`，因当前发布变更尚未提交而按保护机制停止（exit 2），未覆盖本地发布内容；首次 sync 已在正式导入前完成。
+- 当前部署和通知仍待 Git push 后由 Cloudflare Pages 与既有通知 workflow 完成；不得把本地 build PASS 误记为线上发布 PASS。
+
 ## 2026-12-08｜跨项目 CodexPro 通用工程方法指南引用适配（ADDED）
 
 - 已在 `AGENTS.md` 的 ProjectStandard governance locator 区域后加入统一中文引用声明，引用路径为 `/Volumes/DevSSD/RonnieWork/ProjectStandard/standards/codexpro/ENGINEERING_METHODS_GUIDE.md`。

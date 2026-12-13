@@ -1,0 +1,73 @@
+{
+  "batch_id": "20261213-sermon-matt-murton-manuscript",
+  "content_type": "sermon",
+  "source_language": "zh",
+  "translation_status": "not_translated",
+  "fidelity_status": "not_required",
+  "purpose": "Website v1.3 publication package with Website-root-contained identity and evidence files",
+  "source": {
+    "raw_folder": "data/raw/教会讲道/20261213_圣诞信息-人生的锚_Matt Murton",
+    "source_pdf": "Matt Murton Manuscript - Google Docs.pdf",
+    "official_chinese": "20261213_圣诞信息-人生的锚_Matt_Murton_中文.txt",
+    "source_pdf_sha256": "4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56",
+    "official_chinese_sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c",
+    "metadata_file": "metadata.json",
+    "metadata_sha256": "f068c9fc28c3e14b4101727b948e9688c31b9aa08b4bdb2e05f380f4b1fbc6e7",
+    "original_intake_folder": "data/raw/教会讲道/20261213_圣诞信息-人生的锚_Matt_Murton"
+  },
+  "presentation": {
+    "candidate": "data/publication-packages/20261213-sermon-matt-murton-manuscript/presentation/candidate.txt",
+    "artifact": "data/publication-packages/20261213-sermon-matt-murton-manuscript/presentation/sermon-body.presentation.md",
+    "identity_source": "data/publication-packages/20261213-sermon-matt-murton-manuscript/presentation/identity-source.txt",
+    "paired_package": "data/publication-packages/20261213-sermon-matt-murton-manuscript/presentation/paired-record-identity.json",
+    "note": "The paired identity package binds content-presentation record identity only; it is not a translation-fidelity audit. Original PDF-to-candidate completeness is evidenced separately.",
+    "paired_package_sha256": "c0d21f71d4afc96b11a846023e91f1ddff202b590bd70abba550d5c66c82757b",
+    "validator_source_sha256": {
+      "validate_content_presentation_artifact.py": "fa0e38997e9a7ba6738f9fe1fcf066e79a532e1132ac9d2d6405ca55733a8bf7",
+      "translation_fidelity_orchestration_lib.py": "4c0232afaa525550c155a147d0599af064308b1ec01a36b2c5d5259508f2f42d"
+    },
+    "paired_package_audit_id": "20261213-sermon-matt-murton-manuscript-presentation-identity-website-01",
+    "paired_record_count": 150,
+    "pair_set_sha256": "82100621d17ef42d27b6c907f93c2452f82e339dcfb0eea26f98c5ebedd7f554"
+  },
+  "evidence": {
+    "source-coverage-report.json": "99241fb6b5c5119424942e3d8c2eb649f0c7192c831464ba2ff1cec8dff413e5",
+    "source-inventory.json": "40f152a495cf5255487c3236132f40cb377b889d929dfd2b14a7cfa83a98500a",
+    "scripture-bible-gate.json": "a056eb47a02a5b3dd18f0074f7cf610d0708bc0e0199d0db715f7100662ea00b",
+    "scripture-reference-audit.json": "398b9b6e20fedc5e8f81955222c1f88cfc4ac6298086d75e7a5bd3838f0bdeb7",
+    "scripture-mappings.json": "008a98da63b01bfac1ed5c73accb229d3dbcbd495a82dc570cc5b0fe66ffd5fd",
+    "source-transformations.json": "c6bec9ec03c0ea93228c6c7e3a3bab08703c6aee3071d9a2cfd8f29e323600b9",
+    "intake-state.json": "476f53a7ee50323e1a8136c1fe33b9df5c7ca933e812b14e830cc20cdb363d1d",
+    "intake-closure.json": "40eb288461fdfa8f29892e0d0c2ccbc4eb1110552dc75fc740e0840da96ed899",
+    "pdf-visual-review.json": "2af2ac22e208140de4c98cebd0e2b7f365bf95a8d585534e9805ed46c7504888",
+    "source-integrity-report.json": "c9a7c673c303154d0b09a6387ecd79e96777d6906018ed63e7f44611cb83f48b",
+    "source-integrity-review.json": "f67ce869e8e6fefbd12f5c4e8fbd41b406220ed7c6f9f40ec3aa092b661e33d8",
+    "source-provenance.json": "e285ecf977ee965a456bd51110d5871a74fe027f52a018ebdadf480e2d0fa63d",
+    "source-extraction-notes.md": "c5d35b4adb8952e2ef02931e004af8aaf825498bbdc42c29b27ed1382c110556",
+    "candidate-lock.json": "03a0b4f63c9d8f6e6c6c9982fbd549dc56597b847e6f4b79758d116a046b1241",
+    "publication-metadata.json": "47d15b4217d9d3b96d3e46f10a2e2a3cda4909170923800132c0ee1797b02317",
+    "publication-metadata-contract.json": "bf260222a889ec1db5c4804b5518336bac65fd2b4c26b9684bace6845c12dd8e",
+    "nas-archive-report.json": "4ceafc905345d943add7c4131e08d4f0591f77696ea7ed5001eec6df17b00c38"
+  },
+  "notification_policy": "normal_first_publish",
+  "archive_status": "archived",
+  "archive": {
+    "path": "NAS/教会讲道归档/20261213_圣诞信息-人生的锚_Matt_Murton",
+    "resolved_path": "/Volumes/share/教会讲道/20261213_圣诞信息-人生的锚_Matt_Murton",
+    "status": "PASS",
+    "file_count": 2,
+    "total_bytes": 943748,
+    "report": "evidence/nas-archive-report.json",
+    "report_sha256": "4ceafc905345d943add7c4131e08d4f0591f77696ea7ed5001eec6df17b00c38"
+  },
+  "prepublish_sha256": "9dace5ed18fe6e17df5a538a69b59e47fef3e45d40b89cae835a83edd0b23449",
+  "prepublish_source_binding": "data/raw/教会讲道/20261213_圣诞信息-人生的锚_Matt Murton",
+  "website_slug": "2026-12-13-马太福音-7-24-27｜圣诞信息-人生的锚",
+  "prepublish_slug": "2026-12-13-马太福音7-24-27-路加福音2-11-14｜圣诞信息-人生的锚",
+  "publish_status": "imported",
+  "website_post_path": "src/content/posts/2026-12-13-马太福音-7-24-27｜圣诞信息-人生的锚.md",
+  "website_processed_path": "data/processed/整理后的讲道文章/2026-12-13-马太福音-7-24-27｜圣诞信息-人生的锚.md",
+  "website_publish_result": "website-publish-result.json",
+  "website_publish_result_sha256": "5bf753e512874912b7a39d4904558fa0d1b71144572a8c4d63808644381c9145",
+  "website_package_sha256": "a8ef151484676b484d8275948ca093be0222127a5828f73492763e55e39a65bf"
+}

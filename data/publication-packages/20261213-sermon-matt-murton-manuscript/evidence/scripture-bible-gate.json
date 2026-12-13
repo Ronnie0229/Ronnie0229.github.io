@@ -1,0 +1,57 @@
+{
+  "schema_version": "scripture-bible-gate/v1",
+  "task_id": "20261213-sermon-matt-murton-manuscript",
+  "authority": "CUVMPS Rv2 Project Bible",
+  "bible_sha256": "d710080ba0fa7ef1390d0065455ba0ac62aca8d7f664ad65fca6b550238738d0",
+  "project_bible": {
+    "verses_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/本地讲章翻译增强项目/03_bible/project_bible/project_cuvmps_verses.tsv",
+    "verses_sha256": "d710080ba0fa7ef1390d0065455ba0ac62aca8d7f664ad65fca6b550238738d0",
+    "books_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/本地讲章翻译增强项目/03_bible/project_bible/project_cuvmps_books.tsv",
+    "books_sha256": "3708dbb2618f6d33494b66ead83dd97f5c778ce8ccc945827da0c1feeec1f66e",
+    "validation_path": "/Volumes/DevSSD/RonnieWork/RonnieCross/本地讲章翻译增强项目/03_bible/project_bible/project_cuvmps_validation.json",
+    "validation_sha256": "6d4192441f61ea8657987bdd46d866398229e4bce23705e48be86e0ed6ff48fe"
+  },
+  "source_pdf_sha256": "4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56",
+  "source_extraction_sha256": "7da7f031441e93df561c69e4066b327f2a8e27ec3493117464e00e380aeec36f",
+  "candidate_sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c",
+  "direct_quote_count": 2,
+  "pass_count": 2,
+  "fail_count": 0,
+  "overall_pass": true,
+  "occurrences": [
+    {
+      "occurrence_id": "O01",
+      "reference": "马太福音11章28节",
+      "book_code": "MAT",
+      "chapter": "11",
+      "verses": [
+        28
+      ],
+      "verse_count": 1,
+      "quote": "凡劳苦担重担的人，可以到我这里来，我就使你们得安息。",
+      "candidate_offset": 3248,
+      "pass": true,
+      "result": "PASS_EXACT_PROJECT_BIBLE_TEXT",
+      "source_record_ids": [
+        "SRC-146"
+      ]
+    },
+    {
+      "occurrence_id": "O02",
+      "reference": "路加福音15章10节",
+      "book_code": "LUK",
+      "chapter": "15",
+      "verses": [
+        10
+      ],
+      "verse_count": 1,
+      "quote": "我告诉你们：一个罪人悔改，在神的使者面前也是这样为他欢喜。”",
+      "candidate_offset": 3779,
+      "pass": true,
+      "result": "PASS_EXACT_PROJECT_BIBLE_TEXT",
+      "source_record_ids": [
+        "SRC-169"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,899 @@
+{
+  "schema_version": "sermon-source-inventory/v1",
+  "source_pdf_sha256": "4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56",
+  "source_extraction_sha256": "7da7f031441e93df561c69e4066b327f2a8e27ec3493117464e00e380aeec36f",
+  "source_record_count": 178,
+  "source_inventory_sha256": "bdcf8e1ac67853656efb3e2014e72e3c92003303a584398a6df4dfb0cb899a11",
+  "records": [
+    {
+      "source_record_id": "SRC-001",
+      "page": 1,
+      "source_text": "1987年，那时我6岁。"
+    },
+    {
+      "source_record_id": "SRC-002",
+      "page": 1,
+      "source_text": "那一年发生了两件事，深深影响了我的一生。"
+    },
+    {
+      "source_record_id": "SRC-003",
+      "page": 1,
+      "source_text": "第一件事，我开始打棒球。"
+    },
+    {
+      "source_record_id": "SRC-004",
+      "page": 1,
+      "source_text": "第二件事，是我的生命中被放下了一枚锚。"
+    },
+    {
+      "source_record_id": "SRC-005",
+      "page": 1,
+      "source_text": "这枚锚一直支撑着我，过去如此，现在如此，将来也会如此。"
+    },
+    {
+      "source_record_id": "SRC-006",
+      "page": 1,
+      "source_text": "无论人生经历高低起伏，还是面对风暴，它都托住我。"
+    },
+    {
+      "source_record_id": "SRC-007",
+      "page": 1,
+      "source_text": "今天，我想和大家分享这枚锚，以及圣诞节真正意义中所蕴含的盼望。"
+    },
+    {
+      "source_record_id": "SRC-008",
+      "page": 1,
+      "source_text": "我非常感恩今天能够来到这里。"
+    },
+    {
+      "source_record_id": "SRC-009",
+      "page": 1,
+      "source_text": "你们每一位的到来，都是一份礼物。"
+    },
+    {
+      "source_record_id": "SRC-010",
+      "page": 1,
+      "source_text": "感谢 Patrick 牧师和 Cross Community Church 邀请我们，也感谢敬拜团队。"
+    },
+    {
+      "source_record_id": "SRC-011",
+      "page": 1,
+      "source_text": "日本在我们家人的生命中占有特别的地位。"
+    },
+    {
+      "source_record_id": "SRC-012",
+      "page": 1,
+      "source_text": "备注：家庭照片"
+    },
+    {
+      "source_record_id": "SRC-013",
+      "page": 1,
+      "source_text": "我和妻子 Stefani，以及我们的五个孩子，都非常感恩这个国家、这里的文化，尤其是这里的人们，因为你们对我们的生命产生了如此深远而独特的影响。"
+    },
+    {
+      "source_record_id": "SRC-014",
+      "page": 1,
+      "source_text": "我们全家都很希望能够一起来到这里，不过这次只有我七年级的儿子 Daniel 能够同行。"
+    },
+    {
+      "source_record_id": "SRC-015",
+      "page": 1,
+      "source_text": "对我们来说，这里有许多美好的回忆，而曾经效力于阪神老虎队，是我们人生中最美好的经历之一。"
+    },
+    {
+      "source_record_id": "SRC-016",
+      "page": 1,
+      "source_text": "最近，我和朋友们聊起阪神。"
+    },
+    {
+      "source_record_id": "SRC-017",
+      "page": 1,
+      "source_text": "他们问我： 「你知道 『阪神』 这个名字是什么意思吗？"
+    },
+    {
+      "source_record_id": "SRC-018",
+      "page": 1,
+      "source_text": "对我来说，阪神一直就是我效力过的球队、百货公司、运输公司，或者出租车公司。"
+    },
+    {
+      "source_record_id": "SRC-019",
+      "page": 1,
+      "source_text": "朋友们说： 「看看它的地理位置，再看看这两个汉字。"
+    },
+    {
+      "source_record_id": "SRC-020",
+      "page": 1,
+      "source_text": "你知道吗？"
+    },
+    {
+      "source_record_id": "SRC-021",
+      "page": 1,
+      "source_text": "「阪」 来自大阪，是表示山坡的汉字。"
+    },
+    {
+      "source_record_id": "SRC-022",
+      "page": 1,
+      "source_text": "「神」 来自神户，是表示神的汉字。"
+    },
+    {
+      "source_record_id": "SRC-023",
+      "page": 1,
+      "source_text": "所以，从地名来说，它指的是大阪和神户；"
+    },
+    {
+      "source_record_id": "SRC-024",
+      "page": 1,
+      "source_text": "但从字面上来看，也可以理解为 「山坡上的神」。"
+    },
+    {
+      "source_record_id": "SRC-025",
+      "page": 1,
+      "source_text": "不过，我刚才提到的、我生命中的那枚锚，并不是那座山坡本身。"
+    },
+    {
+      "source_record_id": "SRC-026",
+      "page": 1,
+      "source_text": "而是创造天地的神在一座山上所成就的事。"
+    },
+    {
+      "source_record_id": "SRC-027",
+      "page": 1,
+      "source_text": "这一切始于圣诞节真正的意义。"
+    },
+    {
+      "source_record_id": "SRC-028",
+      "page": 1,
+      "source_text": "当我选择接受关于神是谁，以及祂为我们成就了什么的真理时，那枚锚就被放在了我的生命中。"
+    },
+    {
+      "source_record_id": "SRC-029",
+      "page": 1,
+      "source_text": "风暴不会建立你的根基，风暴只会显明你的根基。"
+    },
+    {
+      "source_record_id": "SRC-030",
+      "page": 1,
+      "source_text": "当人生的风暴来临时，究竟是什么在支撑着你？"
+    },
+    {
+      "source_record_id": "SRC-031",
+      "page": 1,
+      "source_text": "2010年2月1日，日本冲绳。"
+    },
+    {
+      "source_record_id": "SRC-032",
+      "page": 1,
+      "source_text": "那是春训的第一天。"
+    },
+    {
+      "source_record_id": "SRC-033",
+      "page": 1,
+      "source_text": "我几乎没有睡觉，身体也还没有适应时差。"
+    },
+    {
+      "source_record_id": "SRC-034",
+      "page": 1,
+      "source_text": "我心中充满了肾上腺素，因为这是我第一次有机会在日本的土地上展现自己的实力。"
+    },
+    {
+      "source_record_id": "SRC-035",
+      "page": 1,
+      "source_text": "为了这一刻，我已经准备了好几个月，甚至好几年。"
+    },
+    {
+      "source_record_id": "SRC-036",
+      "page": 1,
+      "source_text": "我经历了疼痛、汗水，有时在事情不顺利、没有按照预期发展时，甚至真的流下了眼泪。"
+    },
+    {
+      "source_record_id": "SRC-037",
+      "page": 1,
+      "source_text": "我绝不会轻易退缩。"
+    },
+    {
+      "source_record_id": "SRC-038",
+      "page": 1,
+      "source_text": "我想向自己、向美国的球队、向阪神老虎队以及他们的球迷证明自己的实力。"
+    },
+    {
+      "source_record_id": "SRC-039",
+      "page": 2,
+      "source_text": "我们练习了好几个小时，午餐休息之后，下午很早就又回到训练场。"
+    },
+    {
+      "source_record_id": "SRC-040",
+      "page": 2,
+      "source_text": "我们只有一个目标：赢球。"
+    },
+    {
+      "source_record_id": "SRC-041",
+      "page": 2,
+      "source_text": "随后，热身赛开始了，风暴也随之而来。"
+    },
+    {
+      "source_record_id": "SRC-042",
+      "page": 2,
+      "source_text": "春训初期，我的表现并不理想。"
+    },
+    {
+      "source_record_id": "SRC-043",
+      "page": 2,
+      "source_text": "对我来说，最大的挑战是叉指变速球 （Forkball）。"
+    },
+    {
+      "source_record_id": "SRC-044",
+      "page": 2,
+      "source_text": "媒体甚至说，我不过是另一个注定会失败的外国球员。"
+    },
+    {
+      "source_record_id": "SRC-045",
+      "page": 2,
+      "source_text": "一个新的国家，一支新的球队，而我却陷入了挣扎。"
+    },
+    {
+      "source_record_id": "SRC-046",
+      "page": 2,
+      "source_text": "如果我的人生根基建立在自己的表现上，那么我早就崩溃了。"
+    },
+    {
+      "source_record_id": "SRC-047",
+      "page": 2,
+      "source_text": "风暴会临到每一个人：工作、学校、人际关系、家庭、健康，以及未来。"
+    },
+    {
+      "source_record_id": "SRC-048",
+      "page": 2,
+      "source_text": "我们很多人把人生建立在那些会改变的事物上，例如成功、成就、别人的认可、金钱，以及别人对我们的看法。"
+    },
+    {
+      "source_record_id": "SRC-049",
+      "page": 2,
+      "source_text": "这些事情本身并没有错，但当风暴来临时，它们无法支撑我们。"
+    },
+    {
+      "source_record_id": "SRC-050",
+      "page": 2,
+      "source_text": "人生中的风暴是无法避免的。"
+    },
+    {
+      "source_record_id": "SRC-051",
+      "page": 2,
+      "source_text": "要让锚发挥它应有的作用，就必须在风暴来临之前把它固定好。"
+    },
+    {
+      "source_record_id": "SRC-052",
+      "page": 2,
+      "source_text": "在建造房屋或建筑物之前，必须先打好地基。"
+    },
+    {
+      "source_record_id": "SRC-053",
+      "page": 2,
+      "source_text": "建筑物必须牢牢固定在一个能够承受未来各种环境和压力的基础上。"
+    },
+    {
+      "source_record_id": "SRC-054",
+      "page": 2,
+      "source_text": "备注：如果时间不足，首先删去地震的故事 （加上翻译约3-4分钟）。"
+    },
+    {
+      "source_record_id": "SRC-055",
+      "page": 2,
+      "source_text": "如果保留这个故事，横滨在2011年3月11日也强烈感受到那场地震，因此这里的许多人应该也对那一天有自己的记忆。"
+    },
+    {
+      "source_record_id": "SRC-056",
+      "page": 2,
+      "source_text": "2011年3月11日。"
+    },
+    {
+      "source_record_id": "SRC-057",
+      "page": 2,
+      "source_text": "我刚从甲子园回到家，当时我们住在六甲人工岛一栋大楼的19楼。"
+    },
+    {
+      "source_record_id": "SRC-058",
+      "page": 2,
+      "source_text": "大楼开始摇晃。"
+    },
+    {
+      "source_record_id": "SRC-059",
+      "page": 2,
+      "source_text": "我们非常害怕，整栋楼发出吱吱嘎嘎的声音，甚至有东西碎裂的声音。"
+    },
+    {
+      "source_record_id": "SRC-060",
+      "page": 2,
+      "source_text": "我们下楼后，才知道地震发生在东北地区。"
+    },
+    {
+      "source_record_id": "SRC-061",
+      "page": 2,
+      "source_text": "我立刻开始担心那里的居民。"
+    },
+    {
+      "source_record_id": "SRC-062",
+      "page": 2,
+      "source_text": "对于住在19楼的我们来说，我非常感谢日本的工程技术。"
+    },
+    {
+      "source_record_id": "SRC-063",
+      "page": 2,
+      "source_text": "我了解到，建筑设计师在大楼底部安装了大型弹簧，以便在地震发生时缓冲震动。"
+    },
+    {
+      "source_record_id": "SRC-064",
+      "page": 2,
+      "source_text": "墙壁内部还使用了轻质的支撑杆，使建筑物具有一定的弹性，能够随着地震摇晃，而不是直接倒塌。"
+    },
+    {
+      "source_record_id": "SRC-065",
+      "page": 2,
+      "source_text": "这样的建筑绝不是偶然出现的。"
+    },
+    {
+      "source_record_id": "SRC-066",
+      "page": 2,
+      "source_text": "一定有人设计了它。"
+    },
+    {
+      "source_record_id": "SRC-067",
+      "page": 2,
+      "source_text": "工程师制定了一套明确的设计方案，使建筑物即使面对最大的压力，也能够存留下来。"
+    },
+    {
+      "source_record_id": "SRC-068",
+      "page": 2,
+      "source_text": "时间允许时可以补充：设计者的例子 （曾在茨城使用）。"
+    },
+    {
+      "source_record_id": "SRC-069",
+      "page": 2,
+      "source_text": "精工手表的简短故事。"
+    },
+    {
+      "source_record_id": "SRC-070",
+      "page": 2,
+      "source_text": "把手表的所有零件放进一个袋子里摇晃，绝不可能因此得到一只完整的手表。"
+    },
+    {
+      "source_record_id": "SRC-071",
+      "page": 2,
+      "source_text": "一定有人设计了它。"
+    },
+    {
+      "source_record_id": "SRC-072",
+      "page": 2,
+      "source_text": "当我们读圣经时，会发现耶稣讲过一个关于两个建造者的故事 （马太福音7:24-27）。"
+    },
+    {
+      "source_record_id": "SRC-073",
+      "page": 2,
+      "source_text": "一个人把房子建在磐石上，另一个人把房子建在沙土上。"
+    },
+    {
+      "source_record_id": "SRC-074",
+      "page": 2,
+      "source_text": "同样的雨水、同样的洪水、同样的风，临到了这两栋房子。"
+    },
+    {
+      "source_record_id": "SRC-075",
+      "page": 2,
+      "source_text": "建在磐石上的房子经受住了风暴，而建在沙土上的房子却倒塌了。"
+    },
+    {
+      "source_record_id": "SRC-076",
+      "page": 2,
+      "source_text": "两者的区别不在于风暴，而在于根基。"
+    },
+    {
+      "source_record_id": "SRC-077",
+      "page": 2,
+      "source_text": "你也可以把人生的锚固定在一个真正能够支撑你度过人生起伏的根基上。"
+    },
+    {
+      "source_record_id": "SRC-078",
+      "page": 2,
+      "source_text": "而这个根基，就在圣诞节真正的意义之中。"
+    },
+    {
+      "source_record_id": "SRC-079",
+      "page": 2,
+      "source_text": "圣诞节是一年中我最喜欢的节日之一。"
+    },
+    {
+      "source_record_id": "SRC-080",
+      "page": 2,
+      "source_text": "神差遣祂的儿子来到这个世界。"
+    },
+    {
+      "source_record_id": "SRC-081",
+      "page": 2,
+      "source_text": "「以马内利」，意思就是 「神与我们同在」。"
+    },
+    {
+      "source_record_id": "SRC-082",
+      "page": 2,
+      "source_text": "路加福音2:11-14。"
+    },
+    {
+      "source_record_id": "SRC-083",
+      "page": 3,
+      "source_text": "耶稣作为一个婴孩，降生在伯利恒。"
+    },
+    {
+      "source_record_id": "SRC-084",
+      "page": 3,
+      "source_text": "这一切背后都有一个明确的计划和目的。"
+    },
+    {
+      "source_record_id": "SRC-085",
+      "page": 3,
+      "source_text": "起初，神创造了一个完美的世界，并且创造我们，使我们能够与祂建立关系。"
+    },
+    {
+      "source_record_id": "SRC-086",
+      "page": 3,
+      "source_text": "但是，我们选择走自己的路，而不是走神的道路。"
+    },
+    {
+      "source_record_id": "SRC-087",
+      "page": 3,
+      "source_text": "圣经称这为罪。"
+    },
+    {
+      "source_record_id": "SRC-088",
+      "page": 3,
+      "source_text": "罪意味着我们无法活出完全的生命，因为我们不承认那位创造我们的神。"
+    },
+    {
+      "source_record_id": "SRC-089",
+      "page": 3,
+      "source_text": "这就是为什么我们生活在一个破碎的世界里：破碎的关系、恐惧、疾病和死亡。"
+    },
+    {
+      "source_record_id": "SRC-090",
+      "page": 3,
+      "source_text": "我们没有承认自己是谁，也没有承认自己需要一位比我们更伟大的存在，反而选择把人生建立在自己身上，建立在自己的能力和成就之上。"
+    },
+    {
+      "source_record_id": "SRC-091",
+      "page": 3,
+      "source_text": "这就像把房子建在沙土上。"
+    },
+    {
+      "source_record_id": "SRC-092",
+      "page": 3,
+      "source_text": "单靠我们自己，永远无法跨越我们这些不完全、有罪的人与完全、圣洁的神之间的鸿沟。"
+    },
+    {
+      "source_record_id": "SRC-093",
+      "page": 3,
+      "source_text": "但是，神如此爱我们，祂不愿意让我们继续停留在这样的光景中。"
+    },
+    {
+      "source_record_id": "SRC-094",
+      "page": 3,
+      "source_text": "这才是圣诞节最根本的原因：宇宙的创造主亲自来到我们中间，而且祂知道，有一天自己将成为那位"
+    },
+    {
+      "source_record_id": "SRC-095",
+      "page": 3,
+      "source_text": "「山上的神」。"
+    },
+    {
+      "source_record_id": "SRC-096",
+      "page": 3,
+      "source_text": "那座布满岩石的山丘叫作各各他，当时位于耶路撒冷城外。"
+    },
+    {
+      "source_record_id": "SRC-097",
+      "page": 3,
+      "source_text": "通过耶稣的死亡、埋葬和复活，神为我们提供了一个根基，一枚可以让我们建立人生的锚。"
+    },
+    {
+      "source_record_id": "SRC-098",
+      "page": 3,
+      "source_text": "祂所做的一切都是为了我们。"
+    },
+    {
+      "source_record_id": "SRC-099",
+      "page": 3,
+      "source_text": "祂替我们付上了我们自己无法偿还的代价。"
+    },
+    {
+      "source_record_id": "SRC-100",
+      "page": 3,
+      "source_text": "我们要怎样才能与基督恢复正确的关系？"
+    },
+    {
+      "source_record_id": "SRC-101",
+      "page": 3,
+      "source_text": "答案是：相信。"
+    },
+    {
+      "source_record_id": "SRC-102",
+      "page": 3,
+      "source_text": "（罗马书10:9）"
+    },
+    {
+      "source_record_id": "SRC-103",
+      "page": 3,
+      "source_text": "相信意味着承认我们需要祂，并且信靠耶稣为我们而死，又从死里复活。"
+    },
+    {
+      "source_record_id": "SRC-104",
+      "page": 3,
+      "source_text": "祂如此爱我们，甚至愿意为我们舍命。"
+    },
+    {
+      "source_record_id": "SRC-105",
+      "page": 3,
+      "source_text": "我们真正应该珍爱、仰望的对象，并不是那座山丘本身，而是那位在山丘上为我们舍命的神。"
+    },
+    {
+      "source_record_id": "SRC-106",
+      "page": 3,
+      "source_text": "因为祂，我们才能面对人生的起伏，并最终与祂永远同在。"
+    },
+    {
+      "source_record_id": "SRC-107",
+      "page": 3,
+      "source_text": "可补充：付上代价的故事 （曾在茨城使用）。"
+    },
+    {
+      "source_record_id": "SRC-108",
+      "page": 3,
+      "source_text": "关于超速罚单和法官的故事。"
+    },
+    {
+      "source_record_id": "SRC-109",
+      "page": 3,
+      "source_text": "法官脱下法袍，亲自替女儿支付罚款。"
+    },
+    {
+      "source_record_id": "SRC-110",
+      "page": 3,
+      "source_text": "即使总时间只有40分钟，也建议保留。"
+    },
+    {
+      "source_record_id": "SRC-111",
+      "page": 3,
+      "source_text": "可补充：山丘的创造主 （曾在茨城使用）。"
+    },
+    {
+      "source_record_id": "SRC-112",
+      "page": 3,
+      "source_text": "对比阪神所代表的 「山坡上的神」 与创造这座山丘的神。"
+    },
+    {
+      "source_record_id": "SRC-113",
+      "page": 3,
+      "source_text": "关于创造之美：当我们看到大自然时，心中会有所感受，并意识到那里一定有某种存在。"
+    },
+    {
+      "source_record_id": "SRC-114",
+      "page": 3,
+      "source_text": "但那并不是什么小神，而是创造天地的真神。"
+    },
+    {
+      "source_record_id": "SRC-115",
+      "page": 3,
+      "source_text": "目前，我担任费城费城人队的打击顾问，与许多渴望进入美国职业棒球大联盟的年轻打者一起工作。"
+    },
+    {
+      "source_record_id": "SRC-116",
+      "page": 3,
+      "source_text": "我帮助他们做的其中一件事，就是在挥棒动作中建立良好的基础。"
+    },
+    {
+      "source_record_id": "SRC-117",
+      "page": 3,
+      "source_text": "我们经常谈到，拥有一个稳固的支点是多么重要。"
+    },
+    {
+      "source_record_id": "SRC-118",
+      "page": 3,
+      "source_text": "即使不知道下一球会是什么球种，也能够有效率、有成效地完成挥棒。"
+    },
+    {
+      "source_record_id": "SRC-119",
+      "page": 3,
+      "source_text": "如果他们没有建立好支点，没有稳固的基础，就会越来越难保持稳定和持续的表现。"
+    },
+    {
+      "source_record_id": "SRC-120",
+      "page": 3,
+      "source_text": "如果缺少这一点，他们就很难实现自己帮助球队获胜的目标。"
+    },
+    {
+      "source_record_id": "SRC-121",
+      "page": 3,
+      "source_text": "那么，我们的人生究竟建立在什么之上？"
+    },
+    {
+      "source_record_id": "SRC-122",
+      "page": 3,
+      "source_text": "你愿意加入祂的队伍吗？"
+    },
+    {
+      "source_record_id": "SRC-123",
+      "page": 3,
+      "source_text": "事实上，我们每个人都正在作出选择。"
+    },
+    {
+      "source_record_id": "SRC-124",
+      "page": 3,
+      "source_text": "我们不是选择接受关于祂是谁的真理，就是选择拒绝这真理。"
+    },
+    {
+      "source_record_id": "SRC-125",
+      "page": 3,
+      "source_text": "我们可以加入祂的队伍，与祂一同工作；"
+    },
+    {
+      "source_record_id": "SRC-126",
+      "page": 3,
+      "source_text": "也可以主动选择不跟随祂，甚至选择与祂对抗。"
+    },
+    {
+      "source_record_id": "SRC-127",
+      "page": 3,
+      "source_text": "时间允许时可以补充：钓鱼与船锚的故事 （曾在茨城使用）。"
+    },
+    {
+      "source_record_id": "SRC-128",
+      "page": 3,
+      "source_text": "锚能够防止船只漂走，使渔夫停留在正确的位置，完成自己的目的。"
+    },
+    {
+      "source_record_id": "SRC-129",
+      "page": 4,
+      "source_text": "圣诞节即将到来，人们会互相赠送礼物。"
+    },
+    {
+      "source_record_id": "SRC-130",
+      "page": 4,
+      "source_text": "但是，圣诞节不仅仅是彼此交换礼物。"
+    },
+    {
+      "source_record_id": "SRC-131",
+      "page": 4,
+      "source_text": "圣诞节是庆祝人类历史上最伟大的一份礼物。"
+    },
+    {
+      "source_record_id": "SRC-132",
+      "page": 4,
+      "source_text": "如果我们相信祂，接受祂作我们的救主和主，我们就能得到完全的赦免，并与创造主神和好。"
+    },
+    {
+      "source_record_id": "SRC-133",
+      "page": 4,
+      "source_text": "这就是为什么圣诞节是一个充满大喜乐的节日。"
+    },
+    {
+      "source_record_id": "SRC-134",
+      "page": 4,
+      "source_text": "它庆祝神对我们的爱，以及祂赐下的白白恩典，要拯救所有相信祂的人。"
+    },
+    {
+      "source_record_id": "SRC-135",
+      "page": 4,
+      "source_text": "在祂里面，我们今生可以拥有爱、盼望、喜乐和平安；"
+    },
+    {
+      "source_record_id": "SRC-136",
+      "page": 4,
+      "source_text": "当我们离开这个世界之后，也能与祂一同享受永恒的生命。"
+    },
+    {
+      "source_record_id": "SRC-137",
+      "page": 4,
+      "source_text": "让我们一起祷告。"
+    },
+    {
+      "source_record_id": "SRC-138",
+      "page": 4,
+      "source_text": "天父，感谢你赐给我们今天这段相聚的时间。"
+    },
+    {
+      "source_record_id": "SRC-139",
+      "page": 4,
+      "source_text": "这是何等宝贵的礼物！"
+    },
+    {
+      "source_record_id": "SRC-140",
+      "page": 4,
+      "source_text": "更重要的是，感谢你赐下你的儿子，以及祂在十字架上为我们所成就的一切。"
+    },
+    {
+      "source_record_id": "SRC-141",
+      "page": 4,
+      "source_text": "天父，我不知道今天坐在这里的每一个人正处于人生的什么阶段，但你知道。"
+    },
+    {
+      "source_record_id": "SRC-142",
+      "page": 4,
+      "source_text": "对一些人来说，也许你正在呼召他们归向你，就像你在我6岁时呼召我一样。"
+    },
+    {
+      "source_record_id": "SRC-143",
+      "page": 4,
+      "source_text": "对另一些人来说，也许他们已经认识你，而你正在邀请他们更加深深地扎根于关于你是谁的真理之中。"
+    },
+    {
+      "source_record_id": "SRC-144",
+      "page": 4,
+      "source_text": "无论我们今天带着怎样的光景来到这里，求你赐给我们勇气来回应你的呼召，让我们能够投靠宇宙创造主那充满慈爱的怀抱。"
+    },
+    {
+      "source_record_id": "SRC-145",
+      "page": 4,
+      "source_text": "你正在呼召我们归向你。"
+    },
+    {
+      "source_record_id": "SRC-146",
+      "page": 4,
+      "source_text": "你在圣经中邀请劳苦担重担的人到你这里来，你就使他们得安息 （马太福音11:28）。"
+    },
+    {
+      "source_record_id": "SRC-147",
+      "page": 4,
+      "source_text": "你会托住我们，带领我们走过人生的风浪。"
+    },
+    {
+      "source_record_id": "SRC-148",
+      "page": 4,
+      "source_text": "如果我们愿意相信，当有一天离开这个世界时，我们就能永远住在你充满慈爱的同在中。"
+    },
+    {
+      "source_record_id": "SRC-149",
+      "page": 4,
+      "source_text": "我不禁想到，人际关系是一份多么宝贵的礼物。"
+    },
+    {
+      "source_record_id": "SRC-150",
+      "page": 4,
+      "source_text": "对我们一家来说，来到日本的经历实在太奇妙了，但最重要的始终是人，是人与人之间的关系。"
+    },
+    {
+      "source_record_id": "SRC-151",
+      "page": 4,
+      "source_text": "奖项、胜利和别人的认可都会过去，但关系才是一切美好事物以及所有永恒之事的根基。"
+    },
+    {
+      "source_record_id": "SRC-152",
+      "page": 4,
+      "source_text": "今天，你向我们提供了最美好的关系，那就是与创造主神建立关系。"
+    },
+    {
+      "source_record_id": "SRC-153",
+      "page": 4,
+      "source_text": "只要我们相信你为了我们所成就的救恩，就能拥有这份关系。"
+    },
+    {
+      "source_record_id": "SRC-154",
+      "page": 4,
+      "source_text": "备注：此处转向会众。"
+    },
+    {
+      "source_record_id": "SRC-155",
+      "page": 4,
+      "source_text": "当主正在吸引你归向祂，如果你渴望拥有这样的根基，渴望拥有这样的锚，我邀请你在心里安静地跟着我一起祷告："
+    },
+    {
+      "source_record_id": "SRC-156",
+      "page": 4,
+      "source_text": "「亲爱的神："
+    },
+    {
+      "source_record_id": "SRC-157",
+      "page": 4,
+      "source_text": "我相信你是创造天地的主，是独一的真神。"
+    },
+    {
+      "source_record_id": "SRC-158",
+      "page": 4,
+      "source_text": "我知道自己一直走在自己的道路上。"
+    },
+    {
+      "source_record_id": "SRC-159",
+      "page": 4,
+      "source_text": "我为自己的罪感到懊悔。"
+    },
+    {
+      "source_record_id": "SRC-160",
+      "page": 4,
+      "source_text": "求你赦免我。"
+    },
+    {
+      "source_record_id": "SRC-161",
+      "page": 4,
+      "source_text": "我相信耶稣为我死在十字架上，并且从死里复活。"
+    },
+    {
+      "source_record_id": "SRC-162",
+      "page": 4,
+      "source_text": "耶稣，请进入我的生命。"
+    },
+    {
+      "source_record_id": "SRC-163",
+      "page": 4,
+      "source_text": "作我的救主和我的主。"
+    },
+    {
+      "source_record_id": "SRC-164",
+      "page": 5,
+      "source_text": "作我的磐石，作我的锚。"
+    },
+    {
+      "source_record_id": "SRC-165",
+      "page": 5,
+      "source_text": "求你引导我，帮助我完成你创造我时所赋予我的使命。"
+    },
+    {
+      "source_record_id": "SRC-166",
+      "page": 5,
+      "source_text": "如果今天这是你第一次作这样的祷告，请大家继续闭上眼睛，并邀请你举起手来，让我们知道你的回应。"
+    },
+    {
+      "source_record_id": "SRC-167",
+      "page": 5,
+      "source_text": "这样我们就有机会与你一同欢喜，就像天上的众天使一样，也能够为你祷告、鼓励你。"
+    },
+    {
+      "source_record_id": "SRC-168",
+      "page": 5,
+      "source_text": "如果你没有举手，但已经作出接受基督的决定，请在聚会结束后与 Patrick 牧师联系。"
+    },
+    {
+      "source_record_id": "SRC-169",
+      "page": 5,
+      "source_text": "天父，你在话语中告诉我们，一个罪人悔改，天上也会欢喜快乐 （路加福音15:10）。"
+    },
+    {
+      "source_record_id": "SRC-170",
+      "page": 5,
+      "source_text": "今天，我们也为那些作出这个决定、成为基督里弟兄姊妹的人欢喜。"
+    },
+    {
+      "source_record_id": "SRC-171",
+      "page": 5,
+      "source_text": "天父，感谢你……阿们。"
+    },
+    {
+      "source_record_id": "SRC-172",
+      "page": 5,
+      "source_text": "备注：事先与 Patrick 牧师确认会众应该如何回应，以及后续跟进的安排。"
+    },
+    {
+      "source_record_id": "SRC-173",
+      "page": 5,
+      "source_text": "由于讲员会在聚会结束后立即离开，因此后续关怀需要由教会负责。"
+    },
+    {
+      "source_record_id": "SRC-174",
+      "page": 5,
+      "source_text": "请扫描 Next Base Card 上的二维码，加入我们的 LINE 群组。"
+    },
+    {
+      "source_record_id": "SRC-175",
+      "page": 5,
+      "source_text": "通过这个群组，我会发送一些自己的影片，每隔几天分享 《约翰福音》 中的章节，让我们可以一起阅读，也会邀请大家参加可以加入的圣经学习。"
+    },
+    {
+      "source_record_id": "SRC-176",
+      "page": 5,
+      "source_text": "这张卡片可以带回家保留。"
+    },
+    {
+      "source_record_id": "SRC-177",
+      "page": 5,
+      "source_text": "我们也为每一位准备了一份圣诞礼物，里面有我的故事，以及其他你们所认识的运动员的故事。"
+    },
+    {
+      "source_record_id": "SRC-178",
+      "page": 5,
+      "source_text": "备注：确认 Next Base Card 和礼物会在这里发放。"
+    }
+  ]
+}

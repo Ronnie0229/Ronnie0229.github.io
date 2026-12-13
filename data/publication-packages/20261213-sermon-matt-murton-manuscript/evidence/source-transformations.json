@@ -1,0 +1,28 @@
+{
+  "schema_version": "sermon-source-coverage-transformations/v1",
+  "source_pdf_sha256": "4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56",
+  "source_extraction_sha256": "7da7f031441e93df561c69e4066b327f2a8e27ec3493117464e00e380aeec36f",
+  "source_record_count": 178,
+  "source_inventory_sha256": "bdcf8e1ac67853656efb3e2014e72e3c92003303a584398a6df4dfb0cb899a11",
+  "candidate_sha256": "6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c",
+  "transformations": [
+    {
+      "source_normalized_sha256": "2a05a4ec1ac8f04a0998a7028fa3dc3a3ec9babcca4f4b59e270b39a23ce451f",
+      "candidate_text": "当我们读圣经时，会发现耶稣讲过一个关于两个建造者的故事 （马太福音7章24节到27节）。",
+      "reason": "TTS scripture-reference display normalization only; the canonical book, chapter and verse range remain unchanged.",
+      "evidence": "PDF page 2; source inventory SRC-072; Matthew 7:24-27; only the citation display changed. Candidate SHA 6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c."
+    },
+    {
+      "source_normalized_sha256": "f795532f4194329a5501ab58d1bb083cdf2cb8f6cc5514da5be49925569a4d74",
+      "candidate_text": "路加福音2章11节到14节。",
+      "reason": "TTS scripture-reference display normalization only; the canonical book, chapter and verse range remain unchanged.",
+      "evidence": "PDF page 2; source inventory SRC-082; Luke 2:11-14; only the citation display changed. Candidate SHA 6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c."
+    },
+    {
+      "source_normalized_sha256": "efc7fa71d52041bf087c51d7260fc34260e65977444e8980b750175c77355aed",
+      "candidate_text": "（罗马书10章9节）",
+      "reason": "TTS scripture-reference display normalization only; the canonical book, chapter and verse range remain unchanged.",
+      "evidence": "PDF page 3; source inventory SRC-102; Romans 10:9; only the citation display changed. Candidate SHA 6775b54597290dcd59397e379eaa1fbfc019bddc9d83c635cb704c953a5e459c."
+    }
+  ]
+}

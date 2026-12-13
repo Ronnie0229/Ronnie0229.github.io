@@ -1,0 +1,37 @@
+{
+  "contract": "pdf-source-integrity/v1",
+  "checked_at": "2026-12-13T00:32:43.033937+00:00",
+  "status": "PASS",
+  "source_pdf": "Matt Murton Manuscript - Google Docs.pdf",
+  "source_pdf_sha256": "4075607a390a9a9e257b580b36e61968dca020dede927aff26d914c64e353a56",
+  "source_pdf_bytes": 929764,
+  "page_count": 6,
+  "per_page_raw_text_characters": [
+    1774,
+    2079,
+    2235,
+    1695,
+    920,
+    0
+  ],
+  "raw_extracted": {
+    "sha256": "05038f42ff4e918fe9491b0033a81874158b67b8092db9c8b411bdff7dadbc58",
+    "bytes": 17717,
+    "characters": 8767
+  },
+  "english_candidate": {
+    "sha256": "2a14d504b8740b688a1a6b3bd25e032bbcccf8c13ed0596e0c1022ae4f746d7f",
+    "bytes": 381,
+    "characters": 261
+  },
+  "fresh_controlled_extraction_match": true,
+  "visual_review_required": true,
+  "visual_risk_pages": {
+    "6": [
+      "page has no extractable text"
+    ]
+  },
+  "visual_review_status": "PASS",
+  "visual_review_note": "Visual-review evidence accepted",
+  "errors": []
+}
