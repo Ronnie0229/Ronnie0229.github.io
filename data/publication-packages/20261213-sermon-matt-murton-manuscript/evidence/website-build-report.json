@@ -1,0 +1,29 @@
+{
+  "schema_version": "website-build-verification/v1",
+  "task_id": "20261213-sermon-matt-murton-manuscript",
+  "status": "PASS",
+  "command": "npm run build",
+  "exit_code": 0,
+  "duration_seconds": 344.93,
+  "static_pages_built": 363,
+  "build_log_sha256": "1771c0b971568d10e419b59d81586f8746362dc7fe5d52c19d053ec68903139a",
+  "post_path": "dist/posts/2026-12-13-马太福音-7-24-27圣诞信息-人生的锚/index.html",
+  "post_sha256": "7105bdd23cda8835e4dfb1382e659caffb69cfc47d26a89a2c5692c74e269dea",
+  "rss_path": "dist/rss.xml",
+  "rss_sha256": "22a6a19b187bb7c3466b2943cee0c34152027193fe9d16b6db574e43001cb258",
+  "sitemap_path": "dist/sitemap.xml",
+  "sitemap_sha256": "010da38b3329074d0b52aeb0674194b25b93d3c77ae35e3eff991be64f9f1756",
+  "website_import_slug": "2026-12-13-马太福音-7-24-27｜圣诞信息-人生的锚",
+  "website_public_route_slug": "2026-12-13-马太福音-7-24-27圣诞信息-人生的锚",
+  "public_url": "https://ronniecross.com/posts/2026-12-13-%E9%A9%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3-7-24-27%E5%9C%A3%E8%AF%9E%E4%BF%A1%E6%81%AF-%E4%BA%BA%E7%94%9F%E7%9A%84%E9%94%9A/",
+  "checks": {
+    "static_post_exists": true,
+    "title": true,
+    "speaker": true,
+    "opening": true,
+    "closing": true,
+    "rss_url": true,
+    "sitemap_url": true
+  },
+  "checked_at": "2026-12-13T10:12:58+09:00"
+}

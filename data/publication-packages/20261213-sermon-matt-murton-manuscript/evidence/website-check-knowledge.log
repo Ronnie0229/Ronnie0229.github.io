@@ -1,0 +1,8 @@
+
+> ronnie-homepage@0.1.0 check:knowledge
+> node scripts/check-knowledge-layer.mjs
+
+Knowledge Layer Check
+Posts checked: 317
+Errors: 0
+Warnings: 0

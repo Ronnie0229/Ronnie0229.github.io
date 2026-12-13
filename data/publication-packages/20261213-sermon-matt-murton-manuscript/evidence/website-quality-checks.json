@@ -1,0 +1,19 @@
+{
+  "schema_version": "website-quality-checks/v1",
+  "task_id": "20261213-sermon-matt-murton-manuscript",
+  "status": "PASS",
+  "checks": {
+    "check-tags": {
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "7bf7325dc6e79e5aadc22872b553e7b18884fc032ba5c87b363a17dd0be639d4"
+    },
+    "check-knowledge": {
+      "status": "PASS",
+      "exit_code": 0,
+      "log_sha256": "b5efb249aee0e30b67670cd001929035f8306de76eb1158b26b034e30e3bfb87"
+    }
+  },
+  "git_diff_check": "PASS",
+  "checked_at": "2026-12-13T10:13:56+09:00"
+}
