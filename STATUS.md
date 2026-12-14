@@ -1,5 +1,15 @@
 # 个人网页项目状态
 
+## 2026-12-14｜完整任务收口规则正式纳入 Owner Authority
+
+- 已将“任务收口”定义为完整生命周期动作，写入 `AGENTS.md` 的任务生命周期入口及 `docs/task-handoff-protocol.md` 的“完整任务收口（MASTER_CONTROL 必须执行）”章节。
+- 新规则覆盖：正式关闭任务与交接；撤销并验证旧任务权限、同步当前 Authority/Registry/Index/Selector；保留旧 Epoch chronology；完整检查并分类 Git 工作区；仅清理明确允许清理的临时产物；按独立 COMMIT/PUSH Gate 完成 Git 收口；push 后独立核验远端 SHA；最终验证权限失效与工作区状态。
+- 阻断规则：仅真实授权边界、安全不确定性、外部 Owner 决策或无法安全解决的技术阻断可停止；必须先完成仍在原授权内的步骤，并给出最小必要动作。
+- Authority 边界：这是 Website Owner-local 执行补充；未修改 RonnieCross root 的跨 Owner 总协议，也未改变 Website/Sermon/Translation 各自 Owner 权限。
+- 验证：`AGENTS.md` 与 `docs/task-handoff-protocol.md` 已完成读回，新增触发语义、七步收口和阻断处理条款均存在；Git 状态确认仅有本任务四份文档修改，无 staged 或 untracked 项。纯治理文档任务，不需要 Astro build。
+- 权限：本次规则编纂任务没有签发任务专属 Root/Workstream Authority、Selector 或临时执行 grant；权限撤销核验记为 `NOT_APPLICABLE`，没有旧 Epoch 需要变更。
+- Git：四份修改均为本任务文档；未发现其他任务 dirty paths。Website 子仓库为 `main` → `origin/main`，提交前本地/远端起点 SHA 一致。Owner 已明确授权本次四份文件 COMMIT 与 PUSH；仅 stage 本任务四份文件，随后完成 commit、push 和独立远端 SHA 核验。
+
 ## 2026-12-08｜CodexPro 通用工程方法指南引用（ADDED）
 
 - 已在 `AGENTS.md` 的 ProjectStandard 只读引用区后新增“共享工程方法规范引用”，稳定定位 ProjectStandard 发布的 `standards/codexpro/ENGINEERING_METHODS_GUIDE.md`。

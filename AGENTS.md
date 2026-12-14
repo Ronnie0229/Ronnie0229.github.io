@@ -174,9 +174,9 @@ Process_narration=false
 
 ## 任务生命周期
 
-任何账号执行任务时，统一遵守 `docs/task-handoff-protocol.md`。
+任何账号执行任务时，统一遵守 `docs/task-handoff-protocol.md`。本文件定义 Website Owner-local 的任务生命周期入口；MASTER_CONTROL 的完整执行要求见该协议“完整任务收口”章节，并与 RonnieCross 根级 `workspace-control/MASTER_ORCHESTRATION_PROTOCOL.md` 配套执行。根级协议规定角色和跨 Owner 边界，Website 协议补充本 Owner 的任务关闭、权限撤销和 Git 收口步骤。
 
-简化流程：请先按照 `AGENTS.md` 和 `docs/task-handoff-protocol.md` 完成启动检查，然后执行任务。完成后更新 `STATUS.md` 和 `docs/tasks/current.md`，再进行交接。
+简化流程：启动检查 → 在同一授权范围内连续执行 → 验证与必要的局部修复 → 完整任务收口 → 向 Owner 报告。用户说“任务收口”或“结束本任务，执行完整收口”时，默认触发 `docs/task-handoff-protocol.md` 中的完整收口程序，不得以总结、状态报告或仅更新任务索引代替。
 
 任务开始前必须确认：
 
@@ -184,11 +184,12 @@ Process_narration=false
 - 已根据任务类型读取对应专项文档。
 - 已确认当前 Git 状态和允许修改范围。
 - 已确认是否存在切换账号带来的新状态、新警告或未完成事项。
+- 已识别当前任务的 Root/Workstream Authority、Registry、Index、Selector（若该任务控制面使用这些对象），并记录当前有效 Epoch 与 exact task identity。
 
 任务结束后必须更新：
 
 - `STATUS.md`：记录项目状态、构建结果、已知警告和后续建议。
-- `docs/tasks/current.md`：记录当前任务进度、修改文件、未完成事项和下一步。
+- `docs/tasks/current.md` 及任务专属交接文档：记录正式关闭状态、修改文件、证据、Git 结果、权限撤销结果、未完成事项和下一步。
 
 如果产生新的长期规则，还要同步更新对应规范文档，例如 `DESIGN.md`、`CONTENT_WORKFLOW.md`、`SEO.md`、`DEPLOY.md` 或 `docs/branch-workflow.md`。
 

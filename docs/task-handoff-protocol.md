@@ -272,6 +272,59 @@ npm.cmd run build
 
 纯文档任务也建议运行构建，但如果当前工具无法执行，可以记录原因，并由用户本地运行后把结果补回 `STATUS.md` 和 `docs/tasks/current.md`。
 
+## 完整任务收口（MASTER_CONTROL 必须执行）
+
+### 触发语义
+
+用户说“任务收口”“结束本任务，执行完整收口”或表达等价的完整关闭意图时，MASTER_CONTROL 必须执行本节全部步骤。**收口不是总结或状态报告**；不得在仅更新 `STATUS.md` / `docs/tasks/current.md` 后停止。该规则是 Website Owner-local 对 RonnieCross 根级 `workspace-control/MASTER_ORCHESTRATION_PROTOCOL.md` 的执行补充，不改变根级角色模型、Owner 边界或跨项目权限。
+
+### 固定步骤
+
+1. **正式关闭任务与交接**
+   - 核对任务目标、验收条件、所有子项和遗留事项；将任务状态更新为准确终态（例如 CLOSED / PASS / PASS_WITH_FINDINGS / BLOCKED / PARTIAL，按本任务既有状态词汇，不强行统一状态常量）。
+   - 更新任务自身的 TASK/RESULT/CLOSURE/NEXT_HANDOFF（按该任务实际文档结构）、`docs/tasks/current.md` 和 `STATUS.md`；明确完成项、未完成项、验证、证据位置、Git 结果、阻断及后续动作。
+   - `current.md` 的活动任务接力棒应清晰；已完成记录按现有归档规则整理，不得丢失历史记录。
+
+2. **撤销本任务已过期权限**
+   - 找出本任务曾建立或引用的所有执行授权、临时 capability、write-set、allowlist、token/grant、Root Authority、Workstream Authority、Registry、Index 和 Selector（只处理该任务实际使用的控制面对象）。
+   - 对已不再需要的权限执行撤销/失效，并同步所有当前控制面引用，避免只撤销单一文件而 Registry/Index/Selector 仍显示可执行。
+   - 保留原始授权、签发记录、旧 Selector、审计与执行证据；不得删除、覆盖或追溯改写旧 Epoch。新状态必须通过当前有效 Epoch/新记录表达，旧 Epoch chronology 原样保留。
+   - 逐项验证旧任务身份与旧授权已不能继续通过当前 Gate；若控制面没有可撤销对象，记录 `NOT_APPLICABLE` 及核验依据，不得虚构撤销。
+
+3. **完整检查 Git 工作区并分类**
+   - 对 exact Owner repository/worktree 检查 branch、HEAD、upstream、ahead/behind、staged、unstaged、untracked、ignored（在必要时）及 worktree 状态；检查范围不得只限于本任务文件。
+   - 将所有变化逐项分类为：本任务修改、其他任务/其他 Owner 修改、历史遗留或来源不明修改、临时文件/临时产物。结合 diff、文件来源和任务记录确认归属；不能确认归属的标记 UNKNOWN 并保留。
+   - 不得将其他任务修改、用户后台同步内容、活动 worktree 内容或来源不明文件混入本任务提交；不得用 reset、checkout、clean、stash、rebase、amend、force-push 等操作掩盖或丢弃未知变化。
+
+4. **清理本任务允许清理的临时产物**
+   - 仅清理本任务明确允许清理、且已确认不再需要的临时文件、缓存、调试产物和中间文件。
+   - 必要证据、失败/成功 chronology、日志、receipt、hash、复现材料、审计输入输出和可恢复 patch 必须保留。
+   - 对不明确归属、可能属于其他任务或可能构成证据的产物，不得删除；记录为保留项及原因。
+
+5. **执行本地 Git 收口**
+   - 仅将本任务明确归属且在授权 write-set 内的文件精确 stage；stage 前后检查文件清单和 staged diff，确认没有混入其他任务内容。
+   - 仅在当前任务已有明确 COMMIT 授权且 exact repository identity 已核验时 commit。没有 commit 授权时不得推断授权；保留未提交状态并报告最小授权动作。
+   - 没有明确 PUSH 授权时绝不 push。COMMIT 与 PUSH 是两个独立 Gate；历史授权、默认发布习惯或“任务收口”本身不自动构成新的 Git 授权。
+
+6. **已明确授权 commit 与 push 时完成远端收口**
+   - 当 Owner 已对本任务 exact repository/write-set 明确授权 COMMIT 和 PUSH 时，MASTER_CONTROL 应完成精确 stage、staged readback、commit、正常 push；不得只报告“建议提交”或停在本地 commit。
+   - push 前重新核验 remote、branch、upstream、目标远端当前 SHA 与提交范围；若 push 会携带任务外已有 commits，或远端发生非预期变化，必须停止并报告具体差异，不得擅自改写历史。
+   - push 后通过独立远端读取（例如 `git ls-remote` 或等价只读远端查询）核对目标 ref SHA，并与本地 HEAD 比较；记录 commit SHA、remote SHA、branch、ahead/behind 和结果。不得仅以 push 命令 exit 0 作为远端验证。
+
+7. **最终权限与工作区验证**
+   - 重新读取当前 Authority/Workstream Authority/Registry/Index/Selector，确认旧任务权限失效、当前任务状态已关闭、没有旧 Selector 继续授权执行。
+   - 重新检查 Git 状态，确认本任务文件已按授权提交/推送，其他任务修改仍原样保留，工作区状态符合本任务预期；如有未提交内容，逐项说明归属与处置。
+   - 形成最终结果记录：任务终态、权限撤销核验、证据保留/清理清单、Git 分类、commit/push/远端 SHA、验证结果、未解决 blocker 和最小必要 Owner 动作。
+
+### 阻断处理
+
+只有真实授权边界、安全不确定性、外部 Owner 决策或无法安全解决的技术阻断可以停止完整收口。遇到阻断时：
+
+- 明确指出具体对象、当前状态、为何不能继续，以及继续会越过哪条权限/安全边界；
+- 已在原授权范围内可完成的步骤仍须先完成，不得因为一个后续 Gate 阻断就放弃前置收口工作；
+- 给出唯一、最小、可执行的必要动作（例如只需对 exact repo + exact commit 范围补充 PUSH 授权）；
+- 记录已完成项、阻断项和安全保留状态。不得把 BLOCKED 伪装成 CLOSED/PASS，也不得以“已报告”代替可继续执行的收口步骤。
+
 ## 交接成功标准
 
 一个新账号不看旧聊天记录，只阅读仓库文档后，应能说清楚：

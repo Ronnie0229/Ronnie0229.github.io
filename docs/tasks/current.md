@@ -1,5 +1,16 @@
 # 当前任务
 
+## 2026-12-14｜完整任务收口规则纳入 Website 生命周期与 MASTER_CONTROL 协议（完成）
+
+- 目标：将用户定义的完整任务收口流程固化为 Website Owner 当前执行规则；今后用户说“任务收口”即按完整七步执行，不得只写总结/状态报告。
+- 修改文件：`AGENTS.md`、`docs/task-handoff-protocol.md`、`STATUS.md`、`docs/tasks/current.md`。
+- 已完成：已将正式任务关闭/交接、过期权限撤销与 Authority/Registry/Index/Selector 同步、旧 Epoch 证据保护、全工作区分类、受控临时产物清理、精确 Git 收口、独立远端 SHA 核验及最终权限/工作区复核全部写入协议。
+- MASTER_CONTROL 约束：在原授权范围内连续完成可做事项；遇到真实授权边界或安全阻断时，完成前置可执行步骤，说明具体对象和最小必要动作，不得提前停在状态报告。
+- 权限核验：本次规则编纂任务未签发任务专属 Root/Workstream Authority、Selector 或临时 grant；记录 `NOT_APPLICABLE`，无旧 Epoch 需要撤销或修改。
+- 验证：`AGENTS.md` 与 `docs/task-handoff-protocol.md` 已读回核验；Git 状态显示本任务仅修改四份文档，无 staged/untracked 项。纯文档治理变更，无需 build。
+- Git：四份修改均归属本任务；Owner 已于 2026-12-14 明确批准本次 exact write-set 的 COMMIT 与 PUSH。提交前已核验 Website 子仓库 `main`、upstream `origin/main`，本地与远端起点 SHA 一致；仅 stage 本任务四份文件。
+- 终态：规则写入与核验完成；本次 Git 收口按 Owner 明确授权完成 commit、push，并独立读取远端 ref 核对 SHA。
+
 ## 2026-12-13｜Matt Murton《圣诞信息——人生的锚》首次发布
 
 - Sermon intake 已归档，Website publication package v1.3 校验 PASS；讲员 Matt Murton，发布日期 2026-12-13，经文马太福音 7:24-27。
