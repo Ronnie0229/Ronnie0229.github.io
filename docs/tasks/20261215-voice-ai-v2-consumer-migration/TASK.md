@@ -6,7 +6,7 @@
 - Exact workspace: ws_6ac747aba49f3837b3ab49ce
 - Branch: task/article-read-aloud-new-post-automation-20261011
 - Date: 2026-12-15
-- Status: CLOSING / CANONICAL_MAIN_PUSH_PENDING
+- Status: CLOSED / FULL_CLOSEOUT_PASS
 
 ## 1. Owner decision
 
@@ -93,4 +93,4 @@ Record exact source/test diffs, test results, V2 API contract ID, canary request
 - Canonical main integration commit 653395473eed4cad647013b6e286b32f009fa0d9 created by exact cherry-pick; closure documentation/status/index changes are prepared for the final main push.
 - Dynamic Root/Workstream authority registry, generic task registry and task selector control plane are NOT_APPLICABLE; no separate Website-wide records were found. The separate new-post selector and historical blocked finding remain untouched.
 - Task-specific TTS/canary authority is consumed. The exact COMMIT/PUSH authority remains active only until final main remote SHA verification, then expires. No remaining TTS/ASR budget or temporary credential exists.
-- Current phase: CLOSING / CANONICAL_MAIN_PUSH_PENDING. Change to CLOSED / FULL_CLOSEOUT_PASS only after ordinary push and independent remote SHA readback.
+- Final phase: CLOSED / FULL_CLOSEOUT_PASS. Ordinary main push and independent remote SHA readback matched; task-specific COMMIT/PUSH authority is consumed and revoked.

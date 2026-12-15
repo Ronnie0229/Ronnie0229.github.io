@@ -1,9 +1,9 @@
 # RESULT — Website S4 V2 Consumer Migration
 
-Status: GIT_INTEGRATION_COMMITTED / REMOTE_PUSH_PENDING
+Status: CLOSED / FULL_CLOSEOUT_PASS
 Task: RONNIECROSS_VOICE_AI_V2_CONSUMER_MIGRATION_20261215
-Workspace: ws_6ac747aba49f3837b3ab49ce
-Construction branch: task/article-read-aloud-new-post-automation-20261011
+Construction workspace: ws_6ac747aba49f3837b3ab49ce
+Canonical workspace: ws_24bb9de8a7d62a054469455b
 Canonical repository: RonnieCross/个人网页项目, branch main
 
 ## Outcome
@@ -49,11 +49,11 @@ This proves the Website S4 → VOICE_AI V2 Chinese production canary and the mig
 
 ## Git and closure disposition
 
-- Construction-branch task commit: 15f85f138ec04afbc2c083619fe6b2bf7cef0db7 (feat: migrate Website S4 consumer to VOICE_AI V2); ordinary push created origin/task/article-read-aloud-new-post-automation-20261011. Independent ls-remote readback matched the exact commit SHA.
-- Canonical-main integration: exact cherry-pick on clean main produced 653395473eed4cad647013b6e286b32f009fa0d9. Its parent is the current canonical main base 27f125d09195668498ab8186a480ae7de0ff1fe0; no rebase/reset/force push was used.
+- Construction-branch task commit: 15f85f138ec04afbc2c083619fe6b2bf7cef0db7; ordinary push created origin/task/article-read-aloud-new-post-automation-20261011. Independent ls-remote readback matched the exact commit SHA.
+- Canonical-main integration: exact cherry-pick on clean main produced 653395473eed4cad647013b6e286b32f009fa0d9. No rebase/reset/amend/force push was used.
+- Closure docs/status commit: 70f948bf2f9282dad49feaaa3c41892cd9ce0291 was pushed; independent ls-remote readback confirmed origin/main exactly matched local HEAD at that SHA, rev-list count was 0/0, and canonical main was clean. This follow-up closure metadata update is the final docs-only closeout step.
 - The task branch had been 80 commits behind origin/main; it was not pushed as main. Integration was performed in the canonical main worktree after confirming the task branch base is an ancestor of canonical HEAD.
-- Canonical main currently has only the two task-owned status/index files modified for this closure record; no unrelated dirty paths. They are included in the pending exact closure commit.
-- Construction worktree pre-existing automation dirty paths remain preserved and are not part of either task commit. The workflow file's unrelated pre-existing hunks were excluded; the staged workflow diff was only the schema+language descriptor hunk.
+- Construction worktree's pre-existing automation dirty paths remain preserved. Our temporary STATUS.md/docs/tasks/current.md edits were reverted from that construction worktree after canonical copies were committed; the task-owned intermediate patch file was removed. The workflow file's unrelated pre-existing hunks remain untouched. No unrelated dirty path was staged.
 - Project-wide dynamic Root Authority, Workstream Authority, Task Registry and Selector control-plane records: NOT_APPLICABLE for this bounded migration; repository search found no such Website-wide task authority registry. The current-task index docs/tasks/current.md and STATUS.md are updated. The separate historical new-post selector/authority is intentionally untouched.
-- Task-specific one-time TTS/canary authority was consumed; no temporary credential, separate selector grant, or remaining generation budget was issued by this task. Commit/push authorization is task-scoped and expires after final remote verification.
-- Pending: exact closure docs commit and ordinary push to origin/main; independently verify final remote main SHA. After successful readback, mark task CLOSED / FULL_CLOSEOUT_PASS and record the final closeout receipt.
+- Task-specific one-time TTS/canary authority is consumed and expired. No temporary credential, separate selector grant, or remaining generation budget exists. The task-scoped COMMIT/PUSH authority is consumed and revoked after remote verification.
+- Canonical main and task branch remote refs were independently checked; no unresolved task-owned dirty paths remain.

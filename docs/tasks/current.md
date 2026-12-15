@@ -5,7 +5,7 @@
 - 新工作流明确使用 V2 + language=zh；V1 新提交继续禁止；历史 V1 terminal job/result/artifact 保持可读；pending V1 job 在 retired V1 provider 前 fail-closed。
 - 验收：S4 专项 65/65、S4+Provider+Workflow+S5 79/79、迁移 worktree 全量 197/197、canonical main 集成后全量 Python tests 364/364 PASS。
 - Canary 与生产服务只读复核通过：V2 artifact SHA/header exact、production/manifest/generation/merge lineage 一致、V1 历史 artifact readback 保持原 SHA；未执行新 TTS 或外部分发/发布副作用。
-- task branch 已 push，canonical main 已 cherry-pick 集成；Git closeout commit 和远端 SHA 最终核验见 `docs/tasks/20261215-voice-ai-v2-consumer-migration/RESULT.md`。
+- task branch commit `15f85f138ec04afbc2c083619fe6b2bf7cef0db7` 已 push；canonical main integration `653395473eed4cad647013b6e286b32f009fa0d9`、closure docs `70f948bf2f9282dad49feaaa3c41892cd9ce0291` 均已 push，独立远端 SHA readback 匹配。任务状态 `CLOSED / FULL_CLOSEOUT_PASS`，交接及权限撤销证据见 `docs/tasks/20261215-voice-ai-v2-consumer-migration/RESULT.md`。
 
 
 ## 2026-12-14｜完整任务收口规则纳入 Website 生命周期与 MASTER_CONTROL 协议（完成）
