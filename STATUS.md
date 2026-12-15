@@ -1,5 +1,14 @@
 # 个人网页项目状态
 
+## 2026-12-15｜Website S4 VOICE_AI V2 Consumer 兼容迁移与生产核验
+
+- S4 现行 durable workflow 新建请求已明确使用 V2 Schema + language="zh"，原 workflow 生命周期保持不变。V1 新提交继续 fail-closed；历史 V1 descriptor、terminal job/result/artifact identity 可读；未终态 V1 job 因旧生产接口退役而 fail-closed，不调用 provider。
+- 测试：迁移分支 S4 专项 65/65、S4+Provider+Workflow+S5 合并 79/79、原 196 项全量测试加 1 项历史 V1 terminal readback 回归为 197/197 PASS；canonical main 集成后 Website Python 全量测试 364/364 PASS。
+- V2 Canary 只读复核：LaunchAgent PID 66471，唯一 listener 127.0.0.1:8765，/health ALIVE、/ready READY；production/manifest/generation/merge lineage 与 Canary receipt 一致；artifact GET 200，975404 bytes，ETag/X-Artifact-SHA256 与 SHA 精确匹配。历史 V1 artifact GET 仍 HTTP 200，原 SHA 不变。
+- 未重新生成 TTS、未重启服务、未发布文章、未绑定 audioUrl、未写 NAS/R2、未发邮件、未部署、未启用 new-post automation。历史 exact-one pilot BLOCKED finding 保持原样；不宣称整个 Read-Aloud automation 已具备无人值守生产资格。
+- 任务交付与 Git：task branch commit `15f85f138ec04afbc2c083619fe6b2bf7cef0db7` 已 push；canonical main 集成 commit `6533954` 已本地生成，待本次 closure docs 一并 push。详见 `docs/tasks/20261215-voice-ai-v2-consumer-migration/RESULT.md`。
+
+
 ## 2026-12-14｜完整任务收口规则正式纳入 Owner Authority
 
 - 已将“任务收口”定义为完整生命周期动作，写入 `AGENTS.md` 的任务生命周期入口及 `docs/task-handoff-protocol.md` 的“完整任务收口（MASTER_CONTROL 必须执行）”章节。

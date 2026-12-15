@@ -6,7 +6,7 @@
 - Exact workspace: ws_6ac747aba49f3837b3ab49ce
 - Branch: task/article-read-aloud-new-post-automation-20261011
 - Date: 2026-12-15
-- Status: READY_FOR_GIT_CLOSURE / IMPLEMENTATION_AND_VERIFICATION_PASS
+- Status: CLOSING / CANONICAL_MAIN_PUSH_PENDING
 
 ## 1. Owner decision
 
@@ -85,3 +85,12 @@ Owner authorizes exact-path commit and ordinary non-force push for this task's r
 ## 8. Closure
 
 Record exact source/test diffs, test results, V2 API contract ID, canary request/job/production/chunk/manifest/merge/artifact identities and SHA, replay count, and Git integration result. Update Website STATUS.md and docs/tasks/current.md by exact additive edits. Preserve all pre-existing dirty paths and historical automation audit verdicts.
+
+## 9. Final closeout disposition
+
+- Implementation and acceptance: PASS; construction worktree full suite 197/197, canonical main full Python suite 364/364, S4 focused 65/65.
+- Task commit 15f85f138ec04afbc2c083619fe6b2bf7cef0db7 pushed and independently read back from origin/task/article-read-aloud-new-post-automation-20261011.
+- Canonical main integration commit 653395473eed4cad647013b6e286b32f009fa0d9 created by exact cherry-pick; closure documentation/status/index changes are prepared for the final main push.
+- Dynamic Root/Workstream authority registry, generic task registry and task selector control plane are NOT_APPLICABLE; no separate Website-wide records were found. The separate new-post selector and historical blocked finding remain untouched.
+- Task-specific TTS/canary authority is consumed. The exact COMMIT/PUSH authority remains active only until final main remote SHA verification, then expires. No remaining TTS/ASR budget or temporary credential exists.
+- Current phase: CLOSING / CANONICAL_MAIN_PUSH_PENDING. Change to CLOSED / FULL_CLOSEOUT_PASS only after ordinary push and independent remote SHA readback.

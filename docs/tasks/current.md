@@ -1,5 +1,13 @@
 # 当前任务
 
+## 2026-12-15｜Website S4 VOICE_AI V2 Consumer 兼容迁移（已集成）
+
+- 新工作流明确使用 V2 + language=zh；V1 新提交继续禁止；历史 V1 terminal job/result/artifact 保持可读；pending V1 job 在 retired V1 provider 前 fail-closed。
+- 验收：S4 专项 65/65、S4+Provider+Workflow+S5 79/79、迁移 worktree 全量 197/197、canonical main 集成后全量 Python tests 364/364 PASS。
+- Canary 与生产服务只读复核通过：V2 artifact SHA/header exact、production/manifest/generation/merge lineage 一致、V1 历史 artifact readback 保持原 SHA；未执行新 TTS 或外部分发/发布副作用。
+- task branch 已 push，canonical main 已 cherry-pick 集成；Git closeout commit 和远端 SHA 最终核验见 `docs/tasks/20261215-voice-ai-v2-consumer-migration/RESULT.md`。
+
+
 ## 2026-12-14｜完整任务收口规则纳入 Website 生命周期与 MASTER_CONTROL 协议（完成）
 
 - 目标：将用户定义的完整任务收口流程固化为 Website Owner 当前执行规则；今后用户说“任务收口”即按完整七步执行，不得只写总结/状态报告。
