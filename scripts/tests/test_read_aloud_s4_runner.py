@@ -20,16 +20,39 @@ runner = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(runner)
 
 PILOT_DESCRIPTOR = {
-    "schema": runner.SCHEMA,
+    "schema": runner.LEGACY_SCHEMA,
     "authorization_ref": "article-read-aloud-pilot-generation-authorization-20261007-a1",
     "generation_epoch": "pilot-20261007-a1",
     "operation_id": "article-read-aloud-pilot-post-32d30724d859c99c",
     "article_id": "post-32d30724d859c99c",
     "render_sha256": "5d7cf8826482b64bd0600d7dd2637d5a4ca3f52c3b53ef04c7b68873c160925a",
-    "voice_contract_id": runner.VOICE_CONTRACT_ID,
+    "voice_contract_id": runner.LEGACY_VOICE_CONTRACT_ID,
 }
 PILOT_DESCRIPTOR_SHA = "49e16f2f1972ea4b4ad3f39534b367ec664584d623cc0d3d985e54e24e397005"
 PILOT_REQUEST_ID = "rc-readaloud-v1:" + PILOT_DESCRIPTOR_SHA
+
+
+def fake_v2_lineage(request_id: str, language: str, run_id: str, artifact_ref: str, sha256: str, receipt_ref: str) -> dict:
+    chunk_id = "fake-chunk-1"
+    return {
+        "contract_id": runner.VOICE_CONTRACT_ID,
+        "language": language,
+        "production_id": run_id,
+        "production_job_ref": "fake-production-job-1",
+        "manifest_revision": 1,
+        "chunk_ids": [chunk_id],
+        "generation_ids": ["fake-generation-1"],
+        "chunk_job_refs": ["fake-chunk-job-1"],
+        "merge_id": "fake-merge-1",
+        "merge_job_ref": receipt_ref,
+        "child_request_ids": [
+            runner.child_request_id(request_id, "production.create", "root"),
+            runner.child_request_id(request_id, "chunk.regenerate", chunk_id),
+            runner.child_request_id(request_id, "production.merge", run_id + ":1"),
+        ],
+        "artifact_ref": artifact_ref,
+        "artifact_sha256": sha256,
+    }
 
 
 class FakeProvider:
@@ -55,7 +78,7 @@ class FakeProvider:
         self.ready_calls += 1
         return self.ready_value
 
-    def speech(self, text: str, request_id: str) -> dict:
+    def speech(self, text: str, request_id: str, language: str = "zh") -> dict:
         self.speech_calls += 1
         self.texts.append(text)
         self.request_ids.append(request_id)
@@ -64,17 +87,31 @@ class FakeProvider:
         if self.result_value is not None:
             return dict(self.result_value)
         sha = hashlib.sha256(self.artifact_bytes).hexdigest()
+        artifact_ref = "voice-ai-asset:sha256:" + sha
+        receipt_ref = "fake-merge-job-1"
         return {
             "status": "PASS",
             "request_id": request_id,
             "run_id": "fake-run-1",
-            "artifact_ref": "voice-ai-artifact:fake-run-1",
+            "artifact_ref": artifact_ref,
             "artifact_sha256": sha,
-            "receipt_ref": "fake-receipt-1",
+            "receipt_ref": receipt_ref,
+            "contract_id": runner.VOICE_CONTRACT_ID,
+            "v2_lineage": fake_v2_lineage(
+                request_id, language, "fake-run-1", artifact_ref, sha, receipt_ref
+            ),
         }
 
     def artifact(self, artifact_ref: str) -> bytes:
         self.artifact_calls += 1
+        return self.artifact_bytes
+
+
+class UnknownArtifactProvider(FakeProvider):
+    def artifact(self, artifact_ref: str) -> bytes:
+        self.artifact_calls += 1
+        if self.artifact_calls == 1:
+            raise runner.V2TransportUnknown("simulated artifact readback timeout")
         return self.artifact_bytes
 
 
@@ -84,7 +121,7 @@ class BlockingProvider(FakeProvider):
         self.entered = threading.Event()
         self.release = threading.Event()
 
-    def speech(self, text: str, request_id: str) -> dict:
+    def speech(self, text: str, request_id: str, language: str = "zh") -> dict:
         self.speech_calls += 1
         self.texts.append(text)
         self.request_ids.append(request_id)
@@ -92,13 +129,19 @@ class BlockingProvider(FakeProvider):
         if not self.release.wait(timeout=5):
             raise TimeoutError("test provider release timeout")
         sha = hashlib.sha256(self.artifact_bytes).hexdigest()
+        artifact_ref = "voice-ai-asset:sha256:" + sha
+        receipt_ref = "blocking-merge-job-1"
         return {
             "status": "PASS",
             "request_id": request_id,
             "run_id": "blocking-run-1",
-            "artifact_ref": "voice-ai-artifact:blocking-run-1",
+            "artifact_ref": artifact_ref,
             "artifact_sha256": sha,
-            "receipt_ref": "blocking-receipt-1",
+            "receipt_ref": receipt_ref,
+            "contract_id": runner.VOICE_CONTRACT_ID,
+            "v2_lineage": fake_v2_lineage(
+                request_id, language, "blocking-run-1", artifact_ref, sha, receipt_ref
+            ),
         }
 
 
@@ -119,13 +162,14 @@ class RunnerTestCase(unittest.TestCase):
 
     def descriptor(self, **changes: str) -> dict[str, str]:
         d = {
-            "schema": runner.SCHEMA,
+            "schema": runner.V2_SCHEMA,
             "authorization_ref": "test-auth-a1",
             "generation_epoch": "test-epoch-a1",
             "operation_id": "test-operation-a1",
             "article_id": "test-article-a1",
             "render_sha256": hashlib.sha256(self.render.read_bytes()).hexdigest(),
             "voice_contract_id": runner.VOICE_CONTRACT_ID,
+            "language": "zh",
         }
         d.update(changes)
         return d
@@ -135,13 +179,21 @@ class RunnerTestCase(unittest.TestCase):
 
     def valid_pass_result(self, job: dict, **changes: object) -> dict:
         artifact = b"fake-audio-bytes"
+        sha = hashlib.sha256(artifact).hexdigest()
+        artifact_ref = "voice-ai-asset:sha256:" + sha
+        receipt_ref = "valid-merge-job-1"
+        language = job["descriptor"]["language"]
         value = {
             "status": "PASS",
             "request_id": job["request_id"],
             "run_id": "run-valid-1",
-            "artifact_ref": "voice-ai-artifact:run-valid-1",
-            "artifact_sha256": hashlib.sha256(artifact).hexdigest(),
-            "receipt_ref": "receipt-valid-1",
+            "artifact_ref": artifact_ref,
+            "artifact_sha256": sha,
+            "receipt_ref": receipt_ref,
+            "contract_id": runner.VOICE_CONTRACT_ID,
+            "v2_lineage": fake_v2_lineage(
+                job["request_id"], language, "run-valid-1", artifact_ref, sha, receipt_ref
+            ),
         }
         value.update(changes)
         return value
@@ -155,6 +207,104 @@ class RunnerTestCase(unittest.TestCase):
         self.assertEqual(runner.derive_request_id(PILOT_DESCRIPTOR), PILOT_REQUEST_ID)
         self.assertRegex(PILOT_REQUEST_ID, runner.REQUEST_ID_RE)
         self.assertEqual(len(PILOT_REQUEST_ID), 80)
+
+    def test_v1_descriptor_is_readable_but_cannot_create_new_job(self) -> None:
+        legacy = dict(PILOT_DESCRIPTOR)
+        legacy["render_sha256"] = hashlib.sha256(self.render.read_bytes()).hexdigest()
+        self.assertEqual(runner.canonical_descriptor(legacy)[:1], b"{")
+        self.assertTrue(runner.derive_request_id(legacy).startswith("rc-readaloud-v1:"))
+        with self.assertRaisesRegex(runner.RunnerError, "LEGACY_V1_SUBMIT_DISABLED"):
+            runner.submit(self.runtime, legacy, self.render_ref)
+        self.assertFalse((self.runtime / "claims").exists())
+
+    def test_pending_v1_job_fails_closed_without_calling_v1_or_v2_provider(self) -> None:
+        legacy = {
+            "schema": runner.LEGACY_SCHEMA,
+            "authorization_ref": "legacy-auth-a1",
+            "generation_epoch": "legacy-epoch-a1",
+            "operation_id": "legacy-operation-a1",
+            "article_id": "legacy-article-a1",
+            "render_sha256": hashlib.sha256(self.render.read_bytes()).hexdigest(),
+            "voice_contract_id": runner.LEGACY_VOICE_CONTRACT_ID,
+        }
+        request_id = runner.derive_request_id(legacy)
+        runner.ensure_runtime_root(self.runtime)
+        runner.atomic_write_json(
+            runner.claim_path(self.runtime, legacy),
+            runner._claim_payload(legacy, request_id),
+        )
+        job = {
+            "schema": "ronniecross-readaloud-s4-job/v1",
+            "descriptor": legacy,
+            "descriptor_sha256": runner.descriptor_sha256(legacy),
+            "request_id": request_id,
+            "render_ref": self.render_ref,
+            "status": "QUEUED",
+            "provider_result": None,
+            "artifact": None,
+            "last_error": None,
+        }
+        runner.atomic_write_json(runner.job_path(self.runtime, legacy), job)
+        provider = FakeProvider()
+        final = runner.reconcile(
+            self.runtime, job["descriptor_sha256"], provider, project_root=PROJECT
+        )
+        self.assertEqual(final["status"], "TERMINAL_FAIL_CLOSED")
+        self.assertEqual(final["last_error"], "LEGACY_V1_JOB_NOT_REPLAYED")
+        self.assertEqual(provider.ready_calls, 0)
+        self.assertEqual(provider.speech_calls, 0)
+        self.assertEqual(provider.artifact_calls, 0)
+        self.assertFalse(runner.execution_lock_path(self.runtime).exists())
+
+    def test_terminal_v1_job_and_artifact_identity_remain_readable(self) -> None:
+        legacy = {
+            "schema": runner.LEGACY_SCHEMA,
+            "authorization_ref": "legacy-terminal-auth",
+            "generation_epoch": "legacy-terminal-epoch",
+            "operation_id": "legacy-terminal-operation",
+            "article_id": "legacy-terminal-article",
+            "render_sha256": hashlib.sha256(self.render.read_bytes()).hexdigest(),
+            "voice_contract_id": runner.LEGACY_VOICE_CONTRACT_ID,
+        }
+        request_id = runner.derive_request_id(legacy)
+        runner.ensure_runtime_root(self.runtime)
+        job = {
+            "schema": "ronniecross-readaloud-s4-job/v1",
+            "descriptor": legacy,
+            "descriptor_sha256": runner.descriptor_sha256(legacy),
+            "request_id": request_id,
+            "render_ref": self.render_ref,
+            "status": "TERMINAL_PASS",
+            "provider_result": {
+                "status": "PASS",
+                "request_id": request_id,
+                "run_id": "legacy-run-1",
+                "artifact_ref": "voice-ai-artifact:legacy-run-1",
+                "artifact_sha256": "a" * 64,
+                "receipt_ref": "legacy-receipt-1",
+            },
+            "artifact": {
+                "artifact_ref": "voice-ai-artifact:legacy-run-1",
+                "artifact_sha256": "a" * 64,
+                "cache_name": "legacy-terminal.wav",
+                "verified": True,
+            },
+            "last_error": None,
+        }
+        runner.atomic_write_json(runner.job_path(self.runtime, legacy), job)
+        self.assertEqual(runner.status(self.runtime, job["descriptor_sha256"])["status"], "TERMINAL_PASS")
+        historical = runner.result(self.runtime, job["descriptor_sha256"])
+        self.assertEqual(historical["request_id"], request_id)
+        self.assertEqual(historical["artifact"]["artifact_ref"], "voice-ai-artifact:legacy-run-1")
+        self.assertEqual(historical["artifact"]["artifact_sha256"], "a" * 64)
+
+    def test_language_is_part_of_descriptor_and_request_identity(self) -> None:
+        zh = self.descriptor(language="zh")
+        ja = self.descriptor(language="ja")
+        self.assertNotEqual(runner.descriptor_sha256(zh), runner.descriptor_sha256(ja))
+        self.assertNotEqual(runner.derive_request_id(zh), runner.derive_request_id(ja))
+        with self.assertRaisesRegex(runner.RunnerError, "LANGUAGE_NOT_ENABLED"):
+            runner.canonical_descriptor(self.descriptor(language="en"))
 
     def test_first_and_duplicate_submit_use_one_claim_and_same_job(self) -> None:
         first = self.submit_default()
@@ -363,6 +513,26 @@ class RunnerTestCase(unittest.TestCase):
         final = runner.reconcile(self.runtime, job["descriptor_sha256"], replay, project_root=PROJECT)
         self.assertEqual(final["status"], "TERMINAL_PASS")
         self.assertEqual(replay.request_ids, [job["request_id"]])
+        self.assertEqual(final["provider_result"]["request_id"], job["request_id"])
+
+    def test_artifact_readback_unknown_reconciles_without_new_provider_identity(self) -> None:
+        job = self.submit_default()
+        provider = UnknownArtifactProvider()
+        unknown = runner.execute_job(
+            self.runtime, job["descriptor_sha256"], provider, project_root=PROJECT
+        )
+        self.assertEqual(unknown["status"], "CALL_IN_PROGRESS_OR_RESULT_UNKNOWN")
+        self.assertEqual(unknown["last_error"], "ARTIFACT_READBACK_UNKNOWN")
+        self.assertEqual(unknown["provider_result"]["request_id"], job["request_id"])
+        self.assertIn("v2_lineage", unknown["provider_result"])
+
+        final = runner.reconcile(
+            self.runtime, job["descriptor_sha256"], provider, project_root=PROJECT
+        )
+        self.assertEqual(final["status"], "TERMINAL_PASS")
+        self.assertEqual(provider.request_ids, [job["request_id"], job["request_id"]])
+        self.assertEqual(provider.speech_calls, 2)
+        self.assertEqual(provider.artifact_calls, 2)
         self.assertEqual(final["provider_result"]["request_id"], job["request_id"])
 
     def test_terminal_reconcile_does_not_call_provider_again(self) -> None:
@@ -854,8 +1024,8 @@ class RunnerTestCase(unittest.TestCase):
         for value in (
             job["request_id"],
             "run-valid-1",
-            "voice-ai-artifact:run-valid-1",
-            "receipt-valid-1",
+            "voice-ai-asset:sha256:" + hashlib.sha256(b"fake-audio-bytes").hexdigest(),
+            "valid-merge-job-1",
         ):
             self.assertIn(value, durable)
 
@@ -1210,9 +1380,9 @@ class RunnerTestCase(unittest.TestCase):
         self.assertEqual(final["provider_result"]["request_id"], job["request_id"])
         self.assertEqual(
             final["provider_result"]["artifact_ref"],
-            "voice-ai-artifact:run-valid-1",
+            "voice-ai-asset:sha256:" + hashlib.sha256(b"fake-audio-bytes").hexdigest(),
         )
-        self.assertIn("receipt-valid-1", durable)
+        self.assertIn("valid-merge-job-1", durable)
 
     def test_artifact_sha_mismatch_fails_closed_without_final_verified_cache(self) -> None:
         job = self.submit_default()
@@ -1222,9 +1392,18 @@ class RunnerTestCase(unittest.TestCase):
                 "status": "PASS",
                 "request_id": job["request_id"],
                 "run_id": "fake-run-2",
-                "artifact_ref": "voice-ai-artifact:fake-run-2",
+                "artifact_ref": "voice-ai-asset:sha256:" + hashlib.sha256(b"expected").hexdigest(),
                 "artifact_sha256": hashlib.sha256(b"expected").hexdigest(),
-                "receipt_ref": "receipt-2",
+                "receipt_ref": "fake-merge-job-2",
+                "contract_id": runner.VOICE_CONTRACT_ID,
+                "v2_lineage": fake_v2_lineage(
+                    job["request_id"],
+                    job["descriptor"]["language"],
+                    "fake-run-2",
+                    "voice-ai-asset:sha256:" + hashlib.sha256(b"expected").hexdigest(),
+                    hashlib.sha256(b"expected").hexdigest(),
+                    "fake-merge-job-2",
+                ),
             },
         )
         final = runner.execute_job(self.runtime, job["descriptor_sha256"], provider, project_root=PROJECT)

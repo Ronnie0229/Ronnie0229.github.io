@@ -30,16 +30,40 @@ class PilotProvider:
         self.ready_calls += 1
         return self.ready_value
 
-    def speech(self, text: str, request_id: str) -> dict:
+    def speech(self, text: str, request_id: str, language: str = "zh") -> dict:
         self.speech_calls += 1
         self.request_ids.append(request_id)
+        sha = hashlib.sha256(self.artifact_bytes).hexdigest()
+        artifact_ref = "voice-ai-asset:sha256:" + sha
+        production_id = "s5-pilot-run"
+        chunk_id = "s5-chunk-1"
         return {
             "status": "PASS",
             "request_id": request_id,
-            "run_id": "s5-pilot-run",
-            "artifact_ref": "voice-ai-artifact:s5-pilot-run",
-            "artifact_sha256": hashlib.sha256(self.artifact_bytes).hexdigest(),
+            "run_id": production_id,
+            "artifact_ref": artifact_ref,
+            "artifact_sha256": sha,
             "receipt_ref": "s5-pilot-receipt",
+            "contract_id": runner.VOICE_CONTRACT_ID,
+            "v2_lineage": {
+                "contract_id": runner.VOICE_CONTRACT_ID,
+                "language": language,
+                "production_id": production_id,
+                "production_job_ref": "s5-production-job",
+                "manifest_revision": 1,
+                "chunk_ids": [chunk_id],
+                "generation_ids": ["s5-generation-1"],
+                "chunk_job_refs": ["s5-chunk-job-1"],
+                "merge_id": "s5-merge-1",
+                "merge_job_ref": "s5-pilot-receipt",
+                "child_request_ids": [
+                    runner.child_request_id(request_id, "production.create", "root"),
+                    runner.child_request_id(request_id, "chunk.regenerate", chunk_id),
+                    runner.child_request_id(request_id, "production.merge", production_id + ":1"),
+                ],
+                "artifact_ref": artifact_ref,
+                "artifact_sha256": sha,
+            },
         }
 
     def artifact(self, artifact_ref: str) -> bytes:
@@ -71,6 +95,7 @@ class S5MinimalActivationTest(unittest.TestCase):
             "article_id": f"s5-article-{suffix}",
             "render_sha256": hashlib.sha256(self.render.read_bytes()).hexdigest(),
             "voice_contract_id": runner.VOICE_CONTRACT_ID,
+            "language": "zh",
         }
 
     def test_idle_one_shot_exits_without_provider_contact(self) -> None:

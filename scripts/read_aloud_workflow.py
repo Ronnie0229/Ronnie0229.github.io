@@ -121,13 +121,14 @@ def _descriptor(
     render_sha256: str,
 ) -> dict[str, str]:
     return {
-        "schema": s4.SCHEMA,
+        "schema": s4.V2_SCHEMA,
         "authorization_ref": authorization_ref,
         "generation_epoch": generation_epoch,
         "operation_id": operation_id,
         "article_id": article_id,
         "render_sha256": render_sha256,
         "voice_contract_id": s4.VOICE_CONTRACT_ID,
+        "language": "zh",
     }
 
 

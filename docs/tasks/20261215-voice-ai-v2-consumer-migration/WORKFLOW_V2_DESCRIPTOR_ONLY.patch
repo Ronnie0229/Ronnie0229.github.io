@@ -1,0 +1,21 @@
+--- a/scripts/read_aloud_workflow.py
++++ b/scripts/read_aloud_workflow.py
+@@ -116,16 +116,17 @@ def _descriptor(
+     *,
+     authorization_ref: str,
+     generation_epoch: str,
+     operation_id: str,
+     article_id: str,
+     render_sha256: str,
+ ) -> dict[str, str]:
+     return {
+-        "schema": s4.SCHEMA,
++        "schema": s4.V2_SCHEMA,
+         "authorization_ref": authorization_ref,
+         "generation_epoch": generation_epoch,
+         "operation_id": operation_id,
+         "article_id": article_id,
+         "render_sha256": render_sha256,
+         "voice_contract_id": s4.VOICE_CONTRACT_ID,
++        "language": "zh",
+     }

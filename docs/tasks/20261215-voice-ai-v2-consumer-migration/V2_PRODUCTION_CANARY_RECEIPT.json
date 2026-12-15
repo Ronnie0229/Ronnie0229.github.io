@@ -1,0 +1,104 @@
+{
+  "artifact_bytes": 975404,
+  "artifact_cache_bytes": 975404,
+  "artifact_cache_name": "e69682c8e7d1271daf4ca0ab3c9c8d3d70adb2136e4ab582042ebbd378fc501b.bin",
+  "artifact_cache_sha256": "c1d71766fffd568163cd65d7308f35ba01e8d0a5b11a8b6a87a83b123a9df5c8",
+  "artifact_ref": "voice-ai-asset:sha256:c1d71766fffd568163cd65d7308f35ba01e8d0a5b11a8b6a87a83b123a9df5c8",
+  "artifact_sha256": "c1d71766fffd568163cd65d7308f35ba01e8d0a5b11a8b6a87a83b123a9df5c8",
+  "asset_file_count_after": 174,
+  "asset_file_count_before": 172,
+  "asset_file_count_delta": 2,
+  "asset_store_total_bytes_after": 450629988,
+  "child_request_ids": [
+    "rc-readaloud-v2-child:e1c36fe615fded184e552ee8f13e3f581041c4f945d64eda78d6d312d51dcd1f",
+    "rc-readaloud-v2-child:ceb6d8bbe1aeedfbd39a303aa213f63bc790885d1f99fc3ea4a3dcb29b081767",
+    "rc-readaloud-v2-child:6bcf54ead4dcf19d22d66ab5cf1d89c685b9244787c135e0d8922a74234f245a"
+  ],
+  "chunk_ids": [
+    "chunk-0001-a00140429fcf8a18"
+  ],
+  "chunk_job_refs": [
+    "voice-ai-job:v2:local:am9iLTYwNGI1MTY4MGU1YTRlNWQ4NjgyZjFmYjdlNzMyYzcx"
+  ],
+  "consumer_contract_id": "VOICE_AI_TTS_CONSUMER_CONTRACT_V2",
+  "created_unix": 1797296876.967648,
+  "execution_count": 1,
+  "generation_ids": [
+    "generation-950a0055481c4ddb844f7d8c55a7d5f3"
+  ],
+  "generation_receipt_final_two_statuses": [
+    "GENERATION_RIGHT_CONSUMED_RUNNING",
+    "SUCCEEDED"
+  ],
+  "generation_receipt_line_delta": 2,
+  "generation_record": {
+    "artifact_bytes": 975440,
+    "artifact_sha256": "dffea109c81a8f174728e5653cc13d76d3afe948772865734733226afd438866",
+    "chunk_id": "chunk-0001-a00140429fcf8a18",
+    "generation_id": "generation-950a0055481c4ddb844f7d8c55a7d5f3",
+    "request_id": "rc-readaloud-v2-child:ceb6d8bbe1aeedfbd39a303aa213f63bc790885d1f99fc3ea4a3dcb29b081767",
+    "status": "QC_PASS"
+  },
+  "historical_v1_artifact_readback": {
+    "artifact_ref": "voice-ai-artifact:n3v1-070aaac479f6271808b3c3fdc5753292",
+    "bytes": 110937644,
+    "content_type": "audio/wav",
+    "etag": "\"d39e7ade7de9d4b115c0f8da5986f9465ca94a60913deb0a54b1855544d01323\"",
+    "sha256": "d39e7ade7de9d4b115c0f8da5986f9465ca94a60913deb0a54b1855544d01323",
+    "sha_header": "d39e7ade7de9d4b115c0f8da5986f9465ca94a60913deb0a54b1855544d01323",
+    "status": 200
+  },
+  "http_contract_id": "VOICE_AI_LOCAL_HTTP_V2",
+  "language": "zh",
+  "manifest_revision": 1,
+  "merge_id": "merge-53f1a8b79b444f4e988f0b8605ef2c7c",
+  "merge_job_ref": "voice-ai-job:v2:local:am9iLTRlOTAyZTY1NTJmNTRjNzQ4MTAzMzc2NWQ2YTcxNmRh",
+  "merge_status": "SUCCEEDED",
+  "original_canary_script_postcheck_correction": "One generation appends two receipt ledger records (GENERATION_RIGHT_CONSUMED_RUNNING and SUCCEEDED); expected receipt line delta corrected from +1 to +2. No TTS retry was performed.",
+  "production_active_jobs_after": 0,
+  "production_count_deltas": {
+    "artifacts": 2,
+    "chunk_active_state": 1,
+    "chunks": 1,
+    "generations": 1,
+    "idempotency_records": 3,
+    "jobs": 3,
+    "manifests": 1,
+    "merges": 1,
+    "production_revisions": 1,
+    "productions": 1,
+    "revision_source_text": 1,
+    "worker_lease_attempts": 1
+  },
+  "production_id": "production-930050501d7f495195784aeaaf1ac6ef",
+  "production_job_ref": "voice-ai-job:v2:local:am9iLTE2YjMzNjUwMTM2MzRhNTk4YjI0MDM5NTRjNzFiNGM2",
+  "production_job_statuses_after": [
+    [
+      "SUCCEEDED",
+      181
+    ]
+  ],
+  "publication_or_external_distribution": false,
+  "render_bytes": 121,
+  "render_sha256": "48e324da09b908db51249fbf629c20dc6232e045687f918d87d1ad046147e75d",
+  "request_id": "rc-readaloud-v2:e69682c8e7d1271daf4ca0ab3c9c8d3d70adb2136e4ab582042ebbd378fc501b",
+  "s4_job_id": "e69682c8e7d1271daf4ca0ab3c9c8d3d70adb2136e4ab582042ebbd378fc501b",
+  "s4_job_status": "TERMINAL_PASS",
+  "same_identity_reconcile_count": 0,
+  "schema": "WEBSITE_S4_V2_PRODUCTION_CANARY_V1",
+  "status": "PASS",
+  "terminal_replay_changed_no_production_counts": true,
+  "terminal_replay_count": 2,
+  "terminal_replay_same_job_sha256": true,
+  "v1_post_retirement": {
+    "failure_code": "V1_PRODUCTION_RETIRED",
+    "status_code": 410
+  },
+  "v1_production_route_used": false,
+  "website_s4_job_count": 13,
+  "website_s4_nonterminal_jobs_after": [],
+  "website_s4_terminal_status_counts": {
+    "TERMINAL_FAIL_CLOSED": 2,
+    "TERMINAL_PASS": 11
+  }
+}

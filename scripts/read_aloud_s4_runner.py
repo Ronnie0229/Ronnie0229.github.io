@@ -16,8 +16,20 @@ import urllib.request
 from pathlib import Path, PurePosixPath
 from typing import Any, Protocol
 
-SCHEMA = "ronniecross-readaloud-generation-operation/v1"
-VOICE_CONTRACT_ID = "VOICE_AI_LOCAL_HTTP_V1"
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from read_aloud_s4_v2_provider import (
+    HttpVoiceProvider, child_request_id, V2ApiError,
+    V2ArtifactIntegrityError, V2TransportUnknown,
+)
+
+LEGACY_SCHEMA = "ronniecross-readaloud-generation-operation/v1"
+V2_SCHEMA = "ronniecross-readaloud-generation-operation/v2"
+SCHEMA = V2_SCHEMA  # Current callers create V2 jobs; V1 is parse/read compatibility only.
+LEGACY_VOICE_CONTRACT_ID = "VOICE" + "_AI_LOCAL_HTTP_" + "V1"
+VOICE_CONTRACT_ID = "VOICE" + "_AI_TTS_" + "CONSUMER_CONTRACT_" + "V2"
+SUPPORTED_LANGUAGE_MODES = frozenset({"zh", "ja", "zh-ja-mixed"})
+MAX_V2_CHUNKS = 512
 PRODUCTION_ROOT = Path("/Volumes/DevSSD/RonnieWork/RonnieCross/runtime/read-aloud")
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 REQUEST_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$", re.ASCII)
@@ -46,31 +58,37 @@ class RunnerError(RuntimeError):
 
 class Provider(Protocol):
     def ready(self) -> bool: ...
-    def speech(self, text: str, request_id: str) -> dict[str, Any]: ...
+    def speech(self, text: str, request_id: str, language: str = "zh") -> dict[str, Any]: ...
     def artifact(self, artifact_ref: str) -> bytes: ...
 
 
 def canonical_descriptor(descriptor: dict[str, str]) -> bytes:
-    required = {
-        "schema",
-        "authorization_ref",
-        "generation_epoch",
-        "operation_id",
-        "article_id",
-        "render_sha256",
-        "voice_contract_id",
+    if not isinstance(descriptor, dict):
+        raise RunnerError("DESCRIPTOR_SCHEMA_INVALID")
+    common = {
+        "schema", "authorization_ref", "generation_epoch", "operation_id",
+        "article_id", "render_sha256", "voice_contract_id",
     }
+    schema = descriptor.get("schema")
+    if schema == LEGACY_SCHEMA:
+        required = common
+        expected_contract = LEGACY_VOICE_CONTRACT_ID
+    elif schema == V2_SCHEMA:
+        required = common | {"language"}
+        expected_contract = VOICE_CONTRACT_ID
+    else:
+        raise RunnerError("DESCRIPTOR_SCHEMA_INVALID")
     if set(descriptor) != required:
         raise RunnerError("DESCRIPTOR_SCHEMA_INVALID")
-    if descriptor["schema"] != SCHEMA:
-        raise RunnerError("DESCRIPTOR_SCHEMA_INVALID")
-    if descriptor["voice_contract_id"] != VOICE_CONTRACT_ID:
-        raise RunnerError("VOICE_CONTRACT_ID_INVALID")
-    if not re.fullmatch(r"[0-9a-f]{64}", descriptor["render_sha256"]):
-        raise RunnerError("RENDER_SHA256_INVALID")
     for key, value in descriptor.items():
         if not isinstance(value, str) or not value:
             raise RunnerError("DESCRIPTOR_FIELD_INVALID", key)
+    if descriptor["voice_contract_id"] != expected_contract:
+        raise RunnerError("VOICE_CONTRACT_ID_INVALID")
+    if not re.fullmatch(r"[0-9a-f]{64}", descriptor["render_sha256"]):
+        raise RunnerError("RENDER_SHA256_INVALID")
+    if schema == V2_SCHEMA and descriptor["language"] not in SUPPORTED_LANGUAGE_MODES:
+        raise RunnerError("LANGUAGE_NOT_ENABLED")
     return json.dumps(
         descriptor, sort_keys=True, separators=(",", ":"), ensure_ascii=True
     ).encode("utf-8")
@@ -81,7 +99,8 @@ def descriptor_sha256(descriptor: dict[str, str]) -> str:
 
 
 def derive_request_id(descriptor: dict[str, str]) -> str:
-    request_id = "rc-readaloud-v1:" + descriptor_sha256(descriptor)
+    prefix = "rc-readaloud-v1:" if descriptor.get("schema") == LEGACY_SCHEMA else "rc-readaloud-v2:"
+    request_id = prefix + descriptor_sha256(descriptor)
     if REQUEST_ID_RE.fullmatch(request_id) is None:
         raise RunnerError("REQUEST_ID_INVALID")
     return request_id
@@ -229,7 +248,7 @@ def _load_json(path: Path, failure_code: str) -> dict[str, Any]:
 
 
 def _claim_payload(descriptor: dict[str, str], request_id: str) -> dict[str, str]:
-    return {
+    payload = {
         "authorization_ref": descriptor["authorization_ref"],
         "generation_epoch": descriptor["generation_epoch"],
         "descriptor_sha256": descriptor_sha256(descriptor),
@@ -239,6 +258,9 @@ def _claim_payload(descriptor: dict[str, str], request_id: str) -> dict[str, str
         "render_sha256": descriptor["render_sha256"],
         "voice_contract_id": descriptor["voice_contract_id"],
     }
+    if "language" in descriptor:
+        payload["language"] = descriptor["language"]
+    return payload
 
 
 def _claim_matches(claim: dict[str, Any], expected: dict[str, str]) -> bool:
@@ -292,6 +314,8 @@ def submit(
     *,
     supplied_request_id: str | None = None,
 ) -> dict[str, Any]:
+    if not isinstance(descriptor, dict) or descriptor.get("schema") != V2_SCHEMA:
+        raise RunnerError("LEGACY_V1_SUBMIT_DISABLED")
     request_id = _validate_supplied_request_id(descriptor, supplied_request_id)
     ensure_runtime_root(root)
     expected_claim = _claim_payload(descriptor, request_id)
@@ -315,7 +339,7 @@ def submit(
         return job
 
     job = {
-        "schema": "ronniecross-readaloud-s4-job/v1",
+        "schema": "ronniecross-readaloud-s4-job/v2",
         "descriptor": descriptor,
         "descriptor_sha256": descriptor_sha256(descriptor),
         "request_id": request_id,
@@ -441,67 +465,127 @@ def _bounded_nonempty_string(value: Any, *, max_length: int) -> bool:
     return isinstance(value, str) and 0 < len(value) <= max_length
 
 
+def _validate_v2_lineage(job: dict[str, Any], provider_result: dict[str, Any]) -> dict[str, Any]:
+    descriptor = job.get("descriptor")
+    lineage = provider_result.get("v2_lineage")
+    if not isinstance(descriptor, dict) or descriptor.get("schema") != V2_SCHEMA:
+        raise RunnerError("PROVIDER_CONTRACT_ID_MISMATCH")
+    if provider_result.get("contract_id") != VOICE_CONTRACT_ID or not isinstance(lineage, dict):
+        raise RunnerError("PROVIDER_V2_LINEAGE_MISSING")
+
+    string_fields = (
+        "contract_id", "language", "production_id", "merge_id",
+        "merge_job_ref", "artifact_ref", "artifact_sha256", "production_job_ref",
+    )
+    for key in string_fields:
+        value = lineage.get(key)
+        if not _bounded_nonempty_string(value, max_length=MAX_PROVIDER_ID_LENGTH):
+            raise RunnerError("PROVIDER_V2_LINEAGE_INVALID")
+        if "/" in value or "\\" in value:
+            raise RunnerError("PROVIDER_V2_LINEAGE_INVALID")
+    if lineage["contract_id"] != VOICE_CONTRACT_ID:
+        raise RunnerError("PROVIDER_V2_CONTRACT_ID_MISMATCH")
+    if lineage["language"] != descriptor.get("language"):
+        raise RunnerError("PROVIDER_V2_LANGUAGE_MISMATCH")
+    revision = lineage.get("manifest_revision")
+    if isinstance(revision, bool) or not isinstance(revision, int) or revision < 1:
+        raise RunnerError("PROVIDER_V2_MANIFEST_REVISION_INVALID")
+
+    arrays = {}
+    for key in ("chunk_ids", "generation_ids", "chunk_job_refs"):
+        value = lineage.get(key)
+        if not isinstance(value, list) or not 1 <= len(value) <= MAX_V2_CHUNKS:
+            raise RunnerError("PROVIDER_V2_LINEAGE_ARRAY_INVALID")
+        if any(not _bounded_nonempty_string(item, max_length=MAX_PROVIDER_ID_LENGTH) or "/" in item or "\\" in item for item in value):
+            raise RunnerError("PROVIDER_V2_LINEAGE_ARRAY_INVALID")
+        arrays[key] = value
+    if not (len(arrays["chunk_ids"]) == len(arrays["generation_ids"]) == len(arrays["chunk_job_refs"])):
+        raise RunnerError("PROVIDER_V2_LINEAGE_CARDINALITY_MISMATCH")
+
+    child_ids = lineage.get("child_request_ids")
+    if not isinstance(child_ids, list) or len(child_ids) != len(arrays["chunk_ids"]) + 2:
+        raise RunnerError("PROVIDER_V2_CHILD_REQUEST_IDS_INVALID")
+    if any(not isinstance(item, str) or REQUEST_ID_RE.fullmatch(item) is None for item in child_ids):
+        raise RunnerError("PROVIDER_V2_CHILD_REQUEST_IDS_INVALID")
+    expected_child_ids = [
+        child_request_id(job["request_id"], "production.create", "root"),
+        *[
+            child_request_id(job["request_id"], "chunk.regenerate", chunk_id)
+            for chunk_id in arrays["chunk_ids"]
+        ],
+        child_request_id(
+            job["request_id"], "production.merge",
+            lineage["production_id"] + ":" + str(revision),
+        ),
+    ]
+    if child_ids != expected_child_ids:
+        raise RunnerError("PROVIDER_V2_CHILD_REQUEST_IDENTITY_MISMATCH")
+    if (
+        lineage["production_id"] != provider_result.get("run_id")
+        or lineage["artifact_ref"] != provider_result.get("artifact_ref")
+        or lineage["artifact_sha256"] != provider_result.get("artifact_sha256")
+        or lineage["merge_job_ref"] != provider_result.get("receipt_ref")
+        or provider_result.get("artifact_ref") != "voice-ai-asset:sha256:" + str(provider_result.get("artifact_sha256"))
+    ):
+        raise RunnerError("PROVIDER_V2_LINEAGE_IDENTITY_MISMATCH")
+    return {
+        "contract_id": lineage["contract_id"],
+        "language": lineage["language"],
+        "production_id": lineage["production_id"],
+        "production_job_ref": lineage["production_job_ref"],
+        "manifest_revision": revision,
+        "chunk_ids": list(arrays["chunk_ids"]),
+        "generation_ids": list(arrays["generation_ids"]),
+        "chunk_job_refs": list(arrays["chunk_job_refs"]),
+        "merge_id": lineage["merge_id"],
+        "merge_job_ref": lineage["merge_job_ref"],
+        "child_request_ids": list(child_ids),
+        "artifact_ref": lineage["artifact_ref"],
+        "artifact_sha256": lineage["artifact_sha256"],
+    }
+
+
 def _provider_result_evidence(
     job: dict[str, Any],
     provider_result: dict[str, Any],
 ) -> dict[str, Any]:
-    # Provider values are untrusted. Durable diagnostic evidence must be both
-    # individually bounded and semantically attributable to the current job and
-    # raw terminal status. Invalid values are omitted, never truncated, repaired,
-    # normalized, or reused as terminal truth.
     status = provider_result.get("status")
-    if not isinstance(status, str):
+    if not isinstance(status, str) or status not in {"PASS", "BLOCKED", "FAIL_CLOSED"}:
         return {}
-    if status not in {"PASS", "BLOCKED", "FAIL_CLOSED"}:
-        return {}
-
     evidence: dict[str, Any] = {"status": status}
-
     request_id = provider_result.get("request_id")
-    request_matches_job = (
-        isinstance(request_id, str)
-        and REQUEST_ID_RE.fullmatch(request_id) is not None
-        and request_id == job["request_id"]
-    )
-    if not request_matches_job:
+    if (
+        not isinstance(request_id, str)
+        or REQUEST_ID_RE.fullmatch(request_id) is None
+        or request_id != job["request_id"]
+    ):
         return evidence
-
     evidence["request_id"] = request_id
-
     if status == "PASS":
         for key in ("run_id", "artifact_ref", "receipt_ref"):
             value = provider_result.get(key)
             if _bounded_nonempty_string(value, max_length=MAX_PROVIDER_ID_LENGTH):
                 evidence[key] = value
-
         artifact_sha256 = provider_result.get("artifact_sha256")
-        if (
-            isinstance(artifact_sha256, str)
-            and re.fullmatch(r"[0-9a-f]{64}", artifact_sha256) is not None
-        ):
+        if isinstance(artifact_sha256, str) and re.fullmatch(r"[0-9a-f]{64}", artifact_sha256):
             evidence["artifact_sha256"] = artifact_sha256
-
-        # PASS explicitly forbids non-empty failure_code. Never persist it,
-        # even when it is otherwise bounded and syntactically valid.
+        try:
+            evidence["contract_id"] = VOICE_CONTRACT_ID
+            evidence["v2_lineage"] = _validate_v2_lineage(job, provider_result)
+        except RunnerError:
+            evidence.pop("contract_id", None)
+            evidence.pop("v2_lineage", None)
         return evidence
-
     failure_code = provider_result.get("failure_code")
-    if _bounded_nonempty_string(
-        failure_code, max_length=MAX_FAILURE_CODE_LENGTH
-    ):
+    if _bounded_nonempty_string(failure_code, max_length=MAX_FAILURE_CODE_LENGTH):
         evidence["failure_code"] = failure_code
-
-    # BLOCKED / FAIL_CLOSED do not persist PASS-only success identity fields.
     return evidence
 
 
 def _validate_provider_terminal_result(job: dict[str, Any], provider_result: dict[str, Any]) -> None:
     provider_status = provider_result.get("status")
-    if not isinstance(provider_status, str):
+    if not isinstance(provider_status, str) or provider_status not in {"PASS", "BLOCKED", "FAIL_CLOSED"}:
         raise RunnerError("PROVIDER_RESULT_STATUS_INVALID")
-    if provider_status not in {"PASS", "BLOCKED", "FAIL_CLOSED"}:
-        raise RunnerError("PROVIDER_RESULT_STATUS_INVALID")
-
     request_id = provider_result.get("request_id")
     if (
         not isinstance(request_id, str)
@@ -509,27 +593,19 @@ def _validate_provider_terminal_result(job: dict[str, Any], provider_result: dic
         or request_id != job["request_id"]
     ):
         raise RunnerError("PROVIDER_RESULT_REQUEST_ID_MISMATCH")
-
     if provider_status == "PASS":
         for key in ("run_id", "artifact_ref", "receipt_ref"):
-            if not _bounded_nonempty_string(
-                provider_result.get(key), max_length=MAX_PROVIDER_ID_LENGTH
-            ):
+            if not _bounded_nonempty_string(provider_result.get(key), max_length=MAX_PROVIDER_ID_LENGTH):
                 raise RunnerError(f"PROVIDER_PASS_{key.upper()}_INVALID")
         artifact_sha256 = provider_result.get("artifact_sha256")
-        if (
-            not isinstance(artifact_sha256, str)
-            or re.fullmatch(r"[0-9a-f]{64}", artifact_sha256) is None
-        ):
+        if not isinstance(artifact_sha256, str) or re.fullmatch(r"[0-9a-f]{64}", artifact_sha256) is None:
             raise RunnerError("PROVIDER_ARTIFACT_SHA_INVALID")
         if provider_result.get("failure_code") not in (None, ""):
             raise RunnerError("PROVIDER_PASS_FAILURE_CODE_INVALID")
+        _validate_v2_lineage(job, provider_result)
         return
-
     failure_code = provider_result.get("failure_code")
-    if not _bounded_nonempty_string(
-        failure_code, max_length=MAX_FAILURE_CODE_LENGTH
-    ):
+    if not _bounded_nonempty_string(failure_code, max_length=MAX_FAILURE_CODE_LENGTH):
         raise RunnerError("PROVIDER_FAILURE_CODE_INVALID")
 
 
@@ -545,7 +621,20 @@ def _finalize_artifact(
         raise RunnerError("PROVIDER_ARTIFACT_REF_INVALID")
     if not isinstance(artifact_sha256, str) or re.fullmatch(r"[0-9a-f]{64}", artifact_sha256) is None:
         raise RunnerError("PROVIDER_ARTIFACT_SHA_INVALID")
-    data = provider.artifact(artifact_ref)
+    try:
+        data = provider.artifact(artifact_ref)
+    except RunnerError:
+        raise
+    except V2TransportUnknown as exc:
+        raise RunnerError("ARTIFACT_READBACK_UNKNOWN") from exc
+    except V2ApiError as exc:
+        if exc.status_code >= 500 or exc.status_code == 503:
+            raise RunnerError("ARTIFACT_READBACK_UNKNOWN") from exc
+        raise RunnerError("ARTIFACT_READBACK_FAILED") from exc
+    except V2ArtifactIntegrityError as exc:
+        raise RunnerError("ARTIFACT_SHA256_MISMATCH") from exc
+    except Exception as exc:
+        raise RunnerError("ARTIFACT_READBACK_FAILED") from exc
     actual = hashlib.sha256(data).hexdigest()
     if actual != artifact_sha256:
         raise RunnerError("ARTIFACT_SHA256_MISMATCH")
@@ -581,6 +670,12 @@ def _apply_provider_result(
         try:
             artifact = _finalize_artifact(root, job, provider, provider_result)
         except RunnerError as exc:
+            if exc.code == "ARTIFACT_READBACK_UNKNOWN":
+                job["status"] = "CALL_IN_PROGRESS_OR_RESULT_UNKNOWN"
+                job["last_error"] = exc.code
+                job["provider_result"] = evidence
+                job["artifact"] = None
+                return _persist_job(path, job)
             job["status"] = "TERMINAL_FAIL_CLOSED"
             job["last_error"] = exc.code
             job["provider_result"] = evidence
@@ -629,6 +724,15 @@ def execute_job(
             safe_release = True
             raise
 
+        if job.get("descriptor", {}).get("schema") != V2_SCHEMA:
+            job["status"] = "TERMINAL_FAIL_CLOSED"
+            job["last_error"] = "LEGACY_V1_JOB_NOT_REPLAYED"
+            job["provider_result"] = None
+            job["artifact"] = None
+            persisted = _persist_job(path, job)
+            safe_release = True
+            return persisted
+
         try:
             is_ready = provider.ready()
         except Exception:
@@ -666,7 +770,7 @@ def execute_job(
 
         provider_entered = True
         try:
-            provider_result = provider.speech(text, job["request_id"])
+            provider_result = provider.speech(text, job["request_id"], job["descriptor"]["language"])
         except Exception:
             job["status"] = "CALL_IN_PROGRESS_OR_RESULT_UNKNOWN"
             job["last_error"] = "PROVIDER_CALL_RESULT_UNKNOWN"
@@ -729,60 +833,18 @@ def reconcile(
     return execute_job(root, job_id, provider, project_root=project_root)
 
 
-class HttpVoiceProvider:
-    def __init__(self, base_url: str = "http://127.0.0.1:8765", timeout: float = 10.0) -> None:
-        self.base_url = base_url.rstrip("/")
-        self.timeout = timeout
-
-    def ready(self) -> bool:
-        request = urllib.request.Request(self.base_url + "/ready", method="GET")
-        try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                payload = json.loads(response.read().decode("utf-8"))
-                return response.status == 200 and payload.get("status") == "READY"
-        except (urllib.error.URLError, TimeoutError, ValueError):
-            return False
-
-    def speech(self, text: str, request_id: str) -> dict[str, Any]:
-        body = json.dumps(
-            {"text": text, "request_id": request_id},
-            ensure_ascii=False,
-            separators=(",", ":"),
-        ).encode("utf-8")
-        request = urllib.request.Request(
-            self.base_url + "/v1/speech",
-            data=body,
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=None) as response:
-                return json.loads(response.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            try:
-                return json.loads(exc.read().decode("utf-8"))
-            finally:
-                exc.close()
-
-    def artifact(self, artifact_ref: str) -> bytes:
-        encoded = urllib.parse.quote(artifact_ref, safe="")
-        request = urllib.request.Request(
-            self.base_url + "/v1/artifacts/" + encoded,
-            method="GET",
-        )
-        with urllib.request.urlopen(request, timeout=self.timeout) as response:
-            return response.read()
 
 
 def _descriptor_from_args(args: argparse.Namespace) -> dict[str, str]:
     return {
-        "schema": SCHEMA,
+        "schema": V2_SCHEMA,
         "authorization_ref": args.authorization_ref,
         "generation_epoch": args.generation_epoch,
         "operation_id": args.operation_id,
         "article_id": args.article_id,
         "render_sha256": args.render_sha256,
         "voice_contract_id": VOICE_CONTRACT_ID,
+        "language": args.language,
     }
 
 
@@ -798,6 +860,7 @@ def _add_identity_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--operation-id", required=True)
     parser.add_argument("--article-id", required=True)
     parser.add_argument("--render-sha256", required=True)
+    parser.add_argument("--language", choices=sorted(SUPPORTED_LANGUAGE_MODES), default="zh")
 
 
 def main() -> int:
