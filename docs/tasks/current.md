@@ -1,5 +1,16 @@
 # 当前任务
 
+## 2026-12-17｜《以赛亚书 7:10-14｜神与我们同在》单篇有声回填（已发布并线上验收 PASS）
+
+- Owner 已批准 exact articleId=`post-86d11781eb303591` 的独立有声回填与线上验收；正式任务：`docs/tasks/20261217-read-aloud-isaiah-7-10-14-audio-backfill/`。
+- 历史状态对账完成：release 95ff8f97 的线上播放器、R2 完整 SHA/bytes/Range、NAS WAV SHA、email zero 均 PASS；release 7ebd1c8 的线上播放器、R2 HEAD HTTP 200、email zero PASS，但旧记录缺少 expected MP3 SHA，原始 PENDING receipt 原样归档并保留限制。Previous-release gate PASS。
+- VOICE_AI Revision02 accepted WAV 已 append-only 归档 NAS，110,611,244 bytes，SHA-256=`e98b45153a0f31e225fe51245e799da29a1505c2c9be8911106daafde6b11e0d`；manifest / delivery-receipt 已写入。
+- MP3：24 kHz mono / 64 kbps / 19:12.20；9,218,304 bytes；SHA-256=`df20d4b80b7ffdb61ef62dba882e5aca1adeced17e0b9a9ec509b6cdd1f678d2`；FFprobe 与完整解码 PASS。
+- R2 canonical URL negative cache 已自然过期；正式 URL 完整 GET SHA/bytes 与 Range 206 PASS，未重传、未覆盖、未 purge。
+- Website 仅增加精确 audioUrl；本地 build/dist PASS；commit `22c3f23dce0db6fb39a4259708e7d4aa2014e4a3` 已 push，远端 SHA 匹配。
+- Cloudflare deployment 与正式文章页均匹配该 commit；文章 HTTP 200，articleId/title/Patrick/audioUrl/唯一原生播放器全部 PASS；R2 线上完整 GET SHA/bytes/Range 再验 PASS。
+- Email workflow run `50192055646` success，日志确认没有新增发布文章，发送数 0。Runtime release receipt=VERIFIED；最终策略 `AUDIO_ONLY_UPDATE / NO_EMAIL / 0`。
+
 ## 2026-12-15｜Website S4 VOICE_AI V2 Consumer 兼容迁移（已集成）
 
 - 新工作流明确使用 V2 + language=zh；V1 新提交继续禁止；历史 V1 terminal job/result/artifact 保持可读；pending V1 job 在 retired V1 provider 前 fail-closed。

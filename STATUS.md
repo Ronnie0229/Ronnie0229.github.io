@@ -1,5 +1,18 @@
 # 个人网页项目状态
 
+## 2026-12-17｜《以赛亚书 7:10-14｜神与我们同在》单篇有声回填（PUBLISHED_AND_ONLINE_VERIFIED / PASS）
+
+- Owner 已批准 exact articleId=`post-86d11781eb303591` 的单篇有声回填与线上验收；任务合同：`docs/tasks/20261217-read-aloud-isaiah-7-10-14-audio-backfill/TASK.md`。
+- 历史状态对账完成：历史 release 95ff8f97 的 live player、R2 完整 SHA/bytes/Range、NAS master SHA、email zero 均 PASS，workflow/intake/release receipt 已 COMPLETE / COMPLETE / VERIFIED；历史 release 7ebd1c8 的 live player、R2 HEAD HTTP 200、email zero PASS，但旧记录缺少 expected MP3 SHA，原始 PENDING receipt 已原样归档并保留证据限制。Previous-release gate PASS。
+- VOICE_AI Revision02 accepted WAV：110,611,244 bytes，SHA-256=`e98b45153a0f31e225fe51245e799da29a1505c2c9be8911106daafde6b11e0d`；NAS master append-only 归档与源文件 SHA 完全一致，manifest / delivery receipt 已写入。
+- MP3：24 kHz mono / 64 kbps / 19:12.20；9,218,304 bytes；SHA-256=`df20d4b80b7ffdb61ef62dba882e5aca1adeced17e0b9a9ec509b6cdd1f678d2`；FFprobe 与完整解码 PASS。
+- R2 canonical URL 负缓存于 2026-12-18 自然过期；无 query 的完整 GET、SHA/bytes、Range 206 均 PASS。未重传、未覆盖、未执行 cache purge。
+- Website 仅给目标文章增加精确 audioUrl；本地 build PASS，dist 页面只有一个原生播放器与一个精确 URL。Commit `22c3f23dce0db6fb39a4259708e7d4aa2014e4a3` 已 push，远端 SHA 回读一致。
+- Cloudflare deployment.json 已精确匹配 commit `22c3f23dce0db6fb39a4259708e7d4aa2014e4a3`；正式文章页 HTTP 200，title/articleId/Patrick/audioUrl/player 均匹配。
+- R2 线上完整 GET SHA/bytes 与 Range 206 再验 PASS。GitHub email workflow run `50192055646` success，日志明确无新增发布文章，发送数 0；策略 `AUDIO_ONLY_UPDATE / NO_EMAIL / 0`。
+- Website runtime release receipt 已 VERIFIED。历史 negative-cache 等待、R2_UPLOADED_NOT_VERIFIED 与首次本地脚本路径转义保护失败均保留在任务 chronology，不覆盖历史记录。
+
+
 ## 2026-12-15｜Website S4 VOICE_AI V2 Consumer 兼容迁移与生产核验
 
 - S4 现行 durable workflow 新建请求已明确使用 V2 Schema + language="zh"，原 workflow 生命周期保持不变。V1 新提交继续 fail-closed；历史 V1 descriptor、terminal job/result/artifact identity 可读；未终态 V1 job 因旧生产接口退役而 fail-closed，不调用 provider。
