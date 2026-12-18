@@ -85,4 +85,11 @@
 - Live canonical article URL: https://ronniecross.com/posts/2026-12-06-%E4%BB%A5%E8%B5%9B%E4%BA%9A%E4%B9%A6-7-10-14%E7%A5%9E%E4%B8%8E%E6%88%91%E4%BB%AC%E5%90%8C%E5%9C%A8/ ; HTTP 200; articleId/title/Patrick/audioUrl/native player all matched; URL and audio tag each occur exactly once.
 - Email workflow run 50192055646: completed/success; log explicitly states "No changed published posts were found in this push."; sent_count=0.
 - Runtime release receipt final state VERIFIED; verification timestamp and deployment/R2/live-page/email evidence persisted. Final status PUBLISHED_AND_ONLINE_VERIFIED / PASS.
-- Task evidence files were not staged or included in the one-file article publication commit. Owner subsequently approved a separate docs-only commit/push. Checkpoint commit `15265bc67eecb67decc7b7d59cf851a160530285` was pushed and independently confirmed by `git ls-remote origin refs/heads/main`; the exact eight-file write-set is recorded in the commit.
+- Task evidence files were not staged or included in the one-file article publication commit. Owner subsequently approved a separate docs-only commit/push. Checkpoint commit `15265bc67eecb67decc7b7d59cf851a160530285` and follow-up record commit `a7d75d9600b268c79633860d3ca3a1e192365b90` were pushed and independently confirmed by `git ls-remote origin refs/heads/main`; the exact write-sets are recorded in their commits.
+
+## Docs-only push deployment observation
+
+- Cloudflare Pages Git integration created a Production deployment record for source `a7d75d9`, ID `2d25e8be-cfcb-467e-9392-4a8628c52de5`, shown as `Active` by Wrangler.
+- Its deployment-specific URL returned Cloudflare `404 Deployment Not Found` for `/`, `/deployment.json`, and the article path.
+- Canonical `https://ronniecross.com/deployment.json` continued to return the previously verified article deployment commit `22c3f23dce0db6fb39a4259708e7d4aa2014e4a3`; the canonical article remained HTTP 200.
+- No manual Pages deployment/fallback was performed because this docs-only Git closure did not request a new Website release. The already verified article release receipt remains bound to commit `22c3f23`.

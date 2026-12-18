@@ -11,7 +11,7 @@
 - Cloudflare deployment.json 已精确匹配 commit `22c3f23dce0db6fb39a4259708e7d4aa2014e4a3`；正式文章页 HTTP 200，title/articleId/Patrick/audioUrl/player 均匹配。
 - R2 线上完整 GET SHA/bytes 与 Range 206 再验 PASS。GitHub email workflow run `50192055646` success，日志明确无新增发布文章，发送数 0；策略 `AUDIO_ONLY_UPDATE / NO_EMAIL / 0`。
 - Website runtime release receipt 已 VERIFIED。历史 negative-cache 等待、R2_UPLOADED_NOT_VERIFIED 与首次本地脚本路径转义保护失败均保留在任务 chronology，不覆盖历史记录。
-- Docs-only 任务收口 checkpoint commit `15265bc67eecb67decc7b7d59cf851a160530285` 已 push；`git ls-remote origin refs/heads/main` 回读匹配。
+- Docs-only Git closure checkpoint `15265bc67eecb67decc7b7d59cf851a160530285` 与后续记录提交 `a7d75d9600b268c79633860d3ca3a1e192365b90` 均已 push。后者触发 Cloudflare Pages Git 集成 deployment record（source `a7d75d9`）；deployment-specific URL 返回 404 `Deployment Not Found`，canonical `/deployment.json` 仍指向文章已验收部署 `22c3f23dce0db6fb39a4259708e7d4aa2014e4a3`。未执行手动部署；文章线上状态保持已验收版本。
 
 
 ## 2026-12-15｜Website S4 VOICE_AI V2 Consumer 兼容迁移与生产核验

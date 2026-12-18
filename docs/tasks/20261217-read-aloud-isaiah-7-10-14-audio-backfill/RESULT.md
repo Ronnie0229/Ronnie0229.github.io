@@ -46,4 +46,5 @@
 - Cloudflare deployment.json 与正式线上页面均匹配 commit；文章 HTTP 200，articleId/title/Patrick/audioUrl/player 全部 PASS。
 - Email workflow 50192055646 completed/success，No changed published posts were found in this push，sent_count=0。
 - Runtime release receipt=VERIFIED；状态 PUBLISHED_AND_ONLINE_VERIFIED / PASS。
-- Git 边界：文章发布 commit 只包含目标文章；任务状态与证据文档随后由 Owner 单独批准 docs-only Git 收口，与文章发布 commit 分离。Docs-only checkpoint commit `15265bc67eecb67decc7b7d59cf851a160530285` 已 push，远端 main SHA 独立回读匹配。
+- Git 边界：文章发布 commit 只包含目标文章；任务状态与证据文档随后由 Owner 单独批准 docs-only Git 收口，与文章发布 commit 分离。Docs-only checkpoint `15265bc67eecb67decc7b7d59cf851a160530285` 与记录提交 `a7d75d9600b268c79633860d3ca3a1e192365b90` 均已 push，远端 main SHA 独立回读匹配。
+- Docs-only push 的 Cloudflare Pages Git 集成 deployment record（source `a7d75d9`）出现，但 deployment-specific URL 返回 404 `Deployment Not Found`；canonical `/deployment.json` 仍指向已验收文章部署 `22c3f23`。该文档收口未手动部署；文章线上 PASS 不受影响。
