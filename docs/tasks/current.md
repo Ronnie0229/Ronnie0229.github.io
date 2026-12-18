@@ -10,7 +10,7 @@
 - Website 仅增加精确 audioUrl；本地 build/dist PASS；commit `22c3f23dce0db6fb39a4259708e7d4aa2014e4a3` 已 push，远端 SHA 匹配。
 - Cloudflare deployment 与正式文章页均匹配该 commit；文章 HTTP 200，articleId/title/Patrick/audioUrl/唯一原生播放器全部 PASS；R2 线上完整 GET SHA/bytes/Range 再验 PASS。
 - Email workflow run `50192055646` success，日志确认没有新增发布文章，发送数 0。Runtime release receipt=VERIFIED；最终策略 `AUDIO_ONLY_UPDATE / NO_EMAIL / 0`。
-- Docs-only Git closure checkpoint `15265bc67eecb67decc7b7d59cf851a160530285` 与后续记录提交 `a7d75d9600b268c79633860d3ca3a1e192365b90` 均已 push；origin/main 独立回读匹配。记录提交触发的 Pages deployment record 对应 pages.dev URL 返回 404 `Deployment Not Found`，canonical `/deployment.json` 仍为文章已验收部署 `22c3f23`；未手动部署。
+- Docs-only Git closure commits `15265bc67eecb67decc7b7d59cf851a160530285`、`a7d75d9600b268c79633860d3ca3a1e192365b90`、`f8b9e9ae976d99a66129675fbfd015bc4f003dc0` 均已 push，远端回读匹配。canonical deployment 已推进到 docs-only successor `15265bc`；文章页仍 HTTP 200。只读 previous-release gate 因 runtime receipt 仍绑定文章 commit `22c3f23` 而返回 `PREVIOUS_DEPLOYMENT_NOT_EXACT`；未擅自写 runtime successor receipt，需 Owner 单独授权。
 
 ## 2026-12-15｜Website S4 VOICE_AI V2 Consumer 兼容迁移（已集成）
 

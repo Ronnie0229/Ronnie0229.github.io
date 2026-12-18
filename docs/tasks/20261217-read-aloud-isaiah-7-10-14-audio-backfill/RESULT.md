@@ -47,4 +47,5 @@
 - Email workflow 50192055646 completed/success，No changed published posts were found in this push，sent_count=0。
 - Runtime release receipt=VERIFIED；状态 PUBLISHED_AND_ONLINE_VERIFIED / PASS。
 - Git 边界：文章发布 commit 只包含目标文章；任务状态与证据文档随后由 Owner 单独批准 docs-only Git 收口，与文章发布 commit 分离。Docs-only checkpoint `15265bc67eecb67decc7b7d59cf851a160530285` 与记录提交 `a7d75d9600b268c79633860d3ca3a1e192365b90` 均已 push，远端 main SHA 独立回读匹配。
-- Docs-only push 的 Cloudflare Pages Git 集成 deployment record（source `a7d75d9`）出现，但 deployment-specific URL 返回 404 `Deployment Not Found`；canonical `/deployment.json` 仍指向已验收文章部署 `22c3f23`。该文档收口未手动部署；文章线上 PASS 不受影响。
+- Docs-only push 的 Cloudflare Pages Git 集成已将 canonical deployment 推进到 successor commit `15265bc67eecb67decc7b7d59cf851a160530285`（builtAt `2026-12-18T01:34:16.223Z`）；正式文章仍 HTTP 200。后续记录提交 `a7d75d9`、`f8b9e9a` 的 deployment-specific URL 返回 404 `Deployment Not Found`，未改变 canonical deployment。
+- Runtime audio receipt 仍绑定 article commit `22c3f23dce0db6fb39a4259708e7d4aa2014e4a3`；只读 previous-release gate 对当前 docs-only successor `15265bc` 返回 `PREVIOUS_DEPLOYMENT_NOT_EXACT`。本次 Git closure 未获 runtime mutation 授权，因此没有创建/写入 `SITE_MAINTENANCE` successor receipt；需要 Owner 单独授权该精确 runtime 收口。

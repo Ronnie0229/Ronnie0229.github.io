@@ -57,4 +57,5 @@ https://audio.ronniecross.com/audio/articles/post-86d11781eb303591/article.mp3
 - Exact commit write-set：`STATUS.md`、`docs/tasks/current.md`、本目录的 `TASK.md`、`RESULT.md`、`EVIDENCE.md`、`NEXT_HANDOFF.md`、`PREFLIGHT_RECEIPT.md`、`R2_ATTEMPT_01.md`。
 - 明确排除并保留在本地：本目录所有 `.py` 执行/诊断脚本及 `delivery/article.mp3`。它们不是本次用户批准的状态/结果/证据文档，不进入 stage/commit/push；不删除、不移动。
 - Docs-only checkpoint commit：`15265bc67eecb67decc7b7d59cf851a160530285`；push 成功，独立 remote ref SHA readback 匹配。
-- 不触碰已发布文章文件、NAS、R2、runtime receipt；不手动触发 Cloudflare deployment 或 email workflow。Docs-only push 的自动 Pages deployment observation 见 EVIDENCE.md；canonical article 仍由已验收 commit `22c3f23` 提供。
+- 不触碰已发布文章文件、NAS、R2、runtime receipt；不手动触发 Cloudflare deployment 或 email workflow。Docs-only push 已自动将 canonical deployment 推进到 `15265bc`；正式文章仍 HTTP 200。Runtime previous-release gate 当前因 receipt=`22c3f23` 与 deployment=`15265bc` 不一致而 BLOCKED（`PREVIOUS_DEPLOYMENT_NOT_EXACT`）。
+- Next action：Owner 如要恢复后续发布 preflight，需要单独批准对 exact deployment `15265bc67eecb67decc7b7d59cf851a160530285` 执行只读核验并写入 `SITE_MAINTENANCE` successor receipt；本次 docs-only commit/push 授权不包含该 runtime mutation。

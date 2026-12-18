@@ -89,7 +89,7 @@
 
 ## Docs-only push deployment observation
 
-- Cloudflare Pages Git integration created a Production deployment record for source `a7d75d9`, ID `2d25e8be-cfcb-467e-9392-4a8628c52de5`, shown as `Active` by Wrangler.
-- Its deployment-specific URL returned Cloudflare `404 Deployment Not Found` for `/`, `/deployment.json`, and the article path.
-- Canonical `https://ronniecross.com/deployment.json` continued to return the previously verified article deployment commit `22c3f23dce0db6fb39a4259708e7d4aa2014e4a3`; the canonical article remained HTTP 200.
-- No manual Pages deployment/fallback was performed because this docs-only Git closure did not request a new Website release. The already verified article release receipt remains bound to commit `22c3f23`.
+- Cloudflare Pages Git integration created Production deployment records for docs-only commits. Checkpoint source `15265bc` deployment ID `fc3c6b44-b70c-4c8e-a6ff-b5fdba9f9bfd` is the canonical live successor; `https://ronniecross.com/deployment.json` reports full commit `15265bc67eecb67decc7b7d59cf851a160530285`, builtAt `2026-12-18T01:34:16.223Z`. The checkpoint pages.dev URL redirects to the canonical domain and returns HTTP 200.
+- Later sources `a7d75d9` (deployment ID `2d25e8be-cfcb-467e-9392-4a8628c52de5`) and `f8b9e9a` (deployment ID `e314b228-2240-4fdb-9318-9327cfc6d52f`) are listed by Wrangler as `Active`, but their deployment-specific pages.dev root URLs return 404 `Deployment Not Found`; canonical remains at `15265bc`.
+- Canonical article remains HTTP 200 and still contains the previously verified audio release. No manual Pages deployment/fallback was performed and no email workflow_dispatch was run.
+- Runtime audio release receipt remains VERIFIED for article commit `22c3f23dce0db6fb39a4259708e7d4aa2014e4a3`. Read-only `validate_previous_release` against current canonical deployment `15265bc` returns `BLOCKED / PREVIOUS_DEPLOYMENT_NOT_EXACT`. No runtime successor receipt was written without separate Owner authorization.
