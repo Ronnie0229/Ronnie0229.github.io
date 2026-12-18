@@ -145,4 +145,5 @@ E. Live verification：目标 canonical page HTTP 200，标题/作者/文章身�
 - Exact write-set：`STATUS.md`、`docs/tasks/current.md`、本目录 `TASK.md`、`RESULT.md`、`EVIDENCE.md`、`NEXT_HANDOFF.md`、`PREFLIGHT_RECEIPT.md`、`R2_ATTEMPT_01.md`。
 - Explicit exclusions：本目录 `.py` 执行/诊断脚本与 `delivery/article.mp3` 均保留本地，不 stage、不 commit、不 push；目标文章文件不重复纳入本次 docs-only commit。
 - Repository identity：`Ronnie0229/Ronnie0229.github.io`；branch `main`；remote `origin`。文章发布 commit `22c3f23dce0db6fb39a4259708e7d4aa2014e4a3` 已在 docs-only closure 前验证为 HEAD=origin/main。
+- Docs-only checkpoint commit：`15265bc67eecb67decc7b7d59cf851a160530285`；push `origin main` 成功，独立 `git ls-remote` 回读 SHA 一致。
 - 本次 commit/push 只更新项目状态和任务证据，不触发新的 Website 内容发布、部署或邮件。

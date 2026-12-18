@@ -46,4 +46,4 @@
 - Cloudflare deployment.json 与正式线上页面均匹配 commit；文章 HTTP 200，articleId/title/Patrick/audioUrl/player 全部 PASS。
 - Email workflow 50192055646 completed/success，No changed published posts were found in this push，sent_count=0。
 - Runtime release receipt=VERIFIED；状态 PUBLISHED_AND_ONLINE_VERIFIED / PASS。
-- Git 边界：文章发布 commit 只包含目标文章；任务状态与证据文档随后由 Owner 单独批准 docs-only Git 收口，与文章发布 commit 分离。
+- Git 边界：文章发布 commit 只包含目标文章；任务状态与证据文档随后由 Owner 单独批准 docs-only Git 收口，与文章发布 commit 分离。Docs-only checkpoint commit `15265bc67eecb67decc7b7d59cf851a160530285` 已 push，远端 main SHA 独立回读匹配。
