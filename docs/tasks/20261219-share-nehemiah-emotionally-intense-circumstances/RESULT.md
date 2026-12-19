@@ -54,7 +54,7 @@ Task ID: `20261219-share-nehemiah-emotionally-intense-circumstances`
 ## Runtime successor receipt
 
 - Article commit `15318545ae6dd185a53e52d91fac3bb64b54588c` 的 runtime receipt 按 publication lock 记录为 `ARTICLE / VERIFIED`，并绑定通知 run `50499645220` 的终态证据；该 ARTICLE receipt 已 byte-identical 归档至 `runtime/read-aloud/website-publication/history/last_website_release-ARTICLE-1531854-VERIFIED-pre-SITE_MAINTENANCE-acb03b4.json`，SHA-256 `e56cbe235ac2c04fee3b4a0fd4d985465de02fbd4bcedd3513f51e6f1d7faf0d`。
-- 前一份 `SITE_MAINTENANCE / VERIFIED` receipt 已 byte-identical 归档至 `runtime/read-aloud/website-publication/history/last_website_release-SITE_MAINTENANCE-cbf3abb-pre-ARTICLE-1531854.json`，SHA-256 `f0df50234bf5cb2ebffa669ff01b64918b985b7ca04b8cae97f91cb71f8e929f`。Current runtime receipt 为 `SITE_MAINTENANCE / VERIFIED / NO_EMAIL / 0`，commit 精确绑定 `acb03b4786e4facf8cd8c2bfd26450b6a1406907`；Article 与两份历史 successor receipts 均保留 byte-identical history。
+- 前一份 `SITE_MAINTENANCE / VERIFIED` receipt 已 byte-identical 归档至 `runtime/read-aloud/website-publication/history/last_website_release-SITE_MAINTENANCE-cbf3abb-pre-ARTICLE-1531854.json`，SHA-256 `f0df50234bf5cb2ebffa669ff01b64918b985b7ca04b8cae97f91cb71f8e929f`。Current runtime receipt 为 `SITE_MAINTENANCE / VERIFIED / NO_EMAIL / 0`，commit 精确绑定当前最新 production deployment；Article 与两份历史 successor receipts 均保留 byte-identical history。最新 commit SHA 以 runtime receipt 为准，避免在后续 docs-only deployment 后形成过期副本。
 - 本机 `verify_previous_article` 的 GitHub CLI 查询报 `GITHUB_MAIL_QUERY_FAILED`（本机 gh 认证不可用）；已用 GitHub Actions connector 对最终 docs-only commit 查询，确认无 email workflow run，再按 lock protocol 完成相同的 NO_EMAIL/0 验证。
 - 下一任务仍须 fresh-read 最新 deployment、canonical identity 与通知终态并执行 previous-release gate；当前轮自检不替代下一轮 preflight。
 
