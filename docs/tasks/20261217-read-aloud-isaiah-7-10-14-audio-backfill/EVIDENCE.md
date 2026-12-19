@@ -1,5 +1,14 @@
 # EVIDENCE — 单篇有声回填
 
+## 2026-12-19 SITE_MAINTENANCE successor receipt 对齐（PASS）
+- Fresh production deployment：`/deployment.json` HTTP 200；commit=`dec9814cfc36815bf6d077e28b7839d8ec3dab20`；builtAt=`2026-12-19T02:27:01.963Z`。
+- Canonical page：HTTP 200；`post-86d11781eb303591` 与标题身份标记均存在。
+- 原 runtime successor：`SITE_MAINTENANCE / VERIFIED / 4c22d1493a83e944804bb6778444c960223faace`。更新前 byte-identical backup：`[allowed-root]/runtime/read-aloud/website-publication/history/last_website_release-SITE_MAINTENANCE-4c22d149-pre-dec9814.json`；SHA-256=`eb4f047d7bf754fc0e51f0a811a82775909eca94c588ae786b385c27b9f6bf87`。
+- 使用现有 `record_pending_under_lock` 创建 successor，再由 `verify_previous_article` 完成验证；最终 runtime receipt=`SITE_MAINTENANCE / VERIFIED / dec9814cfc36815bf6d077e28b7839d8ec3dab20`，`NO_EMAIL / 0`。
+- `email-published-posts.yml` 对 dec9814 的 run 查询为 `[]`；`validate_previous_release` 返回 `PREVIOUS_RELEASE_PASS`。
+- 仅 runtime receipt 与历史备份有写入；无文章/NAS/R2/Git/deployment/email side effects。旧 BLOCKED chronology 保留。
+
+
 ## 2026-12-17 初始核验
 - Owner 授权：明确批准启动此单篇回填并推进线上验收。
 - Website canonical workspace：ws_24bb9de8a7d62a054469455b。

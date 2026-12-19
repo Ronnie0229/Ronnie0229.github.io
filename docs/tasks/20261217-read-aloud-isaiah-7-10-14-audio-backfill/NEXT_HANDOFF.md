@@ -1,6 +1,6 @@
 # NEXT_HANDOFF — 单篇有声回填
 
-状态：PUBLISHED_AND_ONLINE_VERIFIED / PASS
+状态：PUBLISHED_AND_ONLINE_VERIFIED / PASS；latest previous-release gate=PREVIOUS_RELEASE_PASS（2026-12-19）
 Role：MASTER_CONTROL
 Exact workspace：ws_24bb9de8a7d62a054469455b
 Task contract：TASK.md
@@ -58,4 +58,4 @@ https://audio.ronniecross.com/audio/articles/post-86d11781eb303591/article.mp3
 - 明确排除并保留在本地：本目录所有 `.py` 执行/诊断脚本及 `delivery/article.mp3`。它们不是本次用户批准的状态/结果/证据文档，不进入 stage/commit/push；不删除、不移动。
 - Docs-only checkpoint commit：`15265bc67eecb67decc7b7d59cf851a160530285`；push 成功，独立 remote ref SHA readback 匹配。
 - 不触碰已发布文章文件、NAS、R2、runtime receipt；不手动触发 Cloudflare deployment 或 email workflow。Docs-only push 已自动将 canonical deployment 推进到 `15265bc`；正式文章仍 HTTP 200。Runtime previous-release gate 当前因 receipt=`22c3f23` 与 deployment=`15265bc` 不一致而 BLOCKED（`PREVIOUS_DEPLOYMENT_NOT_EXACT`）。
-- Next action：Owner 如要恢复后续发布 preflight，需要单独批准对 exact deployment `15265bc67eecb67decc7b7d59cf851a160530285` 执行只读核验并写入 `SITE_MAINTENANCE` successor receipt；本次 docs-only commit/push 授权不包含该 runtime mutation。
+- 历史状态（截至 2026-12-18）：当时 receipt 与 deployment 不匹配，需 Owner 单独授权 runtime successor mutation。该待办已于 2026-12-19 按 Owner 新授权完成：successor=`SITE_MAINTENANCE / VERIFIED / dec9814cfc36815bf6d077e28b7839d8ec3dab20`，previous-release gate=`PREVIOUS_RELEASE_PASS`。详见本文件顶部状态及 `PREFLIGHT_RECEIPT.md` 最新记录。

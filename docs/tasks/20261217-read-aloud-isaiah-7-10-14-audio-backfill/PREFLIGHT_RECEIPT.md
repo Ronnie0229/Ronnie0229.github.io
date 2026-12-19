@@ -3,6 +3,14 @@
 初始结论：BLOCKED_PREVIOUS_RELEASE_STATE_RECONCILIATION（见下方初始 chronology）
 最新结论：PASS_PREVIOUS_RELEASE_GATE / PASS_CURRENT_ARTICLE_PREFLIGHT
 
+## 2026-12-19 latest previous-release gate — PASS
+
+- Canonical `/deployment.json`：HTTP 200；commit=`dec9814cfc36815bf6d077e28b7839d8ec3dab20`；builtAt=`2026-12-19T02:27:01.963Z`。
+- Runtime successor：`SITE_MAINTENANCE / VERIFIED`；receipt commit 与 deployment exact match=`dec9814cfc36815bf6d077e28b7839d8ec3dab20`；`NO_EMAIL / 0`。
+- Canonical identity page：HTTP 200；`post-86d11781eb303591` 与标题命中。该 commit 的 email workflow run 查询为 `[]`。
+- 现有 `verify_previous_article` 返回 `VERIFIED`；`validate_previous_release` 返回 `PREVIOUS_RELEASE_PASS`。
+- 前一版 `SITE_MAINTENANCE / VERIFIED / 4c22d14` receipt 已 byte-identical 备份，SHA-256=`eb4f047d7bf754fc0e51f0a811a82775909eca94c588ae786b385c27b9f6bf87`。
+
 ## Source / article
 
 - WAV regular file：PASS

@@ -1,5 +1,14 @@
 # 当前任务
 
+## 2026-12-19｜SITE_MAINTENANCE successor receipt 对齐（PREVIOUS_RELEASE_PASS）
+
+- 生产 `/deployment.json` fresh read 为 `dec9814cfc36815bf6d077e28b7839d8ec3dab20`（builtAt `2026-12-19T02:27:01.963Z`）；已发布文章页 HTTP 200，articleId/title identity 命中。
+- 将 runtime `last_website_release.json` 从旧 successor `SITE_MAINTENANCE / VERIFIED / 4c22d14` 对齐到 `SITE_MAINTENANCE / VERIFIED / dec9814`。旧 receipt 已 byte-identical 备份，SHA-256 `eb4f047d7bf754fc0e51f0a811a82775909eca94c588ae786b385c27b9f6bf87`。
+- 通过现有 `verify_previous_article` 完成 exact deployment、canonical page identity 与 email-zero 核验；该 commit 无 `email-published-posts.yml` run，receipt `NO_EMAIL / 0`。重新运行 `validate_previous_release` 得到 `PREVIOUS_RELEASE_PASS`。
+- 未改文章、NAS、R2、邮件或部署；未执行 Git commit/push。历史 BLOCKED 记录保留。
+
+---
+
 ## 2026-12-19｜静态页面生成性能整改与周末发布链路预检（本地 Build PASS）
 
 - 用户批准定位静态页面生成耗时热点、确认文章正文重复处理并实施有证据优化。现场确认：`bible/[book].astro` 的 70 卷筛选对 317 篇文章反复调用 `buildPostKnowledge()`，筛选环节约 22,190 次；同一文章知识计算在排序/渲染路径也会重复触发。

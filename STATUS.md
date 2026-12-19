@@ -1,5 +1,12 @@
 # 个人网页项目状态
 
+## 2026-12-19｜SITE_MAINTENANCE successor receipt 对齐（PREVIOUS_RELEASE_PASS）
+
+- 当前生产 `/deployment.json` 精确返回 commit=`dec9814cfc36815bf6d077e28b7839d8ec3dab20`，builtAt=`2026-12-19T02:27:01.963Z`；目标已发布文章页 HTTP 200，articleId=`post-86d11781eb303591` 与标题身份标记命中。
+- Runtime `last_website_release.json` 原 successor 为 `SITE_MAINTENANCE / VERIFIED`、commit=`4c22d1493a83e944804bb6778444c960223faace`。已先按字节备份旧 receipt，SHA-256=`eb4f047d7bf754fc0e51f0a811a82775909eca94c588ae786b385c27b9f6bf87`，随后创建 successor 并通过现有 `verify_previous_article` 核验，现为 `SITE_MAINTENANCE / VERIFIED`、commit=`dec9814cfc36815bf6d077e28b7839d8ec3dab20`。
+- 对该 commit 的 `email-published-posts.yml` run 查询为空；maintenance receipt 明确 `NO_EMAIL / 0`。`validate_previous_release` 最终返回 `PREVIOUS_RELEASE_PASS`，部署 SHA、页面身份和通知策略均匹配。
+- 本次仅更新 Website runtime release receipt 与其旧版本备份；无文章内容、NAS、R2、邮件发送、Git commit/push 或部署变更。此前 receipt/deployment 不匹配的 BLOCKED chronology 保留。
+
 ## 2026-12-19｜静态页面构建性能整改与周末发布预检（LOCAL_BUILD_PASS / LIVE_BASELINE_VERIFIED）
 
 - 定位：`src/pages/bible/[book].astro` 的 70 卷静态路径筛选对 317 篇文章重复调用 `buildPostKnowledge()`，筛选阶段最多约 22,190 次；同一对象在排序和页面渲染时也会重复计算。单次计算原先重复清洗同一正文，并重复计算字数/阅读时间，主题别名还逐篇重复规范化。
