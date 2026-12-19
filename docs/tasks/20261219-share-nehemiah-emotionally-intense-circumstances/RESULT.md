@@ -35,11 +35,11 @@ Task ID: `20261219-share-nehemiah-emotionally-intense-circumstances`
 ## Git 与生产部署
 
 - Article content commit `15318545...` 的精确 staging write-set：8 个文件（Website AGENTS、STATUS、current task index、maintenance workflow、Share 审计摘录、Share 目录 CSV、processed article、post）。Staged file list 与授权范围一致。
-- 随后的 docs-only closure write-set：4 个文件（统一内容整理与发布流程、STATUS、docs/tasks/current、task RESULT）；commit `6432aa9f50829bf5c999ff0048cdb2a520c7b12d` 已 push，只更新工作流和结果文档、不修改文章正文。后续 chronology 修正 commit `0541668e091e67b98ff83a9bea96e5e6c58c38bf` 也只修改文档。所有 docs-only closure/status pushes（Git 历史中可见）均触发 Cloudflare deployment，但未触发 email workflow，未重复发送文章通知；文章内容保持不变。最终 status-only closure push 也会触发 docs-only deployment；部署完成后 runtime receipt 按 lock protocol 对齐其 exact production commit。
+- 随后的 docs-only closure write-set：4 个文件（统一内容整理与发布流程、STATUS、docs/tasks/current、task RESULT）；commit `6432aa9f50829bf5c999ff0048cdb2a520c7b12d` 已 push，只更新工作流和结果文档、不修改文章正文。后续 chronology 修正 commit `0541668e091e67b98ff83a9bea96e5e6c58c38bf`、closure commits `32e99add70cac2ffe9c222c1c0ce1b3c5ab7c023` 与 `acb03b4786e4facf8cd8c2bfd26450b6a1406907` 也只修改文档，且触发 Cloudflare deployment。上述 docs-only pushes 均未触发 email workflow，未重复发送文章通知；文章内容保持不变。最后的 status-only commit `0044620200794290f84d407d1acc695976650be7` 未触发新 deployment；最新生产身份仍为 `acb03b4`，runtime receipt 已与其对齐。
 - `git diff --cached --check`：PASS。
 - Commit：`15318545ae6dd185a53e52d91fac3bb64b54588c`，message `publish: add Nehemiah emotional response share article`。
 - Push：`origin/main` 成功。
-- 首轮文章 production deployment 的 `/deployment.json` 精确匹配 `15318545ae6dd185a53e52d91fac3bb64b54588c`；builtAt `2026-12-19T14:35:31.397Z`。后续 docs-only closure、chronology 修正与状态文档 pushes 也触发 Cloudflare deployment，但不改变文章内容；`32e99ad` 已完成 exact deployment 验收，最后一笔状态文档 deployment 的 exact commit 由 runtime successor receipt 记录。
+- 首轮文章 production deployment 的 `/deployment.json` 精确匹配 `15318545ae6dd185a53e52d91fac3bb64b54588c`；builtAt `2026-12-19T14:35:31.397Z`。后续 docs-only closure、chronology 修正与状态更新 commits 触发过 Cloudflare deployment但未改变文章内容；最新 deployment 精确匹配 `acb03b4786e4facf8cd8c2bfd26450b6a1406907`，builtAt `2026-12-19T14:51:21.904Z`。最后 status-only commit `0044620200794290f84d407d1acc695976650be7` 未触发新 deployment。
 
 ## 线上验收
 
@@ -53,8 +53,8 @@ Task ID: `20261219-share-nehemiah-emotionally-intense-circumstances`
 
 ## Runtime successor receipt
 
-- Article commit `15318545ae6dd185a53e52d91fac3bb64b54588c` 的 runtime receipt 按 publication lock 记录为 `ARTICLE / VERIFIED`，并绑定通知 run `50499645220` 的终态证据；该 ARTICLE receipt 在 docs-only successor 更新时 byte-identical 归档。
-- 前一份 `SITE_MAINTENANCE / VERIFIED` receipt 已 byte-identical 归档至 `runtime/read-aloud/website-publication/history/last_website_release-SITE_MAINTENANCE-cbf3abb-pre-ARTICLE-1531854.json`，SHA-256 `f0df50234bf5cb2ebffa669ff01b64918b985b7ca04b8cae97f91cb71f8e929f`。最终 status-only deployment 完成后，current runtime receipt 更新并核验为 `SITE_MAINTENANCE / VERIFIED / NO_EMAIL / 0`，精确绑定最新 production deployment；Article 与旧 SITE_MAINTENANCE receipts 均保留 byte-identical history。
+- Article commit `15318545ae6dd185a53e52d91fac3bb64b54588c` 的 runtime receipt 按 publication lock 记录为 `ARTICLE / VERIFIED`，并绑定通知 run `50499645220` 的终态证据；该 ARTICLE receipt 已 byte-identical 归档至 `runtime/read-aloud/website-publication/history/last_website_release-ARTICLE-1531854-VERIFIED-pre-SITE_MAINTENANCE-acb03b4.json`，SHA-256 `e56cbe235ac2c04fee3b4a0fd4d985465de02fbd4bcedd3513f51e6f1d7faf0d`。
+- 前一份 `SITE_MAINTENANCE / VERIFIED` receipt 已 byte-identical 归档至 `runtime/read-aloud/website-publication/history/last_website_release-SITE_MAINTENANCE-cbf3abb-pre-ARTICLE-1531854.json`，SHA-256 `f0df50234bf5cb2ebffa669ff01b64918b985b7ca04b8cae97f91cb71f8e929f`。Current runtime receipt 为 `SITE_MAINTENANCE / VERIFIED / NO_EMAIL / 0`，commit 精确绑定 `acb03b4786e4facf8cd8c2bfd26450b6a1406907`；Article 与两份历史 successor receipts 均保留 byte-identical history。
 - 本机 `verify_previous_article` 的 GitHub CLI 查询报 `GITHUB_MAIL_QUERY_FAILED`（本机 gh 认证不可用）；已用 GitHub Actions connector 对最终 docs-only commit 查询，确认无 email workflow run，再按 lock protocol 完成相同的 NO_EMAIL/0 验证。
 - 下一任务仍须 fresh-read 最新 deployment、canonical identity 与通知终态并执行 previous-release gate；当前轮自检不替代下一轮 preflight。
 
