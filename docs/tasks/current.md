@@ -1,11 +1,13 @@
 # 当前任务
 
-## 2026-12-19｜Share《尼希米如何教导我们应对令人情绪激荡的处境》首次发布（Website import/build PASS；Git release pending）
+## 2026-12-19｜Share《尼希米如何教导我们应对令人情绪激荡的处境》首次发布（PUBLISHED / DEPLOYMENT_VERIFIED / NOTIFICATION_SENT）
 
 - 用户已对 exact article task 明确授权 Publication Fast Lane：Website import、结构门禁/build、精确 staging、commit/push、既有部署、线上验收及 package `normal_first_publish` 标准通知流程连续推进；不再要求单独批准 Website import/build。Share `archive_status=not_applicable`，不访问 Sermon NAS archive。
 - Owner package `website-publication-package.v1.3.publication-r3.json` SHA-256 `543c0adc272f26da0e1504633398211d878452fa54da11b625132a66f5766fe6`；package schema、identity、fidelity pair、archive semantics、owner-gate binding 均 PASS；fidelity disposition 保持 `pass_by_max_audit_policy`，不宣称 independently verified。
-- v1.3 formal import PASS；articleId=`post-e82635a984c56118`；source SHA 与 frozen Chinese candidate 一致。Share rendered-structure PASS（51 paragraphs / 4,403 text chars）；`npm run build` PASS，364 pages；Website Python tests 364/364 PASS。
-- 发现并修复 Owner prepublish source-path 与 Website canonical Share source selector 不兼容、通用标签被 tag pipeline 拒绝两项问题；修复脚本新增 3 项回归，Owner/Sermon full tests 227/227 PASS。当前 Git write-set 尚待独立 staging 与 staged diff 审核；随后 commit/push、Cloudflare deployment、live checks 与通知验证继续执行。
+- v1.3 formal import PASS；articleId=`post-e82635a984c56118`；source SHA 与 frozen Chinese candidate 一致。Share rendered-structure PASS（51 paragraphs / 4,403 text chars）；`npm run build` PASS，364 pages；Website Python tests 364/364 PASS；Owner/Sermon tests 227/227 PASS。
+- Article content commit `15318545ae6dd185a53e52d91fac3bb64b54588c` 已 push；Cloudflare `/deployment.json` exact match，builtAt `2026-12-19T14:35:31.397Z`。文章页 HTTP 200，canonical、正文 51 段（4,481 rendered chars）、首页、灵命成长分类、RSS、sitemap.xml、search-index 均核验；RSS/sitemap 包含文章 URL。
+- GitHub Email published posts run `50499645220` SUCCESS：1 post、2 recipients、2 success、0 failed、0 skipped。Runtime `last_website_release.json` 由 publication lock 管理并始终绑定最新 production deployment；Article commit 的通知证据与被 supersede 的 receipt 均保留在 runtime history。下一任务仍须执行 previous-release gate，不把本轮自检替代下一轮 preflight。
+- 修复并回归覆盖 Owner source-path 与 Website canonical Share source selector 不兼容、通用标签被拒绝两项问题；Owner export helper 3 项新增回归。Python urllib verifier 因本机 Python CA trust 缺失报 SSL verify error；改用系统 curl 对相同 production URL/deployment/feed 做独立核验，全部通过。完整结果见 `docs/tasks/20261219-share-nehemiah-emotionally-intense-circumstances/RESULT.md`。
 
 ---
 
