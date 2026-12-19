@@ -35,11 +35,11 @@ Task ID: `20261219-share-nehemiah-emotionally-intense-circumstances`
 ## Git 与生产部署
 
 - Article content commit `15318545...` 的精确 staging write-set：8 个文件（Website AGENTS、STATUS、current task index、maintenance workflow、Share 审计摘录、Share 目录 CSV、processed article、post）。Staged file list 与授权范围一致。
-- 随后的 docs-only closure write-set：4 个文件（统一内容整理与发布流程、STATUS、docs/tasks/current、task RESULT）；用于将 exact-object Publication Fast Lane 和完整结果落盘，不修改文章正文、不触发重复邮件。该 docs-only push 会成为下一轮 previous-release gate 所使用的最新部署身份。
+- 随后的 docs-only closure write-set：4 个文件（统一内容整理与发布流程、STATUS、docs/tasks/current、task RESULT）；commit `6432aa9f50829bf5c999ff0048cdb2a520c7b12d` 已 push，只更新工作流和结果文档、不修改文章正文。该 docs-only push 未触发 Cloudflare deployment，也未触发 email workflow；生产 deployment 仍为文章 commit `15318545...`，没有重复发送通知。
 - `git diff --cached --check`：PASS。
 - Commit：`15318545ae6dd185a53e52d91fac3bb64b54588c`，message `publish: add Nehemiah emotional response share article`。
 - Push：`origin/main` 成功。
-- Production `/deployment.json`：commit 精确匹配 `15318545ae6dd185a53e52d91fac3bb64b54588c`；builtAt `2026-12-19T14:35:31.397Z`。
+- 首轮文章 production deployment 的 `/deployment.json` 精确匹配 `15318545ae6dd185a53e52d91fac3bb64b54588c`；builtAt `2026-12-19T14:35:31.397Z`。后续 docs-only closure commit 未触发 Cloudflare deployment，不改变当前 production commit；runtime ARTICLE receipt 仍精确匹配当前生产 deployment。
 
 ## 线上验收
 
@@ -53,8 +53,8 @@ Task ID: `20261219-share-nehemiah-emotionally-intense-circumstances`
 
 ## Runtime successor receipt
 
-- Article commit `15318545ae6dd185a53e52d91fac3bb64b54588c` 的 runtime receipt 已按 publication lock 记录为 `ARTICLE / PUBLISHED_PENDING_NEXT_PREFLIGHT_VERIFY`，并保留通知 run `50499645220` 的终态证据。
-- 随后的 docs-only closure successor 部署会把 runtime `last_website_release.json` 对齐到最新 exact deployment，类型为 `SITE_MAINTENANCE / VERIFIED`、`NO_EMAIL / 0`；Article receipt 与此前 SITE_MAINTENANCE receipt 均保留 byte-identical history。新 successor 的精确 SHA 以 runtime receipt 本身为准。
+- Article commit `15318545ae6dd185a53e52d91fac3bb64b54588c` 的 runtime receipt 已按 publication lock 记录为 `ARTICLE / PUBLISHED_PENDING_NEXT_PREFLIGHT_VERIFY`，并绑定通知 run `50499645220` 的终态证据；它仍与当前生产 `/deployment.json` 精确匹配。
+- 前一份 `SITE_MAINTENANCE / VERIFIED` receipt 已 byte-identical 归档至 `runtime/read-aloud/website-publication/history/last_website_release-SITE_MAINTENANCE-cbf3abb-pre-ARTICLE-1531854.json`，SHA-256 `f0df50234bf5cb2ebffa669ff01b64918b985b7ca04b8cae97f91cb71f8e929f`。docs-only closure commit 未触发 Cloudflare deployment，因此没有创建新的 SITE_MAINTENANCE successor；下一任务仍须按流程 fresh-read 并核验当前 ARTICLE receipt。
 - 下一任务仍须 fresh-read 最新 deployment、canonical identity 与通知终态并执行 previous-release gate；当前轮自检不替代下一轮 preflight。
 
 ## Authorization / scope
