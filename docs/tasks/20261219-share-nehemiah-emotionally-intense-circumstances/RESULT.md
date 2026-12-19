@@ -35,11 +35,11 @@ Task ID: `20261219-share-nehemiah-emotionally-intense-circumstances`
 ## Git 与生产部署
 
 - Article content commit `15318545...` 的精确 staging write-set：8 个文件（Website AGENTS、STATUS、current task index、maintenance workflow、Share 审计摘录、Share 目录 CSV、processed article、post）。Staged file list 与授权范围一致。
-- 随后的 docs-only closure write-set：4 个文件（统一内容整理与发布流程、STATUS、docs/tasks/current、task RESULT）；commit `6432aa9f50829bf5c999ff0048cdb2a520c7b12d` 已 push，只更新工作流和结果文档、不修改文章正文。后续 chronology 修正 commit `0541668e091e67b98ff83a9bea96e5e6c58c38bf` 也只修改文档。两个 docs-only push 均触发 Cloudflare deployment，但未触发 email workflow，未重复发送文章通知；文章内容保持不变。最终 docs-only closure commit 将作为 latest production deployment，runtime receipt 会在部署后按 lock protocol 对齐。
+- 随后的 docs-only closure write-set：4 个文件（统一内容整理与发布流程、STATUS、docs/tasks/current、task RESULT）；commit `6432aa9f50829bf5c999ff0048cdb2a520c7b12d` 已 push，只更新工作流和结果文档、不修改文章正文。后续 chronology 修正 commit `0541668e091e67b98ff83a9bea96e5e6c58c38bf` 也只修改文档。三笔 docs-only pushes 均触发 Cloudflare deployment，但未触发 email workflow，未重复发送文章通知；文章内容保持不变。`32e99ad` deployment builtAt `2026-12-19T14:45:53.082Z`，文章页、RSS 与 sitemap 再次通过。最后一笔状态文档提交也会触发 docs-only deployment，runtime receipt 将在其部署后按 lock protocol 对齐最新生产身份。
 - `git diff --cached --check`：PASS。
 - Commit：`15318545ae6dd185a53e52d91fac3bb64b54588c`，message `publish: add Nehemiah emotional response share article`。
 - Push：`origin/main` 成功。
-- 首轮文章 production deployment 的 `/deployment.json` 精确匹配 `15318545ae6dd185a53e52d91fac3bb64b54588c`；builtAt `2026-12-19T14:35:31.397Z`。后续 docs-only closure 与 chronology 修正 pushes 也触发 Cloudflare deployment，但不改变文章内容；最终 docs-only closure deployment 的 exact commit 由 runtime successor receipt 记录。
+- 首轮文章 production deployment 的 `/deployment.json` 精确匹配 `15318545ae6dd185a53e52d91fac3bb64b54588c`；builtAt `2026-12-19T14:35:31.397Z`。后续 docs-only closure、chronology 修正与状态文档 pushes 也触发 Cloudflare deployment，但不改变文章内容；`32e99ad` 已完成 exact deployment 验收，最后一笔状态文档 deployment 的 exact commit 由 runtime successor receipt 记录。
 
 ## 线上验收
 
@@ -53,8 +53,8 @@ Task ID: `20261219-share-nehemiah-emotionally-intense-circumstances`
 
 ## Runtime successor receipt
 
-- Article commit `15318545ae6dd185a53e52d91fac3bb64b54588c` 的 runtime receipt 曾按 publication lock 记录为 `ARTICLE / PUBLISHED_PENDING_NEXT_PREFLIGHT_VERIFY`，并绑定通知 run `50499645220` 的终态证据。
-- 前一份 `SITE_MAINTENANCE / VERIFIED` receipt 已 byte-identical 归档至 `runtime/read-aloud/website-publication/history/last_website_release-SITE_MAINTENANCE-cbf3abb-pre-ARTICLE-1531854.json`，SHA-256 `f0df50234bf5cb2ebffa669ff01b64918b985b7ca04b8cae97f91cb71f8e929f`。最终 docs-only closure deployment 完成后，Article receipt 将 byte-identical 归档，current runtime receipt 将更新为 `SITE_MAINTENANCE / VERIFIED / NO_EMAIL / 0`，精确绑定最终 production deployment。
+- Article commit `15318545ae6dd185a53e52d91fac3bb64b54588c` 的 runtime receipt 曾按 publication lock 记录为 `ARTICLE / PUBLISHED_PENDING_NEXT_PREFLIGHT_VERIFY`，并绑定通知 run `50499645220` 的终态证据；该 ARTICLE receipt 在历史文章部署核验完成后标记 VERIFIED，并在最终 docs-only successor 更新时 byte-identical 归档。
+- 前一份 `SITE_MAINTENANCE / VERIFIED` receipt 已 byte-identical 归档至 `runtime/read-aloud/website-publication/history/last_website_release-SITE_MAINTENANCE-cbf3abb-pre-ARTICLE-1531854.json`，SHA-256 `f0df50234bf5cb2ebffa669ff01b64918b985b7ca04b8cae97f91cb71f8e929f`。最后一笔状态文档 deployment 完成后，current runtime receipt 将更新并核验为 `SITE_MAINTENANCE / VERIFIED / NO_EMAIL / 0`，精确绑定最新 production deployment；Article 与旧 SITE_MAINTENANCE receipts 均保留 byte-identical history。
 - 下一任务仍须 fresh-read 最新 deployment、canonical identity 与通知终态并执行 previous-release gate；当前轮自检不替代下一轮 preflight。
 
 ## Authorization / scope
