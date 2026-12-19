@@ -6,8 +6,8 @@
 - 精确修改：`src/lib/knowledge/posts.ts` 增加 WeakMap 对象缓存；`src/lib/knowledge/text.ts` 增加 clean-text helper，复用同一正文清洗结果；`src/lib/knowledge/topics.ts` 支持传入 cleaned body，并将固定主题别名预规范化。未改变正文/主题匹配规则、页面结构、路由或发布行为。
 - 验证：`npm run sync` PASS；`npm run check:knowledge` PASS（317/0/0）；Python 364/364 PASS；Node 29/29 PASS；Tag 27/27 PASS；`npm run build` exit 0，363 pages，13.24s，其中 static route generation 5.63s。Build 产物首页、RSS、Sitemap、search-index、deployment.json 均存在且非空。
 - 线上只读验收：`/`、`/rss.xml`、`/sitemap.xml`、`/deployment.json`、`/about/`、`/admin/` 与现有 Matt Murton 文章页均 HTTP 200；文章页标题/作者内容标记存在。线上 deployment commit=`4c22d1493a83e944804bb6778444c960223faace`，与本地 main/origin/main 基线相同。
-- Git 当前状态：仅上述 3 个源码文件有未提交修改；`STATUS.md` 与本记录为本轮治理状态更新。没有 stage、commit、push、Cloudflare 部署、文章导入/发布或邮件发送。保留此前 Build BLOCKED chronology，本记录确认修复后本地 Build PASS。
-- 当前结论：本地构建链路与基础线上入口预检 PASS；生产仍运行未包含本轮优化的 `4c22d14`。若需将这三份代码优化纳入正式 main 并为周末发布提供干净同步基线，需要单独授权精确范围 commit/push；本轮不擅自执行。
+- Git 收口：用户批准仅对本任务 5 个文件执行 staging/commit/push；独立 staging 精确匹配 5 个文件，cached diff check PASS。Commit=`91e4103dddf48145da2048e0fcd7270975186ff6`，push `origin/main` 成功。Cloudflare Pages 自动部署完成，`/deployment.json` 确认线上 commit=`91e4103dddf48145da2048e0fcd7270975186ff6`，builtAt=`2026-12-19T02:25:08.844Z`。线上首页、RSS、Sitemap、About、Admin 均 HTTP 200。未新增文章、未触发邮件通知。此前 Build BLOCKED chronology 保留；本轮最终 Build/Deploy PASS。
+- 当前结论：静态生成性能优化已部署生产，线上基线为 `91e4103`。
 
 ---
 

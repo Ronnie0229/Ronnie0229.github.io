@@ -7,8 +7,8 @@
 - 验证：`npm run check:knowledge` PASS（317 篇，0 errors / 0 warnings）；Python 全量测试 364/364 PASS；Node 测试 29/29 PASS；Tag fixtures 27/27 PASS；`npm run build` exit 0，363 pages，13.24s（Astro static route generation 5.63s）。
 - 构建产物存在且非空：`dist/index.html`、`dist/rss.xml`、`dist/sitemap.xml`、`dist/search-index.json`、`dist/deployment.json`；builtAt=`2026-12-19T01:44:56.278Z`，本地 deployment commit 标记为 `local`（未发布）。
 - 线上只读复核：首页、RSS、Sitemap、deployment.json 均 HTTP 200；`/about/` 与现有 Matt Murton 文章页 HTTP 200 且内容标记存在；`/admin/` HTTP 200。线上 deployment commit 仍为 `4c22d1493a83e944804bb6778444c960223faace`，与当前 canonical main 基线一致，未部署本轮本地优化。
-- Git：当前 canonical main 与 origin/main 基线一致；本轮仅 3 个源码文件有未提交修改：`src/lib/knowledge/posts.ts`、`src/lib/knowledge/text.ts`、`src/lib/knowledge/topics.ts`。未 stage、commit、push；未触发 Cloudflare deployment 或邮件。历史 Build BLOCKED 记录保留，本条记录后续恢复为 PASS，不覆盖历史 chronology。
-- 结论：本地构建与基础发布产物链路 PASS；线上当前版本正常。若要让性能修复进入正式发布主线，仍需单独授权精确文件的 commit/push；当前未执行。
+- Git：用户批准精确 5 文件 staging/commit/push；独立 staging 清单与授权完全一致，`git diff --cached --check` PASS。Commit=`91e4103dddf48145da2048e0fcd7270975186ff6`（`perf: cache post knowledge during static generation`），push `origin main` 成功。Cloudflare Pages 自动部署已完成，线上 `/deployment.json` 确认 commit=`91e4103dddf48145da2048e0fcd7270975186ff6`，builtAt=`2026-12-19T02:25:08.844Z`。首页、RSS、Sitemap、About、Admin 均 HTTP 200。未触发文章通知；本轮没有新增或修改文章正文。历史 Build BLOCKED 记录保留，本条 PASS 不覆盖历史 chronology。
+- 结论：性能优化已进入 main 并部署到生产；当前待后续任务 fresh-read 的基线为 `91e4103`。
 
 ---
 
