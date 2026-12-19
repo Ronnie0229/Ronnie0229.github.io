@@ -40,7 +40,7 @@ Git/账号/迁移：docs/branch-workflow.md、docs/account-switching.md
 
 1. 确认任务范围：前端、内容、后台、SEO、部署、文档，还是迁移。
 2. 读取 `STATUS.md` 和 `docs/tasks/current.md`，确认当前状态和未完成事项。
-3. 检查本地 Git 状态；如果用户没有授权，不要提交、push 或部署。
+3. 检查本地 Git 状态。普通维护任务仍不得擅自提交、push 或部署；但 exact-object Publication Fast Lane 生效时，用户对冻结发布对象明确要求“推进到发布收口结束/授权发布”，即一次性授权该对象的 Website import、rendered-structure/build、独立 staging 与核验、commit、push、既有部署触发和线上验收，不得把链路拆成重复授权断点。
 4. 修改前确认是否涉及受保护路径，例如 Logo、favicon、文章正文、`data/raw/`、Admin、D1 migration。
 5. 小范围修改后运行对应验证。Windows PowerShell 下优先使用 `npm.cmd`，例如：
 
@@ -54,6 +54,20 @@ npm.cmd run check:knowledge
 7. 完成后更新 `STATUS.md` 与 `docs/tasks/current.md`，记录修改文件、验证结果、提交/推送状态和待确认事项。
 
 本次继承文档整理没有运行 build/test，因为只创建和更新 Markdown 文档。
+
+## Exact-object Publication Fast Lane（2026-12-19）
+
+当用户明确要求某一篇已冻结 publication package“推进到发布收口结束”，或对该 exact object 明确授权发布时，视为该对象的完整标准发布授权，不再把 Website import/build 单独列为待授权阶段。授权范围包括：
+
+1. 将 Owner package 及其 SHA 绑定的 prepublish/presentation 输入导入 Website 正式仓库；
+2. 执行 Website package consumer、source/metadata/presentation/rendered-structure hard gates 与完整 build；
+3. 更新该对象的发布登记、任务状态和必要索引；
+4. 对本次精确文件清单执行独立 Git staging，核验 staged file list 与授权 write-set 完全一致，审查 staged diff 后 commit；
+5. push 到正式分支，触发项目既有 Cloudflare Pages 自动部署；
+6. 等待部署完成，核对 production deployment commit identity，并验证文章正文、canonical、首页/分类入口、RSS、sitemap 等发布结果；
+7. 按 package 声明的既有 `notification_policy` 触发正常通知流程。`normal_first_publish` 使用既有自动化，不额外要求人工批准，也不得改成手工补发或改变收件人/策略。
+
+此授权仅绑定用户指定的 exact publication object 与其必要的 Website content/registry/status evidence 文件，不授权无关代码改造、其他文章、历史重写、force-push、Cloudflare 配置变更、手工邮件、Share NAS archive（`archive_status=not_applicable` 时严禁访问）或其他非标准外部副作用。普通任务、文档维护和未获发布授权的对象仍遵循原有 Git/deploy 边界。若出现真实冲突、package identity 不匹配、owner gate 失败、构建/线上验证无法安全修复，才暂停并报告；同一授权范围内的普通局部问题先修复并重验。
 
 ## 内容发布维护流程
 
