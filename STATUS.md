@@ -1,5 +1,17 @@
 # 个人网页项目状态
 
+## 2026-12-19｜静态页面构建性能整改与周末发布预检（LOCAL_BUILD_PASS / LIVE_BASELINE_VERIFIED）
+
+- 定位：`src/pages/bible/[book].astro` 的 70 卷静态路径筛选对 317 篇文章重复调用 `buildPostKnowledge()`，筛选阶段最多约 22,190 次；同一对象在排序和页面渲染时也会重复计算。单次计算原先重复清洗同一正文，并重复计算字数/阅读时间，主题别名还逐篇重复规范化。
+- 优化：`buildPostKnowledge()` 增加对象级 WeakMap 缓存；正文只清洗一次，复用结果生成 fallback description、主题、字数和阅读时间；主题别名规范化移至模块初始化。只修改知识层计算，不改文章、路由、发布、通知或部署逻辑。
+- 验证：`npm run check:knowledge` PASS（317 篇，0 errors / 0 warnings）；Python 全量测试 364/364 PASS；Node 测试 29/29 PASS；Tag fixtures 27/27 PASS；`npm run build` exit 0，363 pages，13.24s（Astro static route generation 5.63s）。
+- 构建产物存在且非空：`dist/index.html`、`dist/rss.xml`、`dist/sitemap.xml`、`dist/search-index.json`、`dist/deployment.json`；builtAt=`2026-12-19T01:44:56.278Z`，本地 deployment commit 标记为 `local`（未发布）。
+- 线上只读复核：首页、RSS、Sitemap、deployment.json 均 HTTP 200；`/about/` 与现有 Matt Murton 文章页 HTTP 200 且内容标记存在；`/admin/` HTTP 200。线上 deployment commit 仍为 `4c22d1493a83e944804bb6778444c960223faace`，与当前 canonical main 基线一致，未部署本轮本地优化。
+- Git：当前 canonical main 与 origin/main 基线一致；本轮仅 3 个源码文件有未提交修改：`src/lib/knowledge/posts.ts`、`src/lib/knowledge/text.ts`、`src/lib/knowledge/topics.ts`。未 stage、commit、push；未触发 Cloudflare deployment 或邮件。历史 Build BLOCKED 记录保留，本条记录后续恢复为 PASS，不覆盖历史 chronology。
+- 结论：本地构建与基础发布产物链路 PASS；线上当前版本正常。若要让性能修复进入正式发布主线，仍需单独授权精确文件的 commit/push；当前未执行。
+
+---
+
 ## 2026-12-17｜《以赛亚书 7:10-14｜神与我们同在》单篇有声回填（PUBLISHED_AND_ONLINE_VERIFIED / PASS）
 
 - Owner 已批准 exact articleId=`post-86d11781eb303591` 的单篇有声回填与线上验收；任务合同：`docs/tasks/20261217-read-aloud-isaiah-7-10-14-audio-backfill/TASK.md`。

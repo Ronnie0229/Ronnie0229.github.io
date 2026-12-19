@@ -6,6 +6,7 @@ export interface TopicInput {
   scripture?: string;
   tags?: string[];
   body?: string;
+  cleanedBody?: string;
 }
 
 export interface KnowledgeTopic {
@@ -237,6 +238,11 @@ function normalizeTopicSource(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("zh-CN");
 }
 
+const NORMALIZED_TOPIC_ALIASES = KNOWLEDGE_TOPICS.map((topic) => ({
+  topic,
+  aliases: topic.aliases.map(normalizeTopicSource)
+}));
+
 export function inferTopics(input: TopicInput): string[] {
   const source = normalizeTopicSource(
     [
@@ -244,13 +250,13 @@ export function inferTopics(input: TopicInput): string[] {
       input.description,
       input.scripture,
       ...(input.tags ?? []),
-      cleanMarkdown(input.body ?? "")
+      input.cleanedBody ?? cleanMarkdown(input.body ?? "")
     ]
       .filter(Boolean)
       .join(" ")
   );
 
-  return KNOWLEDGE_TOPICS.filter((topic) =>
-    topic.aliases.some((alias) => source.includes(normalizeTopicSource(alias)))
-  ).map((topic) => topic.zh);
+  return NORMALIZED_TOPIC_ALIASES
+    .filter(({ aliases }) => aliases.some((alias) => source.includes(alias)))
+    .map(({ topic }) => topic.zh);
 }

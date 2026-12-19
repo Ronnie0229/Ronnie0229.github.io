@@ -1,5 +1,16 @@
 # 当前任务
 
+## 2026-12-19｜静态页面生成性能整改与周末发布链路预检（本地 Build PASS）
+
+- 用户批准定位静态页面生成耗时热点、确认文章正文重复处理并实施有证据优化。现场确认：`bible/[book].astro` 的 70 卷筛选对 317 篇文章反复调用 `buildPostKnowledge()`，筛选环节约 22,190 次；同一文章知识计算在排序/渲染路径也会重复触发。
+- 精确修改：`src/lib/knowledge/posts.ts` 增加 WeakMap 对象缓存；`src/lib/knowledge/text.ts` 增加 clean-text helper，复用同一正文清洗结果；`src/lib/knowledge/topics.ts` 支持传入 cleaned body，并将固定主题别名预规范化。未改变正文/主题匹配规则、页面结构、路由或发布行为。
+- 验证：`npm run sync` PASS；`npm run check:knowledge` PASS（317/0/0）；Python 364/364 PASS；Node 29/29 PASS；Tag 27/27 PASS；`npm run build` exit 0，363 pages，13.24s，其中 static route generation 5.63s。Build 产物首页、RSS、Sitemap、search-index、deployment.json 均存在且非空。
+- 线上只读验收：`/`、`/rss.xml`、`/sitemap.xml`、`/deployment.json`、`/about/`、`/admin/` 与现有 Matt Murton 文章页均 HTTP 200；文章页标题/作者内容标记存在。线上 deployment commit=`4c22d1493a83e944804bb6778444c960223faace`，与本地 main/origin/main 基线相同。
+- Git 当前状态：仅上述 3 个源码文件有未提交修改；`STATUS.md` 与本记录为本轮治理状态更新。没有 stage、commit、push、Cloudflare 部署、文章导入/发布或邮件发送。保留此前 Build BLOCKED chronology，本记录确认修复后本地 Build PASS。
+- 当前结论：本地构建链路与基础线上入口预检 PASS；生产仍运行未包含本轮优化的 `4c22d14`。若需将这三份代码优化纳入正式 main 并为周末发布提供干净同步基线，需要单独授权精确范围 commit/push；本轮不擅自执行。
+
+---
+
 ## 2026-12-17｜《以赛亚书 7:10-14｜神与我们同在》单篇有声回填（已发布并线上验收 PASS）
 
 - Owner 已批准 exact articleId=`post-86d11781eb303591` 的独立有声回填与线上验收；正式任务：`docs/tasks/20261217-read-aloud-isaiah-7-10-14-audio-backfill/`。

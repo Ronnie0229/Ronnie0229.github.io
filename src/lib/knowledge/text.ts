@@ -20,7 +20,10 @@ export function cleanMarkdown(markdown: string): string {
 }
 
 export function countWords(text: string): number {
-  const cleaned = cleanMarkdown(text);
+  return countWordsFromCleanText(cleanMarkdown(text));
+}
+
+export function countWordsFromCleanText(cleaned: string): number {
   if (!cleaned) return 0;
 
   const cjkMatches = cleaned.match(/[\u3400-\u9fff]/g) ?? [];
@@ -33,6 +36,10 @@ export function countWords(text: string): number {
 
 export function estimateReadingTimeMinutes(text: string): number {
   const words = countWords(text);
+  return estimateReadingTimeMinutesFromWordCount(words);
+}
+
+export function estimateReadingTimeMinutesFromWordCount(words: number): number {
   return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
 }
 
@@ -41,7 +48,10 @@ function trimTrailingPunctuation(text: string): string {
 }
 
 export function generateFallbackDescription(markdownOrText: string, maxLength = DEFAULT_DESCRIPTION_LENGTH): string {
-  const cleaned = cleanMarkdown(markdownOrText);
+  return generateFallbackDescriptionFromCleanText(cleanMarkdown(markdownOrText), maxLength);
+}
+
+export function generateFallbackDescriptionFromCleanText(cleaned: string, maxLength = DEFAULT_DESCRIPTION_LENGTH): string {
   if (!cleaned) return "";
   if (cleaned.length <= maxLength) return trimTrailingPunctuation(cleaned);
 

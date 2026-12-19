@@ -1,5 +1,10 @@
 import { parseScripture, type ScriptureKnowledge, type Testament } from "./scripture";
-import { cleanMarkdown, countWords, estimateReadingTimeMinutes, generateFallbackDescription } from "./text";
+import {
+  cleanMarkdown,
+  countWordsFromCleanText,
+  estimateReadingTimeMinutesFromWordCount,
+  generateFallbackDescriptionFromCleanText
+} from "./text";
 import { inferTopics } from "./topics";
 
 interface PostDataLike {
@@ -38,21 +43,27 @@ export interface PostKnowledge {
   readingTimeMinutes: number;
 }
 
+const postKnowledgeCache = new WeakMap<PostLike, PostKnowledge>();
+
 function isUsableDescription(description: string): boolean {
   const value = description.trim();
   return value.length >= 20 && !/(待补|TODO|TBD)/i.test(value);
 }
 
 export function buildPostKnowledge(post: PostLike, _allPosts?: PostLike[]): PostKnowledge {
+  const cached = postKnowledgeCache.get(post);
+  if (cached) return cached;
+
   const data = post.data ?? {};
   const body = post.body ?? "";
-  const fallbackDescription = generateFallbackDescription(body);
+  const plainText = cleanMarkdown(body);
+  const fallbackDescription = generateFallbackDescriptionFromCleanText(plainText);
   const description = data.description && isUsableDescription(data.description) ? data.description : fallbackDescription;
   const scripture = data.scripture ?? "";
   const scriptureKnowledge = parseScripture(scripture);
-  const plainText = cleanMarkdown(body);
+  const wordCount = countWordsFromCleanText(plainText);
 
-  return {
+  const knowledge: PostKnowledge = {
     slug: post.slug ?? "",
     articleId: data.articleId ?? "",
     title: data.title ?? "",
@@ -71,9 +82,12 @@ export function buildPostKnowledge(post: PostLike, _allPosts?: PostLike[]): Post
       description,
       scripture,
       tags: data.tags,
-      body
+      cleanedBody: plainText
     }),
-    wordCount: countWords(plainText),
-    readingTimeMinutes: estimateReadingTimeMinutes(plainText)
+    wordCount,
+    readingTimeMinutes: estimateReadingTimeMinutesFromWordCount(wordCount)
   };
+
+  postKnowledgeCache.set(post, knowledge);
+  return knowledge;
 }
