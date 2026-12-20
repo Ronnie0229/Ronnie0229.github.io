@@ -65,6 +65,31 @@ function commitIsDeployed(targetCommit, deployedCommit) {
   }
 }
 
+export function parseNotificationPolicy(markdown) {
+  const frontmatter = String(markdown).match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if (!frontmatter) throw new Error("POST_FRONTMATTER_REQUIRED: cannot determine notification policy.");
+  const match = frontmatter[1].match(/^notificationPolicy:\s*(?:"([^"]+)"|'([^']+)'|([A-Za-z0-9_-]+))\s*$/m);
+  const policy = match ? (match[1] || match[2] || match[3]) : "normal_first_publish";
+  if (!["normal_first_publish", "suppress"].includes(policy)) {
+    throw new Error(`INVALID_NOTIFICATION_POLICY: ${policy}`);
+  }
+  return policy;
+}
+
+export async function partitionNotificationSlugs(
+  slugs,
+  { readMarkdown = (slug) => readFile(`src/content/posts/${slug}.md`, "utf8") } = {}
+) {
+  const eligibleSlugs = [];
+  const suppressedSlugs = [];
+  for (const slug of slugs) {
+    const policy = parseNotificationPolicy(await readMarkdown(slug));
+    if (policy === "suppress") suppressedSlugs.push(slug);
+    else eligibleSlugs.push(slug);
+  }
+  return { eligibleSlugs, suppressedSlugs };
+}
+
 const SEND_RETRY_DELAYS_MS = [10000, 30000];
 
 async function sleep(ms) {
@@ -91,25 +116,27 @@ async function waitForDeployment(commit) {
   throw new Error(`A deployment containing ${commit} was not observed within 15 minutes.`);
 }
 
-function formatAttemptResult(data, attempt) {
+function formatAttemptResult(data, attempt, suppressedSlugs = []) {
   return {
     attempt,
     postCount: data.postCount,
     recipientCount: data.recipientCount,
     successCount: data.successCount,
     failedCount: data.failedCount,
-    skippedSlugs: data.skippedSlugs || []
+    skippedSlugs: Array.from(new Set([...(data.skippedSlugs || []), ...suppressedSlugs]))
   };
 }
 
-function formatCheckOnlyResult(data) {
-  return {
+function formatCheckOnlyResult(data, suppressedSlugs = []) {
+  const result = {
     checkOnly: data.checkOnly,
     requestedSlugs: data.requestedSlugs || [],
     resolvedSlugs: data.resolvedSlugs || [],
     existingSends: data.existingSends || [],
     hasSentOrSuccess: data.hasSentOrSuccess === true
   };
+  if (suppressedSlugs.length) result.suppressedSlugs = suppressedSlugs;
+  return result;
 }
 
 async function requestEmailAutomation({ slugs, checkOnly }) {
@@ -136,6 +163,7 @@ async function requestEmailAutomation({ slugs, checkOnly }) {
 export async function notifyWithRetries({
   slugs,
   checkOnly = false,
+  suppressedSlugs = [],
   request = requestEmailAutomation,
   wait = sleep,
   retryDelaysMs = SEND_RETRY_DELAYS_MS,
@@ -143,7 +171,7 @@ export async function notifyWithRetries({
 }) {
   if (checkOnly) {
     const data = await request({ slugs, checkOnly: true });
-    log(JSON.stringify(formatCheckOnlyResult(data), null, 2));
+    log(JSON.stringify(formatCheckOnlyResult(data, suppressedSlugs), null, 2));
     if (data.hasSentOrSuccess === true) {
       throw new Error("D1 already contains a sent/success record for the target slug.");
     }
@@ -155,7 +183,7 @@ export async function notifyWithRetries({
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     const data = await request({ slugs, checkOnly: false });
     lastData = data;
-    log(JSON.stringify(formatAttemptResult(data, attempt), null, 2));
+    log(JSON.stringify(formatAttemptResult(data, attempt, suppressedSlugs), null, 2));
 
     if (Number(data.failedCount || 0) === 0) return data;
     if (attempt < maxAttempts) {
@@ -176,9 +204,18 @@ async function main() {
     return;
   }
 
-  console.log(`Waiting for deployment ${after} before ${checkOnly ? "checking" : "sending"} ${slugs.length} post notification(s).`);
+  const { eligibleSlugs, suppressedSlugs } = await partitionNotificationSlugs(slugs);
+  if (suppressedSlugs.length) {
+    console.log(JSON.stringify({ suppressedSlugs, notificationPolicy: "suppress" }, null, 2));
+  }
+  if (!eligibleSlugs.length) {
+    console.log("All changed posts are notification-suppressed by publication policy; no email sent.");
+    return;
+  }
+
+  console.log(`Waiting for deployment ${after} before ${checkOnly ? "checking" : "sending"} ${eligibleSlugs.length} post notification(s).`);
   await waitForDeployment(after);
-  await notifyWithRetries({ slugs, checkOnly });
+  await notifyWithRetries({ slugs: eligibleSlugs, checkOnly, suppressedSlugs });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

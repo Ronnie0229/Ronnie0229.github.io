@@ -189,6 +189,7 @@ def publish(
     publication_package: str | None = None,
     content_root: str | None = None,
     allow_write: bool = False,
+    notification_policy: str = "normal_first_publish",
 ) -> None:
     expected_sermon_source: Path | None = None
     if publication_package:
@@ -200,6 +201,9 @@ def publish(
         package = json.loads(package_path.read_text(encoding="utf-8-sig"))
         if package.get("version") != "1.3" or package.get("content_type") != kind:
             raise SystemExit("V13_PACKAGE_REQUIRED: package version/content_type mismatch")
+        package_notification_policy = package.get("notification_policy", "normal_first_publish")
+        if notification_policy != package_notification_policy:
+            raise SystemExit("V13_PACKAGE_IDENTITY_MISMATCH: notification policy differs from publication package")
         package_artifact = package.get("presentation", {}).get("artifact")
         if not isinstance(package_artifact, str) or not presentation_file:
             raise SystemExit("V13_PACKAGE_REQUIRED: presentation artifact does not match package binding")
@@ -306,7 +310,7 @@ def publish(
                 raise SystemExit(
                     "V13_PACKAGE_IDENTITY_MISMATCH: --folder does not match package-bound Sermon source folder"
                 )
-    command = [sys.executable, str(IMPORTERS[kind])]
+    command = [sys.executable, str(IMPORTERS[kind]), "--notification-policy", notification_policy]
     if publication_package and not dry_run and allow_write:
         command.append("--allow-write")
     if kind == "sermon":
@@ -430,6 +434,7 @@ def parse_args() -> argparse.Namespace:
     publish_parser.add_argument("--slug", help="分享文章完整 slug。")
     publish_parser.add_argument("--slug-topic", help="分享文章英文主题 slug；最终 slug 为 <date>-<slug-topic>。")
     publish_parser.add_argument("--update-existing", action="store_true", help="只更新同一个已登记 source folder 对应的既有文章。")
+    publish_parser.add_argument("--notification-policy", choices=("normal_first_publish", "suppress"), default="normal_first_publish")
 
     contract_parser = subparsers.add_parser("publish-contract", help="统一 v1.3 Share/Sermon package consumer。")
     contract_parser.add_argument("--contract", required=True)
@@ -482,6 +487,7 @@ def main() -> None:
             args.publication_package,
             args.content_root,
             args.allow_write,
+            args.notification_policy,
         )
     elif args.command == "publish-contract":
         command = [

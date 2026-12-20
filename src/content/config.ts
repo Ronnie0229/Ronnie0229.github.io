@@ -14,6 +14,7 @@ const posts = defineCollection({
     reviewed: z.boolean().default(false),
     draft: z.boolean().default(false),
     source: z.string().default(""),
+    notificationPolicy: z.enum(["normal_first_publish", "suppress"]).default("normal_first_publish"),
     audioUrl: z.string().url().optional()
   })
 });

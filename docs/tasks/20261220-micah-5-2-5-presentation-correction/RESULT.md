@@ -37,6 +37,37 @@
 - GitHub Actions run 50571381748 / job 156043886949：SUCCESS；日志明确 No changed published posts were found in this push.，邮件发送数 0。此次是既有文章修改，不是新文章发布，没有重复发送通知。
 - 本地曾运行 test_email_workflow_protection.mjs 与 notifier 测试组合，出现 10/11，其中 1 项来自工作区内既有未提交的 Share importer / notificationPolicy 断言不一致；这些文件没有纳入本次 commit。推送后的 GitHub workflow 对已提交版本运行 email protection 5/5 PASS。
 
+## 2026-12-20 后续复核：Duplicate ID 与通知策略遗留改动
+
+### Astro Duplicate ID warning
+
+- 保留首次发布构建出现 1 条 `glob-loader Duplicate id` warning 的历史记录，不追溯改写首次结果。
+- 对当前源码目录进行核对，`src/content/posts/` 中《弥迦书 5:2–5｜君王降生》只有一个 Markdown 源文件；未发现第二份同 slug 源文件。
+- 随后连续执行两次 `npm run build`，均 exit 0、生成 366 pages，均未再出现 Duplicate ID warning。
+- 当前结论：`PASS / WARNING_NOT_REPRODUCED`。现有证据支持 warning 属于一次性/缓存状态异常的可能性，但未能还原当时的重复索引，因此不把推测写成已证实根因；如果未来复现，按 §7 检查 `.astro` 内容缓存并保留首次日志。
+
+### Share importer / notificationPolicy 遗留改动
+
+- 逐项复核了 package consumer → content workflow → Sermon/Share importer → frontmatter → notifier 的策略传递。当前实现已把 v1.3 package 的 `notification_policy` 传到两类 importer；Share importer 实际会写入 `notificationPolicy`。
+- 原 10/11 测试失败不是 importer 漏写字段，而是保护测试的正则仍按 `args.notification_policy` 旧写法匹配；实际实现使用 `getattr(args, "notification_policy", "normal_first_publish")`。修正断言，并在 Share importer 写入测试中增加对生成 frontmatter 的真实检查。
+- notifier 在等待部署/调用邮件服务前读取 frontmatter：`suppress` 会被排除；未知策略或缺少 frontmatter fail closed；历史文章未设置字段时按 `normal_first_publish` 兼容。
+- 本轮未触发真实邮件、未执行 workflow dispatch，也未更改现有文章 frontmatter。
+
+### 本轮验证
+
+- `node --test scripts/tests/test_email_workflow_protection.mjs scripts/tests/test_notify_deployed_posts.mjs`：11/11 PASS。
+- `python3 -m unittest scripts.tests.test_import_share_presentation`：44/44 PASS。
+- `python3 -m unittest scripts.tests.test_content_workflow_v13_share`：13/13 PASS。
+- `python3 -m unittest scripts.tests.test_consume_publication_package_v13 scripts.tests.test_validate_publication_package_v13`：40/40 PASS。
+- `python3 -m unittest scripts.tests.test_tag_pipeline`：15/15 PASS。
+- `node --test scripts/test-notify-email-retries.mjs`：1/1 PASS。
+- `python3 -m unittest scripts.tests.test_consume_publication_package scripts.tests.test_content_workflow_share_ingest scripts.tests.test_write_publication_result`：12/12 PASS。
+- `python3 -m unittest scripts.tests.test_import_sermons_scripture_parser`：11/11 PASS。
+- `python3 -m unittest discover -s scripts/tests` 曾尝试执行，但整体命令超过当前执行时限，未取得完整套件结果；以上列出的定向回归均单独完成并通过。
+- `npm run check:knowledge`：319 posts，0 errors，0 warnings；`npm run check:tags`：27/27 PASS；`git diff --check`：PASS。
+- 两次后续 build 均 366 pages、无 Duplicate ID warning。
+- 以上均为本地验证；未 commit、未 push、未部署。原有 Share importer / notification 工作区改动全部保留，未做清理或重置。
+
 ## 边界与后续
 
 - 本次只提交 Website post 与 processed mirror 两个文件；未修改 Sermon Owner 的冻结候选稿、独立审核结果、原始 PDF、NAS、R2、音频或邮件执行器。

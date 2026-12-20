@@ -132,6 +132,7 @@ class TagPipelineTests(unittest.TestCase):
                 presentation_file=presentation,
             )
         self.assertIn('tags: ["希伯来书", "雅各", "信心"]', markdown)
+        self.assertIn('notificationPolicy: "normal_first_publish"', markdown)
         tags_line = next(line for line in markdown.splitlines() if line.startswith("tags:"))
         self.assertNotIn('"讲道"', tags_line)
         self.assertNotIn('"教会讲道"', tags_line)

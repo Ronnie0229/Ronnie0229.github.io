@@ -135,7 +135,7 @@ class PublicationPackageV13ConsumerValidationTests(unittest.TestCase):
             "fidelity_status": "independently_verified",
             "translation_status": "translated",
             "metadata": metadata,
-            "notification_policy": "suppress",
+            "notification_policy": "normal_first_publish",
             "archive_status": "not_applicable" if content_type == "share" else "archived",
             "presentation": {
                 "manifest": str(manifest_path),

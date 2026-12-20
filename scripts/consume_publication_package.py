@@ -265,6 +265,10 @@ def import_command(
             "--publication-package", str(package_path.resolve()),
             "--content-root", str(content_root.resolve()),
         ]
+        notification_policy = package.get("notification_policy", "normal_first_publish")
+        if notification_policy not in {"normal_first_publish", "suppress"}:
+            raise SystemExit("V13_PACKAGE_IDENTITY_MISMATCH: unsupported notification policy")
+        command.extend(["--notification-policy", notification_policy])
         if content_type == "share":
             command.extend([
                 "--source-file", source_name,
@@ -303,6 +307,10 @@ def import_command(
         raise SystemExit("metadata.website_source is required for dry-run or publish mode")
 
     command = [sys.executable, str(workflow), "publish", str(content_type)]
+    notification_policy = package.get("notification_policy", "normal_first_publish")
+    if notification_policy not in {"normal_first_publish", "suppress"}:
+        raise SystemExit("V13_PACKAGE_IDENTITY_MISMATCH: unsupported notification policy")
+    command.extend(["--notification-policy", notification_policy])
     if content_type == "sermon":
         presentation = package.get("presentation")
         if not isinstance(presentation, dict):

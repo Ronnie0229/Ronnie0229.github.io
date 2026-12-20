@@ -245,6 +245,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--content-root", help="Root containing package-bound files; required with --publication-package.")
     parser.add_argument("--author", help="Publication author; defaults to Ronnie for legacy Share imports; v1.3 value must match package-bound prepublish metadata.")
     parser.add_argument("--publish-date", help="Frozen publication date in YYYY-MM-DD format.")
+    parser.add_argument("--notification-policy", choices=("normal_first_publish", "suppress"), default="normal_first_publish")
     return parser.parse_args()
 
 
@@ -475,6 +476,8 @@ def validate_v13_import_identity(args: argparse.Namespace, source: Path) -> dict
         raise SystemExit("V13_PACKAGE_REQUIRED: package validator returned invalid evidence") from exc
     if validation.returncode != 0 or evidence.get("pass") is not True:
         raise SystemExit("V13_PACKAGE_REQUIRED: package validation FAIL")
+    if getattr(args, "notification_policy", "normal_first_publish") != package.get("notification_policy", "normal_first_publish"):
+        raise SystemExit("V13_PACKAGE_IDENTITY_MISMATCH: notification policy differs from publication package")
 
     try:
         from consume_publication_package import parse_prepublication_frontmatter
@@ -658,6 +661,7 @@ def main() -> None:
             f'author: "{yaml_escape(author)}"\n'
             f"reviewed: {str(reviewed).lower()}\n"
             f'source: "data/raw/分享/{yaml_escape(source.name)}"\n'
+            f'notificationPolicy: "{yaml_escape(getattr(args, "notification_policy", "normal_first_publish"))}"\n'
             "---\n\n"
             + rendered_body
         )

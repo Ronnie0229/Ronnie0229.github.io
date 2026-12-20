@@ -1,5 +1,15 @@
 # 个人网页项目状态
 
+## 2026-12-20｜Website 构建警告与通知策略遗留改动复核（LOCAL_FIXES_VERIFIED / NOT_COMMITTED）
+
+- 原《弥迦书 5:2–5》发布 build 的 Duplicate ID warning 保留历史记录；当前源码目录只有一个对应 Markdown 文件，后续连续两次 build 均 366 pages 且无 warning。状态为 `PASS / WARNING_NOT_REPRODUCED`；未将可能的缓存原因写成已证实根因。
+- Share importer / notificationPolicy 测试失败根因是断言仍匹配旧的 `args.notification_policy` 写法，而实际实现使用 `getattr(...)`；修正断言并增加生成 Markdown frontmatter 的实际回归检查。package→consumer→workflow→两类 importer→frontmatter→notifier 链路已复核。
+- notifier 的 suppress 过滤、未知策略/missing frontmatter fail-closed、历史文章默认 normal_first_publish 均有测试覆盖；没有触发真实邮件或 workflow dispatch。
+- 本地验证：email/notifier 11/11；Share importer 44/44；v1.3 Share workflow 13/13；package consumer/validator 40/40；tag pipeline 15/15；knowledge 319 posts / 0 errors / 0 warnings；tags 27/27；两次 build 366 pages 无 Duplicate ID warning；diff check PASS。
+- 未 commit、未 push、未部署。原工作区 dirty changes 全部保留；详细记录见 `docs/tasks/20261220-micah-5-2-5-presentation-correction/RESULT.md`。
+
+---
+
 ## 2026-12-20｜《弥迦书 5:2–5｜君王降生》已发布文章排版修复（PUBLISHED / DEPLOYMENT_VERIFIED / PASS_WITH_BUILD_WARNING）
 
 - 已按英文原始 PDF 第 1–7 页重新对齐中文段落；合并段内硬换行，修复“普通的村民”拆词、句号后多余空格、经文引号和三点列表后的段落边界。正文字符级对照确认，除明确删除的多余引号外没有翻译内容增删。

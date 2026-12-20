@@ -19,6 +19,11 @@ const packageValidator = readFileSync(
   new URL("../validate_publication_package.py", import.meta.url),
   "utf8",
 );
+const notifier = readFileSync(new URL("../notify-deployed-posts.mjs", import.meta.url), "utf8");
+const sermonImporter = readFileSync(new URL("../import_sermons.py", import.meta.url), "utf8");
+const shareImporter = readFileSync(new URL("../import_shares.py", import.meta.url), "utf8");
+const consumer = readFileSync(new URL("../consume_publication_package.py", import.meta.url), "utf8");
+const contentWorkflow = readFileSync(new URL("../content_workflow.py", import.meta.url), "utf8");
 
 test("published-post email workflow never auto-cancels an in-progress run", () => {
   assert.match(
@@ -49,6 +54,16 @@ test("v1.3 package policy defaults to automatic first-publication notice and rej
   assert.deepEqual(schema.properties.notification_policy.enum, ["normal_first_publish", "suppress"]);
   assert.match(packageValidator, /"normal_first_publish",\s*"suppress",?\s*\n?\s*}/);
   assert.doesNotMatch(packageValidator, /manual_authorization_required/);
+});
+
+test("package notification policy reaches both importers and suppresses email before automation", () => {
+  assert.match(consumer, /command\.extend\(\["--notification-policy", notification_policy\]\)/);
+  assert.match(contentWorkflow, /package_notification_policy = package\.get\("notification_policy", "normal_first_publish"\)/);
+  assert.match(sermonImporter, /notificationPolicy: "\{yaml_escape\(notification_policy\)\}"/);
+  assert.match(shareImporter, /notificationPolicy: "\{yaml_escape\(getattr\(args, "notification_policy", "normal_first_publish"\)\)\}"/);
+  assert.match(notifier, /export async function partitionNotificationSlugs/);
+  assert.match(notifier, /if \(policy === "suppress"\) suppressedSlugs\.push\(slug\)/);
+  assert.match(notifier, /All changed posts are notification-suppressed by publication policy; no email sent\./);
 });
 
 test("manual workflow dispatch keeps explicit slugs and a non-sending check-only option", () => {

@@ -271,6 +271,19 @@
 - Owner 授权发布 exact article 时，标准发布流程包含既有 notification trigger；不得把“没有单独提邮件”解释为取消自动通知的授权。不得擅自 cancel、skip、disable、rerun 或补发。
 - 文章上线、workflow 状态、实际邮件发送结果必须分别验收；不能用部署成功代替邮件发送成功。
 
+## 21. Publication package 通知策略必须贯穿到邮件执行器
+
+问题：v1.3 package 的 notification_policy 需要贯穿 consumer、workflow、Sermon/Share importer 与邮件执行器。此前的测试断言未匹配 Share importer 的实际参数读取方式，导致误报字段未写入；同时需要确保 notifier 在邮件自动化前识别 suppress。
+
+整改：
+
+- v1.3 package 的 notification_policy 必须由 consumer 传入 content_workflow，再传入 Sermon/Share importer。
+- importer 必须在最终文章 frontmatter 写入 notificationPolicy；Astro schema 只允许 normal_first_publish 或 suppress。
+- notify-deployed-posts.mjs 必须在等待部署和调用邮件服务之前读取每篇文章的 notificationPolicy，排除 suppress 项；混合批次只发送允许通知的文章。
+- 未提供该字段的历史文章按 normal_first_publish 兼容；未知策略或缺失 frontmatter 必须 fail closed，不得发送。
+- normal_first_publish 是首次发布默认值；suppress 仅用于有明确任务理由的特殊修订或重复通知抑制，并应写入 package。
+- 必须测试 package → consumer → importer → frontmatter → notifier 的完整策略传递，以及 suppress 时不调用邮件服务。
+
 ## 文章移动端视觉检查清单
 
 文章发布、文章模板/CSS/TOC 修改或移动端导航修改后，至少执行以下人工或浏览器 smoke check。该检查不能只由 `npm run build` 代替：

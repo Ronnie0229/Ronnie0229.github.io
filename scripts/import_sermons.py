@@ -552,6 +552,7 @@ def markdown_for(
     description_override: str | None = None,
     manual_tags: str | None = None,
     presentation_file: Path | None = None,
+    notification_policy: str = "normal_first_publish",
 ) -> tuple[str, str]:
     _source_date, raw_title, speaker = folder_meta(folder)
     # Website display date must be the publication date, not the source folder date.
@@ -590,6 +591,7 @@ def markdown_for(
         author: "{yaml_escape(speaker)}"
         reviewed: false
         source: "data/raw/教会讲道/{yaml_escape(folder.name)}/{yaml_escape(source_file.name)}"
+        notificationPolicy: "{yaml_escape(notification_policy)}"
         ---
         """
     )
@@ -611,6 +613,7 @@ def parse_args() -> argparse.Namespace:
         help="Optional comma-separated precise tags. They are normalized and merged with deterministic scripture/title tags.",
     )
     parser.add_argument("--update-existing", action="store_true", help="Update the already-registered post for this same source folder.")
+    parser.add_argument("--notification-policy", choices=("normal_first_publish", "suppress"), default="normal_first_publish")
     return parser.parse_args()
 
 
@@ -695,6 +698,9 @@ def validate_v13_import_identity(
         raise SystemExit("V13_PACKAGE_REQUIRED: package validator returned invalid evidence") from exc
     if validation.returncode != 0 or evidence.get("pass") is not True:
         raise SystemExit("V13_PACKAGE_REQUIRED: Sermon publication package validation FAIL")
+    package_notification_policy = package.get("notification_policy", "normal_first_publish")
+    if getattr(args, "notification_policy", "normal_first_publish") != package_notification_policy:
+        raise SystemExit("V13_PACKAGE_IDENTITY_MISMATCH: notification policy differs from publication package")
 
     try:
         from consume_publication_package import parse_prepublication_frontmatter, v13_source_selector
@@ -900,6 +906,7 @@ def main() -> None:
             args.description,
             args.tags,
             presentation_file,
+            getattr(args, "notification_policy", "normal_first_publish"),
         )
         source_date, _raw_title, _speaker = folder_meta(folder)
         title_match = re.search(r'^title: "([^"]+)"', markdown, flags=re.MULTILINE)

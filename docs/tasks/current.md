@@ -1,5 +1,15 @@
 # 当前任务
 
+## 2026-12-20｜Website 构建警告与通知策略遗留改动复核（LOCAL_FIXES_VERIFIED / NOT_COMMITTED）
+
+- 原《弥迦书 5:2–5》发布 build 的 Duplicate ID warning 保留历史记录；源码目录只发现一个对应 Markdown 文件。后续连续两次 build 均 366 pages 且无该 warning。当前标记 `PASS / WARNING_NOT_REPRODUCED`，未把缓存推测写成已证实根因。
+- 通知策略链路已复核：v1.3 package → consumer → workflow → Sermon/Share importer → frontmatter → notifier。Share importer 已正确写入 `notificationPolicy`；原 10/11 的失败来自测试正则与实际 `getattr(...)` 实现不一致，已修正断言并增加实际生成 frontmatter 的回归检查。
+- notifier 对 `suppress` 文章在部署等待/邮件调用前过滤；未知策略或缺少 frontmatter fail closed；旧文章缺字段兼容 `normal_first_publish`。未触发真实邮件或 workflow dispatch。
+- 验证：email/notifier 11/11；Share importer 44/44；v1.3 Share workflow 13/13；package consumer/validator 40/40；tag pipeline 15/15；knowledge 319/0/0；tags 27/27；两次 build 366 pages 无 Duplicate ID warning；`git diff --check` PASS。
+- 详细结果见 `docs/tasks/20261220-micah-5-2-5-presentation-correction/RESULT.md`。原有工作区改动保留；本轮未 commit、push 或部署。
+
+---
+
 ## 2026-12-20｜《弥迦书 5:2–5｜君王降生》已发布文章排版修复（PUBLISHED / DEPLOYMENT_VERIFIED / PASS_WITH_BUILD_WARNING）
 
 - 以英文 PDF 第 1–7 页逐段核对中文发布稿；段内硬换行合并，真实段落边界恢复为空行；修复“村 民”、中文句号后多余空格、经文多余/不配对引号。

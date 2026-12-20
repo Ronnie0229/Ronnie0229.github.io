@@ -234,6 +234,8 @@ class SharePresentationImportTests(unittest.TestCase):
             self.assertTrue(organized.exists())
             self.assertTrue(posts.exists())
             self.assertTrue((posts / "2026-11-17-sample-article.md").is_file())
+            published_markdown = (posts / "2026-11-17-sample-article.md").read_text(encoding="utf-8")
+            self.assertIn('notificationPolicy: "normal_first_publish"', published_markdown)
             self.assertTrue(reports.exists())
             self.assertNotIn("sample.txt", (reports / "待补经文.csv").read_text(encoding="utf-8-sig"))
 
