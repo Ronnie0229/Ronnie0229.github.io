@@ -1,5 +1,15 @@
 # 当前任务
 
+## 2026-12-20｜《弥迦书 5:2–5｜君王降生》已发布文章排版修复（PUBLISHED / DEPLOYMENT_VERIFIED / PASS_WITH_BUILD_WARNING）
+
+- 以英文 PDF 第 1–7 页逐段核对中文发布稿；段内硬换行合并，真实段落边界恢复为空行；修复“村 民”、中文句号后多余空格、经文多余/不配对引号。
+- 三点列表渲染为 3 个有序列表项，第三项后的总结句恢复独立段落；经文引用块和引导语按原稿段落组织。
+- 线上 HTML 为 83 个正文段落，最长 169 字符；正文字符级对照通过（仅删除批准的多余引号），翻译正文没有增删。post 与 processed mirror SHA 一致。
+- Commit c31c588ecb7bb778f077ee3cc08496104f0715f5 已 push；Cloudflare deployment exact match，文章页 HTTP 200，RSS/Sitemap URL 命中。Runtime receipt VERIFIED，previous-release gate PASS。
+- Email workflow run 50571381748 SUCCESS；No changed published posts were found，发送 0 封通知。
+- Build exit 0，366 pages，但有 1 条 Astro Duplicate id warning 指向本篇 slug，尚待单独定位；不宣称零警告 build。
+- 结果记录：docs/tasks/20261220-micah-5-2-5-presentation-correction/RESULT.md。其他工作区原有 dirty files 未纳入本次 commit。
+
 ## 2026-12-19｜Share《尼希米如何教导我们应对令人情绪激荡的处境》首次发布（PUBLISHED / DEPLOYMENT_VERIFIED / NOTIFICATION_SENT）
 
 - 用户已对 exact article task 明确授权 Publication Fast Lane：Website import、结构门禁/build、精确 staging、commit/push、既有部署、线上验收及 package `normal_first_publish` 标准通知流程连续推进；不再要求单独批准 Website import/build。Share `archive_status=not_applicable`，不访问 Sermon NAS archive。
