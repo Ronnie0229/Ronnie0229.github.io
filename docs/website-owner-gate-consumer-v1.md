@@ -1,6 +1,6 @@
 # Website Owner Gate Consumer v1.3
 
-Status: implementation candidate; integration requalification and independent audit pending.
+Status: v1.0 retained for historical compatibility; v1.1 is the current production binding for translated v1.3 packages. Share integration validation PASS on 2026-12-24.
 Owner: Website.
 Producer authority: Sermon canonical.
 
@@ -32,6 +32,12 @@ The consumer verifies:
 - every applicable receipt has `status=PASS`, well-formed SHA-256 values, and candidate/source/paired-package identity bindings as applicable;
 - Source Coverage `source_record_count` is a positive exact integer; booleans are rejected;
 - paired-record IDs and counts use exact integer semantics; booleans are rejected.
+
+### v1.1 translated-package evidence binding
+
+- Producer emits explicit paths and SHA-256 values for the E1 reviewer evidence, accepted paired-result, original reviewer result, and frozen fidelity paired package. The fidelity paired-package binding is independent of the Presentation identity package.
+- Consumer resolves each path inside the supplied content root, verifies the actual file SHA-256, and cross-checks audit ID, pair-set SHA, source SHA, candidate SHA, E1 grade, exact record denominator, row IDs/statuses, and accepted-result release-ready aggregate.
+- The v1.0 receipt shape remains readable for historical packages; newly generated translated v1.3 packages use marker/receipt version 1.1. Website validates file identity and linkage only; it does not redo the independent translation review.
 
 The Translation Fidelity receipt is accepted only for `independently_verified` or `pass_by_max_audit_policy`. `authorized_exception` remains a v1.2 compatibility value and is not accepted as a v1.3 Owner Gate PASS.
 

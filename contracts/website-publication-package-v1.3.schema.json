@@ -95,7 +95,7 @@
           "enum": ["zh", "en", "ja", "other"]
         },
         "owner_gate_binding_version": {
-          "const": "1.0"
+          "enum": ["1.0", "1.1"]
         }
       }
     },
@@ -105,7 +105,7 @@
       "required": ["interface", "version", "subject", "gates"],
       "properties": {
         "interface": {"const": "ronniecross-owner-gate-attestations"},
-        "version": {"const": "1.0"},
+        "version": {"enum": ["1.0", "1.1"]},
         "subject": {
           "type": "object",
           "additionalProperties": false,
@@ -167,7 +167,13 @@
                 "candidate_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
                 "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
                 "paired_package_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-                "fidelity_status": {"enum": ["independently_verified", "pass_by_max_audit_policy"]}
+                "fidelity_status": {"enum": ["independently_verified", "pass_by_max_audit_policy"]},
+                "evidence_path": {"type": "string", "minLength": 1},
+                "result_path": {"type": "string", "minLength": 1},
+                "reviewer_result_path": {"type": "string", "minLength": 1},
+                "paired_package_path": {"type": "string", "minLength": 1},
+                "result_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                "reviewer_result_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
               }
             }
           }
@@ -397,7 +403,7 @@
           "translation_status": {"const": "translated"},
           "metadata": {
             "properties": {
-              "owner_gate_binding_version": {"const": "1.0"}
+              "owner_gate_binding_version": {"enum": ["1.0", "1.1"]}
             },
             "required": ["owner_gate_binding_version"]
           }
@@ -436,7 +442,7 @@
         "properties": {
           "metadata": {
             "properties": {
-              "owner_gate_binding_version": {"const": "1.0"}
+              "owner_gate_binding_version": {"enum": ["1.0", "1.1"]}
             },
             "required": ["owner_gate_binding_version"]
           }
@@ -453,7 +459,7 @@
           "content_type": {"enum": ["share", "sermon"]},
           "metadata": {
             "properties": {
-              "owner_gate_binding_version": {"const": "1.0"}
+              "owner_gate_binding_version": {"enum": ["1.0", "1.1"]}
             },
             "required": ["owner_gate_binding_version"]
           }
@@ -472,7 +478,7 @@
           "content_type": {"const": "sermon"},
           "metadata": {
             "properties": {
-              "owner_gate_binding_version": {"const": "1.0"}
+              "owner_gate_binding_version": {"enum": ["1.0", "1.1"]}
             },
             "required": ["owner_gate_binding_version"]
           }
@@ -497,7 +503,7 @@
           "metadata": {
             "properties": {
               "source_language": {"const": "zh"},
-              "owner_gate_binding_version": {"const": "1.0"}
+              "owner_gate_binding_version": {"enum": ["1.0", "1.1"]}
             },
             "required": ["source_language", "owner_gate_binding_version"]
           }
@@ -520,7 +526,7 @@
           "translation_status": {"const": "translated"},
           "metadata": {
             "properties": {
-              "owner_gate_binding_version": {"const": "1.0"}
+              "owner_gate_binding_version": {"enum": ["1.0", "1.1"]}
             },
             "required": ["owner_gate_binding_version"]
           }

@@ -200,6 +200,7 @@ def check_sha(path: Path | None, expected: Any, label: str, errors: list[str]) -
 def validate_owner_gate_binding(
     package: dict[str, Any],
     paired_path: Path | None,
+    root: Path,
     errors: list[str],
 ) -> bool | None:
     metadata = _object(package.get("metadata"))
@@ -224,7 +225,7 @@ def validate_owner_gate_binding(
             valid = False
 
     require(attestation.get("interface") == "ronniecross-owner-gate-attestations", "owner gate attestation interface mismatch")
-    require(attestation.get("version") == "1.0", "owner gate attestation version mismatch")
+    require(attestation.get("version") == metadata.get("owner_gate_binding_version"), "owner gate attestation version mismatch")
     require(subject.get("content_type") == package.get("content_type"), "owner gate content_type binding mismatch")
     require(expected_language in {"zh", "en", "ja", "other"}, "Owner-bound package metadata.source_language is missing or invalid")
     require(subject.get("source_language") == expected_language, "owner gate source_language binding mismatch")
@@ -270,10 +271,50 @@ def validate_owner_gate_binding(
     if fidelity:
         require(fidelity.get("fidelity_status") == package.get("fidelity_status"), "translation fidelity status does not match package")
         require(fidelity.get("source_sha256") == _object(package.get("english_source")).get("sha256"), "translation fidelity source SHA does not match package English source")
-        require(
-            paired_path is not None and fidelity.get("paired_package_sha256") == sha256(paired_path),
-            "translation fidelity paired-package SHA does not match presentation evidence",
-        )
+        if metadata.get("owner_gate_binding_version") == "1.0":
+            require(
+                paired_path is not None and fidelity.get("paired_package_sha256") == sha256(paired_path),
+                "translation fidelity paired-package SHA does not match presentation evidence",
+            )
+        elif metadata.get("owner_gate_binding_version") == "1.1":
+            evidence_path = resolve_ref(fidelity.get("evidence_path"), root, "translation_fidelity.evidence", errors)
+            result_path = resolve_ref(fidelity.get("result_path"), root, "translation_fidelity.result", errors)
+            reviewer_result_path = resolve_ref(fidelity.get("reviewer_result_path"), root, "translation_fidelity.reviewer_result", errors)
+            fidelity_pair_path = resolve_ref(fidelity.get("paired_package_path"), root, "translation_fidelity.paired_package", errors)
+            check_sha(evidence_path, fidelity.get("evidence_sha256"), "translation_fidelity.evidence", errors)
+            check_sha(result_path, fidelity.get("result_sha256"), "translation_fidelity.result", errors)
+            check_sha(reviewer_result_path, fidelity.get("reviewer_result_sha256"), "translation_fidelity.reviewer_result", errors)
+            check_sha(fidelity_pair_path, fidelity.get("paired_package_sha256"), "translation_fidelity.paired_package", errors)
+            if evidence_path and result_path and reviewer_result_path and fidelity_pair_path:
+                try:
+                    evidence = read_json(evidence_path)
+                    accepted_result = read_json(result_path)
+                    reviewer_result = read_json(reviewer_result_path)
+                    fidelity_pair = read_json(fidelity_pair_path)
+                    pair_set_sha = fidelity_pair.get("pair_set_sha256")
+                    count = fidelity_pair.get("record_count")
+                    evidence_rows = evidence.get("records")
+                    reviewer_rows = reviewer_result.get("records")
+                    aggregate = _object(accepted_result.get("aggregate"))
+                    require(fidelity_pair.get("schema_version") == "translation-paired-record-audit-package/v1", "translation fidelity paired package schema invalid")
+                    require(fidelity_pair.get("candidate", {}).get("sha256") == candidate_sha, "translation fidelity paired package candidate mismatch")
+                    require(fidelity_pair.get("source", {}).get("sha256") == fidelity.get("source_sha256"), "translation fidelity paired package source mismatch")
+                    require(evidence.get("schema_version") == "sermon-paired-record-review-evidence/v1", "translation fidelity E1 evidence schema invalid")
+                    require(evidence.get("evidence_grade") == "E1", "translation fidelity evidence grade is not E1")
+                    require(evidence.get("audit_id") == reviewer_result.get("audit_id") == accepted_result.get("audit_id") == fidelity_pair.get("audit_id"), "translation fidelity audit identity mismatch")
+                    require(evidence.get("pair_set_sha256") == reviewer_result.get("pair_set_sha256") == accepted_result.get("pair_set_sha256") == pair_set_sha, "translation fidelity pair-set identity mismatch")
+                    require(evidence.get("source_sha256") == fidelity.get("source_sha256"), "translation fidelity evidence source SHA mismatch")
+                    require(evidence.get("candidate_sha256") == candidate_sha, "translation fidelity evidence candidate SHA mismatch")
+                    require(type(count) is int and count > 0 and evidence.get("record_count") == count, "translation fidelity evidence denominator mismatch")
+                    require(isinstance(evidence_rows, list) and isinstance(reviewer_rows, list) and len(evidence_rows) == len(reviewer_rows) == count, "translation fidelity reviewer row count mismatch")
+                    require(aggregate.get("blocking_count") == 0 and aggregate.get("reviewed_count") == count and aggregate.get("disposition") == "complete_non_blocking", "translation fidelity accepted result aggregate is not release-ready")
+                    for evidence_row, reviewer_row in zip(evidence_rows, reviewer_rows):
+                        require(evidence_row.get("record_id") == reviewer_row.get("record_id") and evidence_row.get("status") == reviewer_row.get("status"), "translation fidelity result/evidence row binding mismatch")
+                except (OSError, ValueError, TypeError, AttributeError) as exc:
+                    errors.append(f"translation fidelity evidence files could not be validated: {exc}")
+                    valid = False
+        else:
+            require(False, "unsupported owner gate binding version")
     return valid
 
 
@@ -469,7 +510,7 @@ def validate_v13(package_path: Path, schema_path: Path, content_root: Path) -> d
     if not checks["archive_semantics_valid"]:
         errors.append("archive_status does not match content_type semantics")
 
-    owner_gate_binding = validate_owner_gate_binding(package, paired_path, errors)
+    owner_gate_binding = validate_owner_gate_binding(package, paired_path, root, errors)
     checks["owner_gate_binding_present"] = owner_gate_binding is not None
     checks["owner_gate_binding_valid"] = owner_gate_binding is not False
 

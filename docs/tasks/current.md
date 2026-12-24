@@ -1,5 +1,16 @@
 # 当前任务
 
+## 2026-12-24｜Share《安息日如何贯穿圣经：从创世记到启示录》首次发布（IMPORTED / BUILD_PASS / DEPLOYMENT_PENDING）
+
+- 已将 Micah 38 个整改路径完整迁入独立 worktree；Website canonical main 恢复 clean 后再开始 Share 发布，Micah 改动未混入本次发布。
+- 发布前的 previous-release gate 原先因 runtime receipt 绑定 ef5d987、线上 deployment 已到 24b977a 而 BLOCKED；旧 receipt 已按字节原样归档（SHA-256 e666799c4c5a4cad460e318bee44fa546d9e734c7dee160ee18b4502125f7ac6），创建并验证 SITE_MAINTENANCE successor 24b977a 后 gate PASS。
+- Share 独立翻译忠实度 41/41 complete、0 blocking；Owner Gate v1.1 Producer 已从 release-ready orchestration state 绑定真实 E1 evidence、accepted paired result、reviewer result 与 fidelity paired package 的路径及 SHA；Website Consumer v1.1 实际读取并验证这些文件的哈希、source/candidate/pair-set/audit identity 和 41 条分母，不再将 Presentation paired identity 错当 Fidelity paired package。
+- package r5 SHA-256：7c05882235635fcf656a13cb1405fd21d5fa34b2fe5225fa8d65ed5be0e1e2b0；Consumer、plan、dry-run、Share rendered-structure gate 全部 PASS。Share archive_status=not_applicable，未访问 NAS。
+- Website 正式导入成功：processed 与 post 均已生成；npm run build exit 0，367 pages。Build 输出另有 1 条 Micah Duplicate ID warning；保留该历史警告，不改动已发布 Micah 文章。
+- 当前阶段：等待精确 staging/commit/push、Cloudflare deployment、线上文章/RSS/sitemap/search-index 验收及 normal-first-publish 通知。未把 Share 发布状态提前标记为 PUBLISHED。
+
+---
+
 ## 2026-12-20｜Website 构建警告与通知策略遗留改动复核（LOCAL_FIXES_VERIFIED / NOT_COMMITTED）
 
 - 原《弥迦书 5:2–5》发布 build 的 Duplicate ID warning 保留历史记录；源码目录只发现一个对应 Markdown 文件。后续连续两次 build 均 366 pages 且无该 warning。当前标记 `PASS / WARNING_NOT_REPRODUCED`，未把缓存推测写成已证实根因。
