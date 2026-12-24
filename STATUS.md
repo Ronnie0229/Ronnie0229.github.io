@@ -1,13 +1,13 @@
 # 个人网页项目状态
 
-## 2026-12-24｜Share《安息日如何贯穿圣经：从创世记到启示录》首次发布（IMPORTED / BUILD_PASS / DEPLOYMENT_PENDING）
+## 2026-12-24｜Share《安息日如何贯穿圣经：从创世记到启示录》首次发布（PUBLISHED_VERIFIED）
 
 - Micah 整改的 38 个路径已迁入独立 worktree，Website main 恢复 clean 后再导入 Share；Micah 改动未进入本次发布。
 - 发布前 previous-release gate 因 runtime receipt 绑定 ef5d987、线上 deployment 已到 24b977a 而 BLOCKED；旧 receipt 已按字节原样归档（SHA-256 e666799c4c5a4cad460e318bee44fa546d9e734c7dee160ee18b4502125f7ac6），创建并验证 SITE_MAINTENANCE successor 24b977a 后 gate PASS。
 - Owner Gate v1.1 修正了 Translation Fidelity 证据错绑：Producer 绑定 release-ready state、真实 E1 evidence、accepted paired-result、reviewer result 和 frozen fidelity paired package；Website Consumer 验证文件 SHA、audit/pair-set/source/candidate identity、E1 grade、记录分母及结果汇总。v1.0 保留历史兼容。
 - Share package r5 SHA-256 7c05882235635fcf656a13cb1405fd21d5fa34b2fe5225fa8d65ed5be0e1e2b0；Consumer validation、plan、dry-run 和 rendered-structure gate 均 PASS；41/41 fidelity records complete，0 blocking。archive_status=not_applicable，未访问 NAS。
 - 正式导入成功，processed/post 已生成；npm run build exit 0，367 pages。构建有 1 条 Micah Duplicate ID warning，已记录且未改动 Micah 文章。
-- 当前阶段：正式 Git 发布、Cloudflare 部署、线上核验和 normal-first-publish 通知尚未完成。
+- Article commit/push：53c87ee1107d786f81f2797bc594e66bf054f44a；生产 deployment 已确认同 SHA。线上文章 HTTP 200，RSS、sitemap、search-index 均收录。Email workflow 51542084050：1 post、2 recipients、2 success、0 failed；runtime receipt VERIFIED。
 
 ---
 
