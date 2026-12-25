@@ -197,6 +197,125 @@ def check_sha(path: Path | None, expected: Any, label: str, errors: list[str]) -
         errors.append(f"{label}: SHA-256 mismatch")
 
 
+def validate_max_audit_policy_fidelity_binding(
+    fidelity: dict[str, Any], candidate_sha: str, source_sha: str, root: Path,
+    presentation_pair_path: Path | None, errors: list[str]
+) -> None:
+    repair = _object(fidelity.get("repair_release"))
+
+    def ref_path(key: str, sha_key: str, label: str) -> Path | None:
+        path = resolve_ref(repair.get(key), root, label, errors)
+        check_sha(path, repair.get(sha_key), label, errors)
+        return path
+
+    def workspace_path_matches(raw: Any, target: Path | None) -> bool:
+        if not isinstance(raw, str) or not raw.strip() or target is None:
+            return False
+        value = raw.split("]/", 1)[1] if raw.startswith("[workspace:") and "]/" in raw else raw
+        try:
+            path = Path(value)
+            resolved = path.resolve(strict=True) if path.is_absolute() else (root / path).resolve(strict=True)
+            return resolved == target
+        except (OSError, RuntimeError, ValueError):
+            return False
+
+    state_path = ref_path("state_path", "state_sha256", "translation_fidelity.repair.state")
+    result_path = ref_path("attempt3_result_path", "attempt3_result_sha256", "translation_fidelity.repair.attempt3_result")
+    evidence_path = ref_path("attempt3_evidence_path", "attempt3_evidence_sha256", "translation_fidelity.repair.attempt3_evidence")
+    final_pair_path = ref_path("final_paired_package_path", "final_paired_package_sha256", "translation_fidelity.repair.final_pair")
+    receipt_pair_path = resolve_ref(fidelity.get("paired_package_path"), root, "translation_fidelity.paired_package", errors)
+    check_sha(receipt_pair_path, fidelity.get("paired_package_sha256"), "translation_fidelity.paired_package", errors)
+    source_records_path = ref_path("source_records_path", "source_records_sha256", "translation_fidelity.repair.source_records")
+    final_records_path = ref_path("final_candidate_records_path", "final_candidate_records_sha256", "translation_fidelity.repair.final_candidate_records")
+    if not all((state_path, result_path, evidence_path, final_pair_path, receipt_pair_path, source_records_path, final_records_path)):
+        return
+
+    try:
+        state = _object(read_json(state_path))
+        result = _object(read_json(result_path))
+        evidence = _object(read_json(evidence_path))
+        final_pair = _object(read_json(final_pair_path))
+    except (OSError, ValueError, TypeError) as exc:
+        errors.append(f"translation fidelity max-audit evidence could not be read: {exc}")
+        return
+
+    blocking = _object(state.get("attempt3_blocking_provenance"))
+    state_repair = _object(state.get("final_repair_provenance"))
+    findings = blocking.get("findings")
+    mapping = state_repair.get("repair_mapping")
+    count = repair.get("attempt3_blocking_count")
+    state_history = state.get("history")
+    events = [
+        item for item in state_history
+        if isinstance(item, dict)
+        and item.get("event") == "paired_audit_result_and_evidence_accepted"
+        and item.get("attempt") == 3
+        and item.get("audit_id") == repair.get("attempt3_audit_id")
+        and item.get("candidate_sha256") == repair.get("attempt3_candidate_sha256")
+        and item.get("pair_set_sha256") == repair.get("attempt3_pair_set_sha256")
+        and item.get("release_disposition") == "final_repair_required"
+        and item.get("blocking_count") == count
+    ] if isinstance(state_history, list) else []
+    require = lambda condition, message: errors.append(message) if not condition else None
+
+    require(state.get("schema_version") == "translation-fidelity-orchestration-state/v1", "translation fidelity repair state schema mismatch")
+    require(state.get("status") == "release_ready" and state.get("release_disposition") == "pass_by_max_audit_policy", "translation fidelity repair state is not max-audit release-ready")
+    require(_object(state.get("candidate")).get("sha256") == candidate_sha == repair.get("final_candidate_sha256"), "translation fidelity final candidate identity mismatch")
+    require(_object(state.get("source")).get("sha256") == source_sha, "translation fidelity repair source identity mismatch")
+    require(state_repair.get("from_attempt") == 3, "translation fidelity repair origin attempt mismatch")
+    require(state_repair.get("from_attempt3_candidate_sha256") == repair.get("attempt3_candidate_sha256"), "translation fidelity attempt-03 candidate provenance mismatch")
+    require(state_repair.get("from_attempt3_pair_set_sha256") == repair.get("attempt3_pair_set_sha256"), "translation fidelity attempt-03 pair-set provenance mismatch")
+    require(state_repair.get("final_pair_set_sha256") == repair.get("final_pair_set_sha256") == state.get("current_pair_set_sha256"), "translation fidelity final pair-set mismatch")
+    require(state_repair.get("attempt4_started") is False and repair.get("attempt4_started") is False, "translation fidelity attempt-04 status mismatch")
+    require(type(state.get("repair_count")) is int and state.get("repair_count") == repair.get("repair_count"), "translation fidelity repair count mismatch")
+    require(type(count) is int and count > 0 and isinstance(findings, list) and len(findings) == count and all(isinstance(item, dict) for item in findings), "translation fidelity original blocking denominator mismatch")
+    require(isinstance(mapping, list) and mapping == repair.get("repair_mapping") and len(mapping) == count and all(isinstance(item, dict) for item in mapping), "translation fidelity final repair mapping mismatch")
+    require(len(events) == 1, "translation fidelity accepted attempt-03 event is not unique")
+    if len(events) == 1:
+        event = events[0]
+        require(event.get("result_sha256") == repair.get("attempt3_result_sha256") == sha256(result_path), "translation fidelity attempt-03 result event SHA mismatch")
+        require(event.get("evidence_sha256") == repair.get("attempt3_evidence_sha256") == sha256(evidence_path), "translation fidelity attempt-03 evidence event SHA mismatch")
+        require(workspace_path_matches(event.get("result_path"), result_path), "translation fidelity attempt-03 result locator mismatch")
+        require(workspace_path_matches(event.get("evidence_path"), evidence_path), "translation fidelity attempt-03 evidence locator mismatch")
+    require(result.get("schema_version") == "sermon-paired-record-review-result/v1", "translation fidelity original reviewer result schema mismatch")
+    require(evidence.get("schema_version") == "sermon-paired-record-review-evidence/v1" and evidence.get("evidence_grade") == "E1", "translation fidelity original evidence is not E1")
+    require(result.get("audit_id") == repair.get("attempt3_audit_id") == evidence.get("audit_id"), "translation fidelity attempt-03 audit identity mismatch")
+    require(result.get("pair_set_sha256") == repair.get("attempt3_pair_set_sha256") == evidence.get("pair_set_sha256"), "translation fidelity attempt-03 pair-set identity mismatch")
+    require(evidence.get("attempt") == 3 and evidence.get("source_sha256") == source_sha, "translation fidelity attempt-03 evidence source/attempt mismatch")
+    require(evidence.get("candidate_sha256") == repair.get("attempt3_candidate_sha256"), "translation fidelity attempt-03 evidence candidate mismatch")
+    accepted_fingerprints = state.get("accepted_result_fingerprints")
+    require(canonical_digest(result) == blocking.get("result_fingerprint") and isinstance(accepted_fingerprints, list) and blocking.get("result_fingerprint") in accepted_fingerprints, "translation fidelity accepted reviewer fingerprint mismatch")
+    result_rows = result.get("records")
+    evidence_rows = evidence.get("records")
+    final_rows = final_pair.get("records")
+    require(type(final_pair.get("record_count")) is int and final_pair.get("record_count") == evidence.get("record_count"), "translation fidelity final pair denominator mismatch")
+    valid_rows = all(isinstance(rows, list) and all(isinstance(row, dict) for row in rows) for rows in (result_rows, evidence_rows, final_rows))
+    require(valid_rows and len(result_rows) == len(evidence_rows) == len(final_rows) == final_pair.get("record_count"), "translation fidelity original/final record rows mismatch")
+    if valid_rows and len(result_rows) == len(evidence_rows) == len(final_rows):
+        for old, ev, new in zip(result_rows, evidence_rows, final_rows):
+            require(old.get("record_id") == ev.get("record_id") == new.get("record_id") and old.get("status") == ev.get("status"), "translation fidelity row identity/status mismatch")
+        actual = [{"finding_id": f"record-{row.get('record_id')}", "record_id": row.get("record_id")} for row in result_rows if row.get("status") != "complete"]
+        require(actual == mapping, "translation fidelity repair mapping does not match original E1 blocking rows")
+    require(final_pair.get("schema_version") == "sermon-paired-record-audit-package/v1", "translation fidelity final paired package schema mismatch")
+    require(receipt_pair_path == final_pair_path and presentation_pair_path is not None and final_pair_path == presentation_pair_path, "translation fidelity final paired package is not the Presentation-bound paired package")
+    require(workspace_path_matches(state.get("current_paired_package_path"), final_pair_path), "translation fidelity state final paired-package locator mismatch")
+    source_records_identity = _object(state_repair.get("source_records_identity"))
+    final_records_identity = _object(state_repair.get("final_candidate_records_identity"))
+    require(workspace_path_matches(source_records_identity.get("path"), source_records_path), "translation fidelity source-record locator mismatch")
+    require(workspace_path_matches(final_records_identity.get("path"), final_records_path), "translation fidelity final-record locator mismatch")
+    require(_object(final_pair.get("candidate")).get("sha256") == candidate_sha, "translation fidelity final paired package candidate mismatch")
+    require(_object(final_pair.get("source")).get("sha256") == source_sha, "translation fidelity final paired package source mismatch")
+    require(final_pair.get("pair_set_sha256") == repair.get("final_pair_set_sha256"), "translation fidelity final paired package pair-set mismatch")
+    require(fidelity.get("fidelity_status") == "pass_by_max_audit_policy" and fidelity.get("release_basis") == "final_repair_after_max_audit", "translation fidelity release basis mismatch")
+    require(fidelity.get("candidate_sha256") == candidate_sha and fidelity.get("source_sha256") == source_sha, "translation fidelity receipt candidate/source mismatch")
+    require(fidelity.get("paired_package_sha256") == repair.get("final_paired_package_sha256"), "translation fidelity final pair SHA binding mismatch")
+    require(repair.get("attempt3_candidate_sha256") != candidate_sha, "translation fidelity must preserve distinct pre-repair and final candidate identities")
+    require(repair.get("attempt3_pair_set_sha256") != repair.get("final_pair_set_sha256"), "translation fidelity must preserve distinct pre-repair and final pair-set identities")
+    require(source_records_identity.get("sha256") == repair.get("source_records_sha256"), "translation fidelity source-record identity mismatch")
+    require(final_records_identity.get("sha256") == repair.get("final_candidate_records_sha256"), "translation fidelity final-record identity mismatch")
+    require(source_records_path.is_file() and final_records_path.is_file(), "translation fidelity record identity files missing")
+
+
 def validate_owner_gate_binding(
     package: dict[str, Any],
     paired_path: Path | None,
@@ -313,6 +432,8 @@ def validate_owner_gate_binding(
                 except (OSError, ValueError, TypeError, AttributeError) as exc:
                     errors.append(f"translation fidelity evidence files could not be validated: {exc}")
                     valid = False
+        elif metadata.get("owner_gate_binding_version") == "1.2":
+            validate_max_audit_policy_fidelity_binding(fidelity, str(candidate_sha), str(_object(package.get("english_source")).get("sha256")), root, paired_path, errors)
         else:
             require(False, "unsupported owner gate binding version")
     return valid

@@ -169,7 +169,7 @@ class SermonSourceIdentityTests(unittest.TestCase):
             ):
                 with self.assertRaisesRegex(SystemExit, "V13_WRITE_AUTHORIZATION_REQUIRED"):
                     import_sermons.main()
-                run.assert_called_once()
+                run.assert_not_called()
 
     def test_v13_sermon_importer_requires_package_identity(self):
         with tempfile.TemporaryDirectory() as temp:

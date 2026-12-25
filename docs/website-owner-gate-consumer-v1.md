@@ -1,6 +1,6 @@
 # Website Owner Gate Consumer v1.3
 
-Status: v1.0 retained for historical compatibility; v1.1 is the current production binding for translated v1.3 packages. Share integration validation PASS on 2026-12-24.
+Status: v1.0 retained for historical compatibility; v1.1 remains the independently-verified translated-package binding; v1.2 adds explicit final-repair-after-max-audit evidence binding for `pass_by_max_audit_policy`. Share integration validation PASS on 2026-12-24.
 Owner: Website.
 Producer authority: Sermon canonical.
 
@@ -40,6 +40,15 @@ The consumer verifies:
 - The v1.0 receipt shape remains readable for historical packages; newly generated translated v1.3 packages use marker/receipt version 1.1. Website validates file identity and linkage only; it does not redo the independent translation review.
 
 The Translation Fidelity receipt is accepted only for `independently_verified` or `pass_by_max_audit_policy`. `authorized_exception` remains a v1.2 compatibility value and is not accepted as a v1.3 Owner Gate PASS.
+
+### v1.2 final-repair-after-max-audit binding
+
+- v1.2 is used only when the Sermon Owner's orchestration state is `release_ready / pass_by_max_audit_policy`; v1.1 remains unchanged for `independently_verified`.
+- The receipt binds the original accepted attempt-03 reviewer result and E1 evidence, their original candidate/pair-set identities, the final candidate and final paired package, the exact repair mapping, the orchestration-state SHA, and source/final record identity files.
+- The consumer verifies the accepted attempt-03 event, reviewer fingerprint, E1 denominator and row identities, exact one-to-one repair mapping for every original blocking finding, final package identity, and `attempt4_started=false`.
+- The original reviewer result is not relabelled as zero-blocking or as an independent review of the repaired candidate. The release basis remains explicitly `final_repair_after_max_audit`; historical findings and chronology are preserved.
+- The final repaired paired package must be the same exact package bound by Presentation. Any missing, stale, mismatched, or out-of-root evidence fails closed.
+- Package-bound Sermon import consumes the prepublish frontmatter's confirmed title, publication date, category, speaker, scripture, description and tags, and uses the package-bound slug. It does not re-infer public identity from the source-folder name or the current date. An already-exported prepublish target is reusable only when its identity fields and body exactly match the package-bound artifact; legacy slug migration preserves a SHA-bound migration receipt before removing the obsolete duplicate.
 
 ## Controlled import
 

@@ -1,0 +1,15 @@
+{
+  "schema_version": "sermon-import-slug-migration/v1",
+  "batch_id": "20261224-sermon-isaiah-9-6-four-names-of-the-messiah",
+  "source_folder": "20261224_以赛亚书9章6节_弥赛亚的四个名字_Patrick",
+  "source_sha256": "335375eb614d4ff96ba819b0bc6cebdc273307067da5ad9fd32241c0e3212d16",
+  "old_slug": "2026-12-24-以赛亚书-9-6｜以赛亚书9章6节｜弥赛亚的四个名字",
+  "old_processed_path": "data/processed/整理后的讲道文章/2026-12-24-以赛亚书-9-6｜以赛亚书9章6节｜弥赛亚的四个名字.md",
+  "old_post_path": "src/content/posts/2026-12-24-以赛亚书-9-6｜以赛亚书9章6节｜弥赛亚的四个名字.md",
+  "old_file_sha256": "0a5fee90a888d44c5dd42cb34c9924d511888cdcbacd5766c0843af1b8f1c498",
+  "new_slug": "four-names-of-the-messiah-isaiah-9-6",
+  "new_processed_path": "data/processed/整理后的讲道文章/four-names-of-the-messiah-isaiah-9-6.md",
+  "new_post_path": "src/content/posts/four-names-of-the-messiah-isaiah-9-6.md",
+  "new_file_sha256": "79dff978da56d3bbd2f5533b0320941d2fe6bf2f3c90212c1f948b5936f8c216",
+  "reason": "v1.3 package-bound slug/title/date metadata supersedes legacy folder-derived importer identity"
+}

@@ -553,30 +553,51 @@ def markdown_for(
     manual_tags: str | None = None,
     presentation_file: Path | None = None,
     notification_policy: str = "normal_first_publish",
+    package_frontmatter: dict[str, Any] | None = None,
 ) -> tuple[str, str]:
-    _source_date, raw_title, speaker = folder_meta(folder)
-    # Website display date must be the publication date, not the source folder date.
+    _source_date, raw_title, folder_speaker = folder_meta(folder)
     published_at = datetime.now(ZoneInfo("Asia/Tokyo"))
-    date = published_at.strftime("%Y-%m-%d")
-    _folder_scripture, summary = title_parts(raw_title)
-    category = category_for(raw_title)
     if presentation_file is None:
         raise SystemExit("PRESENTATION_ARTIFACT_REQUIRED: canonical sermon import requires --presentation-file")
     body = presentation_file.read_text(encoding="utf-8-sig").strip()
     if body.startswith("---"):
         raise SystemExit("presentation artifact must be body-only Markdown without frontmatter")
-    scripture, scripture_confidence = resolve_scripture(raw_title, source_file, body)
-    if scripture_confidence == "low":
-        raise SystemExit("No scripture could be identified; please confirm metadata manually before publishing.")
-    if scripture:
-        title = f"{scripture}｜{summary or '经文讲解'}"
+
+    if package_frontmatter is not None:
+        title = str(package_frontmatter.get("title", "")).strip()
+        date = str(package_frontmatter.get("date", "")).strip()
+        category = str(package_frontmatter.get("category", "")).strip()
+        speaker = str(package_frontmatter.get("author", "")).strip()
+        scripture = str(package_frontmatter.get("scripture", "")).strip()
+        scripture_confidence = str(package_frontmatter.get("scriptureConfidence", "high" if scripture else "low"))
+        description = str(package_frontmatter.get("description", "")).strip()
+        source_value = str(package_frontmatter.get("source", "")).strip()
+        package_tags = package_frontmatter.get("tags")
+        if not title or not date or not category or not speaker or not scripture or not description or not source_value:
+            raise SystemExit("V13_PACKAGE_IDENTITY_MISMATCH: confirmed prepublish metadata is incomplete")
+        try:
+            datetime.strptime(date, "%Y-%m-%d")
+        except ValueError as exc:
+            raise SystemExit("V13_PACKAGE_IDENTITY_MISMATCH: prepublish date is invalid") from exc
+        if not isinstance(package_tags, list) or not package_tags or any(not isinstance(tag, str) or not tag.strip() for tag in package_tags):
+            raise SystemExit("V13_PACKAGE_IDENTITY_MISMATCH: prepublish tags are invalid")
+        tags = [tag.strip() for tag in package_tags]
+        if source_value != f"data/raw/教会讲道/{folder.name}/{source_file.name}":
+            raise SystemExit("V13_PACKAGE_IDENTITY_MISMATCH: prepublish source path differs from canonical source")
     else:
-        title = summary or raw_title
+        # Legacy direct-import path: infer from the source folder and current publish date.
+        date = published_at.strftime("%Y-%m-%d")
+        _folder_scripture, summary = title_parts(raw_title)
+        category = category_for(raw_title)
+        speaker = folder_speaker
+        scripture, scripture_confidence = resolve_scripture(raw_title, source_file, body)
+        if scripture_confidence == "low":
+            raise SystemExit("No scripture could be identified; please confirm metadata manually before publishing.")
+        title = f"{scripture}｜{summary or '经文讲解'}" if scripture else (summary or raw_title)
+        description = read_manual_description(folder, description_override)
+        tags = build_sermon_tags(title, scripture, manual_tags, category, speaker)
 
-    description = read_manual_description(folder, description_override)
     validate_manual_description(description, body)
-    tags = build_sermon_tags(title, scripture, manual_tags, category, speaker)
-
     frontmatter = textwrap.dedent(
         f"""\
         ---
@@ -667,7 +688,7 @@ def validate_v13_import_identity(
     args: argparse.Namespace,
     target_folder: Path,
     presentation_file: Path,
-) -> None:
+) -> dict[str, Any]:
     """Independently revalidate v1.3 package identity at the direct importer boundary."""
     if not args.publication_package or not args.content_root or not args.expected_source_folder:
         raise SystemExit(
@@ -744,6 +765,15 @@ def validate_v13_import_identity(
         artifact_path = content_root / artifact_path
     if presentation_file.resolve(strict=True) != artifact_path.resolve(strict=True):
         raise SystemExit("V13_PACKAGE_IDENTITY_MISMATCH: presentation artifact does not match package binding")
+    package_slug = metadata.get("slug")
+    if not isinstance(package_slug, str) or not package_slug or package_slug != prepublish_path.stem:
+        raise SystemExit("V13_PACKAGE_IDENTITY_MISMATCH: package slug does not match prepublish identity")
+    return {
+        "metadata": metadata,
+        "frontmatter": frontmatter,
+        "prepublish_path": prepublish_path,
+        "presentation_artifact_path": artifact_path,
+    }
 
 
 def bind_article_id(markdown: str, slug: str) -> str:
@@ -769,8 +799,8 @@ def bind_article_id(markdown: str, slug: str) -> str:
     return "---\n" + "\n".join(lines) + "\n---\n" + rest
 
 
-def target_paths_for(source_date: str, publish_title: str) -> tuple[str, Path, Path]:
-    slug = f"{source_date}-{slugify(publish_title)}"
+def target_paths_for(source_date: str, publish_title: str, slug_override: str | None = None) -> tuple[str, Path, Path]:
+    slug = slug_override or f"{source_date}-{slugify(publish_title)}"
     return slug, ORGANIZED_DIR / f"{slug}.md", POSTS_DIR / f"{slug}.md"
 
 
@@ -826,6 +856,70 @@ def ensure_safe_targets(organized_path: Path, post_path: Path, *, update_existin
         )
 
 
+def read_markdown_frontmatter(path: Path) -> tuple[dict[str, str], str]:
+    if path.is_symlink() or not path.is_file():
+        raise SystemExit(f"SERMON_IMPORT_TARGET_INVALID: expected a regular Markdown file: {path}")
+    text = path.read_text(encoding="utf-8-sig")
+    if not text.startswith("---\n"):
+        raise SystemExit(f"SERMON_IMPORT_TARGET_INVALID: frontmatter missing: {path}")
+    frontmatter_text, separator, body = text[4:].partition("\n---\n")
+    if not separator:
+        raise SystemExit(f"SERMON_IMPORT_TARGET_INVALID: frontmatter is not closed: {path}")
+    values: dict[str, str] = {}
+    for line in frontmatter_text.splitlines():
+        if ":" not in line:
+            continue
+        key, _, raw = line.partition(":")
+        value = raw.strip()
+        if len(value) >= 2 and value[0] == value[-1] == '"':
+            value = value[1:-1].replace('\\"', '"')
+        values[key.strip()] = value
+    return values, body.strip()
+
+
+def prepublication_export_matches(
+    path: Path, package_frontmatter: dict[str, Any], presentation_file: Path
+) -> bool:
+    try:
+        values, body = read_markdown_frontmatter(path)
+    except (OSError, SystemExit):
+        return False
+    for key in ("title", "date", "category", "author", "source"):
+        if values.get(key, "") != str(package_frontmatter.get(key, "")).strip():
+            return False
+    if values.get("articleId", ""):
+        return False
+    expected_body = presentation_file.read_text(encoding="utf-8-sig").strip()
+    return body == expected_body
+
+
+def validate_registered_import_pair(
+    row: dict[str, str], source_hash: str, expected_source_value: str
+) -> tuple[Path, Path, str]:
+    if row.get("source_sha256") != source_hash:
+        raise SystemExit("SERMON_IMPORT_UPDATE_BLOCKED: registered source SHA differs from current source")
+    old_slug = row.get("slug", "")
+    processed_value = row.get("processed_path", "")
+    post_value = row.get("post_path", "")
+    if not old_slug or not processed_value or not post_value:
+        raise SystemExit("SERMON_IMPORT_UPDATE_BLOCKED: existing registry row is incomplete")
+    processed_raw = ROOT / processed_value
+    post_raw = ROOT / post_value
+    if processed_raw.is_symlink() or post_raw.is_symlink():
+        raise SystemExit("SERMON_IMPORT_UPDATE_BLOCKED: existing registry targets must not be symlinks")
+    processed = processed_raw.resolve(strict=True)
+    post = post_raw.resolve(strict=True)
+    if processed.parent != ORGANIZED_DIR.resolve() or post.parent != POSTS_DIR.resolve():
+        raise SystemExit("SERMON_IMPORT_UPDATE_BLOCKED: existing registry targets are outside canonical directories")
+    if not processed.is_file() or not post.is_file() or file_sha256(processed) != file_sha256(post):
+        raise SystemExit("SERMON_IMPORT_UPDATE_BLOCKED: existing processed/post pair is missing or divergent")
+    values, _body = read_markdown_frontmatter(post)
+    expected_article_id = "post-" + hashlib.sha256(old_slug.encode("utf-8")).hexdigest()[:16]
+    if values.get("articleId") != expected_article_id or values.get("source") != expected_source_value:
+        raise SystemExit("SERMON_IMPORT_UPDATE_BLOCKED: existing post identity does not match registry/source")
+    return processed, post, file_sha256(post)
+
+
 def main() -> None:
     args = parse_args()
     if not args.folder:
@@ -843,10 +937,11 @@ def main() -> None:
     presentation_file = Path(args.presentation_file).expanduser().resolve(strict=True)
     if not presentation_file.is_file():
         raise SystemExit(f"presentation artifact not found: {presentation_file}")
+    package_binding = None
     if args.expected_source_folder is not None:
-        validate_v13_import_identity(args, target_folder, presentation_file)
         if not args.dry_run and not args.allow_write:
             raise SystemExit("V13_WRITE_AUTHORIZATION_REQUIRED: direct v1.3 Sermon import requires --allow-write")
+        package_binding = validate_v13_import_identity(args, target_folder, presentation_file)
     elif args.publication_package or args.content_root:
         raise SystemExit("V13_PACKAGE_REQUIRED: package-bound Sermon import requires --expected-source-folder")
     # Mandatory website-owned HTML structure gate before any importer write.
@@ -889,6 +984,7 @@ def main() -> None:
 
     imported = 0
     skipped: list[str] = []
+    pending_migrations: list[dict[str, Any]] = []
     for folder in sorted(p for p in SOURCE_DIR.iterdir() if p.is_dir()):
         if args.expected_source_folder is not None and folder.is_symlink():
             continue
@@ -900,6 +996,8 @@ def main() -> None:
             continue
 
         source_hash = file_sha256(source_file)
+        package_frontmatter = package_binding.get("frontmatter") if isinstance(package_binding, dict) else None
+        package_metadata = package_binding.get("metadata") if isinstance(package_binding, dict) else None
         date, markdown = markdown_for(
             folder,
             source_file,
@@ -907,8 +1005,10 @@ def main() -> None:
             args.tags,
             presentation_file,
             getattr(args, "notification_policy", "normal_first_publish"),
+            package_frontmatter=package_frontmatter,
         )
-        source_date, _raw_title, _speaker = folder_meta(folder)
+        source_date = date
+        checked_date = datetime.now(ZoneInfo("Asia/Tokyo")).strftime("%Y-%m-%d")
         title_match = re.search(r'^title: "([^"]+)"', markdown, flags=re.MULTILINE)
         publish_title = title_match.group(1) if title_match else folder.name
         existing_registry = registry_rows.get(folder.name)
@@ -918,7 +1018,51 @@ def main() -> None:
                 f"stopping to avoid duplicate publish: {folder.name} -> {existing_registry.get('slug', '')}; "
                 f"old sha256={existing_registry.get('source_sha256', '')}; new sha256={source_hash}"
             )
-        if existing_registry:
+
+        package_slug = package_metadata.get("slug") if isinstance(package_metadata, dict) else None
+        expected_source_value = (
+            str(package_frontmatter.get("source", "")).strip()
+            if isinstance(package_frontmatter, dict)
+            else f"data/raw/教会讲道/{folder.name}/{source_file.name}"
+        )
+        migration_old: tuple[Path, Path, str, str] | None = None
+        allow_prepublication_target = False
+
+        if existing_registry and package_slug:
+            old_slug = existing_registry.get("slug", "")
+            slug, organized_path, post_path = target_paths_for(date, publish_title, slug_override=package_slug)
+            registered_processed = (ROOT / existing_registry.get("processed_path", "")).resolve(strict=False)
+            registered_post = (ROOT / existing_registry.get("post_path", "")).resolve(strict=False)
+            registered_paths_match = (
+                registered_processed == organized_path.resolve(strict=False)
+                and registered_post == post_path.resolve(strict=False)
+            )
+            prepublication_pair_matches = (
+                registered_paths_match
+                and prepublication_export_matches(post_path, package_frontmatter, presentation_file)
+                and prepublication_export_matches(organized_path, package_frontmatter, presentation_file)
+            )
+            if prepublication_pair_matches:
+                allow_prepublication_target = True
+            elif old_slug != slug:
+                old_processed, old_post, old_sha = validate_registered_import_pair(
+                    existing_registry, source_hash, expected_source_value
+                )
+                if not prepublication_export_matches(post_path, package_frontmatter, presentation_file):
+                    raise SystemExit("SERMON_IMPORT_UPDATE_BLOCKED: new package-bound post target is not the exact exported prepublication artifact")
+                if organized_path.is_symlink() or (
+                    organized_path.exists()
+                    and not prepublication_export_matches(organized_path, package_frontmatter, presentation_file)
+                ):
+                    raise SystemExit("SERMON_IMPORT_UPDATE_BLOCKED: new processed target is not the exact exported prepublication artifact")
+                migration_old = (old_processed, old_post, old_sha, old_slug)
+                allow_prepublication_target = True
+            else:
+                if not registered_paths_match:
+                    raise SystemExit("SERMON_IMPORT_UPDATE_BLOCKED: registry paths differ from package-bound slug targets")
+                validate_registered_import_pair(existing_registry, source_hash, expected_source_value)
+                ensure_safe_targets(organized_path, post_path, update_existing=True)
+        elif existing_registry:
             slug = existing_registry.get("slug", "")
             processed_value = existing_registry.get("processed_path", "")
             post_value = existing_registry.get("post_path", "")
@@ -926,11 +1070,25 @@ def main() -> None:
                 raise SystemExit("Existing registry row is incomplete; cannot update safely.")
             organized_path = ROOT / processed_value
             post_path = ROOT / post_value
+            ensure_safe_targets(organized_path, post_path, update_existing=True)
         else:
-            slug, organized_path, post_path = target_paths_for(source_date, publish_title)
+            slug, organized_path, post_path = target_paths_for(
+                source_date, publish_title, slug_override=package_slug
+            )
+            if package_slug and post_path.exists():
+                if not prepublication_export_matches(post_path, package_frontmatter, presentation_file):
+                    raise SystemExit("SERMON_IMPORT_TARGET_BLOCKED: existing package slug target is not the exact prepublication artifact")
+                if organized_path.is_symlink() or (
+                    organized_path.exists()
+                    and not prepublication_export_matches(organized_path, package_frontmatter, presentation_file)
+                ):
+                    raise SystemExit("SERMON_IMPORT_TARGET_BLOCKED: processed target is not the exact exported prepublication artifact")
+                allow_prepublication_target = True
+            else:
+                ensure_safe_targets(organized_path, post_path, update_existing=False)
+
         if any(row.get("slug") == slug and row.get("source_folder") != folder.name for row in registry_rows.values()):
             raise SystemExit(f"Slug already belongs to another source folder: {slug}")
-        ensure_safe_targets(organized_path, post_path, update_existing=bool(existing_registry and args.update_existing))
         markdown = bind_article_id(markdown, slug)
         print(f"Folder: {folder.name}")
         print(f"Source file: {source_file.name}")
@@ -943,17 +1101,49 @@ def main() -> None:
         if args.dry_run:
             print("Dry-run: no files written.")
         else:
+            if allow_prepublication_target and not prepublication_export_matches(post_path, package_frontmatter, presentation_file):
+                raise SystemExit("SERMON_IMPORT_TARGET_BLOCKED: prepublication target changed after validation")
             organized_path.write_text(markdown, encoding="utf-8")
             shutil.copyfile(organized_path, post_path)
+            if migration_old:
+                old_processed, old_post, old_sha, old_slug = migration_old
+                if file_sha256(old_processed) != old_sha or file_sha256(old_post) != old_sha:
+                    raise SystemExit("SERMON_IMPORT_UPDATE_BLOCKED: old registered files changed during slug migration")
+                batch_id = str(package_metadata.get("batch_id", folder.name))
+                migration_dir = REPORT_DIR / "sermon-import-migrations"
+                migration_key = hashlib.sha256(f"{old_slug}->{slug}".encode("utf-8")).hexdigest()[:10]
+                migration_receipt = migration_dir / f"{batch_id}-{migration_key}.json"
+                if migration_receipt.exists():
+                    raise SystemExit("SERMON_IMPORT_UPDATE_BLOCKED: slug migration receipt already exists")
+                pending_migrations.append({
+                    "receipt_path": migration_receipt,
+                    "batch_id": batch_id,
+                    "source_folder": folder.name,
+                    "source_sha256": source_hash,
+                    "old_slug": old_slug,
+                    "old_processed": old_processed,
+                    "old_post": old_post,
+                    "old_file_sha256": old_sha,
+                    "new_slug": slug,
+                    "new_processed_path": str(organized_path.relative_to(ROOT)),
+                    "new_post_path": str(post_path.relative_to(ROOT)),
+                    "new_file_sha256": file_sha256(post_path),
+                })
 
-        _source_date, raw_title, speaker = folder_meta(folder)
-        scripture, _summary = title_parts(raw_title)
-        if not scripture:
-            scripture_match = re.search(r'^scripture: "([^"]+)"', markdown, flags=re.MULTILINE)
-            scripture = scripture_match.group(1) if scripture_match else ""
-        confidence_match = re.search(r'^scriptureConfidence: "([^"]+)"', markdown, flags=re.MULTILINE)
-        scripture_confidence = confidence_match.group(1) if confidence_match else ""
-        category = category_for(raw_title)
+        if isinstance(package_frontmatter, dict):
+            scripture = str(package_frontmatter.get("scripture", "")).strip()
+            scripture_confidence = str(package_frontmatter.get("scriptureConfidence", "high"))
+            category = str(package_frontmatter.get("category", "")).strip()
+            speaker = str(package_frontmatter.get("author", "")).strip()
+        else:
+            _source_date, raw_title, speaker = folder_meta(folder)
+            scripture, _summary = title_parts(raw_title)
+            if not scripture:
+                scripture_match = re.search(r'^scripture: "([^"]+)"', markdown, flags=re.MULTILINE)
+                scripture = scripture_match.group(1) if scripture_match else ""
+            confidence_match = re.search(r'^scriptureConfidence: "([^"]+)"', markdown, flags=re.MULTILINE)
+            scripture_confidence = confidence_match.group(1) if confidence_match else ""
+            category = category_for(raw_title)
         rows_by_folder[folder.name] = (
             folder.name, date, scripture, category, speaker, publish_title, source_file.name
         )
@@ -966,8 +1156,8 @@ def main() -> None:
             "slug": slug,
             "processed_path": str(organized_path.relative_to(ROOT)),
             "post_path": str(post_path.relative_to(ROOT)),
-            "first_imported_date": existing_registry.get("first_imported_date", date) if existing_registry else date,
-            "last_checked_date": date,
+            "first_imported_date": existing_registry.get("first_imported_date", checked_date) if existing_registry else checked_date,
+            "last_checked_date": checked_date,
             "status": "updated" if existing_registry else "imported",
         }
         imported += 1
@@ -978,6 +1168,31 @@ def main() -> None:
             writer.writerow(("源目录", "日期", "经文", "分类", "讲员", "发布标题", "正文来源"))
             writer.writerows(sorted(rows_by_folder.values(), key=lambda row: (row[1], row[0])))
         write_sermon_registry(registry_path, registry_rows)
+        for migration in pending_migrations:
+            old_processed = migration["old_processed"]
+            old_post = migration["old_post"]
+            old_sha = migration["old_file_sha256"]
+            if file_sha256(old_processed) != old_sha or file_sha256(old_post) != old_sha:
+                raise SystemExit("SERMON_IMPORT_UPDATE_BLOCKED: old registered files changed before migration cleanup")
+            migration_dir = migration["receipt_path"].parent
+            migration_dir.mkdir(parents=True, exist_ok=True)
+            migration["receipt_path"].write_text(json.dumps({
+                "schema_version": "sermon-import-slug-migration/v1",
+                "batch_id": migration["batch_id"],
+                "source_folder": migration["source_folder"],
+                "source_sha256": migration["source_sha256"],
+                "old_slug": migration["old_slug"],
+                "old_processed_path": str(old_processed.relative_to(ROOT)),
+                "old_post_path": str(old_post.relative_to(ROOT)),
+                "old_file_sha256": old_sha,
+                "new_slug": migration["new_slug"],
+                "new_processed_path": migration["new_processed_path"],
+                "new_post_path": migration["new_post_path"],
+                "new_file_sha256": migration["new_file_sha256"],
+                "reason": "v1.3 package-bound slug/title/date metadata supersedes legacy folder-derived importer identity"
+            }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            old_processed.unlink()
+            old_post.unlink()
 
     label = "Would import" if args.dry_run else "Imported"
     print(f"{label}: {imported}")

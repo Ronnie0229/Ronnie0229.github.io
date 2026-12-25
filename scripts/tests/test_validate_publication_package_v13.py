@@ -31,7 +31,7 @@ class PublicationPackageV13ConsumerValidationTests(unittest.TestCase):
         english.write_text("Source record one.\nSource record two.\n", encoding="utf-8")
         artifact = root / "presentation.md"
         artifact.write_text(body, encoding="utf-8")
-        prepublish = root / "prepublish.md"
+        prepublish = root / "2026-11-17-sample-article.md"
         person_key = "author" if content_type == "share" else "author"
         category = "灵命成长" if content_type == "share" else "教会讲道"
         source = "data/raw/分享/sample.txt" if content_type == "share" else "data/raw/教会讲道/sample-sermon"
@@ -351,6 +351,19 @@ class PublicationPackageV13ConsumerValidationTests(unittest.TestCase):
             package_path, _ = self.build_fixture(root, "sermon")
             report = self.validate(package_path, root)
             self.assertTrue(report["pass"], report["errors"])
+
+    def test_isaiah_9_6_max_audit_policy_package_passes_real_owner_evidence(self):
+        sermon_root = ROOT.parent / "讲道整理"
+        task = "20261224-sermon-isaiah-9-6-four-names-of-the-messiah"
+        package_path = sermon_root / "tasks/current" / task / "publication/website-publication-package-reference-heading-v5.v1.3.json"
+        self.assertTrue(package_path.is_file(), f"task publication package missing: {package_path}")
+        package = json.loads(package_path.read_text(encoding="utf-8"))
+        self.assertEqual(package.get("metadata", {}).get("owner_gate_binding_version"), "1.2")
+        self.assertEqual(package.get("metadata", {}).get("slug"), "four-names-of-the-messiah-isaiah-9-6")
+        report = validate_v13(package_path, PACKAGE_SCHEMA, sermon_root)
+        self.assertTrue(report["pass"], report["errors"])
+        self.assertTrue(report["checks"]["translation_fidelity_pair_valid"])
+        self.assertTrue(report["checks"]["owner_gate_binding_valid"])
 
     def test_rejects_unknown_top_level_and_file_ref_fields(self):
         with tempfile.TemporaryDirectory() as temp:

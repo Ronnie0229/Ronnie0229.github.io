@@ -1,5 +1,14 @@
 # 当前任务
 
+## 2026-12-25｜Sermon《以赛亚书9章6节｜弥赛亚的四个名字》首次发布（PUBLISHED_PENDING_NEXT_PREFLIGHT_VERIFY）
+
+- Publication Package v1.3 v5：SHA-256 046368c5eeea9862ec55e97c7315ad06e65ce0e245b160fb5bad093e652d76b5；Owner Gate binding v1.2，按 pass_by_max_audit_policy 消费正式审核证据。
+- Website Consumer v1.3 验证 PASS；正式导入 1 篇、跳过 0 篇。标题、发布日期 2026-12-24、作者、经文、简介和 tags 均来自 package-bound prepublish frontmatter；最终 slug 为用户确认的 four-names-of-the-messiah-isaiah-9-6。
+- 旧 folder-derived slug 迁移完成；SHA-bound migration receipt 保留旧/新身份，旧重复页面已清理；registry 已绑定新 slug。
+- npm run build PASS，368 pages；新页面仅生成一个 route，sitemap 与 RSS 各收录一次，无 Duplicate ID warning。
+- Route：/posts/four-names-of-the-messiah-isaiah-9-6/
+- 本记录状态为推送后待部署 readback；标准通知待线上验收后执行。NAS archive 未执行，本次 Publication Fast Lane 未授权 NAS/R2 副作用。
+
 ## 2026-12-24｜Share《安息日如何贯穿圣经：从创世记到启示录》首次发布（PUBLISHED_VERIFIED）
 
 - 已将 Micah 38 个整改路径完整迁入独立 worktree；Website canonical main 恢复 clean 后再开始 Share 发布，Micah 改动未混入本次发布。
