@@ -1,13 +1,15 @@
 # 当前任务
 
-## 2026-12-25｜Sermon《以赛亚书9章6节｜弥赛亚的四个名字》首次发布（PUBLISHED_PENDING_NEXT_PREFLIGHT_VERIFY）
+## 2026-12-25｜Sermon《以赛亚书9章6节｜弥赛亚的四个名字》首次发布（PUBLISHED / NAS_ARCHIVED / NOTIFICATION_SENT / PUBLISHED_PENDING_NEXT_PREFLIGHT_VERIFY）
 
 - Publication Package v1.3 v5：SHA-256 046368c5eeea9862ec55e97c7315ad06e65ce0e245b160fb5bad093e652d76b5；Owner Gate binding v1.2，按 pass_by_max_audit_policy 消费正式审核证据。
 - Website Consumer v1.3 验证 PASS；正式导入 1 篇、跳过 0 篇。标题、发布日期 2026-12-24、作者、经文、简介和 tags 均来自 package-bound prepublish frontmatter；最终 slug 为用户确认的 four-names-of-the-messiah-isaiah-9-6。
 - 旧 folder-derived slug 迁移完成；SHA-bound migration receipt 保留旧/新身份，旧重复页面已清理；registry 已绑定新 slug。
 - npm run build PASS，368 pages；新页面仅生成一个 route，sitemap 与 RSS 各收录一次，无 Duplicate ID warning。
 - Route：/posts/four-names-of-the-messiah-isaiah-9-6/
-- 本记录状态为推送后待部署 readback；标准通知待线上验收后执行。NAS archive 未执行，本次 Publication Fast Lane 未授权 NAS/R2 副作用。
+- Production readback PASS：deployment.json 指向 Website commit a6c1abbdcad9ff6a96e641fcf7b09d98c11b17ad；canonical route HTTP 200，RSS、Sitemap、search index 各 1 条。
+- NAS append-only archive PASS：原始 PDF、正式英文源稿、最终中文原稿 3/3 SHA-256 匹配；manifest SHA-256 2406cfe164c013bfaa2fefa5e0b4cf44a6e445ca432a99ea0f093253038f38d5。
+- Email published posts workflow run 51768926891 SUCCESS：1 篇文章、2 位收件人、2 成功、0 失败。Website commit 与 Sermon Owner closure commits 已推送；runtime receipt 保持 PUBLISHED_PENDING_NEXT_PREFLIGHT_VERIFY，供下一次发布前核验。
 
 ## 2026-12-24｜Share《安息日如何贯穿圣经：从创世记到启示录》首次发布（PUBLISHED_VERIFIED）
 
